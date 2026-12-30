@@ -3,7 +3,7 @@
 
 The amount in your account, why it differs from last time, and each step from gross to net.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everybody who gets paid, on a phone on payday. The formal payslip is one press away.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers “why is it less?” before payroll is asked; Tax is shown in steps people can follow; The full payslip is still there to print
 - Costs: Each kind of pay and deduction needs a written explanation; The reasons must be right, or trust is lost at once; Two views of the same figures to keep equal
 - Seen in: Workday
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/explained-payslip.html (add `?state=tax-opened`, `?state=nothing-changed`, `?state=first-payslip`, `?state=full-payslip`, `?state=question-sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/previews/explained-payslip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/previews/explained-payslip-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/explained-payslip.html (add `?state=tax-opened`, `?state=nothing-changed`, `?state=first-payslip`, `?state=full-payslip`, `?state=question-sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/explained-payslip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/explained-payslip-phone.jpg)
 
 ## Anatomy
 
@@ -88,8 +88,8 @@ The same order in one column. The bar of a step goes under its name, over the fu
 
 ## Also consider
 
-- [Pay preview before payday](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/pay-preview-before-payday.md): Staff see their draft pay two days early and say what is missing while it can be fixed.
-- [Details and inline editing](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
-- [Before and after comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
-- [Transaction history pages](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
-- Alternative to [Pay correction](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/pay-correction.md): Type what it should have been next to what was paid. The rest is worked out.
+- [Pay preview before payday](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-preview-before-payday.md): Staff see their draft pay two days early and say what is missing while it can be fixed.
+- [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
+- Alternative to [Pay correction](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-correction.md): Type what it should have been next to what was paid. The rest is worked out.

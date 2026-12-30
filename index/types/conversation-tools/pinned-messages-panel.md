@@ -3,7 +3,7 @@
 
 A panel beside the chat holds the useful links and the pinned messages, in your order.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Project channels that live for months: budget, plan, contacts, decisions.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Room for many; Links and messages in one place; Can be put in order
 - Costs: Has to be opened; Needs somebody who tidies up
 - Seen in: Slack
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/pinned-messages-panel.html (add `?state=empty`, `?state=adding-a-link`, `?state=read-only`, `?state=chat-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/pinned-messages-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/pinned-messages-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/conversation-tools/pinned-messages-panel.html (add `?state=empty`, `?state=adding-a-link`, `?state=read-only`, `?state=chat-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/conversation-tools/previews/pinned-messages-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/conversation-tools/previews/pinned-messages-panel-phone.jpg)
 
 ## Anatomy
 
@@ -76,5 +76,5 @@ The panel covers the chat. "Go to message" closes it and shows the message.
 
 ## Also consider
 
-- [Pinned message bar](https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools/pinned-message-bar.md): One pinned message stands under the chat header; press it to go there and see the next.
-- [Media, files and links](https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools/media-files-and-links.md): All pictures, documents and links sent in one chat, in tabs, month by month.
+- [Pinned message bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/pinned-message-bar.md): One pinned message stands under the chat header; press it to go there and see the next.
+- [Media, files and links](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/media-files-and-links.md): All pictures, documents and links sent in one chat, in tabs, month by month.

@@ -5,7 +5,7 @@ Show what each kind of partner gets and how to become one.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 8 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: partner pages, partner programme page, become a partner, reseller page, affiliate page, our partners, partners section, partners list, supported by logos, sponsors section, sponsor logos, gold and silver sponsors, sponsor wall, sponsorship page, referral landing page, refer a friend landing, invited by a friend page, invite page.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -36,42 +36,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Partners section with a line each (`partners-section`)
 
 Partner logos, each with one line on what it does for you, and a call to join below. Best for: Home and product pages of firms with two to a dozen partners worth naming. Avoid when: The firms are your customers: then it is proof, not partnership.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/partners-section.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/partners-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/partners-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/partners-section.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/partners-section.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partners-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partners-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/partners-section.html)
 
 ### 2. Partner programme page (`partner-programme-page`)
 
 Pick your kind of partner, see what each side gives, and which level your clients would bring. Best for: Software and service firms with resellers, advisers or app makers. Avoid when: You have one kind of partner and no levels: use the call to join.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/partner-programme-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/partner-programme-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/partner-programme-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/partner-programme-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/partner-programme-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partner-programme-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partner-programme-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/partner-programme-page.html)
 
 ### 3. Sponsors by level (`sponsors-by-level`)
 
 Sponsor logos in rows by level: the more a firm gave, the larger its logo. Best for: Conferences, clubs, festivals, open projects with three or more sponsors. Avoid when: All gave the same, or most gave things instead of money.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/sponsors-by-level.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/sponsors-by-level.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/sponsors-by-level-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/sponsors-by-level.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsors-by-level.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsors-by-level.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsors-by-level-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/sponsors-by-level.html)
 
 ### 4. Invited by a friend page (`invited-by-a-friend-page`)
 
 The friend’s name and words first, her gift beside them, and it stays in sight until you are in. Best for: Personal links from one customer to one friend. Avoid when: The code is shared with strangers, or you may not show the customer’s name.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/invited-by-a-friend-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/invited-by-a-friend-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/invited-by-a-friend-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/invited-by-a-friend-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/invited-by-a-friend-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/invited-by-a-friend-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/invited-by-a-friend-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/invited-by-a-friend-page.html)
 
 ### 5. Sponsors list with what each pays for (`sponsors-list`)
 
 A sentence for each sponsor: what it pays for, who it is, and a link. Best for: Clubs, charities, conferences and open projects that want to be open about money. Avoid when: Sponsors paid for being seen large.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/sponsors-list.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/sponsors-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/sponsors-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/sponsors-list.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsors-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsors-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsors-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/sponsors-list.html)
 
 ### 6. Partner application with a check first (`partner-application-page`)
 
 Two questions say at once whether it fits and at which level. Only then come the details. Best for: Programmes with conditions, where many ask and some must be turned down. Avoid when: Everybody may join: three fields are enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/partner-application-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/partner-application-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/partner-application-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/partner-application-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/partner-application-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partner-application-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partner-application-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/partner-application-page.html)
 
 ### 7. Referral offer page (`referral-offer-page`)
 
 The offer in large letters, what you pay and when, and the friend’s code already in the price. Best for: Codes shared in groups, posts, newsletters and on paper. Avoid when: One customer invites one friend by name.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/referral-offer-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/referral-offer-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/referral-offer-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/referral-offer-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/referral-offer-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/referral-offer-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/referral-offer-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/referral-offer-page.html)
 
 ### 8. Sponsor a slot (`sponsor-a-slot`)
 
 Choose one thing, such as the coffee or a newsletter date, and see your name on it. Best for: Events, newsletters, podcasts and clubs with single things or dates to sell. Avoid when: You sell only two or three fixed packages.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/sponsor-a-slot.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/sponsor-a-slot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/sponsor-a-slot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/sponsor-a-slot.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsor-a-slot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsor-a-slot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsor-a-slot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/sponsor-a-slot.html)
 
 ## Pitfalls
 
@@ -91,6 +91,6 @@ Choose one thing, such as the coffee or a newsletter date, and see your name on 
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md), [Event page designs](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs.md), [Event pages](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages.md), [About pages](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md), [Directory pages](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages.md), [Loyalty points and referrals](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Event page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Loyalty points and referrals](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=partner-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=partner-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.json

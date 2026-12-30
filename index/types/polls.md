@@ -5,7 +5,7 @@ Ask a group one question, or find a time, and see what most of them want.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: poll, vote, voting widget, quick poll, straw poll, group poll, date poll, meeting poll, scheduling poll, find a time, availability poll, ranked choice voting, live poll, audience poll, dot voting, team vote.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Poll with result bars (`vote-then-bars`)
 
 Press an answer, then see the bars. Press another answer to change your vote. Best for: A quick question in a chat, post, page or meeting invitation, with two to eight answers. Avoid when: The people behind the votes matter, or one of many similar answers must win fairly.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/polls/vote-then-bars.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/vote-then-bars.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/vote-then-bars-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/vote-then-bars.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/vote-then-bars.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/vote-then-bars.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/vote-then-bars-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/vote-then-bars.html)
 
 ### 2. Date poll (`date-poll`)
 
 Each time is a row: say yes, if needed or no. The time that suits most is marked. Best for: Finding a time for 3 to 20 people from different companies, with three to ten times to offer. Avoid when: You can see everybody’s calendar already. Then offer free times straight away.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/polls/date-poll.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/date-poll.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/date-poll-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/date-poll.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/date-poll.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/date-poll.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/date-poll-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/date-poll.html)
 
 ### 3. Open poll with names (`names-beside-answers`)
 
 Tick your answers and see everybody’s names beside theirs. Anyone can add an answer. Best for: A team or club of up to about 30 people: lunch, a topic, who takes what. Avoid when: Votes about people, pay or anything where somebody may feel watched.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/polls/names-beside-answers.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/names-beside-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/names-beside-answers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/names-beside-answers.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/names-beside-answers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/names-beside-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/names-beside-answers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/names-beside-answers.html)
 
 ### 4. Availability grid (`paint-free-hours`)
 
 Drag over the hours you are free. The darkest hours suit the most people. Best for: Finding a time in a week that is still open: study groups, committees, volunteers, interviews. Avoid when: Only a few times are possible. A date poll is quicker to answer.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/polls/paint-free-hours.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/paint-free-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/paint-free-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/paint-free-hours.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/paint-free-hours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/paint-free-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/paint-free-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/paint-free-hours.html)
 
 ### 5. Ranked choice poll (`put-in-order`)
 
 Press the choices in your order. If your first cannot win, your vote goes to your second. Best for: One winner out of three to six similar choices: a name, a place, a board seat, what to build first. Avoid when: A quick question, or more than about six choices.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/polls/put-in-order.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/put-in-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/put-in-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/put-in-order.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/put-in-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/put-in-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/put-in-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/put-in-order.html)
 
 ### 6. Live audience poll (`live-on-a-big-screen`)
 
 People enter a code on their phone and vote. The bars grow on the big screen. Best for: Talks, lessons, all-hands meetings and webinars: 10 people to several thousand looking at one screen. Avoid when: People answer at different times. Use an ordinary poll.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/polls/live-on-a-big-screen.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/live-on-a-big-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/live-on-a-big-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/live-on-a-big-screen.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/live-on-a-big-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/live-on-a-big-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/live-on-a-big-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/live-on-a-big-screen.html)
 
 ### 7. Dot voting (`dot-voting`)
 
 You get five votes to spread. Put more than one on what you want most. Best for: Workshops and planning: turning 8 to 30 ideas into the three to work on. Avoid when: Two or three choices, or a decision that needs one clear winner.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/polls/dot-voting.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/dot-voting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/dot-voting-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/dot-voting.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/dot-voting.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/dot-voting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/dot-voting-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/dot-voting.html)
 
 ## Pitfalls
 
@@ -81,6 +81,6 @@ You get five votes to spread. Put more than one on what you want most. Best for:
 
 ## Often used with it
 
-[Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md), [Feed pages](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md), [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes.md), [Message composers](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md), [Surveys](https://mj1618.github.io/handfeel-ux-library/index/types/surveys.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md), [Social posts and likes](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers.md)
+[Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Social posts and likes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=polls. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/polls.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=polls. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.json

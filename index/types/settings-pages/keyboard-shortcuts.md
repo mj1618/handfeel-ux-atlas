@@ -3,7 +3,7 @@
 
 Every action with its keys. Press Change, then the new keys, and see at once if they are taken.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools people use all day by keyboard: mail, help desks, order desks, editors, trading.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A clash shows the moment it happens, with the other action named; Find by key answers “what did I just press?”; A ready-made set brings people over from another product
 - Costs: Help pages can no longer name one fixed key; Browsers keep some keys, so not every wish works; Every action needs a name people understand
 - Seen in: VS Code, Gmail
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/keyboard-shortcuts.html (add `?state=recording`, `?state=key-taken`, `?state=find-by-key`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/keyboard-shortcuts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/keyboard-shortcuts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/keyboard-shortcuts.html (add `?state=recording`, `?state=key-taken`, `?state=find-by-key`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/keyboard-shortcuts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/keyboard-shortcuts-phone.jpg)
 
 ## Anatomy
 
@@ -83,7 +83,7 @@ A note on top says that shortcuts need a keyboard, and that what you set counts 
 
 ## Also consider
 
-- [Settings dialog](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/in-a-window.md): Settings open in a dialog, and the page behind shows each change at once.
-- [Accessibility settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/accessibility-settings.md): Text size, contrast, motion and captions, starting from your device, with a live example.
-- [Command palette with action panel](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
-- [Tooltip](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/name-of-the-icon.md) in Tooltips and popovers: Point at an icon or focus it, and a small label says its name and shortcut.
+- [Settings dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/in-a-window.md): Settings open in a dialog, and the page behind shows each change at once.
+- [Accessibility settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/accessibility-settings.md): Text size, contrast, motion and captions, starting from your device, with a live example.
+- [Command palette with action panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
+- [Tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/name-of-the-icon.md) in Tooltips and popovers: Point at an icon or focus it, and a small label says its name and shortcut.

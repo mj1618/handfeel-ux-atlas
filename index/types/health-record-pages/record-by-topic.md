@@ -3,7 +3,7 @@
 
 Allergies on top, then a block each for medicines, conditions, results and more.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Showing a record to a new doctor, checking before a treatment, and as the start page of a health record.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The dangerous facts are read first; Everything that counts today is on one page, also on paper; Easy to keep right: one block at a time can be confirmed
 - Costs: Order in time is lost: the dose change is in one block and its effect in another; A new result is one block among eight, and its button is in a panel; Long on a phone: needs buttons that jump to a topic
 - Seen in: NHS App, Apple Health, My HealtheVet on VA.gov
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/record-by-topic.html (add `?state=to-confirm`, `?state=child`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/previews/record-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/previews/record-by-topic-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/record-by-topic.html (add `?state=to-confirm`, `?state=child`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/record-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/record-by-topic-phone.jpg)
 
 ## Anatomy
 
@@ -84,13 +84,13 @@ One column in the same order. The red box stays first, with “Not right?” und
 
 ## Also consider
 
-- [Medical timeline](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/medical-timeline.md): Visits, tests, medicines and letters in one list by date. Filter by kind or search.
-- [Test results in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
-- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
-- [Details and inline editing](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
-- Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/personal-data-overview.md) in Privacy settings and data requests: Every fact kept about you in a row: why, who sees it, and Correct or Delete.
-- Alternative to [Medication list](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/medication-list.md) in Patient records and visit notes: One row per medicine: dose, how to take it, why, since when and from whom.
-- Alternative to [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
+- [Medical timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/medical-timeline.md): Visits, tests, medicines and letters in one list by date. Filter by kind or search.
+- [Test results in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
+- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+- [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/personal-data-overview.md) in Privacy settings and data requests: Every fact kept about you in a row: why, who sees it, and Correct or Delete.
+- Alternative to [Medication list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medication-list.md) in Patient records and visit notes: One row per medicine: dose, how to take it, why, since when and from whom.
+- Alternative to [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
 
 ## Tested by agents, not by people
 

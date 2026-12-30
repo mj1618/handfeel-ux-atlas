@@ -3,7 +3,7 @@
 
 Each new feature gets a picture of the screen, two sentences and a link that opens it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software and accounts that people use often: what is new since last time, and how to start with it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People learn about things they would never find; The link opens the feature itself, so trying takes a minute; A change they must act on has a fixed place on top
 - Costs: Pictures of screens go out of date and need care; Most features matter only to some readers; Tempts teams to announce every small thing
 - Seen in: PostHog monthly “What’s new” email: each feature with a picture, a short story and its own button, Product update category at Really Good Emails
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/product-update-email.html (add `?state=something-to-do`, `?state=one-feature`, `?state=feature-page`, `?state=not-allowed`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/product-update-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/product-update-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/product-update-email.html (add `?state=something-to-do`, `?state=one-feature`, `?state=feature-page`, `?state=not-allowed`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/product-update-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/product-update-email-phone.jpg)
 
 ## Anatomy
 
@@ -83,12 +83,12 @@ Pictures go across the full width. Because a screen shrinks to a third, the pict
 
 ## The same job elsewhere
 
-- phone: The same three things as a short page in the app, shown once after the update. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
-- watch: Not sent there. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
-- web page: The full list the last link opens. See [Changelog stream by date](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
+- phone: The same three things as a short page in the app, shown once after the update. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
+- watch: Not sent there. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/)
+- web page: The full list the last link opens. See [Changelog stream by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
 
 ## Also consider
 
-- [Newsletter with several stories](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/newsletter-with-stories.md): One large story on top, then three short ones with a small picture and a link each.
-- [Changelog stream by date](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
-- [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.
+- [Newsletter with several stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/newsletter-with-stories.md): One large story on top, then three short ones with a small picture and a link each.
+- [Changelog stream by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
+- [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.

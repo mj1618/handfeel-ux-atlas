@@ -3,7 +3,7 @@
 
 Names with their answers inside the event card, with your own answer, adding and reminding.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Meetings, trainings and small gatherings in any calendar.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything stays in the event; One press to answer, one to remind; Mark on each face shows the answer at a glance
 - Costs: Little room for more facts; Long lists push everything down
 - Seen in: Google Calendar
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/attendees-in-an-event.html (add `?state=many`, `?state=nobody-yet`, `?state=guest-list-hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/attendees-in-an-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/attendees-in-an-event-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/attendees-in-an-event.html (add `?state=many`, `?state=nobody-yet`, `?state=guest-list-hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/attendees-in-an-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/attendees-in-an-event-phone.jpg)
 
 ## Anatomy
 
@@ -71,12 +71,12 @@ The event fills the screen. The menu of a guest comes up from the bottom.
 
 ## The same job elsewhere
 
-- phone: The same card. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
-- watch: Yes, maybe or no under the event. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
-- car: Who is coming is read out, with "tell them I am late". See [Calendar in a car](https://mj1618.github.io/handfeel-ux-library/components/car/calendars-on-car/component.json): The next stop with its drive time, and whether you will be late. Navigate or tell them with one press. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/calendars-on-car/)
+- phone: The same card. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/)
+- watch: Yes, maybe or no under the event. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/)
+- car: Who is coming is read out, with "tell them I am late". See [Calendar in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/calendars-on-car/component.json): The next stop with its drive time, and whether you will be late. Navigate or tell them with one press. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/calendars-on-car/)
 
 ## Also consider
 
-- [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/guest-list-with-counts.md): Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
-- [Event details popover](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/event-details-popover.md) in Calendar toolbar, mini calendar and events: Press an event and a small card opens beside it with the facts, your answer and Edit.
-- [Full event form](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
+- [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guest-list-with-counts.md): Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
+- [Event details popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-details-popover.md) in Calendar toolbar, mini calendar and events: Press an event and a small card opens beside it with the facts, your answer and Edit.
+- [Full event form](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.

@@ -3,7 +3,7 @@
 
 A box on top adds your note or call to the same line as the system events.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers, orders, tickets and deals that several people work on.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One place for facts and remarks; Notes stand out as cards between plain system lines; Calls and visits can be entered later, at the time they happened
 - Costs: System events push notes down, and a plan is only found by reading a note; Needs clear rules about who sees what; Editing, deleting and failed saving all have to be built
 - Seen in: Shopify admin timeline, HubSpot records, Microsoft Dynamics 365 timeline
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/newest-first-with-notes.html (add `?state=adding`, `?state=filtered`, `?state=long`, `?state=one`, `?state=not-saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/newest-first-with-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/newest-first-with-notes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/newest-first-with-notes.html (add `?state=adding`, `?state=filtered`, `?state=long`, `?state=one`, `?state=not-saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/previews/newest-first-with-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/previews/newest-first-with-notes-phone.jpg)
 
 ## Anatomy
 
@@ -92,14 +92,14 @@ The avatar beside the box goes away. In the open box the line about who sees it 
 
 ## Also consider
 
-- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
-- [Timeline with type tabs](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/several-kinds-in-tabs.md): Tabs show only messages, orders, money or files, and keep your place in time.
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
-- [Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
-- Alternative to [Comment thread](https://mj1618.github.io/handfeel-ux-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
-- Alternative to [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- Alternative to [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/next-above-past.md): Planned events stand above a Now line and move below it when done.
+- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
+- [Timeline with type tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/several-kinds-in-tabs.md): Tabs show only messages, orders, money or files, and keep your place in time.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
+- [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- Alternative to [Comment thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- Alternative to [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- Alternative to [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md): Planned events stand above a Now line and move below it when done.
 
 ## Tested by agents, not by people
 

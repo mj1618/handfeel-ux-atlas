@@ -3,7 +3,7 @@
 
 All views are listed on the left with live counts: favourites, mine and shared.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: Help desks, approvals and sales teams that work through queues all day on a wide screen.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press to any of 20 views; Counts of all queues at a glance; Long names fit better than in tabs
 - Costs: Costs about 250 px of the table; Two sidebars side by side in many products; Grows into a long list nobody tidies; No search: past 20 views people scroll and fold
 - Seen in: Airtable, Zendesk
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/views-in-the-sidebar.html (add `?state=changed`, `?state=folded`, `?state=first-use`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/views-in-the-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/views-in-the-sidebar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/views-in-the-sidebar.html (add `?state=changed`, `?state=folded`, `?state=first-use`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/views-in-the-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/views-in-the-sidebar-phone.jpg)
 
 ## Anatomy
 
@@ -78,18 +78,18 @@ Below 860 px the column goes away. The title becomes a button that opens the sam
 
 ## The same job elsewhere
 
-- phone: A sheet behind the title, or the first screen of a list that opens into the view. See [Saved views dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
+- phone: A sheet behind the title, or the first screen of a list that opens into the view. See [Saved views dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
 - tablet: The column shows in landscape and slides over the table in portrait.
-- spatial: A narrow rail of views that opens with names when looked at. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ux-library/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/gaze-expand-tab-rail/)
-- panel: Counts of the queues on a wall panel; a press opens one. See [Figures on a control panel](https://mj1618.github.io/handfeel-ux-library/components/panel/stat-tiles-on-panel/component.json): See at a glance if every value is where it should be, how far off a bad one is, and what to do about it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/panel/stat-tiles-on-panel/)
+- spatial: A narrow rail of views that opens with names when looked at. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ux-atlas/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/spatial/gaze-expand-tab-rail/)
+- panel: Counts of the queues on a wall panel; a press opens one. See [Figures on a control panel](https://mj1618.github.io/handfeel-ux-atlas/components/panel/stat-tiles-on-panel/component.json): See at a glance if every value is where it should be, how far off a bad one is, and what to do about it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/panel/stat-tiles-on-panel/)
 
 ## Also consider
 
-- [Saved views dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
-- [Saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-as-tabs.md): Saved views stand as tabs above the table. A dot marks one you changed.
-- [Contextual sidebar items](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/there-when-needed.md) in Sidebars: An item appears in the menu only while something is waiting in it.
-- Alternative to [Changes since you last opened the view](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/changes-since-last-opened.md): A line says what is new, changed or gone since your last visit, and marks each row.
-- Alternative to [Customer segments list](https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists/segments-with-size.md) in Customer, company and lead lists: Named groups with how many are in them, how that changed and what uses them.
+- [Saved views dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
+- [Saved view tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-as-tabs.md): Saved views stand as tabs above the table. A dot marks one you changed.
+- [Contextual sidebar items](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/there-when-needed.md) in Sidebars: An item appears in the menu only while something is waiting in it.
+- Alternative to [Changes since you last opened the view](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/changes-since-last-opened.md): A line says what is new, changed or gone since your last visit, and marks each row.
+- Alternative to [Customer segments list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/segments-with-size.md) in Customer, company and lead lists: Named groups with how many are in them, how that changed and what uses them.
 
 ## Tested by agents, not by people
 

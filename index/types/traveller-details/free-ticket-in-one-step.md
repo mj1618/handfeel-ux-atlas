@@ -3,7 +3,7 @@
 
 Name, email, one button, and the ticket is there. No basket, no card, no clock.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Open days, talks, library events, community classes and trials.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Under half a minute; The ticket shows on the same page; Giving it back is one press, so others get in
 - Costs: Many take a ticket and stay away; No payment to stop misuse
 - Seen in: Common on event sites
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/free-ticket-in-one-step.html (add `?state=signed-in`, `?state=have-it`, `?state=full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/free-ticket-in-one-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/free-ticket-in-one-step-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/free-ticket-in-one-step.html (add `?state=signed-in`, `?state=have-it`, `?state=full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/free-ticket-in-one-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/free-ticket-in-one-step-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The same card at full width. The code is large enough to scan.
 
 ## Also consider
 
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
-- [Webinar registration page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
-- [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/ticket-checkout-with-timer.md): Date, seats, names, pay. The summary shows how long your seats are kept.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+- [Webinar registration page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
+- [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/ticket-checkout-with-timer.md): Date, seats, names, pay. The summary shows how long your seats are kept.

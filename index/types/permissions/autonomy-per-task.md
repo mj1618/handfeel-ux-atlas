@@ -3,7 +3,7 @@
 
 Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with an AI assistant or automation that does real work. Also for new staff whose work is checked at first.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Trust can grow one task at a time; The record beside each task makes the choice a fact, not a feeling; One look shows what happens without you
 - Costs: Needs a list of tasks that people recognise; Needs a log and a working Undo for each task; Asking too often teaches people to say yes without reading
 - Seen in: Anthropic, Zed
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/autonomy-per-task.html (add `?state=opened`, `?state=paused`, `?state=first-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/autonomy-per-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/autonomy-per-task-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/autonomy-per-task.html (add `?state=opened`, `?state=paused`, `?state=first-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/autonomy-per-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/autonomy-per-task-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ Name, record and a wide level button stack in each row. The menu comes up from t
 
 ## The same job elsewhere
 
-- phone: One line through a list of tasks: above it the assistant asks, below it goes ahead. See [Ask-or-Guess Line](https://mj1618.github.io/handfeel-ux-library/components/phone/ask-or-guess-line/component.json): Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/ask-or-guess-line/)
-- terminal: Read the plan, then choose how much freedom it gets to carry it out. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
-- watch: Only the question itself arrives here: yes or no. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- phone: One line through a list of tasks: above it the assistant asks, below it goes ahead. See [Ask-or-Guess Line](https://mj1618.github.io/handfeel-ux-atlas/components/phone/ask-or-guess-line/component.json): Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/ask-or-guess-line/)
+- terminal: Read the plan, then choose how much freedom it gets to carry it out. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
+- watch: Only the question itself arrives here: yes or no. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 - voice: “Always ask me before refunds.” It repeats the new rule and confirms it.
 
 ## Also consider
 
-- [Access level per area](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-levels-by-area.md): Set None, View, Edit or Full for each area of the product.
-- [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
-- [Approval thresholds](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
-- Alternative to [Allow once or always](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
-- Alternative to [Three-state switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/yes-no-or-inherited.md) in Checkboxes and switches: Three positions: On, Off, or Default, which follows the company’s setting.
-- Alternative to [Agent plan you can edit](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/plan-first.md) in Agents at work: It shows its steps before it starts. You change, add or remove steps, then press Start.
+- [Access level per area](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-levels-by-area.md): Set None, View, Edit or Full for each area of the product.
+- [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
+- [Approval thresholds](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
+- Alternative to [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
+- Alternative to [Three-state switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/yes-no-or-inherited.md) in Checkboxes and switches: Three positions: On, Off, or Default, which follows the company’s setting.
+- Alternative to [Agent plan you can edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/plan-first.md) in Agents at work: It shows its steps before it starts. You change, add or remove steps, then press Start.
 
 ## Tested by agents, not by people
 

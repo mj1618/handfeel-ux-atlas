@@ -3,7 +3,7 @@
 
 Give a change to 5, 20, 50, then 100% of people, and take it back with one button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Risky changes that are already decided: a new checkout, a new app version, a new price engine.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A fault reaches a few people, not everybody; One clear next step, with its number of people; Can stop by itself when a limit is passed
 - Costs: Two versions have to run side by side for days; Needs live figures for new and old; Small steps show only large problems
 - Seen in: Google Play Console, LaunchDarkly
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/staged-rollout.html (add `?state=not-started`, `?state=on-hold`, `?state=taken-back`, `?state=everybody`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/previews/staged-rollout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/previews/staged-rollout-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/staged-rollout.html (add `?state=not-started`, `?state=on-hold`, `?state=taken-back`, `?state=everybody`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/staged-rollout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/staged-rollout-phone.jpg)
 
 ## Anatomy
 
@@ -76,12 +76,12 @@ The steps become four rows with the percentage at the left. The buttons fill the
 
 - phone: The same page. A push message for a hold opens it with Take it back first.
 - watch: "On hold at 20%: payments fail" with one button, Take it back.
-- terminal: Steps with their time and what is live, and a command to go on or back. See [Deploy progress in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/status-trackers-on-terminal/component.json): Steps with their time and usual time, how long is left, and what stays live. Leave it running and come back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/status-trackers-on-terminal/)
+- terminal: Steps with their time and what is live, and a command to go on or back. See [Deploy progress in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/status-trackers-on-terminal/component.json): Steps with their time and usual time, how long is left, and what stays live. Leave it running and come back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/status-trackers-on-terminal/)
 - voice: Reads the present step and the figure over its limit. Taking back needs a spoken yes.
 
 ## Also consider
 
-- [Feature flag with targeting rules](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/feature-flag-rules.md): Switch a feature on for chosen people with rules in order, and try one person beside them.
-- [A/B test setup](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/ab-test-setup.md): Set two versions, their shares, what decides and how long, with the test in words beside it.
-- [Approve and send](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
-- Alternative to [Labs and beta features](https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers/beta-features.md) in Plugins, modules and beta features: Unfinished functions with a switch, what is still missing, and a button to give feedback.
+- [Feature flag with targeting rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/feature-flag-rules.md): Switch a feature on for chosen people with rules in order, and try one person beside them.
+- [A/B test setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/ab-test-setup.md): Set two versions, their shares, what decides and how long, with the test in words beside it.
+- [Approve and send](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
+- Alternative to [Labs and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/beta-features.md) in Plugins, modules and beta features: Unfinished functions with a switch, what is still missing, and a button to give feedback.

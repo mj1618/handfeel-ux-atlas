@@ -3,7 +3,7 @@
 
 All apps people have let in, one row each, with a rule for new ones and requests to approve.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies of about 20 people and more, or with customer data.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One place for what all people have connected; People can ask instead of going round the rule; Can be closed for all, or only for one person
 - Costs: Somebody has to answer requests quickly; Blocking hits people who depend on it
 - Seen in: Slack
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/company-app-access.html (add `?state=requests`, `?state=everybody-decides`, `?state=empty`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/company-app-access.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/company-app-access-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/connected-app-access/company-app-access.html (add `?state=requests`, `?state=everybody-decides`, `?state=empty`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connected-app-access/previews/company-app-access.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connected-app-access/previews/company-app-access-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ The rule is on top with two wide buttons. Apps are cards with people and power i
 
 ## Also consider
 
-- [Connected apps list](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/connected-apps-list.md): Every app that can use my account: what it sees and changes, its last use, and Remove access.
-- [Admin approval: ask an administrator](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/admin-must-agree.md) in Allow an app to use your account (OAuth consent): A member sends a request with a reason; an administrator allows or declines it.
-- [Access review](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
+- [Connected apps list](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/connected-apps-list.md): Every app that can use my account: what it sees and changes, its last use, and Remove access.
+- [Admin approval: ask an administrator](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/admin-must-agree.md) in Allow an app to use your account (OAuth consent): A member sends a request with a reason; an administrator allows or declines it.
+- [Access review](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.

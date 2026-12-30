@@ -3,7 +3,7 @@
 
 One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: Task lists, deals and tickets that people regroup and re-sort several times a day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything about how the list looks is in one place; One press per field, all in sight; Keeps "what is in the list" (filters) apart from "how it looks"
 - Costs: No ordering or fixing of columns; Covers the right side of the table while open; A wall of buttons beyond about 25 fields
 - Seen in: Linear, Notion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/display-options.html (add `?state=grouped`, `?state=many`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/display-options.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/display-options-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/display-options.html (add `?state=grouped`, `?state=many`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/display-options.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/display-options-phone.jpg)
 
 ## Anatomy
 
@@ -72,17 +72,17 @@ A sheet from the bottom with a title and a cross. Column buttons are 44 px high.
 ## The same job elsewhere
 
 - phone: The same menu as a bottom sheet with larger buttons.
-- tablet: The same popover from the button, or a slim side column that stays open. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
-- tv: A side panel with grouping and sorting only; fields are fixed by the designer. See [Settings on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/settings-pages-on-tv/component.json): A panel at the right; the picture beside it already shows the choice you are pointing at. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/settings-pages-on-tv/)
+- tablet: The same popover from the button, or a slim side column that stays open. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/)
+- tv: A side panel with grouping and sorting only; fields are fixed by the designer. See [Settings on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/settings-pages-on-tv/component.json): A panel at the right; the picture beside it already shows the choice you are pointing at. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/settings-pages-on-tv/)
 
 ## Also consider
 
-- [Column chooser panel](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/pick-and-order-columns.md): A panel beside the table lists every column: tick, drag into order, pin to the left.
-- [Column header menu](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/from-the-column-itself.md): Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
-- Alternative to [Sort menu](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-menu.md) in Sorting a list: One button names the order, such as Newest first, and opens a short list of others.
-- Alternative to [Sort field with a direction button](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/field-and-direction.md) in Sorting a list: One menu chooses what to sort by. A button beside it turns the order round.
-- Alternative to [Display menu](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/display-menu.md) in Row density and display settings: One Display button holds density, grouping, order and columns.
+- [Column chooser panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/pick-and-order-columns.md): A panel beside the table lists every column: tick, drag into order, pin to the left.
+- [Column header menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/from-the-column-itself.md): Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- Alternative to [Sort menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/sort-menu.md) in Sorting a list: One button names the order, such as Newest first, and opens a short list of others.
+- Alternative to [Sort field with a direction button](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/field-and-direction.md) in Sorting a list: One menu chooses what to sort by. A button beside it turns the order round.
+- Alternative to [Display menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/display-menu.md) in Row density and display settings: One Display button holds density, grouping, order and columns.
 
 ## Tested by agents, not by people
 

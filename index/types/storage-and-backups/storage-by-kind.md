@@ -3,7 +3,7 @@
 
 One bar shows what fills the space. Open a kind to see its largest files first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product with a storage limit. The version people know from phones and computers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood in seconds; Straight from the figure to the largest files; Honest about the bin
 - Costs: Says which kind, not which folder or person; Many small files stay out of sight; Colours need the list below to be read
 - Seen in: Google Drive, macOS, Windows
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/storage-by-kind.html (add `?state=largest-first`, `?state=full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/storage-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/storage-by-kind-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/storage-by-kind.html (add `?state=largest-first`, `?state=full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/storage-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/storage-by-kind-phone.jpg)
 
 ## Anatomy
 
@@ -71,13 +71,13 @@ Rows lose the number of files. Long names wrap. The foot bar stands above the th
 
 ## The same job elsewhere
 
-- phone: The same bar and rows as a page in settings. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- phone: The same bar and rows as a page in settings. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
 - watch: Only the figure: 91.4 of 100 GB.
 - email: At 80, 95 and 100 percent, to owners, with the three largest files.
 
 ## Also consider
 
-- [Segmented bar by kind](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/bar-in-parts.md) in Meters and gauges: One bar is split into what fills it, with free space at the end and a list below.
-- [Storage cleanup](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
-- [Suggested clean-up](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/suggested-clean-up.md): Groups that are safe to remove, already ticked. One button frees the space.
-- Alternative to [Folder size map (treemap)](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/folder-size-map.md): Folders as blocks: the larger, the more space. Press one to look inside.
+- [Segmented bar by kind](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/bar-in-parts.md) in Meters and gauges: One bar is split into what fills it, with free space at the end and a list below.
+- [Storage cleanup](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
+- [Suggested clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/suggested-clean-up.md): Groups that are safe to remove, already ticked. One button frees the space.
+- Alternative to [Folder size map (treemap)](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/folder-size-map.md): Folders as blocks: the larger, the more space. Press one to look inside.

@@ -3,7 +3,7 @@
 
 Drag up or down to change the order, and right to put a row inside the one above.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md
 Rebuild it with the product's own components. 
 
 - Best for: Shop menus, page trees, outlines, categories and task lists with two or three levels that people arrange themselves
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Order and level in one movement; A whole branch travels with its parent; The line says in words what will happen
 - Costs: Moving sideways must be learned, so say it above the list; Fine movements: hard with a shaky hand. The menu does the same, but one step at a time; Far moves mean holding while scrolling
 - Seen in: Shopify menus, WordPress menus, Notion sidebar
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/nested-drag.html (add `?state=dragging`, `?state=too-deep`, `?state=by-keyboard`, `?state=moved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/nested-drag.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/nested-drag-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/nested-drag.html (add `?state=dragging`, `?state=too-deep`, `?state=by-keyboard`, `?state=moved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/previews/nested-drag.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/previews/nested-drag-phone.jpg)
 
 ## Anatomy
 
@@ -85,16 +85,16 @@ Rebuild it with the product's own components.
 - tablet: As on a desktop, with a handle of 44 px; a keyboard case adds the arrow keys.
 - terminal: An outline: Tab moves a line in, Shift + Tab out.
 - desktop: The same, with Alt + arrow keys on the marked row.
-- Equivalent to [Category tree editor](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/category-tree-editor.md) in Categories, tags and statuses: Drag categories into one another; the menu beside it shows what customers will see.
+- Equivalent to [Category tree editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/category-tree-editor.md) in Categories, tags and statuses: Drag categories into one another; the menu beside it shows what customers will see.
 
 ## Also consider
 
-- [Nested tasks (outline)](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/nested-subtasks.md) in Task lists and task pages: Tasks inside tasks: Tab moves one level in, Enter starts the next.
-- [Tree view](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/folders-that-open.md): Folders inside folders. The arrow opens one; pressing the name chooses it.
-- [Move-to dialog](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
-- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
-- Alternative to [Page tree with publish state](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
-- Alternative to [Drag and nest menu editor](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/drag-and-nest-menu-editor.md) in Website settings and menus: Tick pages to add them. Drag links up or down, and to the right to put one under another.
+- [Nested tasks (outline)](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/nested-subtasks.md) in Task lists and task pages: Tasks inside tasks: Tab moves one level in, Enter starts the next.
+- [Tree view](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/folders-that-open.md): Folders inside folders. The arrow opens one; pressing the name chooses it.
+- [Move-to dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
+- Alternative to [Page tree with publish state](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
+- Alternative to [Drag and nest menu editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/drag-and-nest-menu-editor.md) in Website settings and menus: Tick pages to add them. Drag links up or down, and to the right to put one under another.
 
 ## Tested by agents, not by people
 

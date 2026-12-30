@@ -3,7 +3,7 @@
 
 One row per automation: last result, next run and an on switch, broken ones on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first page of any product with automations, for the person who looks once a day whether all is well.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers “is everything working?” in one look; Notices an automation that quietly stopped starting; The repair is in the row, not three pages away
 - Costs: Says nothing about a single customer; Every kind of failure needs a sentence somebody wrote; “Usually 4 a day” needs a few weeks of history
 - Seen in: Airtable (list with coloured dots), Axonius (total runs, last run, status), Healthchecks.io (late and down)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/automation-list.html (add `?state=all-well`, `?state=turning-off`, `?state=never-ran`, `?state=no-automations`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/previews/automation-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/previews/automation-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/automation-list.html (add `?state=all-well`, `?state=turning-off`, `?state=never-ran`, `?state=no-automations`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/automation-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/automation-list-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ Each row is a card: name and what it does, the switch at the right, last run wit
 
 ## The same job elsewhere
 
-- phone: A notification per cause, not per run: “11 invoices are waiting. Connect again”. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
-- watch: Only the broken ones: name and cause, with Remind me at my desk. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
-- terminal: One line per automation with last result and next run; r runs it now. See [Deploy progress in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/status-trackers-on-terminal/component.json): Steps with their time and usual time, how long is left, and what stays live. Leave it running and come back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/status-trackers-on-terminal/)
+- phone: A notification per cause, not per run: “11 invoices are waiting. Connect again”. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
+- watch: Only the broken ones: name and cause, with Remind me at my desk. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
+- terminal: One line per automation with last result and next run; r runs it now. See [Deploy progress in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/status-trackers-on-terminal/component.json): Steps with their time and usual time, how long is left, and what stays live. Leave it running and come back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/status-trackers-on-terminal/)
 - tv: A wall screen with only the names that need somebody, in large type, and “All 8 working” otherwise.
 
 ## Also consider
 
-- [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
-- [Vertical step builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
-- [Overall status with component list](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/overall-status-with-component-list.md) in Service status pages: One sentence says how things are; below it, a line for each service with its state.
-- [Anomaly insight card](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
-- Alternative to [Scheduled AI tasks](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/scheduled-ai-tasks.md) in Prompt libraries and playgrounds: A list of what the AI does by itself, with the next run, the last result and a switch.
+- [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- [Overall status with component list](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/overall-status-with-component-list.md) in Service status pages: One sentence says how things are; below it, a line for each service with its state.
+- [Anomaly insight card](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
+- Alternative to [Scheduled AI tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/scheduled-ai-tasks.md) in Prompt libraries and playgrounds: A list of what the AI does by itself, with the next run, the last result and a switch.

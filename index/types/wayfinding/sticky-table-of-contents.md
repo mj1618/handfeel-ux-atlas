@@ -3,7 +3,7 @@
 
 The page's headings stay beside the text, and the one you are reading is marked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Handbooks, help articles, policies, contracts and reports with 8 to 30 headings.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the whole page before you read a word; Any heading is one press away; Shows how far you have come; The browser's search finds everything
 - Costs: Takes a column of about 250 px; On a phone the list hides behind one line that some people miss; Lines in the list move up or down when subheadings fold, so a second press in the same place can miss; The marking needs care at jumps and at the end of the page; Says nothing about what the page belongs to: add breadcrumbs above the title
 - Seen in: U.S. Web Design System, GitHub Docs, Preline
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/sticky-table-of-contents.html (add `?state=top`, `?state=end`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/sticky-table-of-contents-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/sticky-table-of-contents.html (add `?state=top`, `?state=end`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/sticky-table-of-contents-phone.jpg)
 
 ## Anatomy
 
@@ -75,20 +75,20 @@ Under 860 px the column goes. A line of 52 px sticks to the top edge with the cu
 
 - phone: A sticky line with the current part and its number that opens the list in a bottom sheet.
 - tablet: Column in landscape, sticky line in portrait.
-- eink: Flip by chapter with the real place pinned, because scrolling is slow there. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
+- eink: Flip by chapter with the real place pinned, because scrolling is slow there. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/)
 - watch: Turn the crown through the headings; press one to read that part alone.
 - voice: "What is in it?" reads the parts five at a time. "Go to Time off" starts there.
-- Equivalent to [Policy with table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/policy-with-table-of-contents.md) in Legal and policy pages: The full text in numbered clauses, with a contents list that stays beside it.
+- Equivalent to [Policy with table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-with-table-of-contents.md) in Legal and policy pages: The full text in numbered clauses, with a contents list that stays beside it.
 
 ## Also consider
 
-- [Guide split into pages](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/guide-in-pages.md): One part per page, with a list of parts on top and the next part named at the end.
-- [Sticky section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-section-navigation.md): A row of section links stays at the top and marks the section in view.
-- [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.
-- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
-- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
-- Alternative to [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/sticky-side-part.md) in Scroll areas, sticky parts and back to top: The summary, bar or heading stays in place while the rest scrolls past.
-- Alternative to [One-page profile with sections](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/one-page-profile-with-sections.md) in Public profile pages: Everything on one long page: about, work, services and reviews under each other.
+- [Guide split into pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/guide-in-pages.md): One part per page, with a list of parts on top and the next part named at the end.
+- [Sticky section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-section-navigation.md): A row of section links stays at the top and marks the section in view.
+- [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md): Let people skim what there is and open only what they need.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
+- Alternative to [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/sticky-side-part.md) in Scroll areas, sticky parts and back to top: The summary, bar or heading stays in place while the rest scrolls past.
+- Alternative to [One-page profile with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/one-page-profile-with-sections.md) in Public profile pages: Everything on one long page: about, work, services and reviews under each other.
 
 ## Tested by agents, not by people
 

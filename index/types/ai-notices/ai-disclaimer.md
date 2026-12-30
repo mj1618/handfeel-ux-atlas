@@ -3,7 +3,7 @@
 
 A short line that says the AI can be wrong, and best of all names what to check.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product that shows AI text.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Tiny, and understood by everyone; On the one risky answer it is really read; The start page tells people before they rely on it
 - Costs: The general line under the box is soon invisible; Does not say how likely an error is; Four places to keep in agreement
 - Seen in: PatternFly (Red Hat), Shape of AI (pattern)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/ai-disclaimer.html (add `?state=what-to-check`, `?state=on-the-answer`, `?state=checked`, `?state=first-use`, `?state=after-first-use`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-disclaimer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-disclaimer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/ai-disclaimer.html (add `?state=what-to-check`, `?state=on-the-answer`, `?state=checked`, `?state=first-use`, `?state=after-first-use`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/ai-disclaimer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/ai-disclaimer-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The same words. The points open from the bottom. The two buttons of a note go un
 
 ## Also consider
 
-- [AI confidence label](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-confidence-label.md): A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
-- [Made with AI label](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/made-with-ai-label.md) in AI answers and sources: A small label says what AI made. Press it for what it used, when, and who checked it.
-- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
-- [What this AI can and cannot do](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/what-it-can-and-cannot-do.md): Two lists before the first question: what it does well, to try at once, and what it cannot do.
+- [AI confidence label](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-confidence-label.md): A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
+- [Made with AI label](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/made-with-ai-label.md) in AI answers and sources: A small label says what AI made. Press it for what it used, when, and who checked it.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- [What this AI can and cannot do](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/what-it-can-and-cannot-do.md): Two lists before the first question: what it does well, to try at once, and what it cannot do.

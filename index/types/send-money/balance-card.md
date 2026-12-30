@@ -3,7 +3,7 @@
 
 One large figure: what you can really spend. Balance, pending and overdraft stand under it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/send-money.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The top of every bank, wallet and account page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The large figure is safe to act on; Pending money is explained where people wonder about it; The amount can be hidden in public
 - Costs: Two figures always need words, or people mix them up; The overdraft line takes height; Depends on how fast the bank reports payments
 - Seen in: NatWest, HSBC
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/balance-card.html (add `?state=pending-open`, `?state=all-hidden`, `?state=overdraft-not-used`, `?state=long-amount`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/balance-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/balance-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/balance-card.html (add `?state=pending-open`, `?state=all-hidden`, `?state=overdraft-not-used`, `?state=long-amount`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/balance-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/balance-card-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ Full width, one under the other or as a row to swipe. The eye has a 44 px target
 
 ## Also consider
 
-- [Safe to spend overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/safe-to-spend-overview.md) in Bank account overview pages: One figure: what is free until payday, after the bills that are sure to come.
-- [Accounts list page](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/accounts-list-page.md) in Bank account overview pages: The total, then every account with its balance, in groups. Press one for its payments.
-- [Payouts overview page](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payouts-overview-page.md) in Payouts: The payout on its way, with amount and arrival day, then what is still held and why.
+- [Safe to spend overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/safe-to-spend-overview.md) in Bank account overview pages: One figure: what is free until payday, after the bills that are sure to come.
+- [Accounts list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/accounts-list-page.md) in Bank account overview pages: The total, then every account with its balance, in groups. Press one for its payments.
+- [Payouts overview page](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/payouts-overview-page.md) in Payouts: The payout on its way, with amount and arrival day, then what is still held and why.

@@ -3,7 +3,7 @@
 
 Scan, paste or type a code and the record opens at once, with no list.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Shop counters, stock rooms and warehouses where things carry a label
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One scan, one record, nothing to choose; The beep says whether it worked without looking; Codes with spaces, dashes or small letters all work
 - Costs: Nothing for somebody without a code: keep a name search nearby; Misread and shared codes need their own screens; Sound and camera depend on the browser’s permission
 - Seen in: Odoo Barcode
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/paste-or-scan-to-find.html (add `?state=ready`, `?state=unknown`, `?state=misread`, `?state=two-records`, `?state=camera-off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/paste-or-scan-to-find-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/comboboxes/paste-or-scan-to-find.html (add `?state=ready`, `?state=unknown`, `?state=misread`, `?state=two-records`, `?state=camera-off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/comboboxes/previews/paste-or-scan-to-find-phone.jpg)
 
 ## Anatomy
 
@@ -75,15 +75,15 @@ Same order, full width, with the camera in place of the scanner. After a result 
 - phone: The camera is the scanner; a buzz stands in for the beep where the device allows it.
 - tablet: On a stand at the counter with a wireless scanner, the same page with a larger answer.
 - kiosk: The customer scans the product and sees its price: one code, one large answer.
-- Equivalent to [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
+- Equivalent to [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
 
 ## Also consider
 
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Barcode stocktake](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
-- [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
-- Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
-- Alternative to [Paste a list to select rows](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/paste-a-list.md) in Bulk actions: Paste order numbers from an email: matching rows are ticked, missing ones are named.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Barcode stocktake](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
+- [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
+- Alternative to [Paste a list to select rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/paste-a-list.md) in Bulk actions: Paste order numbers from an email: matching rows are ticked, missing ones are named.
 
 ## Tested by agents, not by people
 

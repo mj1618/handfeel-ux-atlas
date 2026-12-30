@@ -3,7 +3,7 @@
 
 Linked accounts with bank and book balance, last update, and Reconnect where a feed stopped.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounting and finance products that bring payments in from banks
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A stopped feed is seen before the figures are trusted; One permission per bank, renewed once for all its accounts; The number of payments to code is the way into the work
 - Costs: Depends on banks that end permission every 90 days or so; Needs words for many kinds of failure; Two balances per account need explaining
 - Seen in: Odoo, QuickBooks Online, Landlord Studio
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/bank-accounts-and-feeds.html (add `?state=all-working`, `?state=ends-soon`, `?state=bank-down`, `?state=reconnecting`, `?state=not-allowed`, `?state=back`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/previews/bank-accounts-and-feeds.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/previews/bank-accounts-and-feeds-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/bank-accounts-and-feeds.html (add `?state=all-working`, `?state=ends-soon`, `?state=bank-down`, `?state=reconnecting`, `?state=not-allowed`, `?state=back`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/bank-accounts-and-feeds.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/bank-accounts-and-feeds-phone.jpg)
 
 ## Anatomy
 
@@ -81,5 +81,5 @@ Each account is a small block: name and menu, the two balances side by side, the
 
 ## Also consider
 
-- [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
-- [Accounts list page](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/accounts-list-page.md) in Bank account overview pages: The total, then every account with its balance, in groups. Press one for its payments.
+- [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- [Accounts list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/accounts-list-page.md) in Bank account overview pages: The total, then every account with its balance, in groups. Press one for its payments.

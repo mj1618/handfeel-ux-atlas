@@ -3,7 +3,7 @@
 
 One page per day, today on top. Type [[ to link a name, and its page collects every mention.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who keep a log: managers, consultants, researchers, support leads. Everything that starts with “today”.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No decision before writing: it goes under today; A page about a customer writes itself from the mentions; You see what else happened that day
 - Costs: Without links a line is only found by search or by date; Two characters to learn, though a button does the same; Rename and delete have to reach into every day
 - Seen in: Obsidian
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/daily-notes-with-links.html (add `?state=linking`, `?state=linked-page`, `?state=page-without-links`, `?state=new-day`, `?state=first-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/daily-notes-with-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/daily-notes-with-links-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/daily-notes-with-links.html (add `?state=linking`, `?state=linked-page`, `?state=page-without-links`, `?state=new-day`, `?state=first-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/daily-notes-with-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/daily-notes-with-links-phone.jpg)
 
 ## Anatomy
 
@@ -77,12 +77,12 @@ Days fill the screen. Pages and the calendar are in a drawer behind “Pages”,
 
 - phone: Today first, pages in a drawer.
 - watch: Say a line, it goes under today with its time.
-- eink: One day per page, turned like a diary. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
+- eink: One day per page, turned like a diary. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/)
 - print: One day per sheet, links as plain names.
 
 ## Also consider
 
-- [Notes list and editor](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/list-and-note.md): All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
-- [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
-- [Block editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.
-- Alternative to [Tags sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/tags-sidebar.md): All tags with their number of notes on the left. Press one to see its notes, then narrow down.
+- [Notes list and editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/list-and-note.md): All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
+- [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
+- [Block editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.
+- Alternative to [Tags sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/tags-sidebar.md): All tags with their number of notes on the left. Press one to see its notes, then narrow down.

@@ -3,17 +3,17 @@
 
 Striped parts are single large orders. Switch them off and the ranking changes.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. A ranking hides that one order can carry a row: bed linen seems to grow 28%, but without one hotel order it fell by 2%. The closest thing is a setting in experiment reports that replaces extreme orders with an average, out of sight. Here the order is drawn in its bar, named below, and can be left out. It could fail if people leave out what they dislike, or quote the reduced figure as the real one, so everything counts at the start, outlines stay, and the title says what is missing.
+A new idea of this atlas, not seen in a product yet. A ranking hides that one order can carry a row: bed linen seems to grow 28%, but without one hotel order it fell by 2%. The closest thing is a setting in experiment reports that replaces extreme orders with an average, out of sight. Here the order is drawn in its bar, named below, and can be left out. It could fail if people leave out what they dislike, or quote the reduced figure as the real one, so everything counts at the start, outlines stay, and the title says what is missing.
 
 - Best for: Sales, donations or usage where one customer can lift a whole row: shops with trade orders, agencies, charities.
 - Avoid when: Most of the income is large single orders anyway, or you only have totals.
 - Gains: Shows which places in the ranking rest on one order; Corrects the growth figures at the same time; The reader decides order by order what counts
 - Costs: Needs the single orders, not only sums; The limit for large is a matter of judgement; Two versions of the truth: say which one you quote
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/one-off-orders-apart.html (add `?state=left-out`, `?state=one-left-out`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/one-off-orders-apart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/one-off-orders-apart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/one-off-orders-apart.html (add `?state=left-out`, `?state=one-left-out`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/one-off-orders-apart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/one-off-orders-apart-phone.jpg)
 
 ## Anatomy
 
@@ -86,9 +86,9 @@ Name, figure and change on one line, the bar below. Moved rows have their place 
 
 ## Also consider
 
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
-- [Waterfall chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/how-it-got-here.md): Steps up and down lead from the old total to the new one.
-- [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
+- [Waterfall chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/how-it-got-here.md): Steps up and down lead from the old total to the new one.
+- [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 
 ## Tested by agents, not by people
 

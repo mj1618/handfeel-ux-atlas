@@ -3,7 +3,7 @@
 
 Seven rows with opening and closing times, breaks, and copy to other days.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/working-hours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: Any business with a regular week, and people who set their hours once a year.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Needs no explaining; Exact to the minute, typed or picked; Easy to build and to use with a screen reader
 - Costs: Seven days with breaks are up to 28 fields; The shape of the week has to be read, not seen; One schedule at a time
 - Seen in: Cal.com, Calendly, Google Calendar
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/rows-per-day.html (add `?state=copy-days`, `?state=overnight`, `?state=needs-fixing`, `?state=booked-outside`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/rows-per-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/rows-per-day-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/rows-per-day.html (add `?state=copy-days`, `?state=overnight`, `?state=needs-fixing`, `?state=booked-outside`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/rows-per-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/rows-per-day-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ The day, the plus and the copy button share a line, with the time fields under i
 
 ## The same job elsewhere
 
-- phone: A row per day with its hours as text; a tap opens one day with time wheels and "Also on these days". See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
-- tablet: The same rows, with each day as a bar whose ends are dragged. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
-- voice: "Close at five on Fridays", answered with the whole sentence before it counts. See [Settings on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/settings-pages-on-home/component.json): Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/settings-pages-on-home/)
+- phone: A row per day with its hours as text; a tap opens one day with time wheels and "Also on these days". See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
+- tablet: The same rows, with each day as a bar whose ends are dragged. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/)
+- voice: "Close at five on Fridays", answered with the whole sentence before it counts. See [Settings on a smart display](https://mj1618.github.io/handfeel-ux-atlas/components/home/settings-pages-on-home/component.json): Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/settings-pages-on-home/)
 - terminal: One command: hours set mon-thu 8-12,13-18, answered with the week as a table.
 
 ## Also consider
 
-- [Paintable availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/paint-the-week.md): Drag over a grid of the week to open hours, and drag over open hours to close them.
-- [Type or paste hours](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/typed-hours.md): Write the hours in one text, as on a door sign, and check the week it makes.
-- [Team shifts table](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/shifts-by-person.md): People down, days across: press a cell to change a shift, for one day or every week.
-- [Do not disturb schedule](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/quiet-times.md) in Notification preferences: Set the days and hours notifications may arrive; the rest waits.
-- Alternative to [Special hours and holidays](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/days-that-differ.md): A list of single days that differ from the week, with the visits already booked on them.
-- Alternative to [Weekday picker](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/weekday-picker.md) in Repeat and weekday pickers: Seven buttons, one per day. Press the days you want.
+- [Paintable availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/paint-the-week.md): Drag over a grid of the week to open hours, and drag over open hours to close them.
+- [Type or paste hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/typed-hours.md): Write the hours in one text, as on a door sign, and check the week it makes.
+- [Team shifts table](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/shifts-by-person.md): People down, days across: press a cell to change a shift, for one day or every week.
+- [Do not disturb schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/quiet-times.md) in Notification preferences: Set the days and hours notifications may arrive; the rest waits.
+- Alternative to [Special hours and holidays](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/days-that-differ.md): A list of single days that differ from the week, with the visits already booked on them.
+- Alternative to [Weekday picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/weekday-picker.md) in Repeat and weekday pickers: Seven buttons, one per day. Press the days you want.
 
 ## Tested by agents, not by people
 

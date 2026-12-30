@@ -3,7 +3,7 @@
 
 Write what should happen in one sentence, then press the messages it got wrong.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a language model, and rules with exceptions that a form makes hard.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No fields or operators to learn; Exceptions are as easy as saying them; Corrected by example, and the sentence stays readable a year later
 - Costs: Needs a model or a good parser, and people cannot see its limits; The same words can be understood differently: the test list has to be read; Slower than one press for a single sender
 - Seen in: Inbox Zero
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/rule-in-plain-words.html (add `?state=start`, `?state=unclear`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/rule-in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/rule-in-plain-words-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/rule-in-plain-words.html (add `?state=start`, `?state=unclear`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/rule-in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/rule-in-plain-words-phone.jpg)
 
 ## Anatomy
 
@@ -79,5 +79,5 @@ One column. Dictation works well here. Turn on stays at the bottom of the screen
 
 ## Also consider
 
-- [Email rules editor](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/email-rules-editor.md): When these conditions are true, do this: with a list of rules and a test on your own mail.
-- [AI automation builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/describe-and-check.md) in Automation builders: Write what should happen in your own words, then answer questions about the drafted steps.
+- [Email rules editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/email-rules-editor.md): When these conditions are true, do this: with a list of rules and a test on your own mail.
+- [AI automation builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/describe-and-check.md) in Automation builders: Write what should happen in your own words, then answer questions about the drafted steps.

@@ -3,7 +3,7 @@
 
 Short points with dots, numbers for steps, ticks for what is included.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-styles.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Steps, requirements, what a plan includes, dos and do nots
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each point is found and counted at a glance; Numbers let people say where they are: step 3; Works in every product and in emails
 - Costs: Loses how the points hang together; Many lists on one page look all the same
 - Seen in: GOV.UK has bulleted, numbered and spaced lists, NHS uses ticks and crosses for do and do not, USWDS has an icon list
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/bulleted-and-numbered-lists.html (add `?state=long-items`, `?state=more-than-nine`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/bulleted-and-numbered-lists.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/bulleted-and-numbered-lists-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/bulleted-and-numbered-lists.html (add `?state=long-items`, `?state=more-than-nine`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/bulleted-and-numbered-lists.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/bulleted-and-numbered-lists-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ The same in one column. Text at the left edge, markers inside the margin.
 
 ## Also consider
 
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
-- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.

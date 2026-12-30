@@ -5,7 +5,7 @@ Read one post, see how others took it, and answer with one press.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: post card, social post, feed post, status update, tweet, post component, like button, heart button, thumbs up, upvote, downvote, vote arrows, quote post, repost, link preview, link card, open graph card, photo post, carousel post, video post, reactions.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Text post (`text-post`)
 
 Person, time and text, cut after six lines, with like, comment and share below. Best for: Team news, communities, questions and tips: anything where the words are the content. Avoid when: The post is about a picture, a film or a page. Then let that come first.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/text-post.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/text-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/text-post-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/text-post.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/text-post.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/text-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/text-post-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/text-post.html)
 
 ### 2. Like button with a count (`like-button`)
 
 One press to like, one to take it back. The number changes at once. Best for: Posts, comments, articles, products, answers: a light yes from many people. Avoid when: You need an answer you can act on. Ask with a poll, a rating or an approval.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/like-button.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/like-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/like-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/like-button.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/like-button.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/like-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/like-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/like-button.html)
 
 ### 3. Picture post (`picture-post`)
 
 The picture fills the width, one or up to four in a grid, with the text below. Best for: Shops, places, food, design, building sites, events: where seeing it is the point. Avoid when: The picture only decorates a text. A text post is shorter and says it sooner.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/picture-post.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/picture-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/picture-post-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/picture-post.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/picture-post.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/picture-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/picture-post-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/picture-post.html)
 
 ### 4. Link preview and quoted post (`link-or-quoted-post`)
 
 A page, or another person's post, stands as a card inside the post. Best for: Sharing articles and documents, and answering a post in front of your own readers. Avoid when: The answer is meant for the people already in the discussion. A comment keeps it together.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/link-or-quoted-post.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/link-or-quoted-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/link-or-quoted-post-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/link-or-quoted-post.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/link-or-quoted-post.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/link-or-quoted-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/link-or-quoted-post-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/link-or-quoted-post.html)
 
 ### 5. Video post (`video-post`)
 
 The video plays without sound when it is in view, with captions and the time left. Best for: Short films of up to a minute: how something works, a visit, a greeting. Avoid when: The film is long or must be heard. Send people to a page made for watching.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/video-post.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/video-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/video-post-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/video-post.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/video-post.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/video-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/video-post-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/video-post.html)
 
 ### 6. Up and down votes (`up-and-down-votes`)
 
 Two arrows and one score. The score decides the order of the answers. Best for: Questions with several answers, feature requests and link lists, where the best must rise. Avoid when: People know each other. A down vote from a colleague hurts more than it sorts.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/up-and-down-votes.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/up-and-down-votes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/up-and-down-votes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/up-and-down-votes.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/up-and-down-votes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/up-and-down-votes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/up-and-down-votes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/up-and-down-votes.html)
 
 ## Pitfalls
 
@@ -71,6 +71,6 @@ Two arrows and one score. The score decides the order of the answers. Best for: 
 
 ## Often used with it
 
-[Public profile pages](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages.md), [Feed pages](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md), [Message actions, replies and read receipts](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-library/index/types/polls.md), [People and avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers.md)
+[Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Message actions, replies and read receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=social-posts. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/social-posts.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=social-posts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.json

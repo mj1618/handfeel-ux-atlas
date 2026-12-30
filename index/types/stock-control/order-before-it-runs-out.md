@@ -3,7 +3,7 @@
 
 See when each product runs out and send a ready-made order to each supplier.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-control.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Goods that are sold and bought again and again, from a handful of suppliers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the days without stock before they happen; The order per supplier is ready, in full boxes; The sum behind each number can be checked
 - Costs: Needs true stock counts, sales history and delivery times; The past does not know about a sale, a season or a new product; Easy to send without thinking
 - Seen in: Odoo Inventory, Stocky
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/order-before-it-runs-out.html (add `?state=why`, `?state=changed`, `?state=review`, `?state=sent`, `?state=nothing-to-order`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/order-before-it-runs-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/order-before-it-runs-out-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/order-before-it-runs-out.html (add `?state=why`, `?state=changed`, `?state=review`, `?state=sent`, `?state=nothing-to-order`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/order-before-it-runs-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/order-before-it-runs-out-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ Each product is a card: name, the bar at full width, the amount with minus and p
 
 ## Also consider
 
-- [Stock by location](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
-- [Receive purchase order](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/what-arrived.md): The order is the checklist: press All here, and type only what is missing or damaged.
-- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- Alternative to [Late orders by supplier](https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests/late-orders-by-supplier.md) in Purchase requests and suppliers: Late orders grouped by supplier, with one ready message about all of them.
+- [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
+- [Receive purchase order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/what-arrived.md): The order is the checklist: press All here, and type only what is missing or damaged.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- Alternative to [Late orders by supplier](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/late-orders-by-supplier.md) in Purchase requests and suppliers: Late orders grouped by supplier, with one ready message about all of them.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Every price has its own flat colour; big touching blocks show when each one applies.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pricing-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three to five fixed prices that depend on time, zone, size or type: hire, classes, tickets, delivery areas, memberships.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole price list is seen in one look, before anything is read; Colour can go on to the calendar, the door, the ticket and the receipt; Needs no photographs, only good proportions
 - Costs: Colours are used up by prices and cannot also mean success, warning or brand; Every price must also be written, or colour-blind people are lost; Weak proportions look like a test card; it needs a careful eye
 - Seen in: Gumroad: two fees as two large touching blocks under a yellow opening, Wise: one saturated green over the whole opening of its pricing page, Mailchimp: solid black and yellow bands that cut the pricing page into parts
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/colour-block-pricing.html (add `?state=picked`, `?state=error`, `?state=ready`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/previews/colour-block-pricing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/previews/colour-block-pricing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/pricing-page-designs/colour-block-pricing.html (add `?state=picked`, `?state=error`, `?state=ready`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/pricing-page-designs/previews/colour-block-pricing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/pricing-page-designs/previews/colour-block-pricing-phone.jpg)
 
 ## Anatomy
 
@@ -84,6 +84,6 @@ One column. Headline, then the week at full width with seven narrow columns and 
 
 ## Also consider
 
-- [Friendly illustrated pricing](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/friendly-illustrated-pricing.md): Drawn people at a table show what you pay for; press a chair and the price changes.
-- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
-- Alternative to [One price as a poster](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/one-price-poster.md): One giant price is the picture: a “$9” drawn as a swimming pool, with a small form beside it.
+- [Friendly illustrated pricing](https://mj1618.github.io/handfeel-ux-atlas/index/types/pricing-page-designs/friendly-illustrated-pricing.md): Drawn people at a table show what you pay for; press a chair and the price changes.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- Alternative to [One price as a poster](https://mj1618.github.io/handfeel-ux-atlas/index/types/pricing-page-designs/one-price-poster.md): One giant price is the picture: a “$9” drawn as a swimming pool, with a small form beside it.

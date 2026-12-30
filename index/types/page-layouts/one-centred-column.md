@@ -3,7 +3,7 @@
 
 Everything stands in one column in the middle, in order of importance.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, forms, settings and small records that people go through from top to bottom
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One order, so nothing is overlooked; Lines stay between 60 and 80 characters; A phone gets the same page without any rearranging; Easy to add a section to
 - Costs: Long pages scroll a lot; Facts at the bottom are out of sight while people work at the top; Large screens stay two thirds empty
 - Seen in: Shopify Polaris calls it a narrow page, GOV.UK keeps the main text in two thirds of the page even when the other third is empty
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/one-centred-column.html (add `?state=wide-table`, `?state=loading`, `?state=layout-shown`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/one-centred-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/one-centred-column-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/one-centred-column.html (add `?state=wide-table`, `?state=loading`, `?state=layout-shown`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/one-centred-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/one-centred-column-phone.jpg)
 
 ## Anatomy
 
@@ -69,13 +69,13 @@ The column takes the width less 16 px on both sides. The order does not change. 
 
 - phone: The same page at full width with 16 px at the sides.
 - tablet: The column at 640 to 720 px, in both directions.
-- watch: One column is all there is: one fact per row, turn to scroll. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
-- eink: Pages to turn in place of scrolling, one group per page. See [Settings on an e-reader](https://mj1618.github.io/handfeel-ux-library/components/eink/settings-pages-on-eink/component.json): Try text size, font and spacing on a small sample; the page is redrawn once, when you are done. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/settings-pages-on-eink/)
+- watch: One column is all there is: one fact per row, turn to scroll. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
+- eink: Pages to turn in place of scrolling, one group per page. See [Settings on an e-reader](https://mj1618.github.io/handfeel-ux-atlas/components/eink/settings-pages-on-eink/component.json): Try text size, font and spacing on a small sample; the page is redrawn once, when you are done. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/settings-pages-on-eink/)
 - print: The column at the width of the paper, with a page break before a heading and never after it.
 
 ## Also consider
 
-- [Main column with sidebar (2/3 and 1/3)](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/main-with-side-column.md): Work in the wide column, facts to look up in the narrow one beside it.
-- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
-- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
-- Alternative to [Centred card](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/centred-card-page.md): One card in the middle of an empty page, with no menu.
+- [Main column with sidebar (2/3 and 1/3)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/main-with-side-column.md): Work in the wide column, facts to look up in the narrow one beside it.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- Alternative to [Centred card](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/centred-card-page.md): One card in the middle of an empty page, with no menu.

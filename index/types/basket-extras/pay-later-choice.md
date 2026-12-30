@@ -3,7 +3,7 @@
 
 Pay now, in 4 parts or by month, with every date and the full cost shown before you choose.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Orders from about $50 to $1,500 with a lending partner
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: All ways stand side by side; Dates and sum are known before pressing; The button says what is taken today
 - Costs: Lending rules differ by country; A refusal at the last step hurts; A long choice on a phone
 - Seen in: Klarna, Afterpay
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/pay-later-choice.html (add `?state=pay-now`, `?state=six-months`, `?state=declined`, `?state=too-small`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/pay-later-choice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/pay-later-choice-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/pay-later-choice.html (add `?state=pay-now`, `?state=six-months`, `?state=declined`, `?state=too-small`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/pay-later-choice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/pay-later-choice-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ The dates stand below each other with the amounts at the right. The button and t
 
 ## Also consider
 
-- [Price in instalments](https://mj1618.github.io/handfeel-ux-library/index/types/price-displays/instalment-price.md) in Prices and sale badges: The whole price, and under it what each payment would be.
-- [Payment method list](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
-- [Checkouts](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
+- [Price in instalments](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/instalment-price.md) in Prices and sale badges: The whole price, and under it what each payment would be.
+- [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
+- [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.

@@ -3,7 +3,7 @@
 
 Every paragraph, list point and picture is a block you can add with /, move or change.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Help pages, wikis, project notes and web pages that mix text with pictures, tables and notes, and are often rearranged.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Chosen blocks move in one drag, without cutting and pasting; One menu adds everything; A block can turn into another kind without retyping
 - Costs: A heading moves without the text under it, unless both are chosen first; Selecting text across paragraphs picks whole blocks; / and the handle have to be discovered; The most work to build well
 - Seen in: Notion, WordPress
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/block-editor.html (add `?state=block-chosen`, `?state=moving`, `?state=writing`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/block-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/block-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/block-editor.html (add `?state=block-chosen`, `?state=moving`, `?state=writing`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/block-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/block-editor-phone.jpg)
 
 ## Anatomy
 
@@ -85,18 +85,18 @@ No margin handles. A bar at the bottom always has Add, the kind of this block, m
 
 ## The same job elsewhere
 
-- phone: The plus can be dragged into the text and dropped where the new block belongs. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/)
+- phone: The plus can be dragged into the text and dropped where the new block belongs. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-atlas/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/drag-to-place-add-button/)
 - tablet: Press and hold a block to lift it, then drop it with the same finger or the pencil.
 - terminal: Plain text with symbols; keys move the current line up or down.
 
 ## Also consider
 
-- [Slash menu](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
-- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
-- [Page builders and publishing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md): Make a web page without code, and put it online.
-- Alternative to [Block email builder](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/block-email-builder.md) in Message and email templates: Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone.
-- Alternative to [Image with size, caption and alt text](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/picture-in-the-text.md): Press a picture in the text: drag its edge, choose its place, type a caption, describe it.
-- Alternative to [Table with row and column handles](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/table-in-the-text.md): Choose the size on a small grid, then press or drag a handle on a row or column.
+- [Slash menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
+- [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md): Make a web page without code, and put it online.
+- Alternative to [Block email builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/block-email-builder.md) in Message and email templates: Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone.
+- Alternative to [Image with size, caption and alt text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/picture-in-the-text.md): Press a picture in the text: drag its edge, choose its place, type a caption, describe it.
+- Alternative to [Table with row and column handles](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/table-in-the-text.md): Choose the size on a small grid, then press or drag a handle on a row or column.
 
 ## Tested by agents, not by people
 

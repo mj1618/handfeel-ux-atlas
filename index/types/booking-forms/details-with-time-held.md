@@ -3,7 +3,7 @@
 
 Name, contact and a few questions beside the chosen time, with how long it is kept for you.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, salons, trades, restaurants and advisers whose customers book without an account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The time stays in view and is safe while people type; Works for everybody, with no account; Changing the time keeps the form
 - Costs: Everything is typed again at each visit; Holding a time blocks it for others for ten minutes; One name only: it does not suit bookings for somebody else
 - Seen in: Cal.com
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/details-with-time-held.html (add `?state=something-missing`, `?state=two-minutes-left`, `?state=hold-over`, `?state=time-taken`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/previews/details-with-time-held.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/previews/details-with-time-held-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/details-with-time-held.html (add `?state=something-missing`, `?state=two-minutes-left`, `?state=hold-over`, `?state=time-taken`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/details-with-time-held.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/details-with-time-held-phone.jpg)
 
 ## Anatomy
 
@@ -76,13 +76,13 @@ The time comes first in a block of its own, then the form in one column with a f
 
 - phone: The same form; name, mobile and email are filled in by the phone in one press.
 - voice: On the phone: the time is repeated, then only name and number are asked.
-- kiosk: At the desk: last name and mobile on large keys, then a printed slip. See [Cancel an order at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/confirmations-on-kiosk/component.json): Cancel, or walk away: the kiosk asks once, counts down and clears the order for the next customer. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/confirmations-on-kiosk/)
+- kiosk: At the desk: last name and mobile on large keys, then a printed slip. See [Cancel an order at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/confirmations-on-kiosk/component.json): Cancel, or walk away: the kiosk asks once, counts down and clears the order for the next customer. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/confirmations-on-kiosk/)
 
 ## Also consider
 
-- [Returning customer: check and confirm](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/known-customer.md): Everything is filled in already; read it, change a line if you must, confirm in one press.
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
-- [Form with live summary](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
-- [Countdowns and time left](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns.md): Show how long is left, and what happens then.
-- Alternative to [Booking for someone else](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/for-somebody-else.md): Who comes and who books are asked apart, and you choose who gets the reminder.
-- Alternative to [Main guest only](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/main-guest-only.md) in Traveller details and places: One name, an email and a phone. The other guests are counted, not named.
+- [Returning customer: check and confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/known-customer.md): Everything is filled in already; read it, change a line if you must, confirm in one press.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- [Form with live summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
+- [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md): Show how long is left, and what happens then.
+- Alternative to [Booking for someone else](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/for-somebody-else.md): Who comes and who books are asked apart, and you choose who gets the reminder.
+- Alternative to [Main guest only](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/main-guest-only.md) in Traveller details and places: One name, an email and a phone. The other guests are counted, not named.

@@ -3,7 +3,7 @@
 
 Labels and values in titled groups. One Edit button opens a form.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Nearly every record page: customer, order, product, employee. People look up more than they change.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The most details in one look; Calm: one button instead of one per row; The form checks everything together
 - Costs: Correcting one value takes a trip to the form; Somebody has to decide the groups and their order
 - Seen in: PatternFly (description list on detail pages), GOV.UK (summary lists and summary cards), HubSpot (grouped list under "View all properties")
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/facts-in-groups.html (add `?state=long`, `?state=empty-values`, `?state=loading`, `?state=part-failed`, `?state=editing`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/facts-in-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/facts-in-groups-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/description-lists/facts-in-groups.html (add `?state=long`, `?state=empty-values`, `?state=loading`, `?state=part-failed`, `?state=editing`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/description-lists/previews/facts-in-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/description-lists/previews/facts-in-groups-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ Two columns. Email, website and long text take the full width. The drawer fills 
 ## The same job elsewhere
 
 - phone: The same list in two columns, or label left and value right for short values.
-- tablet: Details beside the list of records. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- tablet: Details beside the list of records. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - watch: One group per screen, three values at most.
 - tv: Up to six values in large type, without editing.
 - voice: Answers one question: "Northgate Dental renews on 17 January.".
@@ -88,13 +88,13 @@ Two columns. Email, website and long text take the full width. The drawer fills 
 
 ## Also consider
 
-- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md): Click a value to edit it in place. It saves by itself, with Undo in the row.
-- [Key details with show all](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/few-then-all.md): Five key details first, a button to show all 41, and a search box.
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- [Form with section descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
-- Alternative to [Interface text styles](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/interface-text.md) in Text styles and lists: Seven sizes and weights for a whole product, each with one job.
-- Alternative to [Heading and space, no card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/no-card.md) in Cards and containers: No box at all: a heading, and more space above it than below it.
-- Alternative to [Bulleted, numbered and tick lists](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/bulleted-and-numbered-lists.md) in Text styles and lists: Short points with dots, numbers for steps, ticks for what is included.
+- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/press-a-value.md): Click a value to edit it in place. It saves by itself, with Undo in the row.
+- [Key details with show all](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/few-then-all.md): Five key details first, a button to show all 41, and a search box.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- [Form with section descriptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
+- Alternative to [Interface text styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/interface-text.md) in Text styles and lists: Seven sizes and weights for a whole product, each with one job.
+- Alternative to [Heading and space, no card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/no-card.md) in Cards and containers: No box at all: a heading, and more space above it than below it.
+- Alternative to [Bulleted, numbered and tick lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/bulleted-and-numbered-lists.md) in Text styles and lists: Short points with dots, numbers for steps, ticks for what is included.
 
 ## Tested by agents, not by people
 

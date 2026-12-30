@@ -5,7 +5,7 @@ Choose a dish that suits you and order it the way you want it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: food menu, restaurant menu, digital menu, QR code menu, online menu, takeaway menu, cafe menu, allergen menu, dish options, menu modifiers, modifier groups, item customisation, food customizer, order at table.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Menu with a section bar (`menu-with-section-bar`)
 
 One long page of dishes; a bar of sections stays on top, jumps, and follows your reading. Best for: Most restaurants, cafes and takeaways: 15 to 100 dishes in several courses, read on a phone. Avoid when: There are fewer than about 12 dishes, which need no jumping, or the food needs large pictures to be understood.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/menu-with-section-bar.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/menu-with-section-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/menu-with-section-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/menu-with-section-bar.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/menu-with-section-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/menu-with-section-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/menu-with-section-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/menu-with-section-bar.html)
 
 ### 2. Dish options in a sheet (`dish-options-sheet`)
 
 Size, side, sauce and extras in groups; what is required comes first, and the total is on the button. Best for: Menus where the kitchen needs answers: size, side, how it is cooked, milk in the coffee. Avoid when: Most dishes need no choice, or people mostly want to leave something out: start from the finished dish instead.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/dish-options-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/dish-options-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/dish-options-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/dish-options-sheet.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/dish-options-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/dish-options-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/dish-options-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/dish-options-sheet.html)
 
 ### 3. Menu with an allergen filter (`hide-what-i-cannot-eat`)
 
 Tick what you do not eat once; each dish then says yes, no and why, or yes with a change. Best for: Places where many guests have an allergy or a diet, and where every recipe is known in detail. Avoid when: You cannot keep the recipe data right every day. A wrong yes is worse than no filter.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/hide-what-i-cannot-eat.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/hide-what-i-cannot-eat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/hide-what-i-cannot-eat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/hide-what-i-cannot-eat.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/hide-what-i-cannot-eat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/hide-what-i-cannot-eat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/hide-what-i-cannot-eat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/hide-what-i-cannot-eat.html)
 
 ### 4. Picture menu (`picture-menu`)
 
 Large pictures with name and price, one course at a time; press one to see it full size. Best for: Food people do not know, guests from abroad, short menus, bakeries and dessert counters. Avoid when: You have no good photo of nearly every dish, or more than about 40 dishes.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/picture-menu.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/picture-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/picture-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/picture-menu.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/picture-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/picture-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/picture-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/picture-menu.html)
 
 ### 5. Take out and add ingredients (`take-out-and-add`)
 
 Starts from the finished dish: untick what you do not want, add what you do, and read it back. Best for: Burgers, pizzas, bowls, salads and sandwiches: fixed recipes that people like to change. Avoid when: The dish has no fixed recipe and must be built from nothing, or ingredients are cooked in and cannot be left out.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/take-out-and-add.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/take-out-and-add.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/take-out-and-add-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/take-out-and-add.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/take-out-and-add.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/take-out-and-add.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/take-out-and-add-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/take-out-and-add.html)
 
 ### 6. One-page printed menu (`printed-menu-sheet`)
 
 The whole menu on one sheet without pictures, in columns, quick to read and to print. Best for: Menus people read before they come, tables with staff who take the order, and places that also hang the menu in the window. Avoid when: People order on the screen, or mostly read on a phone and want one course.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/printed-menu-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/printed-menu-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/printed-menu-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/printed-menu-sheet.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/printed-menu-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/printed-menu-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/printed-menu-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/printed-menu-sheet.html)
 
 ## Pitfalls
 
@@ -74,6 +74,6 @@ The whole menu on one sheet without pictures, in columns, quick to read and to p
 
 ## Often used with it
 
-[Restaurant page designs](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md)
+[Restaurant page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=food-menus. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/food-menus.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=food-menus. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.json

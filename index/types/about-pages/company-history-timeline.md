@@ -3,7 +3,7 @@
 
 The years run down the page, each with a title, a short text and often a picture.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/about-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Family firms, schools, clubs, councils and brands whose age is a reason to trust them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Age becomes proof, with dates; Shows how you behaved when things went wrong; Easy to extend: one entry a year; Good material for journalists and new staff
 - Costs: It is about you, not about the visitor; Long, and what matters today comes last: figures, team and jobs are behind twelve years; Needs pictures from every period, or it turns into a list; Weak when every entry is an award or a funding round
 - Seen in: Dow (numbered periods, a year and a short text), GitLab (a short version inside its about page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/company-history-timeline.html (add `?state=year-jump`, `?state=today`, `?state=few-dates`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/previews/company-history-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/previews/company-history-timeline-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/about-pages/company-history-timeline.html (add `?state=year-jump`, `?state=today`, `?state=few-dates`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/about-pages/previews/company-history-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/about-pages/previews/company-history-timeline-phone.jpg)
 
 ## Anatomy
 
@@ -81,11 +81,11 @@ The list turns into a strip of years that stays under the top bar and scrolls si
 
 ## Also consider
 
-- [Company summary with sections](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
-- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
-- [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
-- Alternative to [Horizontal timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/horizontal-timeline.md) in Activity and timelines: Events sit left to right on a date scale, so gaps between them are visible.
-- Alternative to [Implementation timeline case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/implementation-timeline-case-study.md) in Case study and customer story pages: Shows the switch week by week: what was done, by whom, and what went wrong.
+- [Company summary with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
+- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
+- Alternative to [Horizontal timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/horizontal-timeline.md) in Activity and timelines: Events sit left to right on a date scale, so gaps between them are visible.
+- Alternative to [Implementation timeline case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/implementation-timeline-case-study.md) in Case study and customer story pages: Shows the switch week by week: what was done, by whom, and what went wrong.
 
 ## Tested by agents, not by people
 

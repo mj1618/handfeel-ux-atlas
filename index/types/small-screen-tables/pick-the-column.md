@@ -3,7 +3,7 @@
 
 Shows names and one figure. A menu switches which figure.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Ranking questions over many figures: who is highest, what is the average, where is the exception
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The answer to “which is highest” is the first row; Bars show size and gaps faster than digits; Twenty figures need no more room than five
 - Costs: Two figures of one record are never side by side; People have to know which figure they want; Rows change place with every choice, so it is easy to lose one
 - Seen in: Dell product comparison (choosing which specifications to see, described by Nielsen Norman Group)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/pick-the-column.html (add `?state=shipping`, `?state=picking`, `?state=by-date`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/previews/pick-the-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/previews/pick-the-column-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/small-screen-tables/pick-the-column.html (add `?state=shipping`, `?state=picking`, `?state=by-date`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/small-screen-tables/previews/pick-the-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/small-screen-tables/previews/pick-the-column-phone.jpg)
 
 ## Anatomy
 
@@ -78,18 +78,18 @@ This is the phone form; the picker is 44 px high. In a wider space the picker op
 
 ## The same job elsewhere
 
-- desktop: Pressing a column head does the same with all columns in view. See [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- desktop: With room for a real chart, the ranked bars stand beside the table. See [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
+- desktop: Pressing a column head does the same with all columns in view. See [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- desktop: With room for a real chart, the ranked bars stand beside the table. See [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
 - watch: One figure per screen with the top three names; the crown steps to the next figure.
 - voice: “Which invoice is the largest?” gets the first row and the average as the answer.
-- Equivalent to [Matrix table](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/matrix-table.md) in Data tables: One list down, another across, and a number or tick where they cross. Both headings stay in view.
-- Equivalent to [Tree table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
-- Equivalent to [Table with column groups](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/column-groups.md) in Data tables: One heading spans the columns that belong together. Press it to fold the group to one column.
+- Equivalent to [Matrix table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/matrix-table.md) in Data tables: One list down, another across, and a number or tick where they cross. Both headings stay in view.
+- Equivalent to [Tree table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
+- Equivalent to [Table with column groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/column-groups.md) in Data tables: One heading spans the columns that belong together. Press it to fold the group to one column.
 
 ## Also consider
 
-- [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md): The name column stays in place while the other columns scroll sideways.
-- [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
+- [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/fixed-name-column.md): The name column stays in place while the other columns scroll sideways.
+- [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Rules answer the clear disputes for you; you see what goes out next and can step in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with more than about ten disputes a month, most of them alike.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No date is missed when the proof is there; Small sums stop costing time; Every step can be read and stopped before it happens
 - Costs: A bad rule pays back money that could be won; The prepared answer is plainer than one by hand
 - Seen in: Stripe, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/automatic-dispute-rules.html (add `?state=answer-open`, `?state=wide-rules`, `?state=rules-off`, `?state=nothing-waiting`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/previews/automatic-dispute-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/previews/automatic-dispute-rules-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/payment-disputes/automatic-dispute-rules.html (add `?state=answer-open`, `?state=wide-rules`, `?state=rules-off`, `?state=nothing-waiting`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/payment-disputes/previews/automatic-dispute-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/payment-disputes/previews/automatic-dispute-rules-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ One column. Buttons go under each dispute, the amount and the choice under their
 
 ## Also consider
 
-- [Dispute list by deadline](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/dispute-list-by-deadline.md): All disputes in one list, the soonest answer date on top, then with the bank, then decided.
-- [Evidence checklist by reason](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/evidence-checklist-by-reason.md): A list of the proof this reason needs, most important first, filled in from the order.
-- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
+- [Dispute list by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/dispute-list-by-deadline.md): All disputes in one list, the soonest answer date on top, then with the bank, then decided.
+- [Evidence checklist by reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/evidence-checklist-by-reason.md): A list of the proof this reason needs, most important first, filled in from the order.
+- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.

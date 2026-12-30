@@ -3,7 +3,7 @@
 
 A quiet link opens the field, which says what the code took off or exactly why not.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The order summary of a cart or a checkout in a shop that gives out codes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People without a code hardly notice it, so they do not leave to search for one; Every refusal says the reason and what would help; Codes a signed-in customer has can be used without typing
 - Costs: Somebody with a code has to find the link; Needs a written reason for each way a code can fail; Codes that exclude each other need a rule and a question
 - Seen in: WooCommerce cart (coupon form in the totals), Piano checkout (promo field after a press on a link), Shops in the GoodUI test collection ("Use discount code" link)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/promo-code-field.html (add `?state=applied`, `?state=refused`, `?state=your-codes`, `?state=two-codes`, `?state=from-a-link`, `?state=below-minimum`, `?state=no-connection`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/promo-code-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/promo-code-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/promo-code-field.html (add `?state=applied`, `?state=refused`, `?state=your-codes`, `?state=two-codes`, `?state=from-a-link`, `?state=below-minimum`, `?state=no-connection`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/previews/promo-code-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/previews/promo-code-field-phone.jpg)
 
 ## Anatomy
 
@@ -91,9 +91,9 @@ The same, full width in the summary under the lines. The field has 16 px text so
 
 ## Also consider
 
-- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
-- [Promo code banner](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/promo-code-banner.md) in Promotion and sale sections: Shows a discount code with one button that puts it on your basket.
-- [Spend and save progress bar](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/spend-and-save.md) in Promotion and sale sections: A bar shows how much more to spend for the next reward, with products that get you there.
-- [Discount form with summary](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/discount-form.md) in Discounts and gift cards: Fill in the rule on the left; one sentence on the right says what shoppers get.
-- [Text fields](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
-- Alternative to [Redeem a code](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/redeem-code.md) in Subscription changes: pause, renew, reactivate, redeem: Enter a code or open its link, see what changes on your bill, then use it.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
+- [Promo code banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/promo-code-banner.md) in Promotion and sale sections: Shows a discount code with one button that puts it on your basket.
+- [Spend and save progress bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/spend-and-save.md) in Promotion and sale sections: A bar shows how much more to spend for the next reward, with products that get you there.
+- [Discount form with summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/discount-form.md) in Discounts and gift cards: Fill in the rule on the left; one sentence on the right says what shoppers get.
+- [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- Alternative to [Redeem a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/redeem-code.md) in Subscription changes: pause, renew, reactivate, redeem: Enter a code or open its link, see what changes on your bill, then use it.

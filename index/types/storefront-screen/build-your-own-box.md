@@ -3,7 +3,7 @@
 
 Choose a box size and fill its places. The price is fixed from the start.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Sets of similar things at one price: tasting boxes, gift hampers, meal kits, mixed cases, subscriptions.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows how many are still missing without counting; Price known before choosing, so people try new things; Larger orders than single products
 - Costs: Nothing can be bought until the box is full, and delivery is only added to the total after that; Another page and its own stock rules to keep up; Hard to use when each thing has its own price
 - Seen in: Easify Box Builder, Other box builder apps for Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/build-your-own-box.html (add `?state=empty`, `?state=full`, `?state=added`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/previews/build-your-own-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/previews/build-your-own-box-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/storefront-screen/build-your-own-box.html (add `?state=empty`, `?state=full`, `?state=added`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/storefront-screen/previews/build-your-own-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/storefront-screen/previews/build-your-own-box-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ The box comes first, in one or two rows, and the products follow. A bar at the b
 
 ## The same job elsewhere
 
-- phone: The same idea for one thing with two halves: touch the part you want to fill. See [Half-and-Half Pizza Builder](https://mj1618.github.io/handfeel-ux-library/components/phone/half-and-half-pizza-builder/component.json): Build a pizza by putting each topping on the left half, the whole or the right half, and watch it land there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/half-and-half-pizza-builder/)
+- phone: The same idea for one thing with two halves: touch the part you want to fill. See [Half-and-Half Pizza Builder](https://mj1618.github.io/handfeel-ux-atlas/components/phone/half-and-half-pizza-builder/component.json): Build a pizza by putting each topping on the left half, the whole or the right half, and watch it land there. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/half-and-half-pizza-builder/)
 - tablet: In the shop: the customer fills the box on the screen, somebody packs it behind the counter.
 - kiosk: The box stays at the side while products are tapped; paying ends it.
 - voice: "Fill my box": the choices are read out and one can be swapped by name.
 
 ## Also consider
 
-- [Product configurator](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
-- [Product listing with cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/product-listing-with-cart-drawer.md): Filter a grid of products. Add one, and the basket slides in with the total.
-- [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- [Product configurator](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
+- [Product listing with cart drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/product-listing-with-cart-drawer.md): Filter a grid of products. Add one, and the basket slides in with the total.
+- [Product finder quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
 
 ## Tested by agents, not by people
 

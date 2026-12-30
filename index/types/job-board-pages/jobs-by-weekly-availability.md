@@ -3,17 +3,17 @@
 
 Tick when you are free, and see each job’s shifts against your week.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Job sites filter by words such as "part time" or "evenings", so people open job after job to find out which days are meant. Here the days are the search, and each job is drawn on the same week. Closest: shift tags that are highlighted when they match a preference, and temp apps that offer single shifts by availability. Neither shows the week of a lasting job, or the one day that does not fit. It fails when employers write any shifts just to be found.
+A new idea of this atlas, not seen in a product yet. Job sites filter by words such as "part time" or "evenings", so people open job after job to find out which days are meant. Here the days are the search, and each job is drawn on the same week. Closest: shift tags that are highlighted when they match a preference, and temp apps that offer single shifts by availability. Neither shows the week of a lasting job, or the one day that does not fit. It fails when employers write any shifts just to be found.
 
 - Best for: Shift work in shops, care, warehouses and cafés, for people with a week that is partly taken.
 - Avoid when: Most jobs are Monday to Friday, or shifts are not known before somebody starts.
 - Gains: Starts with what decides: can I be there?; Shifts line up under each other, so jobs compare at a glance; Nearly right is shown too, with the one day that is in the way; Money for the week, so 16 and 38 hours can be compared; With no match, the email alert already knows the free times
 - Costs: Every job needs true shift times, and somebody to keep them true; Ignores what people can do: to find a developer job you open a long list; Four parts of the day are coarse; a shift can run an hour over; Office jobs all look the same
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/jobs-by-weekly-availability.html (add `?state=nothing-chosen`, `?state=school-hours`, `?state=no-fit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/jobs-by-weekly-availability.html (add `?state=nothing-chosen`, `?state=school-hours`, `?state=no-fit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability-phone.jpg)
 
 ## Anatomy
 
@@ -90,7 +90,7 @@ Grid first, full width, cells 46 px high. Tap, or drag sideways; up and down sti
 
 ## The same job elsewhere
 
-- desktop: The same way of painting a week, for finding a time with a group. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ux-library/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/availability-paint-heatmap/)
+- desktop: The same way of painting a week, for finding a time with a group. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/availability-paint-heatmap/)
 - phone: The grid as the first screen, then the list with seven small days under each job.
 - tablet: Paint with a finger at the left, watch the list change at the right.
 - kiosk: In a shop foyer: press the days you are free, see the jobs in this shop, take the job with you by code.
@@ -98,10 +98,10 @@ Grid first, full width, cells 46 px high. Tap, or drag sideways; up and down sti
 
 ## Also consider
 
-- [Matched jobs feed](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/matched-jobs-feed.md): Jobs picked for you, each with what fits and what does not.
-- [Job search with filters](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-search-with-filters.md): Search by word and town, then tick pay, hours and team to shorten the list.
-- [Paintable availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/paint-the-week.md) in Opening hours and booking rules: Drag over a grid of the week to open hours, and drag over open hours to close them.
-- [Travel-time search](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/travel-time-search.md) in Map and list search pages: Say where you need to be and how fast. The map shows every place that works.
+- [Matched jobs feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/matched-jobs-feed.md): Jobs picked for you, each with what fits and what does not.
+- [Job search with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-search-with-filters.md): Search by word and town, then tick pay, hours and team to shorten the list.
+- [Paintable availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/paint-the-week.md) in Opening hours and booking rules: Drag over a grid of the week to open hours, and drag over open hours to close them.
+- [Travel-time search](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/travel-time-search.md) in Map and list search pages: Say where you need to be and how fast. The map shows every place that works.
 
 ## Tested by agents, not by people
 

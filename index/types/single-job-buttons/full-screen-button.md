@@ -3,7 +3,7 @@
 
 A corner button makes one part fill the window, and the same button brings it back.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charts, maps, long tables, editors, pictures and boards on a wall
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Room without leaving the page; The way back is one key; Can show more: twelve months instead of five
 - Costs: Everything else is gone, also the menu; The part needs a second layout
 - Seen in: Grafana: V for one panel, Escape to leave, kiosk mode for a wall, Browsers: the Fullscreen API for the whole display
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/full-screen-button.html (add `?state=chart-large`, `?state=list-large`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/full-screen-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/full-screen-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/single-job-buttons/full-screen-button.html (add `?state=chart-large`, `?state=list-large`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/single-job-buttons/previews/full-screen-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/single-job-buttons/previews/full-screen-button-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ The part fills the screen, heading and Exit on top. A wide chart or table may as
 
 ## Also consider
 
-- [Chart cards](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards.md): Put a chart on a page so that it can be understood on its own.
-- [Dialogs](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
-- [Image lightbox](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
-- [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md): Put a chart on a page so that it can be understood on its own.
+- [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md): Let someone finish one short job without leaving the page.
+- [Image lightbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+- [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.

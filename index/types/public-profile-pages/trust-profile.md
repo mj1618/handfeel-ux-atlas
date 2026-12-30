@@ -3,7 +3,7 @@
 
 Rating, finished jobs, answer time and checks first, with a booking box beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Hiring, renting, lessons and selling between people who do not know each other.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "can I rely on them?" on the first screen; Every figure has its number and date, so it can be judged; A bad review with a good answer builds more trust than none; Proof and request stand side by side
 - Costs: Hard on newcomers, who start with "None yet"; Checks and reviews have to be collected, renewed and guarded against fakes; The work comes last, two to three screens down; Little of the person comes through, and only one price shows at a time
 - Seen in: Airbnb
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/trust-profile.html (add `?state=new`, `?state=bad-review`, `?state=own`, `?state=private`, `?state=left`, `?state=company`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/previews/trust-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/previews/trust-profile-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/trust-profile.html (add `?state=new`, `?state=bad-review`, `?state=own`, `?state=private`, `?state=left`, `?state=company`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/trust-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/trust-profile-phone.jpg)
 
 ## Anatomy
 
@@ -85,20 +85,20 @@ The four figures become two by two. The request box becomes a bar at the bottom,
 ## The same job elsewhere
 
 - phone: Figures two by two, and the request in a bar at the bottom that opens a sheet.
-- watch: Only for the owner: who asks, for what and when, with their rating, and Yes or No. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- watch: Only for the owner: who asks, for what and when, with their rating, and Yes or No. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 - email: The request mail to the owner carries the same four figures about the person who asks.
 - voice: Say rating with number of reviews, kept agreements and answer time, then offer to ask.
 - kiosk: At a reception desk: name, picture and checks, no reviews.
 
 ## Also consider
 
-- [Reviews-first seller page](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/reviews-first-seller-page.md) in Seller pages in a marketplace: Score, star bars and newest reviews come first; products stand beside them.
-- [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
-- [One-page profile with sections](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/one-page-profile-with-sections.md): Everything on one long page: about, work, services and reviews under each other.
-- [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md): Find a home, room, vehicle or thing to hire, judge it from its page, then ask for it, book it or go and see it.
-- [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
-- Alternative to [Team page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
-- Alternative to [Service packages page](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/service-packages-seller-page.md) in Seller pages in a marketplace: Two or three services as cards with price and days, and one request form.
+- [Reviews-first seller page](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/reviews-first-seller-page.md) in Seller pages in a marketplace: Score, star bars and newest reviews come first; products stand beside them.
+- [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- [One-page profile with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/one-page-profile-with-sections.md): Everything on one long page: about, work, services and reviews under each other.
+- [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md): Find a home, room, vehicle or thing to hire, judge it from its page, then ask for it, book it or go and see it.
+- [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
+- Alternative to [Team page](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
+- Alternative to [Service packages page](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/service-packages-seller-page.md) in Seller pages in a marketplace: Two or three services as cards with price and days, and one request form.
 
 ## Tested by agents, not by people
 

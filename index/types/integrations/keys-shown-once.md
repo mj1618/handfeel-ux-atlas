@@ -3,7 +3,7 @@
 
 Create a named key with limits, copy it once, and replace it without a gap.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that developers and scripts talk to.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each key says what uses it, what it may do and when it was last used; Replacing does not break what runs; A leaked key can do little when its rights are small
 - Costs: A key that was not copied is lost; Choosing rights takes thought and some reading; Showing the last use needs tracking on every request
 - Seen in: Stripe, Linear
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/keys-shown-once.html (add `?state=new-key`, `?state=shown-once`, `?state=replacing`, `?state=no-keys`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/keys-shown-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/keys-shown-once-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/keys-shown-once.html (add `?state=new-key`, `?state=shown-once`, `?state=replacing`, `?state=no-keys`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/keys-shown-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/keys-shown-once-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ Rows become cards with rights, last use and end below each other. The grid of ri
 
 ## Also consider
 
-- [OAuth connection](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
-- [Integration directory](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/directory-and-page.md): Browse or search apps, read what each may read and change, then connect.
-- [Permission matrix](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
-- [Active sessions list](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
-- Alternative to [Two-column API reference](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
-- Alternative to [Developer quickstart](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/developer-quickstart.md) in First-run questions and templates: Copy three short steps with your key filled in; the page shows when your first request arrives.
-- Alternative to [Code with your values filled in](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/fill-in-your-values.md) in Code blocks and snippets: Type your key and account name once, and every example is ready to run.
+- [OAuth connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
+- [Integration directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/directory-and-page.md): Browse or search apps, read what each may read and change, then connect.
+- [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
+- [Active sessions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- Alternative to [Two-column API reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
+- Alternative to [Developer quickstart](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/developer-quickstart.md) in First-run questions and templates: Copy three short steps with your key filled in; the page shows when your first request arrives.
+- Alternative to [Code with your values filled in](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/fill-in-your-values.md) in Code blocks and snippets: Type your key and account name once, and every example is ready to run.
 
 ## Tested by agents, not by people
 

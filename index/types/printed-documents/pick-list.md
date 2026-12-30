@@ -3,7 +3,7 @@
 
 Place first, large quantities, a box to tick and room to write, in the order you walk.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Work done standing up with full hands: picking, packing, stock counts, cleaning rounds, equipment checks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to charge, sign in to or drop; Read at arm's length; One walk serves many orders; Notes by hand stay with the job
 - Costs: Out of date as soon as an order changes; Ticks have to be brought back into the system; Only as good as the places on record
 - Seen in: Shopify, ShipStation
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/pick-list.html (add `?state=by-order`, `?state=large-print`, `?state=changed-after-printing`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/pick-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/pick-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/pick-list.html (add `?state=by-order`, `?state=large-print`, `?state=changed-after-printing`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/pick-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/pick-list-phone.jpg)
 
 ## Anatomy
 
@@ -74,17 +74,17 @@ The paper is shown whole, with print at the bottom. Somebody who picks with a ph
 
 ## The same job elsewhere
 
-- web: The same walk on a screen, with the places one by one and ticks that count at once. See [Batch picking list](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
-- phone: Scan each item; a wrong one is caught at once. See [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
+- web: The same walk on a screen, with the places one by one and ticks that count at once. See [Batch picking list](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
+- phone: Scan each item; a wrong one is caught at once. See [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
 - watch: One place and one quantity at a time; a tap for "got it".
 - voice: A headset says place and quantity, and the picker answers with the check number on the shelf.
 
 ## Also consider
 
-- [Batch picking list](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
-- [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
-- [Batch print](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
-- [Stock and receiving](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control.md): Know what is in stock and where, keep the counts right, and order in time.
+- [Batch picking list](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
+- [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
+- [Batch print](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
+- [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md): Know what is in stock and where, keep the counts right, and order in time.
 
 ## Tested by agents, not by people
 

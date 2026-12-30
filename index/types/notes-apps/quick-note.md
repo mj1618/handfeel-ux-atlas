@@ -3,7 +3,7 @@
 
 A small note opens in the corner of any page and remembers what you were looking at.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: CRM, orders, projects, support: during a call, somebody writes down what they hear while they look something up.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody leaves the page or loses the thought; The note is found again where it is needed; No title, no folder, no Save
 - Costs: Covers a corner of the page; Must know what the page is about, so each page has to tell it; Notes are spread over many records: they also need one common list
 - Seen in: Apple Notes
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/quick-note.html (add `?state=moved-on`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/quick-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/quick-note-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/quick-note.html (add `?state=moved-on`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/quick-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/quick-note-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ The lower 56% of the screen, over the keyboard, without a shade, so the record c
 
 ## The same job elsewhere
 
-- phone: Hold a button and say it, for when typing is too slow. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/)
+- phone: Hold a button and say it, for when typing is too slow. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-atlas/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/hold-slide-lock-voice-note/)
 - watch: Raise the wrist, speak, the note is on the phone.
 - car: By voice only, after the call.
-- voice: The recording is kept beside the words. See [Voice note with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/voice-note.md) in Speaking instead of typing: The recording is kept, with the words beside it. Press a sentence to hear it.
+- voice: The recording is kept beside the words. See [Voice note with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/voice-note.md) in Speaking instead of typing: The recording is kept, with the words beside it. Press a sentence to hear it.
 
 ## Also consider
 
-- [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/log-a-call.md) in Customer profiles and duplicates: After a call, press how it went, write a line, and set the next step in one form.
-- [Reply and internal note composer](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/reply-or-note.md) in Message composers: One box, two sides: a reply the customer gets, or a tinted note only the team sees.
-- [Notes list and editor](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/list-and-note.md): All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
+- [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/log-a-call.md) in Customer profiles and duplicates: After a call, press how it went, write a line, and set the next step in one form.
+- [Reply and internal note composer](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/reply-or-note.md) in Message composers: One box, two sides: a reply the customer gets, or a tinted note only the team sees.
+- [Notes list and editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/list-and-note.md): All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.

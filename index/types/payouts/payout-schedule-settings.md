@@ -3,7 +3,7 @@
 
 Choose daily, weekly, monthly or by hand, and see your next three payout dates change.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Letting people decide how often money comes, and how small a payout may be.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The result of a choice is seen before saving; Holidays and waiting for the minimum are explained; People who want it in their own hands can have it
 - Costs: Needs a calendar of bank holidays; The amounts are only a guess
 - Seen in: Stripe, eBay, Etsy
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/payout-schedule-settings.html (add `?state=daily-with-minimum`, `?state=monthly`, `?state=by-hand`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/payout-schedule-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/payout-schedule-settings-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/payout-schedule-settings.html (add `?state=daily-with-minimum`, `?state=monthly`, `?state=by-hand`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/previews/payout-schedule-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/previews/payout-schedule-settings-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ One column, with the three dates under the form. The save bar sticks to the bott
 
 ## Also consider
 
-- [Withdraw balance form](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/withdraw-balance.md): Type how much to take out, pick free or instant, and see what you get before you press.
-- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- [Payouts overview page](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payouts-overview-page.md): The payout on its way, with amount and arrival day, then what is still held and why.
+- [Withdraw balance form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/withdraw-balance.md): Type how much to take out, pick free or instant, and see what you get before you press.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Payouts overview page](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/payouts-overview-page.md): The payout on its way, with amount and arrival day, then what is still held and why.

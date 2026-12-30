@@ -3,7 +3,7 @@
 
 Shows the product to scale on a person of your height or beside things you know.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bags, furniture, lamps, screens, plants: whatever is returned for its size.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers "is it big enough?" in seconds; Your own height, your own laptop; Says in words whether it fits
 - Costs: Needs exact measurements of everything; Drawn or cut-out pictures in one scale; One more thing on the page
 - Seen in: Bag and furniture shops with a person in the picture, Nordstrom and other shops in the Baymard tests
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/size-comparison.html (add `?state=laptop`, `?state=does-not-fit`, `?state=cabin-inches`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/size-comparison.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/size-comparison-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/size-comparison.html (add `?state=laptop`, `?state=does-not-fit`, `?state=cabin-inches`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/previews/size-comparison.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/previews/size-comparison-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The picture stays at the top, half the screen high, while the choices scroll bel
 
 ## Also consider
 
-- [Specification-first product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
-- [360-degree spin](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/spin-360.md): Drag sideways to turn the product and see it from every side.
-- Alternative to [Size picker with fit advice](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/size-picker-with-fit-help.md) in Size, colour and option pickers: Give your height and usual size; one size is marked "For you", with the reason.
+- [Specification-first product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
+- [360-degree spin](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/spin-360.md): Drag sideways to turn the product and see it from every side.
+- Alternative to [Size picker with fit advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/size-picker-with-fit-help.md) in Size, colour and option pickers: Give your height and usual size; one size is marked "For you", with the reason.

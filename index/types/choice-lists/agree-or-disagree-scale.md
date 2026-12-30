@@ -3,7 +3,7 @@
 
 One statement and a row of points from Strongly disagree to Strongly agree. Press one.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One to three statements after an order, a call, a course or a new feature
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press, and the answer has a strength; Results can be counted and compared over time; Fits on a phone without scrolling
 - Costs: People tend to agree with whatever stands there; It says how much, never why; The words between the ends show only after a press, unless they are written under every point
 - Seen in: Google Forms (linear scale), SurveyMonkey
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/agree-or-disagree-scale.html (add `?state=chosen`, `?state=saved`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/agree-or-disagree-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/agree-or-disagree-scale-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/agree-or-disagree-scale.html (add `?state=chosen`, `?state=saved`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/previews/agree-or-disagree-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/previews/agree-or-disagree-scale-phone.jpg)
 
 ## Anatomy
 
@@ -87,8 +87,8 @@ The same row at full width with 4 px between the boxes, 48 px high. The word sta
 
 ## Also consider
 
-- [Question grid (matrix)](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/question-grid.md): Questions down the side, the same answers across the top, one mark per row.
-- [Star rating](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/star-rating.md) in Ratings and reviews: Five stars in a row. Press one to give your score, press another to change it.
-- [NPS survey in email](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/one-to-ten-from-a-message.md) in Ratings and reviews: Press a number from 0 to 10 in the email. The page that opens already has your answer.
-- [In-app survey card](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/in-app-survey.md) in Ratings and reviews: After a task, a small card in the corner asks one question. You can ignore or close it.
-- [Multi-criteria rating](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/several-qualities.md) in Ratings and reviews: A short table: rate each named quality from 1 to 5, or say you are not sure.
+- [Question grid (matrix)](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/question-grid.md): Questions down the side, the same answers across the top, one mark per row.
+- [Star rating](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/star-rating.md) in Ratings and reviews: Five stars in a row. Press one to give your score, press another to change it.
+- [NPS survey in email](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/one-to-ten-from-a-message.md) in Ratings and reviews: Press a number from 0 to 10 in the email. The page that opens already has your answer.
+- [In-app survey card](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/in-app-survey.md) in Ratings and reviews: After a task, a small card in the corner asks one question. You can ignore or close it.
+- [Multi-criteria rating](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/several-qualities.md) in Ratings and reviews: A short table: rate each named quality from 1 to 5, or say you are not sure.

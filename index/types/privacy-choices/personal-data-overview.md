@@ -3,7 +3,7 @@
 
 Every fact kept about you in a row: why, who sees it, and Correct or Delete.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with sensitive facts, or that draw conclusions about people: health, insurance, shops with suggestions, HR.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the real values, not a description of them; Wrong guesses can be thrown out; What must be kept says why, on the spot
 - Costs: Every system has to answer, or the page is not true; Long: 10 to 20 rows; Seeing it all at once can alarm people
 - Seen in: Facebook (ad interests with reasons), Google Account (Data and privacy), Uber (privacy centre)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/personal-data-overview.html (add `?state=correcting`, `?state=removed`, `?state=new-customer`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/personal-data-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/personal-data-overview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/personal-data-overview.html (add `?state=correcting`, `?state=removed`, `?state=new-customer`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/personal-data-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/personal-data-overview-phone.jpg)
 
 ## Anatomy
 
@@ -83,10 +83,10 @@ A block per fact: kind, value, reason with since when, “Seen by: …”, then 
 
 ## Also consider
 
-- [Account details with inline edit](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/account-details.md) in Profile and account security: Each detail is a row with an Edit button; the email changes only after a code.
-- [Customer details to confirm](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/details-to-confirm.md) in Customer profiles and duplicates: During a call, asks you to check the three details that are old and needed soon.
-- [Activity history with delete](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/activity-history.md): What was recorded, day by day. Delete one entry, a day or a period, or pause it.
-- [Health summary by topic](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/record-by-topic.md) in Health record and test result pages: Allergies on top, then a block each for medicines, conditions, results and more.
+- [Account details with inline edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/account-details.md) in Profile and account security: Each detail is a row with an Edit button; the email changes only after a code.
+- [Customer details to confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/details-to-confirm.md) in Customer profiles and duplicates: During a call, asks you to check the three details that are old and needed soon.
+- [Activity history with delete](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/activity-history.md): What was recorded, day by day. Delete one entry, a day or a period, or pause it.
+- [Health summary by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/record-by-topic.md) in Health record and test result pages: Allergies on top, then a block each for medicines, conditions, results and more.
 
 ## Tested by agents, not by people
 

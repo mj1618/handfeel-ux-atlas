@@ -3,7 +3,7 @@
 
 Type a colon and a few letters. Pick from the list at the text cursor with Enter.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chat, issues and notes on a computer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Hands stay on the keys; No panel over the page; The same way as @ for people and / for commands
 - Costs: Nobody finds it without a hint; You need a word for what you want; Clashes with colons in code and times
 - Seen in: Slack, GitHub, Notion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/emoji-autocomplete.html (add `?state=many`, `?state=no-match`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/emoji-autocomplete.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/emoji-autocomplete-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/emoji-autocomplete.html (add `?state=many`, `?state=no-match`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/emoji-autocomplete.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/emoji-autocomplete-phone.jpg)
 
 ## Anatomy
 
@@ -74,5 +74,5 @@ The list is as wide as the field and stands above it, 44 px rows. The emoji key 
 
 ## Also consider
 
-- [Slash menu](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
-- [Emoji picker with search](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/emoji-picker-grid.md): A panel with search on top, often used first, and all emoji in groups below.
+- [Slash menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+- [Emoji picker with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/emoji-picker-grid.md): A panel with search on top, often used first, and all emoji in groups below.

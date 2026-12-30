@@ -3,7 +3,7 @@
 
 Pictures on top, text below, and a box beside it with your dates and the total.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Stays, furnished homes, rooms, cars and equipment that are booked by date without a visit
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known from every holiday site, so nothing has to be learned; Dates, total and button stay beside whatever people are reading; A total for the exact dates, with every part of it, before any form
 - Costs: Weak points and rules are below the first screen; Lives on pictures: with one picture it looks poor; The box takes a third of the width, and in a low window its button starts below the first screen
 - Seen in: Airbnb, Uniplaces, HousingAnywhere
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/photo-gallery-with-booking-box.html (add `?state=no-dates`, `?state=not-free`, `?state=one-photo`, `?state=let`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/photo-gallery-with-booking-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/photo-gallery-with-booking-box-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/photo-gallery-with-booking-box.html (add `?state=no-dates`, `?state=not-free`, `?state=one-photo`, `?state=let`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/photo-gallery-with-booking-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/photo-gallery-with-booking-box-phone.jpg)
 
 ## Anatomy
 
@@ -76,20 +76,20 @@ Pictures fill the width and swipe sideways with "1 of 9" in the corner. Then the
 
 ## The same job elsewhere
 
-- phone: The same page in one column, with price and button fixed at the bottom. See [Phone navigation](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
-- tablet: Landscape keeps the two columns, portrait puts the box under the gallery. See [Date ranges and periods](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+- phone: The same page in one column, with price and button fixed at the bottom. See [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
+- tablet: Landscape keeps the two columns, portrait puts the box under the gallery. See [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - tv: Pictures fill the screen, left and right go through them. "Send to phone" to choose dates.
 - voice: Say rent, first free day and total for the dates asked, then offer to send the listing.
 
 ## Also consider
 
-- [Split screen with photo wall](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/split-screen-photo-wall.md): Pictures scroll on the left, details on the right; press a room on the plan to see it.
-- [Listing with section menu](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/listing-with-section-menu.md): One long page; a bar that stays on top jumps to pictures, facts, costs and place.
-- [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
-- [Date ranges and periods](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
-- Alternative to [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
-- Alternative to [Property search with cards](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/property-cards-and-search.md): Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
-- Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/room-and-rate-table.md) in Travel and availability results pages: Flights or rooms down, rates across: press the price with the conditions you want.
+- [Split screen with photo wall](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/split-screen-photo-wall.md): Pictures scroll on the left, details on the right; press a room on the plan to see it.
+- [Listing with section menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/listing-with-section-menu.md): One long page; a bar that stays on top jumps to pictures, facts, costs and place.
+- [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+- Alternative to [Event details with ticket box](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+- Alternative to [Property search with cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/property-cards-and-search.md): Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
+- Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/room-and-rate-table.md) in Travel and availability results pages: Flights or rooms down, rates across: press the price with the conditions you want.
 
 ## Tested by agents, not by people
 

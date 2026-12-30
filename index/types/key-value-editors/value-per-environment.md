@@ -3,7 +3,7 @@
 
 One row per name, one column each for default, test and live. Empty means default.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The same settings in several places: test and live, regions, shops, languages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Differences and gaps show at once; A shared value is written once; "Only those that differ" shortens a long list to what matters
 - Costs: Wide: values get cut off; On a phone only one environment fits; An empty box has to be understood as "uses the default"
 - Seen in: Netlify, Vercel
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/value-per-environment.html (add `?state=only-different`, `?state=missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/previews/value-per-environment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/previews/value-per-environment-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/key-value-editors/value-per-environment.html (add `?state=only-different`, `?state=missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/key-value-editors/previews/value-per-environment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/key-value-editors/previews/value-per-environment-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ A switch at the top chooses Default, Test or Live, and each name has one box. A 
 
 ## Also consider
 
-- [Key and value rows](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/key-value-rows.md): One row per pair: a box for the name, a box for the value, a cross to remove it.
-- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Key and value rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors/key-value-rows.md): One row per pair: a box for the name, a box for the value, a cross to remove it.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.

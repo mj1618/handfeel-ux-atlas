@@ -3,7 +3,7 @@
 
 Search by word and town, then tick pay, hours and team to shorten the list.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Boards with hundreds or thousands of jobs, and people who know their limits.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works the same with 40 jobs and with 40,000; Counts say what a filter will do before it is pressed; Saving is one press on a result. Any search, even one without a match, can become an email alert; No match still helps: it says which filter to take off, and what that gives
 - Costs: The first screen is a form and a long list, and gives no opinion; One missing fact hides a good job; Ten jobs mean ten times open and back; Says nothing about the employer
 - Seen in: Reed, Teaching Vacancies, jobs.ac.uk, IrishJobs, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/job-search-with-filters.html (add `?state=filtered`, `?state=alert-set`, `?state=no-match`, `?state=job-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/job-search-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/job-search-with-filters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/job-search-with-filters.html (add `?state=filtered`, `?state=alert-set`, `?state=no-match`, `?state=job-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/job-search-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/job-search-with-filters-phone.jpg)
 
 ## Anatomy
 
@@ -89,20 +89,20 @@ The search band stacks. Under it a bar with "Filters, 2 on" and the order stays 
 
 ## The same job elsewhere
 
-- phone: Filters in a sheet with a live count on its button. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
-- tablet: Filters stay at the side in landscape and become the sheet in portrait. See [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
-- watch: Only the alert: a new job with title, town and pay, and Save. Reading waits for the phone. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- phone: Filters in a sheet with a live count on its button. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- tablet: Filters stay at the side in landscape and become the sheet in portrait. See [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- watch: Only the alert: a new job with title, town and pay, and Save. Reading waits for the phone. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - voice: "Part-time jobs near Millbrook over 30 dollars" sets the filters. The answer is the number and the first three.
 - email: The alert as a short list, newest first, with a link to change the search or stop.
 
 ## Also consider
 
-- [Job list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-list-with-detail-panel.md): Jobs in a list at the left. Press one and all of it opens at the right.
-- [Jobs by weekly availability](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/jobs-by-weekly-availability.md): Tick when you are free, and see each job’s shifts against your week.
-- [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
-- [Filterable directory list](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
-- [Travel-time search](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/travel-time-search.md) in Map and list search pages: Say where you need to be and how fast. The map shows every place that works.
-- Alternative to [Matched jobs feed](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/matched-jobs-feed.md): Jobs picked for you, each with what fits and what does not.
+- [Job list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-list-with-detail-panel.md): Jobs in a list at the left. Press one and all of it opens at the right.
+- [Jobs by weekly availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/jobs-by-weekly-availability.md): Tick when you are free, and see each job’s shifts against your week.
+- [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
+- [Filterable directory list](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
+- [Travel-time search](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/travel-time-search.md) in Map and list search pages: Say where you need to be and how fast. The map shows every place that works.
+- Alternative to [Matched jobs feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/matched-jobs-feed.md): Jobs picked for you, each with what fits and what does not.
 
 ## Tested by agents, not by people
 

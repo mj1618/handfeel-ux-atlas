@@ -3,7 +3,7 @@
 
 A searchable list of saved prompts; open one, fill the blanks and use it in a chat.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 3 to 300 who use AI for the same letters, summaries and checks each week.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The good version is found, not written again; Blanks show what the prompt needs; Changes have a name, a date and a way back
 - Costs: Somebody must tidy it, or it fills with doubles; One more page to visit before the chat; The prompt alone does not show how good the answer is
 - Seen in: Android Studio, Microsoft Copilot, Open WebUI
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/team-prompt-library.html (add `?state=filled`, `?state=editing`, `?state=no-match`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/team-prompt-library.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/team-prompt-library-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/team-prompt-library.html (add `?state=filled`, `?state=editing`, `?state=no-match`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/team-prompt-library.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/team-prompt-library-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ List first; a prompt opens as a page with Back, and its blanks stand below each 
 
 ## Also consider
 
-- [Prompt gallery with results](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-gallery.md): Cards show what comes out; press one to see its prompt and try it with your own words.
-- [Slash prompts in the chat box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/slash-prompts.md): Type / in the chat box to put in a saved prompt; fill its blanks and send.
-- [Saved replies](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
-- [Prompt home with templates](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
+- [Prompt gallery with results](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-gallery.md): Cards show what comes out; press one to see its prompt and try it with your own words.
+- [Slash prompts in the chat box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/slash-prompts.md): Type / in the chat box to put in a saved prompt; fill its blanks and send.
+- [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
+- [Prompt home with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.

@@ -3,7 +3,7 @@
 
 Areas on the left with their progress, the tasks of one area on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md
 Rebuild it with the product's own components. 
 
 - Best for: Larger setups of 8 to 20 tasks, done over days or by different people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A long setup looks like four short ones; Different people can take different areas; Shows half-done and waiting work without mixing it up; Stays useful afterwards as an overview of the settings
 - Costs: One press more to see what is in an area; No single path, so it needs a “Next” button; Needs its own page, which people must find again
 - Seen in: GOV.UK services (grouped task lists)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/setup-page-by-area.html (add `?state=new`, `?state=waiting`, `?state=done`, `?state=away`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/previews/setup-page-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/previews/setup-page-by-area-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/setup-page-by-area.html (add `?state=new`, `?state=waiting`, `?state=done`, `?state=away`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/previews/setup-page-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/previews/setup-page-by-area-phone.jpg)
 
 ## Anatomy
 
@@ -83,11 +83,11 @@ Areas become folding rows with their tasks right under them, one open at a time.
 
 ## Also consider
 
-- [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
-- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, with the optional ones kept quiet below.
-- [Shared onboarding plan](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/shared-between-people.md): Every task has a person and a date, and both companies see the same page.
-- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- Alternative to [DNS record verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
+- [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, with the optional ones kept quiet below.
+- [Shared onboarding plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/shared-between-people.md): Every task has a person and a date, and both companies see the same page.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- Alternative to [DNS record verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
 
 ## Tested by agents, not by people
 

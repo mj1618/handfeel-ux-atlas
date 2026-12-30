@@ -3,7 +3,7 @@
 
 A page for one document: cover, kind, size, pages and date, with a look inside before you take it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/download-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guides, forms, reports, price lists, manuals, templates
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise about size or kind; Old editions say so; A look inside saves many downloads
 - Costs: A page more than a bare link; Somebody has to keep date and edition right
 - Seen in: GOV.UK attachments
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/file-details.html (add `?state=look-inside`, `?state=downloaded`, `?state=old-edition`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/file-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/file-details-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/file-details.html (add `?state=look-inside`, `?state=downloaded`, `?state=old-edition`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/file-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/file-details-phone.jpg)
 
 ## Anatomy
 
@@ -72,10 +72,10 @@ Small cover on top, then title and two full-width buttons. Look inside fills the
 - phone: Opens in the phone’s reader with its share button.
 - tablet: Cover and facts side by side, opens to write on.
 - eink: Send to my reader by its own address.
-- desktop: A file with a preview pane. See [File preview with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
+- desktop: A file with a preview pane. See [File preview with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
 
 ## Also consider
 
-- [File preview with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
-- [Download page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/download-page.md) in Shared link and password pages: A list of files with their sizes, and one button that takes them all.
-- [Table of all files](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/all-files-table.md): Every installer in one table with system, kind, size and checksum; pick a version above it.
+- [File preview with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
+- [Download page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/download-page.md) in Shared link and password pages: A list of files with their sizes, and one button that takes them all.
+- [Table of all files](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/all-files-table.md): Every installer in one table with system, kind, size and checksum; pick a version above it.

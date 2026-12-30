@@ -3,7 +3,7 @@
 
 Press the word and its meaning joins the sentence; the text moves on to make room.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Explaining something to beginners, on a phone, or where one term leads to the next
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing covers the text; Works the same with a finger, a mouse and a keyboard; A meaning can hold the next hard word
 - Costs: The lines below move; The sentence has to be written so that the meaning fits in
 - Seen in: Carbon for IBM Products calls it non-linear reading, on one level or several, GOV.UK writes an abbreviation in full the first time and uses the short form after that
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/inline-definition.html (add `?state=closed`, `?state=one-inside-another`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/inline-definition.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/inline-definition-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/names-ids-in-text/inline-definition.html (add `?state=closed`, `?state=one-inside-another`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/names-ids-in-text/previews/inline-definition.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/names-ids-in-text/previews/inline-definition-phone.jpg)
 
 ## Anatomy
 
@@ -71,6 +71,6 @@ Same as on a desktop, and here it is at its best, because there is no room for a
 
 ## Also consider
 
-- [Glossary tooltip](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/glossary-tooltip.md): A dotted underline marks the word; point at it or press it and a small card explains it.
-- [Show more text](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
-- Alternative to [Small print and footnotes](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/small-print-and-footnotes.md): Conditions in small text under the button, behind a star, in numbered notes or at the foot.
+- [Glossary tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/glossary-tooltip.md): A dotted underline marks the word; point at it or press it and a small card explains it.
+- [Show more text](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
+- Alternative to [Small print and footnotes](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/small-print-and-footnotes.md): Conditions in small text under the button, behind a star, in numbered notes or at the foot.

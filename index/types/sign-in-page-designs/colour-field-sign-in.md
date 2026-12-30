@@ -3,7 +3,7 @@
 
 The form is written straight on one strong colour that fills the page, with no card.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Brands known by a colour: trade suppliers, consumer apps, agencies, events, anything that wants to be recognised at once.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Recognised from across the room, and in a small thumbnail; Needs no photo and hardly any artwork; Large fields and large type are easy to hit and read
 - Costs: Red for errors is not available; errors need a shape instead; Every control has to be drawn for this ground, autofill too; Too much for calm or confidential services
 - Seen in: Headspace: sky blue from edge to edge, but the form sits on a white card, Discord: deep blue and violet ground with its own objects floating in it, form on a dark card
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/colour-field-sign-in.html (add `?state=wrong`, `?state=forgot`, `?state=signed-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/previews/colour-field-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/previews/colour-field-sign-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-page-designs/colour-field-sign-in.html (add `?state=wrong`, `?state=forgot`, `?state=signed-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-page-designs/previews/colour-field-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-page-designs/previews/colour-field-sign-in-phone.jpg)
 
 ## Anatomy
 
@@ -85,11 +85,11 @@ Below 860 px, and in tall narrow windows, the fields stand one under the other, 
 ## The same job elsewhere
 
 - phone: One column on the colour; the edge of the colour moves from the right to the bottom.
-- tv: Keep the look, replace the form by a code to scan. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
+- tv: Keep the look, replace the form by a code to scan. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
 
 ## Also consider
 
-- [Split with picture](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/split-picture-sign-in.md): Form on one half, one large picture of the business on the other, meeting at a shared edge.
-- [Illustrated sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/illustrated-door-sign-in.md): A drawn house fills the page; each finished field takes a small figure one flight closer to its door.
-- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
-- [Email and password sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
+- [Split with picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-page-designs/split-picture-sign-in.md): Form on one half, one large picture of the business on the other, meeting at a shared edge.
+- [Illustrated sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-page-designs/illustrated-door-sign-in.md): A drawn house fills the page; each finished field takes a small figure one flight closer to its door.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- [Email and password sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.

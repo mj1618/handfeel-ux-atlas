@@ -3,7 +3,7 @@
 
 You type key words. Afterwards each is filled in from the transcript, in a lighter colour.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with many calls who take their own notes: account managers, recruiters, researchers, advisers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Keeps what you found important; Your own words and the added ones never mix; Very little typing during the call
 - Costs: Needs a recording and consent; What you did not type is easily missed; Typed lines nobody spoke about stay bare
 - Seen in: Granola, Notion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/your-notes-completed-by-ai.html (add `?state=during-the-meeting`, `?state=only-mine`, `?state=where-it-was-said`, `?state=typed-nothing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/your-notes-completed-by-ai.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/your-notes-completed-by-ai-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/your-notes-completed-by-ai.html (add `?state=during-the-meeting`, `?state=only-mine`, `?state=where-it-was-said`, `?state=typed-nothing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/your-notes-completed-by-ai.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/your-notes-completed-by-ai-phone.jpg)
 
 ## Anatomy
 
@@ -74,5 +74,5 @@ The same order. Added lines are 44 px high. During the meeting the field fills t
 
 ## Also consider
 
-- [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/summary-with-transcript.md): Press any line of the summary and the transcript beside it shows the words behind it.
-- [Inline autocomplete](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/it-goes-on-for-you.md) in Writing and filling-in help: Grey words finish your sentence; Tab takes them, typing on ignores them.
+- [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/summary-with-transcript.md): Press any line of the summary and the transcript beside it shows the words behind it.
+- [Inline autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/it-goes-on-for-you.md) in Writing and filling-in help: Grey words finish your sentence; Tab takes them, typing on ignores them.

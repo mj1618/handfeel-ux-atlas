@@ -3,7 +3,7 @@
 
 An always open month where each day shows seats left, Full or Closed.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Bookings, appointments, deliveries and viewings where only some days work.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The choice and its limits are seen together; A blocked day says why and offers the nearest that work; Changing the number of guests redraws what is possible
 - Costs: Takes a third of the page; Needs the state of every day before it can be drawn; One word per day is all that fits on a phone
 - Seen in: Adobe React Aria, SAP UI5 Web Components
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/days-explained.html (add `?state=blocked-day`, `?state=too-few-seats`, `?state=peak`, `?state=none`, `?state=could-not-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/days-explained.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/days-explained-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/days-explained.html (add `?state=blocked-day`, `?state=too-few-seats`, `?state=peak`, `?state=none`, `?state=could-not-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/days-explained.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/days-explained-phone.jpg)
 
 ## Anatomy
 
@@ -75,19 +75,19 @@ The month takes the full width with 48 px days and 11 px words. The panel sticks
 
 ## The same job elsewhere
 
-- phone: The same month with the answer stuck to the bottom, or the next possible days as a list when fewer than eight exist. See [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- phone: The same month with the answer stuck to the bottom, or the next possible days as a list when fewer than eight exist. See [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - kiosk: The next seven days as large tiles with the same words.
-- desktop: Paint the times that suit you and see where everybody overlaps. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ux-library/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/availability-paint-heatmap/)
+- desktop: Paint the times that suit you and see where everybody overlaps. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/availability-paint-heatmap/)
 - voice: Offer the two nearest possible days, never a whole month.
 
 ## Also consider
 
-- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
-- [Availability troubleshooter](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/why-not-this-time.md) in Opening hours and booking rules: Press a time and see every rule that closes it, each with a control to change it.
-- Alternative to [Price calendar](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/flexible-dates-price-calendar.md) in Travel and availability results pages: A month with the lowest price on each day; press a day to see its flights beside it.
-- Alternative to [Viewing request listing](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/viewing-request-listing.md) in Property and rental listings: search and pages: Free viewing times stand beside the picture: pick one, and it is booked.
-- Alternative to [Check-in and check-out picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/stay-with-rules.md) in Date ranges and periods: Pick a first day, and the calendar marks which days you can leave, with prices.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- [Availability troubleshooter](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/why-not-this-time.md) in Opening hours and booking rules: Press a time and see every rule that closes it, each with a control to change it.
+- Alternative to [Price calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/flexible-dates-price-calendar.md) in Travel and availability results pages: A month with the lowest price on each day; press a day to see its flights beside it.
+- Alternative to [Viewing request listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/viewing-request-listing.md) in Property and rental listings: search and pages: Free viewing times stand beside the picture: pick one, and it is booked.
+- Alternative to [Check-in and check-out picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/stay-with-rules.md) in Date ranges and periods: Pick a first day, and the calendar marks which days you can leave, with prices.
 
 ## Tested by agents, not by people
 

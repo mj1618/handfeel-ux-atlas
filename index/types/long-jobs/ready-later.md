@@ -3,7 +3,7 @@
 
 You ask for a file and leave. An email tells you when it is ready to download.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: Large exports, year-end reports and archives that take ten minutes to a day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to wait or watch; Works for hours, and with the computer off; The file can be found again by the team
 - Costs: An email can be late or land in spam; No sense of progress; Files need storage, an end date and access rules
 - Seen in: Google Takeout, Kibana background searches
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/ready-later.html (add `?state=ask`, `?state=ready`, `?state=expired`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/ready-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/ready-later-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/ready-later.html (add `?state=ask`, `?state=ready`, `?state=expired`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/ready-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/ready-later-phone.jpg)
 
 ## Anatomy
 
@@ -76,20 +76,20 @@ One column with full-width buttons. In the list the button stays at the right an
 
 ## The same job elsewhere
 
-- phone: A push message with Download. The file goes to the files app. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/)
+- phone: A push message with Download. The file goes to the files app. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ux-atlas/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/peek-hold-notifications/)
 - watch: Only "Your invoices are ready", with Open on phone.
 - email: The message is the main surface here: one fact, one date, one button.
 - voice: "Your December invoices are ready. Shall I send them to Malik?".
 
 ## Also consider
 
-- [Background task tray](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/goes-to-the-tray.md): A button in the top bar lists every running job, on whichever page you are.
-- [Export dialog](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/take-it-out.md) in Imports and exports: Choose which rows, columns and file type, and see the first lines of the file.
-- [Long-wait loading message](https://mj1618.github.io/handfeel-ux-library/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
-- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
-- Alternative to [Payment pending page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
-- Alternative to [Import result page](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/what-came-in.md) in Imports and exports: See how many rows were added, updated, skipped or left out, open each list, or undo it all.
-- Alternative to [Download your data](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
+- [Background task tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/goes-to-the-tray.md): A button in the top bar lists every running job, on whichever page you are.
+- [Export dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/take-it-out.md) in Imports and exports: Choose which rows, columns and file type, and see the first lines of the file.
+- [Long-wait loading message](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
+- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- Alternative to [Payment pending page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
+- Alternative to [Import result page](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/what-came-in.md) in Imports and exports: See how many rows were added, updated, skipped or left out, open each list, or undo it all.
+- Alternative to [Download your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
 
 ## Tested by agents, not by people
 

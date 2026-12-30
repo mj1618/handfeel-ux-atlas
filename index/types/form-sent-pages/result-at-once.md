@@ -3,7 +3,7 @@
 
 The answer follows in seconds: approved, declined or sent to a person, with the reason.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Refunds, limits, quotes, eligibility and bookings where fixed rules settle most cases
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No waiting and no follow-up emails; The reason is on the page, so fewer disputes; People choose the other way out themselves
 - Costs: Rules must be right, explained and kept up to date; A no needs a way to a person; Invites people to try other answers until it says yes
 - Seen in: Calendly routing forms, HubSpot forms with rules
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/result-at-once.html (add `?state=person-decides`, `?state=declined`, `?state=checking`, `?state=form`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/previews/result-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/previews/result-at-once-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/result-at-once.html (add `?state=person-decides`, `?state=declined`, `?state=checking`, `?state=form`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/previews/result-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/previews/result-at-once-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ The same order in one column. The buttons are full width, and the title may take
 
 ## Also consider
 
-- [Page with a reference](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/page-with-a-reference.md): A page says it is sent, gives a number to keep, and says what happens by which day.
-- [Self-service return request](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
-- [Payment pending page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
+- [Page with a reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/page-with-a-reference.md): A page says it is sent, gives a number to keep, and says what happens by which day.
+- [Self-service return request](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
+- [Payment pending page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.

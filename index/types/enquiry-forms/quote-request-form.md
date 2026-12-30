@@ -3,7 +3,7 @@
 
 All details on one page, and beside it what you get back for them: questions, a range or a price.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Business buyers, agencies, printers, manufacturers: people who have the facts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything in view, filled in from notes in any order; Shows why each optional field is worth it; The answer comes in writing
 - Costs: Looks like work at first sight; Free text varies in quality; Without files most still get only a range
 - Seen in: ServiceM8 (enquiry with job description and files)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/quote-request-form.html (add `?state=filled`, `?state=invalid`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/previews/quote-request-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/previews/quote-request-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/quote-request-form.html (add `?state=filled`, `?state=invalid`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/previews/quote-request-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/previews/quote-request-form-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ One column. The stage you have reached stays at the top in two lines with what t
 
 ## Also consider
 
-- [Guided job description](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms/guided-job-description.md): One question per step with sizes and photos, then the whole text to check before it goes.
-- [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
-- [Request a quote page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+- [Guided job description](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/guided-job-description.md): One question per step with sizes and photos, then the whole text to check before it goes.
+- [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.

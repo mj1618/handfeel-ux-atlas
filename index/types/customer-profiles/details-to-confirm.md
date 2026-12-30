@@ -3,17 +3,17 @@
 
 During a call, asks you to check the three details that are old and needed soon.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. A profile shows an address from 2021 and one from yesterday alike, so nobody knows which to trust, and customers are asked again for what they just said. Closest: verification cards in call centres (ServiceNow, LeadSquared), which check who is calling, not whether a detail is still true. Here each detail has the date it was last known to be right, and only those both old and soon needed come up. It fails if staff confirm without asking, or if weak reasons teach them to skip it.
+A new idea of this atlas, not seen in a product yet. A profile shows an address from 2021 and one from yesterday alike, so nobody knows which to trust, and customers are asked again for what they just said. Closest: verification cards in call centres (ServiceNow, LeadSquared), which check who is calling, not whether a detail is still true. Here each detail has the date it was last known to be right, and only those both old and soon needed come up. It fails if staff confirm without asking, or if weak reasons teach them to skip it.
 
 - Best for: Teams that lose time or parcels to old addresses, numbers and invoice contacts
 - Avoid when: Customers keep their own details up to date in an account, or calls are rare and short
 - Gains: Old details are caught before they cause a failed delivery; Nobody asks what the customer confirmed last month; The question is written out, with the reason
 - Costs: Every detail needs a date and a source; Staff may press “Still right” without asking; A few more seconds in each call
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/details-to-confirm.html (add `?state=changing`, `?state=all-checked`, `?state=nothing-to-ask`, `?state=asked-by-email`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/details-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/details-to-confirm-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/details-to-confirm.html (add `?state=changing`, `?state=all-checked`, `?state=nothing-to-ask`, `?state=asked-by-email`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/details-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/details-to-confirm-phone.jpg)
 
 ## Anatomy
 
@@ -75,16 +75,16 @@ Questions first, all details below. Still right and It changed share the row, an
 
 - phone: The same three questions as large buttons, for visits at the customer’s door.
 - voice: The assistant asks the customer: “Do we still deliver to Harrow Street?” and stores yes with the date.
-- kiosk: At arrival the visitor confirms address and phone with one press each. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
+- kiosk: At arrival the visitor confirms address and phone with one press each. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/)
 
 ## Also consider
 
-- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
-- [Customer context panel](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-context-panel.md): A narrow panel beside the message shows who is writing and what is open.
-- [Change link on each row](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
-- Alternative to [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/log-a-call.md): After a call, press how it went, write a line, and set the next step in one form.
-- Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/personal-data-overview.md) in Privacy settings and data requests: Every fact kept about you in a row: why, who sees it, and Correct or Delete.
-- Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/last-confirmed.md) in Details and inline editing: Details show when they were last confirmed. Use an old one and it asks if it is still right.
+- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
+- [Customer context panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-context-panel.md): A narrow panel beside the message shows who is writing and what is open.
+- [Change link on each row](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
+- Alternative to [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/log-a-call.md): After a call, press how it went, write a line, and set the next step in one form.
+- Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/personal-data-overview.md) in Privacy settings and data requests: Every fact kept about you in a row: why, who sees it, and Correct or Delete.
+- Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/last-confirmed.md) in Details and inline editing: Details show when they were last confirmed. Use an old one and it asks if it is still right.
 
 ## Tested by agents, not by people
 

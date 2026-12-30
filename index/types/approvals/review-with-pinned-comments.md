@@ -3,7 +3,7 @@
 
 Press a place on the drawing to comment there, then approve that version or request changes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Designs, plans, web pages, adverts, contracts and reports that go through two or more versions.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No doubt which place is meant; All changes reach the maker in one go; The next version shows what was done about each comment; Clear which version was approved
 - Costs: Needs a viewer, pins and versions: a lot to build; Many people means many opinions; Small on a phone; A question reaches the maker only together with an answer
 - Seen in: Filestage, GitHub (comments on lines, sent with one answer), Google Drive (approvals that reset when the file changes)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/review-with-pinned-comments.html (add `?state=changes-shown`, `?state=changes-requested`, `?state=approved`, `?state=older-version`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/review-with-pinned-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/review-with-pinned-comments-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/review-with-pinned-comments.html (add `?state=changes-shown`, `?state=changes-requested`, `?state=approved`, `?state=older-version`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/review-with-pinned-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/review-with-pinned-comments-phone.jpg)
 
 ## Anatomy
 
@@ -88,11 +88,11 @@ The document first at full width, then reviewers and comments below it. The two 
 
 ## Also consider
 
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
-- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
-- [Text and block editors](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
-- Alternative to [Grading workspace](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/grading-workspace.md) in Education screens: One student's work beside the criteria. Give points, comment on the words, go to the next.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- Alternative to [Grading workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/grading-workspace.md) in Education screens: One student's work beside the criteria. Give points, comment on the words, go to the next.
 
 ## Tested by agents, not by people
 

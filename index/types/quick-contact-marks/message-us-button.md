@@ -3,7 +3,7 @@
 
 Press it and your own chat app opens with the first sentence already written.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small firms that answer in a chat app all day, and pages where people have one short question
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press, no form and no account; The ready text tells you which page or booking it is about; The talk goes on after the visitor has left the site
 - Costs: People leave your site; Needs a chat app, so always show the phone number as well; A personal chat app is hard to share in a team
 - Seen in: WhatsApp click to chat widgets (Elfsight)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/message-us-button.html (add `?state=closed`, `?state=chat-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/message-us-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/message-us-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/message-us-button.html (add `?state=closed`, `?state=chat-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/message-us-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/message-us-button-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ The same button, at least 44 px high. The round button stands 16 px from the edg
 
 ## Also consider
 
-- [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
-- [Choose a person or chat app](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/choose-person-or-chat-app.md): The corner button greets you, asks who you need, then which chat app to use.
-- [Leave a message when closed](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/offline-message.md) in Chat widgets and live chat: Outside hours the chat becomes a short form that says when the answer comes.
-- Alternative to [Call and message bar on a phone](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/sticky-call-bar.md): Call, message and directions stay at the bottom of the phone while you scroll.
+- [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
+- [Choose a person or chat app](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/choose-person-or-chat-app.md): The corner button greets you, asks who you need, then which chat app to use.
+- [Leave a message when closed](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/offline-message.md) in Chat widgets and live chat: Outside hours the chat becomes a short form that says when the answer comes.
+- Alternative to [Call and message bar on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/sticky-call-bar.md): Call, message and directions stay at the bottom of the phone while you scroll.

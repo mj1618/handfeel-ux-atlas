@@ -3,7 +3,7 @@
 
 Permissions down, roles across. Press a cell to change it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Admins, auditors and support staff who check and compare roles.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows who else can do this, which no other form does; Two roles can be compared down to the few rows that differ; Quick for somebody who changes many roles
 - Costs: Dense: 44 rows and seven columns at first sight; Shows roles and head counts, not the names of the people; A press on the wrong cell is easy to miss, and reaches the whole role
 - Seen in: Slack, Intuit QuickBooks
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/grid-of-rights.html (add `?state=differences`, `?state=changed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/grid-of-rights.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/grid-of-rights-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/grid-of-rights.html (add `?state=differences`, `?state=changed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/grid-of-rights.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/grid-of-rights-phone.jpg)
 
 ## Anatomy
 
@@ -80,18 +80,18 @@ One role at a time, chosen at the top, with its value at the right of each permi
 ## The same job elsewhere
 
 - phone: One role as a list, or two roles side by side.
-- tablet: The table with its first column fixed, moved sideways. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- tablet: The table with its first column fixed, moved sideways. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
 - terminal: A table printed as text, with a comparison of two roles as added and removed lines.
 
 ## Also consider
 
-- [Custom role editor](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/custom-role-editor.md): Copy a role, tick and untick permissions by area, and see what differs.
-- [Predefined roles](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
-- [Member page with access by location](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
-- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
-- Alternative to [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
-- Alternative to [Matrix table](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/matrix-table.md) in Data tables: One list down, another across, and a number or tick where they cross. Both headings stay in view.
-- Alternative to [Three-state switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/yes-no-or-inherited.md) in Checkboxes and switches: Three positions: On, Off, or Default, which follows the company’s setting.
+- [Custom role editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/custom-role-editor.md): Copy a role, tick and untick permissions by area, and see what differs.
+- [Predefined roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
+- [Member page with access by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
+- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
+- Alternative to [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
+- Alternative to [Matrix table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/matrix-table.md) in Data tables: One list down, another across, and a number or tick where they cross. Both headings stay in view.
+- Alternative to [Three-state switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/yes-no-or-inherited.md) in Checkboxes and switches: Three positions: On, Off, or Default, which follows the company’s setting.
 
 ## Tested by agents, not by people
 

@@ -3,17 +3,17 @@
 
 Each suggestion once, with how many tried it and how many it worked for.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. In every other layout the same fix is scattered over many posts, and votes count who liked it, not who tried it. Here each fix is one row with "Worked for 26 of 30" and when it fits. Closest: Kialo groups arguments for and against a claim, and health sites count reports for each treatment. It fails when nobody sorts the posts, when a post holds two fixes, or with too few reports.
+A new idea of this atlas, not seen in a product yet. In every other layout the same fix is scattered over many posts, and votes count who liked it, not who tried it. Here each fix is one row with "Worked for 26 of 30" and when it fits. Closest: Kialo groups arguments for and against a claim, and health sites count reports for each treatment. It fails when nobody sorts the posts, when a post holds two fixes, or with too few reports.
 
 - Best for: Problems with a handful of known fixes that many people try: product support, shop owners, home, health routines.
 - Avoid when: There is one right answer, or people only exchange opinions and nobody tries anything.
 - Gains: 37 replies become five rows; Results count, not votes, and failures are visible; You can report back with one press
 - Costs: Posts have to be put under the right suggestion; Advice given in a reply does not get its own row; Says little until about five people have tried; The talk is cut into parts
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/grouped-by-solution.html (add `?state=one-open`, `?state=few-reports`, `?state=closed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/previews/grouped-by-solution.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/previews/grouped-by-solution-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/discussion-pages/grouped-by-solution.html (add `?state=one-open`, `?state=few-reports`, `?state=closed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/discussion-pages/previews/grouped-by-solution.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/discussion-pages/previews/grouped-by-solution-phone.jpg)
 
 ## Anatomy
 
@@ -89,9 +89,9 @@ Name and conditions first, the result with its bar below them. The opened row us
 
 ## Also consider
 
-- [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/best-answer-first.md): The accepted answer comes right under the question, the others follow by votes.
-- [Summary on top](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/summarised-discussion.md): A short summary with links to the posts comes first, the discussion follows.
-- [Guided troubleshooter](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/guided-troubleshooter.md) in Help centres, articles and portals: One question at a time leads to the likely cause and its cure, or to a person.
+- [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/best-answer-first.md): The accepted answer comes right under the question, the others follow by votes.
+- [Summary on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/summarised-discussion.md): A short summary with links to the posts comes first, the discussion follows.
+- [Guided troubleshooter](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/guided-troubleshooter.md) in Help centres, articles and portals: One question at a time leads to the likely cause and its cure, or to a person.
 
 ## Tested by agents, not by people
 

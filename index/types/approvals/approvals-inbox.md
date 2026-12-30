@@ -3,7 +3,7 @@
 
 All requests in a list, the open one beside it. Answer, and the next one opens.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Managers and finance people who answer several requests a day, of different kinds: money, leave, access, documents.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing gets lost in email; Most urgent first, for all kinds together; Fast: one key for the answer, and the next one opens; Your own requests and past answers are in the same place
 - Costs: Speed invites a yes without reading; Needs every kind of request in one format; People must come back to a page: send a daily email as well
 - Seen in: Microsoft Teams Approvals (Received and Sent), Brex (Tasks page), Power Automate (Approvals page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/approvals-inbox.html (add `?state=sent`, `?state=done`, `?state=handed-over`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/approvals-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/approvals-inbox-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/approvals-inbox.html (add `?state=sent`, `?state=done`, `?state=handed-over`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/approvals-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/approvals-inbox-phone.jpg)
 
 ## Anatomy
 
@@ -90,23 +90,23 @@ First only the list. A press opens the request on the full screen, with All requ
 
 ## The same job elsewhere
 
-- phone: The list as rows: a short swipe approves, a long one rejects. Requests with a warning must be opened first. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: The list as rows: a short swipe approves, a long one rejects. Requests with a warning must be opened first. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - tablet: List and request side by side in landscape; in portrait the list slides over the request.
-- watch: Only what is due today, one per screen, with approve at the end. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- watch: Only what is due today, one per screen, with approve at the end. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/)
 - email: Once a day: what waits, sorted by date, each with a link to its request.
 - desktop: A count in the menu bar or tray that opens the same list.
 
 ## Also consider
 
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Changes since last approval](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/changes-since-last-approval.md): A repeat request shows only what differs from the last yes. If nothing does, it is one line.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Notification inbox page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
-- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- Alternative to [Approve or decline by email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
-- Alternative to [Approve new members](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/approve-new-members.md) in Team members and invitations: People who asked to join, each with who they are, a role to give, and Accept or Decline.
-- Alternative to [Leave approval with team calendar](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-approval-with-team-calendar.md) in Leave and absence: The request drawn on the team's calendar, with how many people are in each day.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Changes since last approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/changes-since-last-approval.md): A repeat request shows only what differs from the last yes. If nothing does, it is one line.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Notification inbox page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Alternative to [Approve or decline by email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
+- Alternative to [Approve new members](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/approve-new-members.md) in Team members and invitations: People who asked to join, each with who they are, a role to give, and Accept or Decline.
+- Alternative to [Leave approval with team calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-approval-with-team-calendar.md) in Leave and absence: The request drawn on the team's calendar, with how many people are in each day.
 
 ## Tested by agents, not by people
 

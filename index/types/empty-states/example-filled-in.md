@@ -3,7 +3,7 @@
 
 Fills the page with marked sample data until the first real data arrives.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/empty-states.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md
 Rebuild it with the product's own components. 
 
 - Best for: Dashboards and reports that make no sense when empty
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what the page is good for; People can try it before they have data; Gives a reason to add the first item
 - Costs: Can be mistaken for real, so it is marked everywhere; Believable data has to be made and kept up; One real order looks thin after a full sample
 - Seen in: Loggly, Microsoft Power BI
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/example-filled-in.html (add `?state=cleared`, `?state=own`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/previews/example-filled-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/previews/example-filled-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/example-filled-in.html (add `?state=cleared`, `?state=own`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/example-filled-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/example-filled-in-phone.jpg)
 
 ## Anatomy
 
@@ -73,12 +73,12 @@ The edge stays. The bar with the "Sample" label stays at the top while scrolling
 
 ## Also consider
 
-- [First-use empty state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
-- [Waiting for data state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/waiting-for-data.md): Shows that it is connected, when to expect data, and how to test it.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
-- [Sample workspace](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
-- Alternative to [Try first, sign up later](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
-- Alternative to [Locked feature with upgrade](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
+- [First-use empty state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
+- [Waiting for data state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/waiting-for-data.md): Shows that it is connected, when to expect data, and how to test it.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- [Sample workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
+- Alternative to [Try first, sign up later](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
+- Alternative to [Locked feature with upgrade](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
 
 ## Tested by agents, not by people
 

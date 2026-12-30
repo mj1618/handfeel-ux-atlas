@@ -3,7 +3,7 @@
 
 The article stands between a list of all articles and the headings of this page.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Readers who come from a search engine, and topics of 4 to 15 articles that belong together.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Whoever lands on the wrong article sees the right one beside it; Long articles can be entered at any heading; One page design for every article
 - Costs: Two lists around one text can distract; On a phone both lists have to fold away; The list is only as good as the titles
 - Seen in: GitHub Docs, Google Help
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/help-article-with-side-navigation.html (add `?state=helped`, `?state=not-helped`, `?state=older-article`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/help-article-with-side-navigation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/help-article-with-side-navigation-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/help-article-with-side-navigation.html (add `?state=helped`, `?state=not-helped`, `?state=older-article`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/help-article-with-side-navigation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/help-article-with-side-navigation-phone.jpg)
 
 ## Anatomy
 
@@ -81,16 +81,16 @@ The list of articles folds into one line on top: “Wi-Fi and connection, 1 of 4
 
 - phone: The list folds into one line above the article.
 - tablet: List at the left, no headings at the right.
-- eink: Pages instead of scrolling, headings on a first page. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
+- eink: Pages instead of scrolling, headings on a first page. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/)
 - voice: Reads the first sentence, then asks which section to read.
 
 ## Also consider
 
-- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/steps-to-follow.md): Every step has a picture; the current one is marked and a bar takes you to the next.
-- [Three-column docs](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
-- [Article and blog post pages](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
-- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
-- Alternative to [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/best-answer-first.md) in Discussion and question pages: The accepted answer comes right under the question, the others follow by votes.
+- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/steps-to-follow.md): Every step has a picture; the current one is marked and a bar takes you to the next.
+- [Three-column docs](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
+- [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
+- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
+- Alternative to [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/best-answer-first.md) in Discussion and question pages: The accepted answer comes right under the question, the others follow by votes.
 
 ## Tested by agents, not by people
 

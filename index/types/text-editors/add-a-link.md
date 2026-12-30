@@ -3,7 +3,7 @@
 
 Mark words, then find a page by name or paste an address. A small bubble shows where a link goes.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every editor whose texts link to other pages: help articles, shop pages, wikis, emails, announcements.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Own pages are found by name, so nobody copies addresses from another tab; A pasted address on marked words is enough; Links to drafts and missing pages show while writing
 - Costs: Needs a search over your own pages; The bubble covers the line below while it is open; It appears whenever the cursor passes through a link, so it must never take the focus
 - Seen in: WordPress: search pages by title, paste an address on selected text, a preview with open, edit, remove and copy, CKEditor: a bubble on a link with preview, edit, properties and unlink, Google Docs: words and address, Ctrl or Cmd+K, change or remove from a bubble
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/add-a-link.html (add `?state=search`, `?state=no-page`, `?state=view`, `?state=draft-page`, `?state=change`, `?state=no-words`, `?state=pasted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/add-a-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/add-a-link-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/add-a-link.html (add `?state=search`, `?state=no-page`, `?state=view`, `?state=draft-page`, `?state=change`, `?state=no-words`, `?state=pasted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/add-a-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/add-a-link-phone.jpg)
 
 ## Anatomy
 
@@ -91,8 +91,8 @@ The bubble is a bar at the bottom, on top of the keyboard, as wide as the screen
 
 ## Also consider
 
-- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
-- [Basic rich text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/rich-text-field.md): A text box with five buttons on top: bold, italic, two lists and link.
-- [Links](https://mj1618.github.io/handfeel-ux-library/index/types/text-links.md): Show what is a link, say where it leads, and take people there.
-- [Launchers and command menus](https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
-- Alternative to [Embed a video, map or page](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/embed-from-elsewhere.md): Paste an address, and it becomes a player, a map, a card or a plain link.
+- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
+- [Basic rich text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/rich-text-field.md): A text box with five buttons on top: bold, italic, two lists and link.
+- [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md): Show what is a link, say where it leads, and take people there.
+- [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
+- Alternative to [Embed a video, map or page](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/embed-from-elsewhere.md): Paste an address, and it becomes a player, a map, a card or a plain link.

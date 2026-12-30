@@ -3,7 +3,7 @@
 
 A tiny blurred copy stands there at once and turns into the sharp photo.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/images.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large photos in articles, on shop pages and in galleries, often opened on phones
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Something to see from the first moment; No flash from grey to a full photo; People know the kind of picture before it is there
 - Costs: A tiny copy has to be made and stored for each picture; Adds a little to the page for every photo; A blur that stays looks broken
 - Seen in: Next.js takes a blurred data URL as placeholder, Gatsby shows a blurred low-resolution copy first
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/blurred-until-loaded.html (add `?state=loading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/previews/blurred-until-loaded.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/previews/blurred-until-loaded-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/blurred-until-loaded.html (add `?state=loading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/blurred-until-loaded.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/blurred-until-loaded-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The same. This is where it helps most, because the photo fills the screen and th
 
 ## Also consider
 
-- [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ux-library/index/types/images/image-in-a-fixed-shape.md): The picture is cut to a set shape and keeps its place while it loads or fails.
-- [Skeleton screen](https://mj1618.github.io/handfeel-ux-library/index/types/loading/shape-of-the-page.md) in Loading states: Grey bars in the shape of the content, until the content takes their place.
-- [Progressive loading](https://mj1618.github.io/handfeel-ux-library/index/types/loading/piece-by-piece.md) in Loading states: Each part of the page appears as soon as it is ready, without waiting for the rest.
+- [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/image-in-a-fixed-shape.md): The picture is cut to a set shape and keeps its place while it loads or fails.
+- [Skeleton screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/shape-of-the-page.md) in Loading states: Grey bars in the shape of the content, until the content takes their place.
+- [Progressive loading](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/piece-by-piece.md) in Loading states: Each part of the page appears as soon as it is ready, without waiting for the rest.

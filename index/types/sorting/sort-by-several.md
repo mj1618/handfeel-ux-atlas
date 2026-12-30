@@ -3,7 +3,7 @@
 
 Rows of column and direction, dragged into order: first status, then total.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sorting.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long tables with many equal values, used by people who work in them every day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers questions with two parts: what is open, and the largest of those; The numbers in the headings show which column counts first; Set once, then kept in a saved view
 - Costs: Three to five presses per level; People mix up the levels: the second only shows inside equal values of the first; Needs room, on a phone a lot of it
 - Seen in: Google Sheets (add another sort column), Microsoft Excel (add level, then by), Notion (several sorts, dragged into order), GitHub Projects (secondary sort)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/sort-by-several.html (add `?state=no-order`, `?state=four-levels`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/sort-by-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/sort-by-several-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/sort-by-several.html (add `?state=no-order`, `?state=four-levels`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/previews/sort-by-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/previews/sort-by-several-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ The panel stands above the cards, column and direction side by side. Start it cl
 
 ## Also consider
 
-- [Sortable column headings](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/click-the-column-heading.md): Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
-- [Saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
-- [Sort field with a direction button](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/field-and-direction.md): One menu chooses what to sort by. A button beside it turns the order round.
+- [Sortable column headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/click-the-column-heading.md): Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- [Saved view tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
+- [Sort field with a direction button](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/field-and-direction.md): One menu chooses what to sort by. A button beside it turns the order round.

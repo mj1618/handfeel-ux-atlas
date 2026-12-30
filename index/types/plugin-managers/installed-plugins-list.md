@@ -3,7 +3,7 @@
 
 Every plugin in one table: what it does, its version, when it was last used, and a switch.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a plugin or app store, where a company adds five or more.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything added is visible in one place, also what nobody uses; Off and Remove are clearly two things; Scales to a hundred with search
 - Costs: Settings are one press further away; A row has no room for what a plugin may reach
 - Seen in: WordPress, Google Chrome
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/installed-plugins-list.html (add `?state=many`, `?state=stopped`, `?state=empty`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/installed-plugins-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/installed-plugins-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/installed-plugins-list.html (add `?state=many`, `?state=stopped`, `?state=empty`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/previews/installed-plugins-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/previews/installed-plugins-list-phone.jpg)
 
 ## Anatomy
 
@@ -83,7 +83,7 @@ Each plugin is a card: icon, name and purpose on top, switch and menu at the rig
 
 ## Also consider
 
-- [Plugin list with settings panel](https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers/settings-beside-the-list.md): Plugins at the left, the settings of the chosen one at the right. Changes save by themselves.
-- [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
-- [Integration directory](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
-- Alternative to [Plugin updates](https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers/plugin-updates.md): Updates in three groups: do today, safe, and look first. Each says what will change.
+- [Plugin list with settings panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/settings-beside-the-list.md): Plugins at the left, the settings of the chosen one at the right. Changes save by themselves.
+- [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- [Integration directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
+- Alternative to [Plugin updates](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/plugin-updates.md): Updates in three groups: do today, safe, and look first. Each says what will change.

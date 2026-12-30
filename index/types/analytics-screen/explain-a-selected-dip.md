@@ -3,7 +3,7 @@
 
 Drag over the odd days on the chart; the page shows which group was different then.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sudden changes with a clear start: a release, an outage, a campaign, a new price
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No need to know which split to try: all are compared at once; Says how much of the change one group accounts for; Also tells you when there is nothing to explain
 - Costs: People do not expect that a chart can be dragged over: it needs a hint; Can only find reasons that are recorded as a group; The same day is easily taken for proof
 - Seen in: Honeycomb BubbleUp (selection against everything else), Amplitude root cause analysis (from an unusual point)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/explain-a-selected-dip.html (add `?state=two-lines`, `?state=nothing-selected`, `?state=nothing-stands-out`, `?state=too-few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/previews/explain-a-selected-dip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/previews/explain-a-selected-dip-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/analytics-screen/explain-a-selected-dip.html (add `?state=two-lines`, `?state=nothing-selected`, `?state=nothing-stands-out`, `?state=too-few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/analytics-screen/previews/explain-a-selected-dip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/analytics-screen/previews/explain-a-selected-dip-phone.jpg)
 
 ## Anatomy
 
@@ -78,15 +78,15 @@ Drag sideways on the chart; up and down still scrolls the page. Handles are 44 p
 
 ## The same job elsewhere
 
-- phone: Two handles on the chart instead of a free drag, and the answer first. See [Trend chart on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/trend-charts-on-phone/component.json): Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/trend-charts-on-phone/)
+- phone: Two handles on the chart instead of a free drag, and the answer first. See [Trend chart on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/trend-charts-on-phone/component.json): Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/trend-charts-on-phone/)
 - tablet: The same with a finger or a pen.
 - voice: “What was different last week?” The answer names one group, or says that none stands out.
 
 ## Also consider
 
-- [Metric tree](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
-- [Anomaly insight card](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
-- [Filterable analytics overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/filterable-analytics-overview.md): Four figures, one chart and four lists; press any row to narrow the whole page.
-- [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
-- Alternative to [Funnel analysis page](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/funnel-analysis-page.md): Steps from top to bottom; press a loss to see who stopped there and what they saw last.
-- Alternative to [Funnel breakdown table](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-breakdown-table.md) in Funnels and retention: One row per group, one column per step; cells far below the others are red.
+- [Metric tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
+- [Anomaly insight card](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
+- [Filterable analytics overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/filterable-analytics-overview.md): Four figures, one chart and four lists; press any row to narrow the whole page.
+- [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- Alternative to [Funnel analysis page](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/funnel-analysis-page.md): Steps from top to bottom; press a loss to see who stopped there and what they saw last.
+- Alternative to [Funnel breakdown table](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-breakdown-table.md) in Funnels and retention: One row per group, one column per step; cells far below the others are red.

@@ -3,7 +3,7 @@
 
 Three to five large tasks on top, then every page of the area as a plain list.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Areas that people use every day for the same few things and once a month for the rest
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The daily task is one press, straight into the empty invoice or the filtered list; The rest is still on the same page, small and complete; Everybody can change the large ones to their own work
 - Costs: Somebody has to look at what is used, and look again each year; The list below has no explanations; The large ones and the list lead to some of the same pages
 - Seen in: Canada.ca "Most requested", GOV.UK "Most viewed"
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/usual-tasks-first.html (add `?state=own-choice`, `?state=limited`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/previews/usual-tasks-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/previews/usual-tasks-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/section-landing-pages/usual-tasks-first.html (add `?state=own-choice`, `?state=limited`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/section-landing-pages/previews/usual-tasks-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/section-landing-pages/previews/usual-tasks-first-phone.jpg)
 
 ## Anatomy
 
@@ -70,13 +70,13 @@ The large tasks become one box with a row each, icon at the left, so four fit on
 ## The same job elsewhere
 
 - phone: The same page: tasks as rows on top, the list in two columns below. A long press on the app icon can offer the same tasks.
-- desktop: The tasks also stand first in the command menu, before anything is typed. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
+- desktop: The tasks also stand first in the command menu, before anything is typed. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/)
 - watch: Only the usual tasks that can be finished there, such as approving a claim.
 - voice: The usual tasks work as commands: "Send an invoice to Harbour Supplies.".
 
 ## Also consider
 
-- [Links with one line each](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/links-with-one-line-each.md): Every page of the area as a link, with one line that says what is inside.
-- [Recent and starred](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
-- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
-- Alternative to [Hub with live figures](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/hub-with-live-figures.md): Each part of the area shows its figure and what waits there, and leads to it.
+- [Links with one line each](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages/links-with-one-line-each.md): Every page of the area as a link, with one line that says what is inside.
+- [Recent and starred](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
+- [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- Alternative to [Hub with live figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages/hub-with-live-figures.md): Each part of the area shows its figure and what waits there, and leads to it.

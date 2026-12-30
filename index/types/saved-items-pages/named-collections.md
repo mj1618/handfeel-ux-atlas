@@ -3,7 +3,7 @@
 
 Saved things sit in lists you name, each shown as a card with four pictures.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Trips, rooms, projects, presents: saving for more than one purpose
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Finds its own order, however much is saved; A list has a meaning, so it can be shared or bought as a whole; One thing can be in two lists
 - Costs: A choice at each save, even if it can wait; One more press before the items show; Half-empty and forgotten lists pile up
 - Seen in: Etsy collections, Airbnb wishlists, IKEA lists, Amazon Lists
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/named-collections.html (add `?state=open-list`, `?state=saving`, `?state=new-list`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/previews/named-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/previews/named-collections-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/saved-items-pages/named-collections.html (add `?state=open-list`, `?state=saving`, `?state=new-list`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/saved-items-pages/previews/named-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/saved-items-pages/previews/named-collections-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ Cards two in a row, New list full width under the title. The panel opens at the 
 
 ## The same job elsewhere
 
-- phone: The heart fills, and the lists come up in a sheet of half height. Hold the heart to choose the list first. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
-- tablet: Three or four cards in a row, and items can be dragged onto a list at the side. See [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- phone: The heart fills, and the lists come up in a sheet of half height. Hold the heart to choose the list first. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
+- tablet: Three or four cards in a row, and items can be dragged onto a list at the side. See [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - desktop: A browser button saves things from any shop to one of the lists.
 - voice: "Add this to my living room list." It repeats the name of the list, and asks before it makes a new one.
 
 ## Also consider
 
-- [Saved list with add to basket](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/saved-list-with-add-to-basket.md): Everything you saved in one list, with today's price and a buy button on each row.
-- [One pick per need, with total](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/one-pick-per-need.md): Saved things sort themselves by need; pick one of each and see the total.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- [General access selector](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/audience-first.md) in Sharing and access: One sentence says who can open it. Choose a wider or narrower audience below.
-- Alternative to [Favourites menu with folders](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/favourite-folders.md) in Favourites and pins: The star saves the page in a folder you choose. A menu shows your folders.
+- [Saved list with add to basket](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/saved-list-with-add-to-basket.md): Everything you saved in one list, with today's price and a buy button on each row.
+- [One pick per need, with total](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/one-pick-per-need.md): Saved things sort themselves by need; pick one of each and see the total.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [General access selector](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/audience-first.md) in Sharing and access: One sentence says who can open it. Choose a wider or narrower audience below.
+- Alternative to [Favourites menu with folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites/favourite-folders.md) in Favourites and pins: The star saves the page in a folder you choose. A menu shows your folders.
 
 ## Tested by agents, not by people
 

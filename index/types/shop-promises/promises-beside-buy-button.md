@@ -3,7 +3,7 @@
 
 Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product page. This is where people decide.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers when, how much and what if, at the moment of deciding; Real dates in place of "3 to 5 days"; Says early when something cannot be delivered
 - Costs: Needs true delivery days per place; Makes the box beside the picture longer
 - Seen in: Large marketplaces, Electronics and furniture shops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/promises-beside-buy-button.html (add `?state=no-postcode`, `?state=far-away`, `?state=no-delivery`, `?state=out-of-stock`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promises-beside-buy-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promises-beside-buy-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/promises-beside-buy-button.html (add `?state=no-postcode`, `?state=far-away`, `?state=no-delivery`, `?state=out-of-stock`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promises-beside-buy-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promises-beside-buy-button-phone.jpg)
 
 ## Anatomy
 
@@ -79,8 +79,8 @@ Directly under the button, before the description. Links and buttons have 44 px.
 
 ## Also consider
 
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
-- [Delivery and returns accordion](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/delivery-returns-accordion.md): Four questions about this product. The short answer shows even while they are closed.
-- [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
-- Alternative to [In stock with delivery date](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/in-stock-with-arrival-day.md) in Stock and delivery date messages: One line says it is in stock, which day it arrives, and until when to order.
-- Alternative to [Deliver-to bar](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/deliver-to-bar.md) in Product lists and shop filters: The header says where you are; every product shows the day it can be there, or that it cannot.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- [Delivery and returns accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/delivery-returns-accordion.md): Four questions about this product. The short answer shows even while they are closed.
+- [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
+- Alternative to [In stock with delivery date](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/in-stock-with-arrival-day.md) in Stock and delivery date messages: One line says it is in stock, which day it arrives, and until when to order.
+- Alternative to [Deliver-to bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/deliver-to-bar.md) in Product lists and shop filters: The header says where you are; every product shows the day it can be there, or that it cannot.

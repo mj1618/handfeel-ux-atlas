@@ -3,7 +3,7 @@
 
 Scan a code, take the photos on your phone, and the computer carries on by itself.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checks that start on a computer: sign-up of a business, renting, hiring.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Better photos from a better camera; What was typed on the computer stays; Works without an app or a sign-in on the phone
 - Costs: Two devices at once is new to some people; Needs a live link between both; A code can be passed on: limit its time and name the computer
 - Seen in: Google Wallet
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/continue-on-phone.html (add `?state=link-sent`, `?state=phone-connected`, `?state=one-photo`, `?state=done`, `?state=code-expired`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/continue-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/continue-on-phone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/continue-on-phone.html (add `?state=link-sent`, `?state=phone-connected`, `?state=one-photo`, `?state=done`, `?state=code-expired`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/continue-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/continue-on-phone-phone.jpg)
 
 ## Anatomy
 
@@ -73,15 +73,15 @@ Skips the code: "You are on a phone already, so you can do it here."
 ## The same job elsewhere
 
 - phone: The second half of this: consent, photo, photo, done.
-- tv: A large code on the television, everything else happens on the phone. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/)
-- car: A code on the screen of the car, only while it is parked. See [Sign-in in a car](https://mj1618.github.io/handfeel-ux-library/components/car/sign-in-on-car/component.json): Parked: scan a code with your phone. Driving: the code is gone, and you listen without an account. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/sign-in-on-car/)
-- Equivalent to [Open an account: one question per screen](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/open-account-one-question.md) in Sending and asking for money: Seven short screens, one question each, from phone number to a working account number.
-- Equivalent to [Open an account: checklist](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/open-account-checklist.md) in Sending and asking for money: The account works at once, with limits. A list of steps opens the rest, in any order.
-- Equivalent to [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/age-by-face-or-id.md) in Choices before you enter: Prove your age with a look at the camera, a photo of your ID or an ID app.
+- tv: A large code on the television, everything else happens on the phone. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/)
+- car: A code on the screen of the car, only while it is parked. See [Sign-in in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/sign-in-on-car/component.json): Parked: scan a code with your phone. Driving: the code is gone, and you listen without an account. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/sign-in-on-car/)
+- Equivalent to [Open an account: one question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/open-account-one-question.md) in Sending and asking for money: Seven short screens, one question each, from phone number to a working account number.
+- Equivalent to [Open an account: checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/open-account-checklist.md) in Sending and asking for money: The account works at once, with limits. A list of steps opens the rest, in any order.
+- Equivalent to [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/age-by-face-or-id.md) in Choices before you enter: Prove your age with a look at the camera, a photo of your ID or an ID app.
 
 ## Also consider
 
-- [ID photo capture](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-photo-capture.md): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
-- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
-- [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
-- [Push approval with number matching](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.
+- [ID photo capture](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-photo-capture.md): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
+- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
+- [QR code sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
+- [Push approval with number matching](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.

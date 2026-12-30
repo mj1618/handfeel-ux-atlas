@@ -3,7 +3,7 @@
 
 Long text ends in dots; point at it or press Show more to see all of it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-styles.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Names in tables, subjects in lists, file names, notes and comments
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Rows and cards keep their height; Long notes do not push everything down; Nothing is lost, it is one press away
 - Costs: People may not notice that something is missing; Another press to read it
 - Seen in: Mantine shows Show more only when the text is higher than the limit
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/truncated-text.html (add `?state=opened`, `?state=full-text-shown`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/truncated-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/truncated-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/truncated-text.html (add `?state=opened`, `?state=full-text-shown`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/truncated-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/truncated-text-phone.jpg)
 
 ## Anatomy
 
@@ -74,8 +74,8 @@ No pointing: a tap on the line shows the whole text. Better still, let names use
 
 ## Also consider
 
-- [Show more text](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
-- [Short text with "read more"](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-read-more.md) in Text and content sections on marketing pages: The short version is complete on its own. One press opens the rest in place.
-- [Tooltip](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/name-of-the-icon.md) in Tooltips and popovers: Point at an icon or focus it, and a small label says its name and shortcut.
-- [Key details with show all](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/few-then-all.md) in Details and inline editing: Five key details first, a button to show all 41, and a search box.
-- Alternative to [Short ID with copy button](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/short-id-with-copy-button.md) in Names, IDs and terms in text: Shows the start and end of a long ID, all of it on a press, and copies the whole thing.
+- [Show more text](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
+- [Short text with "read more"](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/text-with-read-more.md) in Text and content sections on marketing pages: The short version is complete on its own. One press opens the rest in place.
+- [Tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/name-of-the-icon.md) in Tooltips and popovers: Point at an icon or focus it, and a small label says its name and shortcut.
+- [Key details with show all](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/few-then-all.md) in Details and inline editing: Five key details first, a button to show all 41, and a search box.
+- Alternative to [Short ID with copy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/short-id-with-copy-button.md) in Names, IDs and terms in text: Shows the start and end of a long ID, all of it on a press, and copies the whole thing.

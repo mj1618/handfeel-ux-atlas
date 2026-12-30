@@ -3,17 +3,17 @@
 
 All products at one scale on a ruled shelf. Set your space to see what fits.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. In other lists every product fills its tile, so an 18 cm lamp looks as big as a 66 cm one. Here the range is drawn at one scale beside a known object, with your own space drawn behind each. Closest: Sofa Sizer lists the nearest sofas to typed sizes, Tangiblee compares chosen products at scale, ThisBig shows one product beside an object. We found no shop that lists and filters a range this way. It could fail with wrong sizes, photos in perspective, or where detail matters more.
+A new idea of this atlas, not seen in a product yet. In other lists every product fills its tile, so an 18 cm lamp looks as big as a 66 cm one. Here the range is drawn at one scale beside a known object, with your own space drawn behind each. Closest: Sofa Sizer lists the nearest sofas to typed sizes, Tangiblee compares chosen products at scale, ThisBig shows one product beside an object. We found no shop that lists and filters a range this way. It could fail with wrong sizes, photos in perspective, or where detail matters more.
 
 - Best for: Lamps, furniture, plants, luggage, screens and bags, where size decides and pictures mislead.
 - Avoid when: Size does not matter, sizes differ a hundredfold, or you have no cut-out pictures and exact measurements.
 - Gains: Size is seen, not worked out from figures; Shows how much of the space each one fills; What is just too big is offered, not hidden
 - Costs: Small things look small, with little detail; Needs exact sizes and cut-out pictures; New to most people, so it belongs beside a normal grid
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/size-line-up.html (add `?state=my-space`, `?state=floor`, `?state=nothing-fits`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/size-line-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/size-line-up-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/size-line-up.html (add `?state=my-space`, `?state=floor`, `?state=nothing-fits`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/size-line-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/size-line-up-phone.jpg)
 
 ## Anatomy
 
@@ -83,10 +83,10 @@ Three products on a shelf, at a smaller scale that is again the same for all. Th
 
 ## Also consider
 
-- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Product list with specs](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/rows-with-facts.md): One product per row, the same facts in columns. Tick a few to compare them.
-- [Search and product finder](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
-- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Product list with specs](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/rows-with-facts.md): One product per row, the same facts in columns. Tick a few to compare them.
+- [Search and product finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 
 ## Tested by agents, not by people
 

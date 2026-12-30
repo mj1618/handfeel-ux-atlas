@@ -3,7 +3,7 @@
 
 Set once: a week before by email, a day before by text, an hour before in the app.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/reminders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, salons, garages, tutors, events and rentals that remind every customer the same way.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Set once for all appointments; The preview shows real times and the real words; Night-time and too-late sendings are caught before they happen
 - Costs: More settings than a small business wants; Texts cost money and need a number people can stop
 - Seen in: Square Appointments, Calendly, Google Calendar, Todoist
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/several-before-a-date.html (add `?state=early-morning`, `?state=booked-late`, `?state=twice`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/previews/several-before-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/previews/several-before-a-date-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/several-before-a-date.html (add `?state=early-morning`, `?state=booked-late`, `?state=twice`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/several-before-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/several-before-a-date-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ The name and the cross are on one line, the two choices under them. The preview 
 
 ## Also consider
 
-- [Appointment reminder text](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/appointment-reminder-with-reply.md): A text with day, time and place; answer yes, move or cancel, and the calendar follows.
-- [Payment reminder schedule](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
-- [Full event form](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
+- [Appointment reminder text](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/appointment-reminder-with-reply.md): A text with day, time and place; answer yes, move or cancel, and the calendar follows.
+- [Payment reminder schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
+- [Full event form](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.

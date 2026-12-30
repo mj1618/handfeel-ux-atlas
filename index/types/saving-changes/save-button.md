@@ -3,7 +3,7 @@
 
 Save and Cancel stand under the form. The result appears right beside them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Short forms, dialogs, side panels and every form where the buttons are in sight. The default when nothing speaks against it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known by everybody; Always in the same place; Quick to build
 - Costs: Out of sight on a long page; Does not show what changed as a list; After Save there is no way back, unless you add an Undo; Work is lost if the tab closes before Save
 - Seen in: GOV.UK services: one main button under the form, at the left, GitHub settings: a Save button for each form
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/save-button.html (add `?state=saving`, `?state=saved`, `?state=refused`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/save-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/save-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/save-button.html (add `?state=saving`, `?state=saved`, `?state=refused`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/save-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/save-button-phone.jpg)
 
 ## Anatomy
 
@@ -83,12 +83,12 @@ Both buttons share the full width, Save at the left, 40 px high or more. The res
 
 ## Also consider
 
-- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/bar-when-changed.md): A bar comes up with the first change: 3 unsaved changes, Discard, Save.
-- [Edit one section at a time](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/section-by-section.md): The page shows plain text. Edit opens one section as a form, with its own Save.
-- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
-- [Ask what the change applies to](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/ask-what-it-applies-to.md): Save asks how far the change goes: new orders only, existing quotes too, or from a date.
-- Alternative to [Action panel with a field and button](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/panel-with-field.md) in Action panels (single settings): One field with its own Save button, and a line that shows the result.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/bar-when-changed.md): A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- [Edit one section at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/section-by-section.md): The page shows plain text. Edit opens one section as a form, with its own Save.
+- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- [Ask what the change applies to](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/ask-what-it-applies-to.md): Save asks how far the change goes: new orders only, existing quotes too, or from a date.
+- Alternative to [Action panel with a field and button](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels/panel-with-field.md) in Action panels (single settings): One field with its own Save button, and a line that shows the result.
 
 ## Tested by agents, not by people
 

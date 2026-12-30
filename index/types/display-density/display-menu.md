@@ -3,7 +3,7 @@
 
 One Display button holds density, grouping, order and columns.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/display-density.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables and lists that people arrange in different ways: tasks, deals, invoices, tickets.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One button instead of four in the toolbar; The table changes behind the open menu, so people can try things; Reset brings back a known view
 - Costs: Density is one press further away; On a phone the sheet hides most of the table; People may look for sorting in the column heads: offer both
 - Seen in: Linear
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/display-menu.html (add `?state=open`, `?state=grouped`, `?state=fewer-columns`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/display-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/display-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/display-menu.html (add `?state=open`, `?state=grouped`, `?state=fewer-columns`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/display-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/display-menu-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ The menu comes up from the bottom, with buttons 40 px high. Columns that are not
 
 ## Also consider
 
-- [Display options menu](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/display-options.md) in Saved views and columns: One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
-- [Column chooser panel](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
-- [Density switch on the table](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/density-switch.md): Compact, Standard or Comfortable: one press above the table changes the rows.
-- [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md): Let people see what they can do with something, and do it.
+- [Display options menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/display-options.md) in Saved views and columns: One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
+- [Column chooser panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
+- [Density switch on the table](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/density-switch.md): Compact, Standard or Comfortable: one press above the table changes the rows.
+- [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md): Let people see what they can do with something, and do it.

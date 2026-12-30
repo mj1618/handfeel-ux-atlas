@@ -3,7 +3,7 @@
 
 Choose people or channels, see what is sent, add a line, with or without the writer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with more than one conversation.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The exact words travel, with their source; Several messages and several places at once; Warns before it leaves the company
 - Costs: Makes copies that no longer change; Can carry private words further
 - Seen in: Slack, Discord
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/forward-message.html (add `?state=several`, `?state=without-the-source`, `?state=outside-the-company`, `?state=selecting`, `?state=forwarded`, `?state=chat`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/forward-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/forward-message-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/forward-message.html (add `?state=several`, `?state=without-the-source`, `?state=outside-the-company`, `?state=selecting`, `?state=forwarded`, `?state=chat`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/forward-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/forward-message-phone.jpg)
 
 ## Anatomy
 
@@ -82,5 +82,5 @@ The dialog fills the screen with the button at the bottom. Hold a message to sta
 
 ## Also consider
 
-- [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
-- [Quoted reply](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/quoted-reply.md) in Message actions, replies and read receipts: The message you answer stands above your reply. Press it to jump to the original and back.
+- [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- [Quoted reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions/quoted-reply.md) in Message actions, replies and read receipts: The message you answer stands above your reply. Press it to jump to the original and back.

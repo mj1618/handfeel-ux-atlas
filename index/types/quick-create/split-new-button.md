@@ -3,7 +3,7 @@
 
 The button creates what the page lists; its arrow offers everything else.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-create.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a list page per kind, where people mostly add to the list they are looking at.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press for what people want nine times out of ten; The button says what it makes; Knows the customer when it is pressed on their page
 - Costs: The same place does different things on different pages; Each new page needs a decision about what the button makes
 - Seen in: HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/split-new-button.html (add `?state=home`, `?state=form`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/previews/split-new-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/previews/split-new-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/quick-create/split-new-button.html (add `?state=home`, `?state=form`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/quick-create/previews/split-new-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/quick-create/previews/split-new-button-phone.jpg)
 
 ## Anatomy
 
@@ -67,12 +67,12 @@ The words shorten before the arrow goes: “New invoice” stays, the name of th
 
 ## The same job elsewhere
 
-- phone: A round button over the list that makes what is listed. See [Floating action button (FAB)](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/floating-action-button.md) in Main action on a phone: One round or rounded button that floats over the bottom right corner of the list.
-- phone: A plus at the top right that makes what is listed. See [Button in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/action-in-top-bar.md) in Main action on a phone: The action stands at the top right, beside the title, and stays there while you scroll.
+- phone: A round button over the list that makes what is listed. See [Floating action button (FAB)](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/floating-action-button.md) in Main action on a phone: One round or rounded button that floats over the bottom right corner of the list.
+- phone: A plus at the top right that makes what is listed. See [Button in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/action-in-top-bar.md) in Main action on a phone: The action stands at the top right, beside the title, and stays there while you scroll.
 - watch: One “New” row at the top of each list. No second choice.
 
 ## Also consider
 
-- [New button with a menu](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/new-menu.md): One New button on every page opens a list of everything you can create.
-- [Split button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/split-with-default.md) in Buttons: Press the button for the usual action, or the arrow for other versions of it.
-- [Page headers](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
+- [New button with a menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/new-menu.md): One New button on every page opens a list of everything you can create.
+- [Split button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/split-with-default.md) in Buttons: Press the button for the usual action, or the arrow for other versions of it.
+- [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.

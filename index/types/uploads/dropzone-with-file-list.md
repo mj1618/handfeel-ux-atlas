@@ -3,7 +3,7 @@
 
 Drop files on one area or press it; each file gets its own row below.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms and records that take a handful of files, up to about 20, of the same kinds.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Dragging, choosing and pasting in one place; Every file says for itself what is wrong; Several files in one go
 - Costs: Takes 150 px of height, even when empty; The area is only a button on a phone; No Replace on a row: a wrong file is removed and the right one added, unless it has the same name
 - Seen in: Shopify Polaris, React Aria, GOV.UK Design System
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/dropzone-with-file-list.html (add `?state=empty`, `?state=over`, `?state=refused`, `?state=same-name`, `?state=full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/dropzone-with-file-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/dropzone-with-file-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/dropzone-with-file-list.html (add `?state=empty`, `?state=over`, `?state=refused`, `?state=same-name`, `?state=full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/dropzone-with-file-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/dropzone-with-file-list-phone.jpg)
 
 ## Anatomy
 
@@ -87,14 +87,14 @@ The area becomes a lower button: "Choose files or take a photo". Rows stay, ques
 
 ## Also consider
 
-- [File upload button](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/file-upload-button.md): Press "Choose file"; the file and its actions take the button's place.
-- [Background upload queue](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/background-upload-queue.md): Uploads run in a small corner panel while you keep working on other pages.
-- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
-- [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/bulk-upload-sorted-into-checklist.md): Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
-- Alternative to [File list](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-rows.md) in File and document lists: One row per file: icon, full name, type and size, date, Download and a menu.
-- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
-- Alternative to [Upload many files with details](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/details-for-each-file.md): One row per file with its name, type and date. Set a value once for all, and see what is missing.
+- [File upload button](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/file-upload-button.md): Press "Choose file"; the file and its actions take the button's place.
+- [Background upload queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md): Uploads run in a small corner panel while you keep working on other pages.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
+- [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/bulk-upload-sorted-into-checklist.md): Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
+- Alternative to [File list](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists/file-rows.md) in File and document lists: One row per file: icon, full name, type and size, date, Download and a menu.
+- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
+- Alternative to [Upload many files with details](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/details-for-each-file.md): One row per file with its name, type and date. Set a value once for all, and see what is missing.
 
 ## Tested by agents, not by people
 

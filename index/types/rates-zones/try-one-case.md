@@ -3,7 +3,7 @@
 
 Type one order and see what it costs, which rule decided, and why the others did not.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with several zones, limits and taxes, and support staff who are asked why delivery cost that much.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers “why did it cost that?” in seconds; Finds missing places before a customer does; A wrong rule is corrected beside its reason, and the test runs again
 - Costs: Checks only the cases somebody thinks of; It is a second page beside the settings, and shows only the rules this order met; It has to use the same code as the checkout, or it misleads
 - Seen in: ShipperHQ
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/try-one-case.html (add `?state=free`, `?state=two-taxes`, `?state=exempt`, `?state=no-rule`, `?state=too-heavy`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/previews/try-one-case.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/previews/try-one-case-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/rates-zones/try-one-case.html (add `?state=free`, `?state=two-taxes`, `?state=exempt`, `?state=no-rule`, `?state=too-heavy`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/rates-zones/previews/try-one-case.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/rates-zones/previews/try-one-case-phone.jpg)
 
 ## Anatomy
 
@@ -84,9 +84,9 @@ One column: the form, then the answer, then the reasons. “Start from an order�
 
 ## Also consider
 
-- [Rate change preview on past orders](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/preview-on-past-orders.md): Type a new price and see what last month's orders would have paid, before anyone else does.
-- [Zones with rates](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/places-with-rates.md): Countries are grouped into zones, each with its prices; places in no zone are listed last.
-- [View as another user](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
+- [Rate change preview on past orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/preview-on-past-orders.md): Type a new price and see what last month's orders would have paid, before anyone else does.
+- [Zones with rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/places-with-rates.md): Countries are grouped into zones, each with its prices; places in no zone are listed last.
+- [View as another user](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
 
 ## Tested by agents, not by people
 

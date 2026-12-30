@@ -3,7 +3,7 @@
 
 One box, two sides: a reply the customer gets, or a tinted note only the team sees.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 - Best for: Help desks and shared inboxes, where the team and the customer meet in one conversation
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The team talks where the case is, not in another app; Four signs say who will read it: switch, colour, address line, button; Switching never loses or moves text
 - Costs: One wrong switch and a customer reads something private; the checks only make it rarer; A second mode to learn and to keep in mind; The conversation gets longer for everybody with each note
 - Seen in: Help Scout (tinted note editor, “Add Note”, R and N keys), Zendesk (public reply and internal note), Intercom (reply and note in one composer)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/reply-or-note.html (add `?state=note`, `?state=switched`, `?state=mentions-colleague`, `?state=colleague-writing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/reply-or-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/reply-or-note-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/reply-or-note.html (add `?state=note`, `?state=switched`, `?state=mentions-colleague`, `?state=colleague-writing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/reply-or-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/reply-or-note-phone.jpg)
 
 ## Anatomy
 
@@ -83,20 +83,20 @@ The switch takes the full width with two equal halves, the address line goes und
 ## The same job elsewhere
 
 - phone: The same switch at full width above the text; the tint covers the whole box.
-- watch: Only short replies to the customer. Notes are read there, not written. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
-- tablet: The same box under the conversation. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
+- watch: Only short replies to the customer. Notes are read there, not written. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/)
+- tablet: The same box under the conversation. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/)
 - terminal: Two commands, one for each reader. The prompt line says “to Dana” or “note” before the text.
 
 ## Also consider
 
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
-- [Inbox pages](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
-- [Auto-growing chat input](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/line-that-grows.md): One line that grows as you type. Enter sends, Shift+Enter starts a new line.
-- [Saved replies](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/ready-texts.md): Type / to put in a ready answer, with the name, order and date already filled in.
-- [Send later and undo send](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/when-and-how.md): An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
-- Alternative to [Comment thread](https://mj1618.github.io/handfeel-ux-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
-- Alternative to [Comment box, for members and guests](https://mj1618.github.io/handfeel-ux-library/index/types/comments/comment-box.md) in Comments and mentions: One line that opens into a text box with Comment and Cancel. Guests add their name below it.
-- Alternative to [Email compose window](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
+- [Auto-growing chat input](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/line-that-grows.md): One line that grows as you type. Enter sends, Shift+Enter starts a new line.
+- [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md): Type / to put in a ready answer, with the name, order and date already filled in.
+- [Send later and undo send](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/when-and-how.md): An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
+- Alternative to [Comment thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- Alternative to [Comment box, for members and guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/comment-box.md) in Comments and mentions: One line that opens into a text box with Comment and Cancel. Guests add their name below it.
+- Alternative to [Email compose window](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
 
 ## Tested by agents, not by people
 

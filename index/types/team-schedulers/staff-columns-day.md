@@ -3,7 +3,7 @@
 
 The appointment book: a column per person, hours down the side. Press a free time to book it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Salons, clinics, studios and garages where two to eight people take bookings, often while the customer is on the phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows it from a paper book; Room for time, name and service in each booking; A booking takes two presses and a name; Length is easy to compare down a column
 - Costs: More than eight columns get too narrow; The whole day rarely fits without scrolling; Has no place for work without a time
 - Seen in: Fresha, Jobber, KendoReact
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/staff-columns-day.html (add `?state=new-booking`, `?state=move`, `?state=overlap`, `?state=day-off`, `?state=loading`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/previews/staff-columns-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/previews/staff-columns-day-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/staff-columns-day.html (add `?state=new-booking`, `?state=move`, `?state=overlap`, `?state=day-off`, `?state=loading`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/previews/staff-columns-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/previews/staff-columns-day-phone.jpg)
 
 ## Anatomy
 
@@ -88,17 +88,17 @@ One person at a time. Names are tabs that scroll sideways, and a line under them
 
 ## The same job elsewhere
 
-- phone: One person’s day as a list, with the free gaps written out and a button in each. See [Agenda with free gaps](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/agenda-with-free-gaps.md) in Calendars: A day-by-day list where each free gap is its own row, with a button to fill it.
-- tablet: The usual device at a salon desk: four columns at once, a press on free time books. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
-- watch: My next customer, and when I am free. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
+- phone: One person’s day as a list, with the free gaps written out and a button in each. See [Agenda with free gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/agenda-with-free-gaps.md) in Calendars: A day-by-day list where each free gap is its own row, with a button to fill it.
+- tablet: The usual device at a salon desk: four columns at once, a press on free time books. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/)
+- watch: My next customer, and when I am free. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/)
 - voice: “Book Nell with Tom tomorrow at two”: it reads the time back and says if Tom is busy before it books.
 
 ## Also consider
 
-- [Staff day timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/people-across-the-day.md): A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
-- [Resource day schedule](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
-- [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- Alternative to [Bookings table](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/bookings-table.md) in Bookings list for staff: All bookings in one table with search, tabs and filters, and actions in each row.
-- Alternative to [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/who-is-here.md): Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
-- Alternative to [Request with day calendar](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/request-beside-the-calendar.md) in Bookings list for staff: The wanted time is drawn into that day, with what is in the way and who else is free.
+- [Staff day timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/people-across-the-day.md): A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
+- [Resource day schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
+- [Week time grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- Alternative to [Bookings table](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists/bookings-table.md) in Bookings list for staff: All bookings in one table with search, tabs and filters, and actions in each row.
+- Alternative to [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/who-is-here.md): Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
+- Alternative to [Request with day calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists/request-beside-the-calendar.md) in Bookings list for staff: The wanted time is drawn into that day, with what is in the way and who else is free.

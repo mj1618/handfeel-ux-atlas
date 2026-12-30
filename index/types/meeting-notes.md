@@ -5,7 +5,7 @@ Know what was decided and who does what by when, without listening to the meetin
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: meeting summary, meeting minutes, meeting recap, AI meeting notes, notetaker, call summary, action items, follow-ups, decision log, agenda, transcript, 1-on-1 notes, standup notes.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Meeting summary with transcript (`summary-with-transcript`)
 
 Press any line of the summary and the transcript beside it shows the words behind it. Best for: Recorded calls and meetings: sales, support, projects, interviews, classes. Avoid when: Nothing is recorded, or people may not record. Then use shared-agenda.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/summary-with-transcript.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/summary-with-transcript.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/summary-with-transcript-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/summary-with-transcript.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/summary-with-transcript.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/summary-with-transcript.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/summary-with-transcript-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/summary-with-transcript.html)
 
 ### 2. Shared agenda with live notes (`shared-agenda`)
 
 The agenda is the page. Everybody writes notes, decisions and tasks under the topic at hand. Best for: Team meetings with several topics, and companies where recording is not allowed. Avoid when: Nobody has a hand free to type, such as a sales call or a visit.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/shared-agenda.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/shared-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/shared-agenda-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/shared-agenda.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/shared-agenda.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/shared-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/shared-agenda-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/shared-agenda.html)
 
 ### 3. Action items and decisions list (`action-items-and-decisions`)
 
 Two short lists: what was decided, and who does what by when. One press sends the tasks on. Best for: Teams that already have a task tool, and people who only want the result. Avoid when: Somebody who was not there needs the reasons. Add the summary, or link to it.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/action-items-and-decisions.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/action-items-and-decisions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/action-items-and-decisions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/action-items-and-decisions.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/action-items-and-decisions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/action-items-and-decisions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/action-items-and-decisions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/action-items-and-decisions.html)
 
 ### 4. Recurring meeting notes (`recurring-meeting-notes`)
 
 One page for a meeting that repeats. What is still open from earlier dates stands on top. Best for: Weekly team meetings, one-on-ones, project meetings with a customer. Avoid when: Meetings that happen once.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/recurring-meeting-notes.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/recurring-meeting-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/recurring-meeting-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/recurring-meeting-notes.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/recurring-meeting-notes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/recurring-meeting-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/recurring-meeting-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/recurring-meeting-notes.html)
 
 ### 5. Your notes, completed by AI (`your-notes-completed-by-ai`)
 
 You type key words. Afterwards each is filled in from the transcript, in a lighter colour. Best for: People with many calls who take their own notes: account managers, recruiters, researchers, advisers. Avoid when: The notes are for a group. They reflect one person’s choice.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/your-notes-completed-by-ai.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/your-notes-completed-by-ai.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/your-notes-completed-by-ai-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/your-notes-completed-by-ai.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/your-notes-completed-by-ai.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/your-notes-completed-by-ai.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/your-notes-completed-by-ai-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/your-notes-completed-by-ai.html)
 
 ### 6. Review and share the recap (`review-and-share`)
 
 The host answers a few questions, keeps private lines out and chooses who gets it. Best for: Recaps for customers, boards and people who were not there. Avoid when: Small teams who trust each other. The extra step only delays the notes.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/review-and-share.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/review-and-share.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/review-and-share-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/review-and-share.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/review-and-share.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/review-and-share.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/review-and-share-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/review-and-share.html)
 
 ## Pitfalls
 
@@ -74,6 +74,6 @@ The host answers a few questions, keeps private lines out and chooses who gets i
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md), [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-library/index/types/polls.md), [AI summaries](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries.md), [Voice and video calls](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Voice and video calls](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=meeting-notes. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=meeting-notes. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.json

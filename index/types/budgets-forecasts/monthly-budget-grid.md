@@ -3,7 +3,7 @@
 
 Type the budget month by month like a spreadsheet; totals and profit follow at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The person who writes the yearly budget, and changes it when the year turns out differently
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known to anybody who has used a spreadsheet; Months with peaks can be planned as they are; One total can be typed and is shared out over the months
 - Costs: Wide: 14 columns need a desktop; Easy to fill in, hard to think about; Undo, ranges and keys have to be built properly
 - Seen in: Xero
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/monthly-budget-grid.html (add `?state=months-selected`, `?state=changed`, `?state=loss-month`, `?state=new-year`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/monthly-budget-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/monthly-budget-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/monthly-budget-grid.html (add `?state=months-selected`, `?state=changed`, `?state=loss-month`, `?state=new-year`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/monthly-budget-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/monthly-budget-grid-phone.jpg)
 
 ## Anatomy
 
@@ -82,11 +82,11 @@ No grid. A list of lines with their yearly sum; one opens as a sheet with a fiel
 
 - phone: One line at a time: a sheet with a field per month.
 - tablet: The grid with the names fixed at the left and a number pad.
-- desktop: The same cells for any other table of figures. See [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- desktop: The same cells for any other table of figures. See [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 
 ## Also consider
 
-- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- [Budget vs actual table](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/plan-and-real.md): Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
-- [Envelope budgeting](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/envelope-budgeting.md): Share out the money you have into named envelopes; cover one that is over from another.
-- [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Budget vs actual table](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/plan-and-real.md): Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
+- [Envelope budgeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/envelope-budgeting.md): Share out the money you have into named envelopes; cover one that is over from another.
+- [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.

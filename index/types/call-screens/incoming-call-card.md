@@ -3,7 +3,7 @@
 
 A card in the corner says who calls and why: answer, decline or reply.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-screens.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web apps with calls, on a computer, while people do something else.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Work stays visible and usable; Says what the call is likely about; Reply in words without talking
 - Costs: Missed when the tab is in the background, unless the system shows it too; Covers the upper right corner
 - Seen in: Android call notifications
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/incoming-call-card.html (add `?state=unknown-number`, `?state=spam-warning`, `?state=reply-with-text`, `?state=second-call`, `?state=missed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/incoming-call-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/incoming-call-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/incoming-call-card.html (add `?state=unknown-number`, `?state=spam-warning`, `?state=reply-with-text`, `?state=second-call`, `?state=missed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/incoming-call-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/incoming-call-card-phone.jpg)
 
 ## Anatomy
 
@@ -72,13 +72,13 @@ The card spans the top of the screen with the same three buttons. When the app i
 
 ## The same job elsewhere
 
-- watch: Turn one way to answer, the other way to decline. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/)
+- watch: Turn one way to answer, the other way to decline. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/)
 - car: Name read aloud, answer and decline on the wheel, a ready text by voice.
 - tv: A small card in the corner; answering pauses what is on.
 - desktop: The notification of the system with Answer and Decline, also when the browser is behind.
 
 ## Also consider
 
-- [Full-screen incoming call with slide to answer](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/full-screen-incoming-call.md): The caller fills the screen; slide the green knob to the right to answer.
-- [Caller ID, spam warning and call screening](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/caller-id-and-call-screening.md): Shows what is known about a number, and can ask the caller first.
-- [Actionable notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
+- [Full-screen incoming call with slide to answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/full-screen-incoming-call.md): The caller fills the screen; slide the green knob to the right to answer.
+- [Caller ID, spam warning and call screening](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/caller-id-and-call-screening.md): Shows what is known about a number, and can ask the caller first.
+- [Actionable notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.

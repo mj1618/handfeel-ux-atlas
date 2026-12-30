@@ -3,7 +3,7 @@
 
 Skips the cart: one check of address, card and total, then it is paid.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who come back and buy one thing, tickets, courses, downloads, and shops with wallets
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two presses instead of a whole checkout; The cart stays as it is; Good on phones, where typing loses people
 - Costs: Two buttons side by side to choose from; One delivery cost for each order; Needs a stored card or a wallet to be worth it
 - Seen in: Shopify, Apple Pay
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/buy-now-button.html (add `?state=check`, `?state=paying`, `?state=declined`, `?state=ordered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/previews/buy-now-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/previews/buy-now-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/buy-now-button.html (add `?state=check`, `?state=paying`, `?state=declined`, `?state=ordered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/previews/buy-now-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/previews/buy-now-button-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ The window is a sheet from the bottom, with Pay under the thumb. A wallet shows 
 
 ## Also consider
 
-- [Express wallet checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
-- [Returning customer checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/returning-customer-checkout.md) in Checkouts: Address, delivery and card are filled in from last time. Check three lines and pay.
-- [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/wallet-buttons-first.md) in Payment fields: Press a wallet button and approve, or fill in the card form below it.
+- [Express wallet checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
+- [Returning customer checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/returning-customer-checkout.md) in Checkouts: Address, delivery and card are filled in from last time. Check three lines and pay.
+- [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/wallet-buttons-first.md) in Payment fields: Press a wallet button and approve, or fill in the card form below it.

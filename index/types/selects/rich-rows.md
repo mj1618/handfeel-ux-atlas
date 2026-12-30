@@ -3,7 +3,7 @@
 
 Each option shows a second line, a price, or why it is unavailable.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md
 Rebuild it with the product's own components. 
 
 - Best for: 5 to 15 options that differ in price, time, size or availability
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No trying one option after another to see what it costs; An option that is full is still seen, with the reason and the next chance; Figures stand in one column, so they compare at a glance
 - Costs: You own the list: keyboard, typing, focus, screen readers and the phone form; Fewer options fit on the screen, five or six rows and then it scrolls; The facts have to be kept true, or the list lies
 - Seen in: Ant Design (custom options and groups), Tremor Blocks (options with explanations)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/rich-rows.html (add `?state=unavailable-reason`, `?state=long`, `?state=nothing-chosen`, `?state=error`, `?state=failed-to-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/previews/rich-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/previews/rich-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/selects/rich-rows.html (add `?state=unavailable-reason`, `?state=long`, `?state=nothing-chosen`, `?state=error`, `?state=failed-to-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/selects/previews/rich-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/selects/previews/rich-rows-phone.jpg)
 
 ## Anatomy
 
@@ -86,23 +86,23 @@ The list becomes a sheet from the bottom edge with the label as its title, a han
 
 ## The same job elsewhere
 
-- phone: A sheet from the bottom edge, one press chooses and closes. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- phone: A sheet from the bottom edge, one press chooses and closes. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - tablet: The same list under the field, with 48 px rows. No sheet: the hand is already near the field.
 - tv: A panel at the right with the names. The detail of the focused one is shown large beside it, so rows stay one line.
 - kiosk: No field at all: the options fill the screen as large buttons with price and reason on them.
 - watch: Name and one figure per row, reason only after pressing. Six rows at most.
-- car: The second line disappears while driving and comes back when parked. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- car: The second line disappears while driving and comes back when parked. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
 
 ## Also consider
 
-- [Native select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/system-list.md): A styled field that opens the device's own list.
-- [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Table lookup dialog](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
-- [Tree select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/tree-in-a-list.md): A folder tree inside a dropdown; pick any level, wide or exact.
-- Alternative to [Status dropdown badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/change-from-the-label.md) in Status badges and tags: The badge is a menu button: press it and pick the next status.
-- Alternative to [Inline select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/quiet-in-the-sentence.md): Looks like text; click it, pick another value, and it is saved.
-- Alternative to [List box](https://mj1618.github.io/handfeel-ux-library/index/types/selects/list-box.md): The list is always open in a box of fixed height; pick one row, or tick several.
+- [Native select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/system-list.md): A styled field that opens the device's own list.
+- [Radio cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Table lookup dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
+- [Tree select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/tree-in-a-list.md): A folder tree inside a dropdown; pick any level, wide or exact.
+- Alternative to [Status dropdown badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/change-from-the-label.md) in Status badges and tags: The badge is a menu button: press it and pick the next status.
+- Alternative to [Inline select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/quiet-in-the-sentence.md): Looks like text; click it, pick another value, and it is saved.
+- Alternative to [List box](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/list-box.md): The list is always open in a box of fixed height; pick one row, or tick several.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Shows the real number left when few remain, and splits an order that asks for more.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Goods in small numbers where people buy more than one: chairs, tiles, spare parts, clothes in sizes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise in the cart or at checkout; Saves the order when somebody wants four and three are left; Honest about whether waiting is possible
 - Costs: Needs an exact count in real time; Reads as pressure if used on every product; Two parcels cost more to send
 - Seen in: WooCommerce ("Only show stock when low")
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/low-stock.html (add `?state=more-than-left`, `?state=last-one`, `?state=sold-meanwhile`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/previews/low-stock.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/previews/low-stock-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/low-stock.html (add `?state=more-than-left`, `?state=last-one`, `?state=sold-meanwhile`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/previews/low-stock.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/previews/low-stock-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ Quantity on its own line, buy button full width under it. Two parcels stay two l
 
 ## Also consider
 
-- [In stock with delivery date](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/in-stock-with-arrival-day.md): One line says it is in stock, which day it arrives, and until when to order.
-- [Back order and pre-order](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/order-now-arrives-later.md): Sold out or not out yet: order today, with the arrival day and payment day shown.
-- [Cart with issue resolution](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/sorts-out-trouble.md) in Shopping carts: What changed since last time stands on top, each with buttons that settle it.
-- Alternative to [Shop notices in the cart](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/shop-notices.md) in Gifts, tips and other basket choices: Messages about stock, price and delivery, each at the line it is about.
+- [In stock with delivery date](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/in-stock-with-arrival-day.md): One line says it is in stock, which day it arrives, and until when to order.
+- [Back order and pre-order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/order-now-arrives-later.md): Sold out or not out yet: order today, with the arrival day and payment day shown.
+- [Cart with issue resolution](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/sorts-out-trouble.md) in Shopping carts: What changed since last time stands on top, each with buttons that settle it.
+- Alternative to [Shop notices in the cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/shop-notices.md) in Gifts, tips and other basket choices: Messages about stock, price and delivery, each at the line it is about.

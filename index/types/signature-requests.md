@@ -5,7 +5,7 @@ Get a document signed by the right people, in the right order, and see where it 
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: send for signature, signature request, e-signature, esign, electronic signature sending, envelope, signing order, signature fields editor, contract sending, bulk send, signature tracking, signing workflow.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Drag and drop signature fields (`place-signature-fields`)
 
 Choose a signer, then drag signature, date and text onto the page. Best for: One-off contracts and papers with a layout of their own. Avoid when: You send the same document every week: use a template.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/place-signature-fields.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/place-signature-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/place-signature-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/place-signature-fields.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/place-signature-fields.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/place-signature-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/place-signature-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/place-signature-fields.html)
 
 ### 2. Signature status tracker (`signature-status-tracker`)
 
 One row per document: a mark for each person, who it waits for, and Remind. Best for: Everybody who sends more than a few documents a month. Avoid when: People send one paper a year: an email with the state is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/signature-status-tracker.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/signature-status-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/signature-status-tracker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/signature-status-tracker.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signature-status-tracker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/signature-status-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/signature-status-tracker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/signature-status-tracker.html)
 
 ### 3. Signers and signing order (`signing-order`)
 
 List who approves, signs or gets a copy, in steps. Fields come afterwards. Best for: Contracts with several signers, approvals, or a counter-signature. Avoid when: There is one signer: ask for name and address on the fields page.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/signing-order.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/signing-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/signing-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/signing-order.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signing-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/signing-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/signing-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/signing-order.html)
 
 ### 4. Signature template with roles (`signature-template-with-roles`)
 
 Fields belong to roles such as Customer. Each time you only fill in names and amounts. Best for: Leases, service agreements, employment papers and anything sent every week. Avoid when: Each document is written from the start.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/signature-template-with-roles.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/signature-template-with-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/signature-template-with-roles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/signature-template-with-roles.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signature-template-with-roles.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/signature-template-with-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/signature-template-with-roles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/signature-template-with-roles.html)
 
 ### 5. Bulk send for signature (`bulk-send-for-signature`)
 
 Upload a list. Each person gets their own copy, and one page shows who has signed. Best for: New terms for all customers, a policy for all staff, permission slips. Avoid when: The text differs from person to person.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/bulk-send-for-signature.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/bulk-send-for-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/bulk-send-for-signature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/bulk-send-for-signature.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/bulk-send-for-signature.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/bulk-send-for-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/bulk-send-for-signature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/bulk-send-for-signature.html)
 
 ### 6. Auto-detected signature fields (`auto-detected-fields`)
 
 The places to sign are found for you. Go through them and say yes or no. Best for: Contracts from others that already have lines for signature, name and date. Avoid when: Scans of poor quality, or documents without printed lines.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/auto-detected-fields.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/auto-detected-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/auto-detected-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/auto-detected-fields.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/auto-detected-fields.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/auto-detected-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/auto-detected-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/auto-detected-fields.html)
 
 ## Pitfalls
 
@@ -74,6 +74,6 @@ The places to sign are found for you. Go through them and say yes or no. Best fo
 
 ## Often used with it
 
-[Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen.md), [Signature fields](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md)
+[Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=signature-requests. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=signature-requests. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.json

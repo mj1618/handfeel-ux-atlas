@@ -3,7 +3,7 @@
 
 Rooms down the side, hours across; press or drag in a gap to book it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Front desks, assistants, and anybody who looks for a gap in a busy day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole day in one view; You see who has a room and could swap; Length is drawn, not typed
 - Costs: Bars are narrow on a phone; Free time must be read from gaps; Drag needs a second way
 - Seen in: Outlook
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/rooms-and-hours-grid.html (add `?state=booked`, `?state=large-only`, `?state=empty-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/rooms-and-hours-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/rooms-and-hours-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/rooms-and-hours-grid.html (add `?state=booked`, `?state=large-only`, `?state=empty-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/rooms-and-hours-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/rooms-and-hours-grid-phone.jpg)
 
 ## Anatomy
 
@@ -73,12 +73,12 @@ The name stands above each line and the ten hours fill the width. Press a gap, t
 
 ## The same job elsewhere
 
-- phone: A list of what is free, in place of the grid. See [Free room list](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/free-room-list.md): Say how many people and how long; see free rooms, nearest first, with one button each.
-- tablet: The grid with a finger; press and hold before dragging. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
-- tv: A screen in the hall with today’s meetings and rooms. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/)
+- phone: A list of what is free, in place of the grid. See [Free room list](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/free-room-list.md): Say how many people and how long; see free rooms, nearest first, with one button each.
+- tablet: The grid with a finger; press and hold before dragging. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/)
+- tv: A screen in the hall with today’s meetings and rooms. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/calendars-on-tv/)
 
 ## Also consider
 
-- [Free room list](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/free-room-list.md): Say how many people and how long; see free rooms, nearest first, with one button each.
-- [Staff columns day view](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
-- [Resource day schedule](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
+- [Free room list](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/free-room-list.md): Say how many people and how long; see free rooms, nearest first, with one button each.
+- [Staff columns day view](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
+- [Resource day schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.

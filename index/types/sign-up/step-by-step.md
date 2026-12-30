@@ -3,7 +3,7 @@
 
 One question per screen: account, company, then plan, with Back and what is left.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Business products that need the company, the country or a plan before the first screen makes sense
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each screen has one easy question and says why it is asked; The account is saved after step 1, so stopping loses nothing; The first screen inside is set up: name, currency, tax and plan; On a wide screen a typo in the email stays in sight beside the next steps
 - Costs: Twice the presses of a single page, and every step is a place to stop; Tempts teams to add questions nobody needs yet; Says nothing about colleagues who are here already, except a line of advice; Half-finished accounts, which need an email that brings people back
 - Seen in: Shopify (email, business location, account), Slack (email, code, then the workspace)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/step-by-step.html (add `?state=account`, `?state=plan`, `?state=resume`, `?state=exists`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/step-by-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/step-by-step-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-up/step-by-step.html (add `?state=account`, `?state=plan`, `?state=resume`, `?state=exists`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-up/previews/step-by-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-up/previews/step-by-step-phone.jpg)
 
 ## Anatomy
 
@@ -88,17 +88,17 @@ The list becomes a bar in three parts across the top, each with its name: done a
 
 ## The same job elsewhere
 
-- phone: One question per screen, the bar on top, the platform's account button in place of step 1. See [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- phone: One question per screen, the bar on top, the platform's account button in place of step 1. See [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - tablet: Upright it is the phone form with a wider column. On its side the list stays on the left.
 - email: One reminder a day after stopping: what is left ("Only the plan is missing") and a button to that step.
 
 ## Also consider
 
-- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
-- [Application with approval](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/steps-with-approval.md): Apply in steps, then follow a status page until someone approves you.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
-- Alternative to [Account type first](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/who-are-you-first.md): Three large cards ask what you want to do, and the form and first page follow from it.
+- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
+- [Application with approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/steps-with-approval.md): Apply in steps, then follow a status page until someone approves you.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+- Alternative to [Account type first](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/who-are-you-first.md): Three large cards ask what you want to do, and the form and first page follow from it.
 
 ## Tested by agents, not by people
 

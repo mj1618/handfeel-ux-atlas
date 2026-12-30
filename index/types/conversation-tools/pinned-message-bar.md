@@ -3,7 +3,7 @@
 
 One pinned message stands under the chat header; press it to go there and see the next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups and channels with one to three things everybody must know: a date, an address, a rule.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seen without opening anything; One press leads to the message in its place; Takes one row
 - Costs: Room for three at most; Becomes wallpaper when it never changes
 - Seen in: Telegram, Stream
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/pinned-message-bar.html (add `?state=one`, `?state=jumped`, `?state=hidden`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/pinned-message-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/pinned-message-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/conversation-tools/pinned-message-bar.html (add `?state=one`, `?state=jumped`, `?state=hidden`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/conversation-tools/previews/pinned-message-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/conversation-tools/previews/pinned-message-bar-phone.jpg)
 
 ## Anatomy
 
@@ -74,5 +74,5 @@ The same bar. The dots open a sheet.
 
 ## Also consider
 
-- [Pinned messages panel](https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools/pinned-messages-panel.md): A panel beside the chat holds the useful links and the pinned messages, in your order.
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- [Pinned messages panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/pinned-messages-panel.md): A panel beside the chat holds the useful links and the pinned messages, in your order.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.

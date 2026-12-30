@@ -3,7 +3,7 @@
 
 The total and its change stand large on top, with buttons for the period.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The one or two figures a business lives by: sales, balance, active users, bookings
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers "how much?" and "better or worse?" at once; Pointing uses the same large number, no box needed; The period is where the number is
 - Costs: Takes 80 px above the chart; Each card with its own period: two cards may not match; Needs an earlier period to compare with
 - Seen in: SAP Fiori, Supabase
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/figure-over-the-chart.html (add `?state=last-7-days`, `?state=last-12-weeks`, `?state=day-read`, `?state=nothing-before`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/previews/figure-over-the-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/previews/figure-over-the-chart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-cards/figure-over-the-chart.html (add `?state=last-7-days`, `?state=last-12-weeks`, `?state=day-read`, `?state=nothing-before`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-cards/previews/figure-over-the-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-cards/previews/figure-over-the-chart-phone.jpg)
 
 ## Anatomy
 
@@ -70,14 +70,14 @@ The period buttons take a full row below the number. Slide over the chart: the n
 ## The same job elsewhere
 
 - watch: The number and the arrow; the crown changes the period.
-- phone: A smaller card with a line behind the number. See [Stat with sparkline](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
+- phone: A smaller card with a line behind the number. See [Stat with sparkline](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
 - car: Only the number, read out on request.
 - home: A widget with the number and a small line.
 
 ## Also consider
 
-- [Stat with sparkline](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
-- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
-- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.
-- [Values above the chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/values-in-a-fixed-place.md) in Chart legends, tooltips and goal lines: The legend above the chart holds the numbers, and they change as you point.
-- Alternative to [Chart card with title and menu](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/card-with-title-and-menu.md): Title and period at the top left, one menu at the top right, and the chart below.
+- [Stat with sparkline](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
+- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
+- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.
+- [Values above the chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/values-in-a-fixed-place.md) in Chart legends, tooltips and goal lines: The legend above the chart holds the numbers, and they change as you point.
+- Alternative to [Chart card with title and menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/card-with-title-and-menu.md): Title and period at the top left, one menu at the top right, and the chart below.

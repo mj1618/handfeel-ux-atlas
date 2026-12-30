@@ -3,7 +3,7 @@
 
 The whole manual on one page, with a contents list and a search inside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and middle-sized tools of up to about 20 parts, command references, house rules, anything read offline
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every part is one press away in a list of 14, and the browser's own search works on all of it; Nothing to click open, and it can be read from start to end; Prints and saves as one document; One file to write, check and publish
 - Costs: Finds only the exact words: "only getting 50" finds nothing, "50" does; Feels heavy when it grows, and loads slowly; Search engines have one title for everything; Easy to lose your place without the list; A short answer sits between long lists
 - Seen in: jq, curl, GNU Bash
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/docs-pages/single-page-manual.html (add `?state=searching`, `?state=print`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/docs-pages/previews/single-page-manual.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/docs-pages/previews/single-page-manual-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/single-page-manual.html (add `?state=searching`, `?state=print`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/single-page-manual.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/single-page-manual-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ The header has a second row that stays: a contents button and the find field ove
 ## The same job elsewhere
 
 - terminal: The manual page of a command: one long text in a pager, / to find, n for the next hit.
-- eink: Saved as a book: flip by part, with your real place pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
-- phone: One part at a time when it is read more than searched. See [Guide split into pages](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/guide-in-pages.md) in Breadcrumbs and page contents: One part per page, with a list of parts on top and the next part named at the end.
+- eink: Saved as a book: flip by part, with your real place pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/)
+- phone: One part at a time when it is read more than searched. See [Guide split into pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/guide-in-pages.md) in Breadcrumbs and page contents: One part per page, with a list of parts on top and the next part named at the end.
 - print: A PDF of the same text with page numbers in the contents.
 
 ## Also consider
 
-- [Three-column docs](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
-- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
-- [Policy with table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/policy-with-table-of-contents.md) in Legal and policy pages: The full text in numbered clauses, with a contents list that stays beside it.
-- Alternative to [Two-column API reference](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/two-column-api-reference.md): The explanation on the left, the matching request and response on the right.
-- Alternative to [Version list by change type](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/version-list-with-change-types.md) in Changelog and release pages: Every version has its number, with changes under Added, Changed, Removed and Fixed.
+- [Three-column docs](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- [Policy with table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-with-table-of-contents.md) in Legal and policy pages: The full text in numbered clauses, with a contents list that stays beside it.
+- Alternative to [Two-column API reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/two-column-api-reference.md): The explanation on the left, the matching request and response on the right.
+- Alternative to [Version list by change type](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/version-list-with-change-types.md) in Changelog and release pages: Every version has its number, with changes under Added, Changed, Removed and Fixed.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Text and picture side by side, one feature per row, changing sides.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Two or three features that decide the purchase and are easier to show than to describe
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Claim and proof stand next to each other; Room for facts, limits and prices; Everything is visible without a press
 - Costs: Long: about two screens on a desktop, two and a half on a phone, for three features; The eye has to find the start of the text again in each row; Every picture must be made and kept up to date
 - Seen in: Airtasker (safety and payment), Shopify, Basecamp (the same idea, one below the other)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/alternating-feature-rows.html (add `?state=aligned`, `?state=picture-missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/alternating-feature-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/alternating-feature-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/feature-sections/alternating-feature-rows.html (add `?state=aligned`, `?state=picture-missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/feature-sections/previews/alternating-feature-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/feature-sections/previews/alternating-feature-rows-phone.jpg)
 
 ## Anatomy
 
@@ -75,11 +75,11 @@ One column under 860 px: text first, then its picture, in every row. 20 px betwe
 
 ## Also consider
 
-- [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/feature-tabs-with-screenshot.md): Press a feature on the left and the large picture on the right changes.
-- [Sticky scroll features](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/sticky-scroll-features.md): Texts scroll past while one picture stays in place and changes with them.
-- [Product screenshot landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
-- Alternative to [Featured item](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/featured-item.md) in Text and content sections on marketing pages: One story, event or product stands large with a picture, one line and one link.
-- Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/sticky-picture-beside-text.md) in Text and content sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.
+- [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/feature-tabs-with-screenshot.md): Press a feature on the left and the large picture on the right changes.
+- [Sticky scroll features](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/sticky-scroll-features.md): Texts scroll past while one picture stays in place and changes with them.
+- [Product screenshot landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
+- Alternative to [Featured item](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/featured-item.md) in Text and content sections on marketing pages: One story, event or product stands large with a picture, one line and one link.
+- Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/sticky-picture-beside-text.md) in Text and content sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.
 
 ## Tested by agents, not by people
 

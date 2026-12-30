@@ -3,7 +3,7 @@
 
 Only a magnifier shows; press it and a search field opens over the bar.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone headers, and toolbars that are full of other tools, when people search now and then.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Takes the space of one button; The field gets the width it needs once it is open; Nothing else in the bar moves
 - Costs: One more press before typing; Overlooked more easily than a field, most of all on a wide screen; Covers links while it is open
 - Seen in: IBM Carbon (expandable search), MUI X Data Grid (quick filter), Material Design (search over the app bar)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/expanding-search.html (add `?state=open`, `?state=typed`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/expanding-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/expanding-search-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/expanding-search.html (add `?state=open`, `?state=typed`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/expanding-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/expanding-search-phone.jpg)
 
 ## Anatomy
 
@@ -70,16 +70,16 @@ The field covers the whole header: a back arrow at the left closes it in one pre
 
 ## The same job elsewhere
 
-- phone: A magnifier in the header, or a field at the top of the list that comes back when you pull down. See [Search on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/)
-- tablet: A field in sight in the wide layout, the icon in a narrow split view. See [Search on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/search-boxes-on-tablet/component.json): Results narrow in the left column while the order you opened stays on the right, with the matching lines marked. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/search-boxes-on-tablet/)
-- watch: A round button that starts dictation at once. See [Search on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/search-boxes-on-watch/component.json): Say a name, or turn the crown through the few letters that still lead somewhere, and get the nearest five. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/search-boxes-on-watch/)
-- tv: A magnifier at the top of the side menu that opens a page with letters and voice. See [Search on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/search-boxes-on-tv/component.json): Letters on the left, films on the right: results change with each letter, and one press finishes the word. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/search-boxes-on-tv/)
-- car: A magnifier that listens when pressed. See [Search in a car](https://mj1618.github.io/handfeel-ux-library/components/car/search-boxes-on-car/component.json): Say where to and pick from four large numbered places; the keyboard is only there when you have parked. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/search-boxes-on-car/)
+- phone: A magnifier in the header, or a field at the top of the list that comes back when you pull down. See [Search on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/)
+- tablet: A field in sight in the wide layout, the icon in a narrow split view. See [Search on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/search-boxes-on-tablet/component.json): Results narrow in the left column while the order you opened stays on the right, with the matching lines marked. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/search-boxes-on-tablet/)
+- watch: A round button that starts dictation at once. See [Search on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/search-boxes-on-watch/component.json): Say a name, or turn the crown through the few letters that still lead somewhere, and get the nearest five. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/search-boxes-on-watch/)
+- tv: A magnifier at the top of the side menu that opens a page with letters and voice. See [Search on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/search-boxes-on-tv/component.json): Letters on the left, films on the right: results change with each letter, and one press finishes the word. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/search-boxes-on-tv/)
+- car: A magnifier that listens when pressed. See [Search in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/search-boxes-on-car/component.json): Say where to and pick from four large numbered places; the keyboard is only there when you have parked. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/search-boxes-on-car/)
 
 ## Also consider
 
-- [Search field](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/search-field.md): A box with a magnifier: type, press Enter, get results.
-- [Live list filter](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
-- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
-- [Search-centred navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/search-in-the-middle.md) in Navbars: A wide search field fills the middle, with only a few links beside it.
-- Alternative to [Full-screen search with recent searches](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/recent-first-full-screen-on-a-phone.md): Press the field and search fills the phone screen, with your last searches ready to press.
+- [Search field](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/search-field.md): A box with a magnifier: type, press Enter, get results.
+- [Live list filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
+- [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- [Search-centred navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/search-in-the-middle.md) in Navbars: A wide search field fills the middle, with only a few links beside it.
+- Alternative to [Full-screen search with recent searches](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/recent-first-full-screen-on-a-phone.md): Press the field and search fills the phone screen, with your last searches ready to press.

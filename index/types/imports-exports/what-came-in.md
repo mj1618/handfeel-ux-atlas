@@ -3,7 +3,7 @@
 
 See how many rows were added, updated, skipped or left out, open each list, or undo it all.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every import of more than about 20 rows, whatever way the rows came in
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers “did it work?” in one line; Every number leads to its rows; What failed can be put right on the spot; A mistake is no disaster: the whole import can be taken back; Can be found again weeks later
 - Costs: Every import has to be kept as one thing, with the old values; The undo needs rules for what was changed since; One more page after an import people think is finished
 - Seen in: HubSpot, Bigin
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/what-came-in.html (add `?state=updated`, `?state=all-in`, `?state=running`, `?state=undone`, `?state=history`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/what-came-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/what-came-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/imports-exports/what-came-in.html (add `?state=updated`, `?state=all-in`, `?state=running`, `?state=undone`, `?state=history`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/imports-exports/previews/what-came-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/imports-exports/previews/what-came-in-phone.jpg)
 
 ## Anatomy
 
@@ -94,8 +94,8 @@ The figures stand two by two. Every row becomes a block: who and Import on one l
 
 ## Also consider
 
-- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- [Import preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/see-the-result-first.md): See the finished list before saving, with new, changed and troubled rows marked.
-- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- [Notify when ready](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
-- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md): See the finished list before saving, with new, changed and troubled rows marked.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- [Notify when ready](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
+- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.

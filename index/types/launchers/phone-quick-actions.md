@@ -3,7 +3,7 @@
 
 On a phone, one button opens a sheet with the most likely actions.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Phone use between other things: at a front desk, on the way, with one hand.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two taps and no typing for the usual things; Everything is written out, so nothing has to be learned; Same sheet for the whole product and for one person
 - Costs: Weak guesses make the best places worthless; Covers the list behind it; A long press is invisible, so it needs a button as well
 - Seen in: Android
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/phone-quick-actions.html (add `?state=person`, `?state=typing`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/previews/phone-quick-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/previews/phone-quick-actions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/phone-quick-actions.html (add `?state=person`, `?state=typing`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/phone-quick-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/phone-quick-actions-phone.jpg)
 
 ## Anatomy
 
@@ -75,21 +75,21 @@ This is the phone form. On a wide screen use the command palette or the action p
 
 ## The same job elsewhere
 
-- desktop: A shortcut and typing replace the button and the guesses. See [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
-- desktop: The same actions for one person, with keys. See [Command palette with action panel](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/action-panel.md): Find a record, then press Cmd+K again to see everything you can do to it.
-- phone: Three actions chosen by pulling the page down and sliding. See [Pull-Down Action Picker](https://mj1618.github.io/handfeel-ux-library/components/phone/pull-action-picker/component.json): Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/pull-action-picker/)
-- phone: A sheet with several heights, when what is behind must stay usable. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- desktop: A shortcut and typing replace the button and the guesses. See [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
+- desktop: The same actions for one person, with keys. See [Command palette with action panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/action-panel.md): Find a record, then press Cmd+K again to see everything you can do to it.
+- phone: Three actions chosen by pulling the page down and sliding. See [Pull-Down Action Picker](https://mj1618.github.io/handfeel-ux-atlas/components/phone/pull-action-picker/component.json): Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/pull-action-picker/)
+- phone: A sheet with several heights, when what is behind must stay usable. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
 - watch: One likely action per screen, with the reason above it.
-- spatial: A few actions beside the open hand. See [Palm-Up Hand Menu](https://mj1618.github.io/handfeel-ux-library/components/spatial/palm-up-hand-menu/component.json): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/palm-up-hand-menu/)
-- Equivalent to [New button with a menu](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/new-menu.md) in New button and create menu: One New button on every page opens a list of everything you can create.
-- Equivalent to [Grouped global search](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
+- spatial: A few actions beside the open hand. See [Palm-Up Hand Menu](https://mj1618.github.io/handfeel-ux-atlas/components/spatial/palm-up-hand-menu/component.json): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/spatial/palm-up-hand-menu/)
+- Equivalent to [New button with a menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/new-menu.md) in New button and create menu: One New button on every page opens a list of everything you can create.
+- Equivalent to [Grouped global search](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
 
 ## Also consider
 
-- [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
-- [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
-- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
-- Alternative to [Full-screen search with recent searches](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/recent-first-full-screen-on-a-phone.md) in Search and results: Press the field and search fills the phone screen, with your last searches ready to press.
+- [Bottom action sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- Alternative to [Full-screen search with recent searches](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/recent-first-full-screen-on-a-phone.md) in Search and results: Press the field and search fills the phone screen, with your last searches ready to press.
 
 ## Tested by agents, not by people
 

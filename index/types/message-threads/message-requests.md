@@ -3,7 +3,7 @@
 
 A new person waits until you accept, decline or block them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 - Best for: Public profiles, marketplaces and work addresses that strangers can write to.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Strangers do not disturb, and nothing is lost; One decision for each person, for good; Pictures and links cannot do harm before you decide
 - Costs: A real customer can wait unseen; Somebody has to look at the list; People who change their address start again
 - Seen in: HEY (The Screener)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/message-requests.html (add `?state=accepted`, `?state=declined`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/message-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/message-requests-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/message-requests.html (add `?state=accepted`, `?state=declined`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/message-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/message-requests-phone.jpg)
 
 ## Anatomy
 
@@ -77,8 +77,8 @@ List first, then the request with Back. The buttons stay at the bottom: Accept a
 
 ## Also consider
 
-- [Split inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/split-by-kind.md) in Inbox pages: Tabs for People, Updates, Receipts and Reading, each shown its own way.
-- [Request access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
+- [Split inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/split-by-kind.md) in Inbox pages: Tabs for People, Updates, Receipts and Reading, each shown its own way.
+- [Request access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
 
 ## Tested by agents, not by people
 

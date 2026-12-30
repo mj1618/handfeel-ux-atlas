@@ -3,7 +3,7 @@
 
 One day in order, with each free gap as its own row to book, and who has arrived.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The desk and the practitioner, on the day: who is next, who is late, where does one more fit.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Reads from top to bottom, also on a phone; Free time can be booked where it is; One button per person moves them on
 - Costs: Free time only for one person at a time; A list does not show how long things are
 - Seen in: Eyefinity Practice Management, NextGen, Cliniko
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/day-list-with-gaps.html (add `?state=everybody`, `?state=day-over`, `?state=empty`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/previews/day-list-with-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/previews/day-list-with-gaps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/staff-booking-lists/day-list-with-gaps.html (add `?state=everybody`, `?state=day-over`, `?state=empty`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/staff-booking-lists/previews/day-list-with-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/staff-booking-lists/previews/day-list-with-gaps-phone.jpg)
 
 ## Anatomy
 
@@ -70,13 +70,13 @@ The form it is made for: time on the left, the next step and the menu under the 
 
 ## The same job elsewhere
 
-- phone: The same list; the next person stays in a card on top. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
-- watch: The next customer with time and note, and Arrived. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
-- tv: A wall list without full names: who is called and to which room. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/)
+- phone: The same list; the next person stays in a card on top. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/)
+- watch: The next customer with time and note, and Arrived. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/)
+- tv: A wall list without full names: who is called and to which room. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/calendars-on-tv/)
 - kiosk: Customers say themselves that they have arrived.
 
 ## Also consider
 
-- [Agenda with free gaps](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/agenda-with-free-gaps.md) in Calendars: A day-by-day list where each free gap is its own row, with a button to fill it.
-- [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
-- Alternative to [Bookings table](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/bookings-table.md): All bookings in one table with search, tabs and filters, and actions in each row.
+- [Agenda with free gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/agenda-with-free-gaps.md) in Calendars: A day-by-day list where each free gap is its own row, with a button to fill it.
+- [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
+- Alternative to [Bookings table](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists/bookings-table.md): All bookings in one table with search, tabs and filters, and actions in each row.

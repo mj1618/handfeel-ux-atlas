@@ -3,7 +3,7 @@
 
 An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Typing in many short records in one sitting: products, contacts, tasks, stock, price list lines
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to open or close between two records; What was added stands right above, so repeats and gaps are seen; Rows can be put in at the right place, not only at the end; Rows copied from a spreadsheet go in at once
 - Costs: Only fields that are columns can be filled; The row takes room even when nobody is adding; The plus between rows shows only when pointed at; In a sorted table people have to be told where the new row will go
 - Seen in: DevExpress grid new item row, Telerik RadGridView
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/quick-add-row.html (add `?state=between`, `?state=refused`, `?state=changing`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/quick-add-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/quick-add-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/quick-add-row.html (add `?state=between`, `?state=refused`, `?state=changing`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/quick-add-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/quick-add-row-phone.jpg)
 
 ## Anatomy
 
@@ -81,13 +81,13 @@ Rows become a two-line list. The empty row is a small form at the end with label
 
 ## The same job elsewhere
 
-- phone: A small form at the end of the list that is empty again after each Add. See [Expandable line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
+- phone: A small form at the end of the list that is empty again after each Add. See [Expandable line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
 - tablet: The same row above the keyboard, with a number pad for prices and counts.
 - voice: “Add soy candle fig, twenty-two dollars, thirty-five in stock.” It reads the row back before adding.
 
 ## Also consider
 
-- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
-- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/like-a-spreadsheet.md): Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
-- [Imports and exports](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md): Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.

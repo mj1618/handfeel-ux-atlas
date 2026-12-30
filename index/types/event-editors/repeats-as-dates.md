@@ -3,7 +3,7 @@
 
 Set how often it repeats and see every real date beside it. Fix the odd one right there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Classes, team meetings, regular visits, invoices and rosters: anything that happens again and must dodge holidays.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Holidays and clashes are found while planning, not on the day; One date can be moved or left out without leaving the rule; The rule is read back in one sentence
 - Costs: Takes a page or a large dialog; One date can change its day, not its hour, and nobody is told; More than most people need for a weekly meeting; Exceptions make the data model harder
 - Seen in: ServiceM8
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/repeats-as-dates.html (add `?state=repaired`, `?state=month-end`, `?state=no-end`, `?state=running`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/previews/repeats-as-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/previews/repeats-as-dates-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/repeats-as-dates.html (add `?state=repaired`, `?state=month-end`, `?state=no-end`, `?state=running`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/repeats-as-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/repeats-as-dates-phone.jpg)
 
 ## Anatomy
 
@@ -86,20 +86,20 @@ The rule first, the dates under it with the page as the only scroll. The sentenc
 
 ## The same job elsewhere
 
-- phone: The rule in a sheet with the next three dates under it, and all dates on their own screen. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- phone: The rule in a sheet with the next three dates under it, and all dates on their own screen. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - tablet: Rule and dates side by side, as here.
 - watch: Not for making a rule. It asks about one date: tomorrow is a holiday, hold the class?.
 - voice: Says the sentence and the exceptions: every second Tuesday, 13 times. One is on Australia Day, leave it out?.
 
 ## Also consider
 
-- [Full event form](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/full-event-form.md): One page with every field: title, time, repeat, place and notes, with the people beside it.
-- [Recurring invoice](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/by-itself-every-month.md) in Invoice editors: Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.
-- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
-- [Year planner](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
-- Alternative to [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/common-then-custom.md) in Repeat and weekday pickers: Pick a common repeat made from the date, such as every Tuesday, or open Custom.
-- Alternative to [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/move-or-cancel.md): Choose a new time or cancel, and see beside it who is affected, the fee and the message.
-- Alternative to [This one, later ones or all](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/this-later-or-all.md) in Repeat and weekday pickers: On saving, choose how far the change reaches and see the dates it changes.
+- [Full event form](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/full-event-form.md): One page with every field: title, time, repeat, place and notes, with the people beside it.
+- [Recurring invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/by-itself-every-month.md) in Invoice editors: Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.
+- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
+- [Year planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
+- Alternative to [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/common-then-custom.md) in Repeat and weekday pickers: Pick a common repeat made from the date, such as every Tuesday, or open Custom.
+- Alternative to [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/move-or-cancel.md): Choose a new time or cancel, and see beside it who is affected, the fee and the message.
+- Alternative to [This one, later ones or all](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/this-later-or-all.md) in Repeat and weekday pickers: On saving, choose how far the change reaches and see the dates it changes.
 
 ## Tested by agents, not by people
 

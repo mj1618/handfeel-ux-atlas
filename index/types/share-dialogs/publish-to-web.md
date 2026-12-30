@@ -3,7 +3,7 @@
 
 Make a public page from a private document, with a preview of what everybody will see.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Help pages, price lists, job adverts, reports and notes that start as an internal document.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You see the public version before it is public; Later edits stay private until you update; An address people can read and remember
 - Costs: Two versions to keep in step; Search engines and copies cannot be called back; Too much for sharing with one client
 - Seen in: Notion Sites, Google Docs (Publish to web)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/publish-to-web.html (add `?state=live`, `?state=changed`, `?state=address-taken`, `?state=unpublished`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/publish-to-web.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/publish-to-web-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/publish-to-web.html (add `?state=live`, `?state=changed`, `?state=address-taken`, `?state=unpublished`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/publish-to-web.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/publish-to-web-phone.jpg)
 
 ## Anatomy
 
@@ -84,11 +84,11 @@ A tall sheet with two tabs, Settings and Preview. The main button stays at the b
 
 ## Also consider
 
-- [General access selector](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
-- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
-- [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
-- [Share menu](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
-- Alternative to [Publish checklist](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
+- [General access selector](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
+- [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
+- [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- Alternative to [Publish checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
 
 ## Tested by agents, not by people
 

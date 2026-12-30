@@ -3,7 +3,7 @@
 
 The same fault is one line, with how many people it hit, since when, and who has it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that decide every day what to repair first, and want to know when a repaired fault returns.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Thousands of lines become a short list to work through; People hit, not noise, decides the order; Each fault has an owner and an end; A fault that returns says so by itself
 - Costs: Grouping goes wrong: one cause in two lines, or two causes in one; Hides the single case behind an example; Needs releases and customers in every error
 - Seen in: Sentry, Stripe Workbench
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/grouped-errors.html (add `?state=one-error`, `?state=back-again`, `?state=fixed`, `?state=none-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/grouped-errors.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/grouped-errors-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/grouped-errors.html (add `?state=one-error`, `?state=back-again`, `?state=fixed`, `?state=none-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/grouped-errors.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/grouped-errors-phone.jpg)
 
 ## Anatomy
 
@@ -77,17 +77,17 @@ Each error is a card: title, place, trend, people hit, since and owner. On the p
 
 ## The same job elsewhere
 
-- phone: A message for a new or returned error opens its card, with Give to and Mute. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
-- watch: Only new errors that hit many people: name, people hit, "I have it". See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- phone: A message for a new or returned error opens its card, with Give to and Mute. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
+- watch: Only new errors that hit many people: name, people hit, "I have it". See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
 - desktop: The same list, with the error page beside it from 1400 px.
 
 ## Also consider
 
-- [Request log with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/request-log.md): One line per request. Press one to see beside it what was sent, what came back and why.
-- [What failures have in common](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/failure-comparison.md): Choose the bad requests, and see which facts they share that the others do not.
-- [Alerts grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/grouped-by-cause.md) in Alerts and monitoring: Fourteen alerts become one problem, with its signs listed by time and the first marked.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
+- [Request log with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/request-log.md): One line per request. Press one to see beside it what was sent, what came back and why.
+- [What failures have in common](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/failure-comparison.md): Choose the bad requests, and see which facts they share that the others do not.
+- [Alerts grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/grouped-by-cause.md) in Alerts and monitoring: Fourteen alerts become one problem, with its signs listed by time and the first marked.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 
 ## Tested by agents, not by people
 

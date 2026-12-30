@@ -3,7 +3,7 @@
 
 Choose the size on a small grid, then press or drag a handle on a row or column.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prices, sizes, opening hours and comparisons of up to about ten columns inside a text
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Rows and columns are added, moved and deleted at the place they stand; Cells copied from a spreadsheet arrive as a table; A heading row is real, so screen readers can name every cell
 - Costs: The handles are small and show only near the table; the menu in the bar has to do the same; A wide table does not fit a phone and has to scroll in its frame; Cells cannot be joined here. That is left out on purpose, as joined cells read badly aloud and break on phones
 - Seen in: Notion, WordPress, CKEditor
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/table-in-the-text.html (add `?state=size`, `?state=column`, `?state=row`, `?state=pasted`, `?state=wide`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/table-in-the-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/table-in-the-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/table-in-the-text.html (add `?state=size`, `?state=column`, `?state=row`, `?state=pasted`, `?state=wide`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/table-in-the-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/table-in-the-text-phone.jpg)
 
 ## Anatomy
 
@@ -87,6 +87,6 @@ No handles. While the cursor is in a table, the bar at the bottom shows Row, Col
 
 ## Also consider
 
-- [Block editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
-- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
+- [Block editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
+- [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.

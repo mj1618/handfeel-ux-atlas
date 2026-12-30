@@ -3,7 +3,7 @@
 
 One search over all staff by name, job or topic, with who is working today in each row.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/people-directories.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
 Rebuild it with the product's own components. 
 
 - Best for: Any company or school with more than about thirty people, as the main people page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Finds a person by name, job, team or the thing you need help with; Shows today’s status and the stand-in before you write; Works the same for 50 and 5,000 people
 - Costs: Needs topics and stand-ins entered, or it is only a phone list; Says little about how teams fit together; A long list invites scrolling when you do not know the word
 - Seen in: NetSuite, Oracle HCM Cloud, PeopleSoft, Workable, Google Workspace
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/search-by-what-they-do.html (add `?state=found`, `?state=none`, `?state=away`, `?state=left`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/previews/search-by-what-they-do.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/previews/search-by-what-they-do-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/search-by-what-they-do.html (add `?state=found`, `?state=none`, `?state=away`, `?state=left`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/previews/search-by-what-they-do.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/previews/search-by-what-they-do-phone.jpg)
 
 ## Anatomy
 
@@ -79,21 +79,21 @@ Search on top, the three filters in one row, then rows with photo, name, job, to
 
 ## The same job elsewhere
 
-- phone: Search first, two-line rows, and one button per row to write or call. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
-- tablet: List at the left, person at the right, both always there. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- watch: Say a name, see the nearest matches, tap to call. See [Search on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/search-boxes-on-watch/component.json): Say a name, or turn the crown through the few letters that still lead somewhere, and get the nearest five. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/search-boxes-on-watch/)
-- kiosk: At reception a visitor types a name; it shows only the name and photo, and calls the person. See [Find a product at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/search-boxes-on-kiosk/component.json): Type a word or pick a shelf, touch the product, and see the aisle, the shelf and the way there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/search-boxes-on-kiosk/)
+- phone: Search first, two-line rows, and one button per row to write or call. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- tablet: List at the left, person at the right, both always there. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- watch: Say a name, see the nearest matches, tap to call. See [Search on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/search-boxes-on-watch/component.json): Say a name, or turn the crown through the few letters that still lead somewhere, and get the nearest five. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/search-boxes-on-watch/)
+- kiosk: At reception a visitor types a name; it shows only the name and photo, and calls the person. See [Find a product at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/search-boxes-on-kiosk/component.json): Type a word or pick a shelf, touch the product, and see the aisle, the shelf and the way there. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/search-boxes-on-kiosk/)
 - voice: “Call the person for payroll” answers with name and status, then asks before it calls.
 
 ## Also consider
 
-- [Who to ask, by topic](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/who-to-ask-by-topic.md): A list of everyday questions; each shows the one person to ask today and how.
-- [Staff photo grid by team](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/staff-photo-grid-by-team.md): Large photos with name and job, grouped by team, your own team first.
-- [Members table with roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
-- [Directory pages](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages.md): Find the right business, app or service among many you do not know.
-- Alternative to [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
-- Alternative to [Employee profile](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/everything-about-one.md): One page per person; every group of facts says who can see it.
-- Alternative to [Org chart](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/tree-of-teams.md): Boxes joined by lines from the top down; press a number to open one team at a time.
+- [Who to ask, by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/who-to-ask-by-topic.md): A list of everyday questions; each shows the one person to ask today and how.
+- [Staff photo grid by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/staff-photo-grid-by-team.md): Large photos with name and job, grouped by team, your own team first.
+- [Members table with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
+- [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md): Find the right business, app or service among many you do not know.
+- Alternative to [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
+- Alternative to [Employee profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/everything-about-one.md): One page per person; every group of facts says who can see it.
+- Alternative to [Org chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/tree-of-teams.md): Boxes joined by lines from the top down; press a number to open one team at a time.
 
 ## Tested by agents, not by people
 

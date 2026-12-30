@@ -3,7 +3,7 @@
 
 Fill in your name and phone; layout, logo and legal line come from the company.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies that want the same signature under every mail, from the first day of a new colleague.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Always looks right, also on a phone; A new address or campaign changes everywhere at once; Shows who has something missing
 - Costs: No freedom beyond one line of your own; Putting it into every mail app needs access to the mail server, or copy and paste; Somebody has to look after it
 - Seen in: Exclaimer
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/signature-builder.html (add `?state=whole-company`, `?state=reply`, `?state=no-name`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/signature-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/signature-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/signature-builder.html (add `?state=whole-company`, `?state=reply`, `?state=no-name`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/signature-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/signature-builder-phone.jpg)
 
 ## Anatomy
 
@@ -78,5 +78,5 @@ Form first, preview below. The table of people becomes cards.
 
 ## Also consider
 
-- [Email signature editor](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/signature-editor.md): A small text box for the lines under your mail, with a shorter one for replies.
-- [Transactional emails](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- [Email signature editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/signature-editor.md): A small text box for the lines under your mail, with a shorter one for replies.
+- [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.

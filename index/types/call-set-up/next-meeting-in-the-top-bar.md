@@ -3,7 +3,7 @@
 
 The next meeting and the minutes left always stand in the top or menu bar.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with four or more meetings a day, on a computer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One look tells whether there is time; Join and the whole day in one panel; A shortcut joins from anywhere
 - Costs: Always takes room; Easily overlooked at the moment of the start
 - Seen in: MeetingBar
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/next-meeting-in-the-top-bar.html (add `?state=starts-now`, `?state=in-a-room`, `?state=in-the-call`, `?state=nothing-more-today`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/next-meeting-in-the-top-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/next-meeting-in-the-top-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/next-meeting-in-the-top-bar.html (add `?state=starts-now`, `?state=in-a-room`, `?state=in-the-call`, `?state=nothing-more-today`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/next-meeting-in-the-top-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/next-meeting-in-the-top-bar-phone.jpg)
 
 ## Anatomy
 
@@ -77,5 +77,5 @@ Icon with a short name and the minutes in the top bar; the panel is as wide as t
 
 ## Also consider
 
-- [Meeting starting soon bar](https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up/meeting-bar-in-the-app.md): A bar across the app shortly before the start, with one button: Join.
-- [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- [Meeting starting soon bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/meeting-bar-in-the-app.md): A bar across the app shortly before the start, with one button: Join.
+- [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.

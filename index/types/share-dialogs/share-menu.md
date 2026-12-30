@@ -3,7 +3,7 @@
 
 Copy the link, send it by email or text, show a QR code, or get the code to embed it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything that is public already: products, articles, events, forms, videos, published reports.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses from the page to a copied link; The same panel gives a QR code for print and code for a website; Says who can open the link before it is sent
 - Costs: No say over who gets in, and no idea who opened it; The share sheet of a phone has no QR code or embed; Email and text buttons do nothing when no program is set up
 - Seen in: YouTube, Google Maps
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/share-menu.html (add `?state=start-at-a-part`, `?state=qr-code`, `?state=embed`, `?state=email`, `?state=copy-refused`, `?state=private`, `?state=who-can-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/share-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/share-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/share-menu.html (add `?state=start-at-a-part`, `?state=qr-code`, `?state=embed`, `?state=email`, `?state=copy-refused`, `?state=private`, `?state=who-can-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/share-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/share-menu-phone.jpg)
 
 ## Anatomy
 
@@ -89,15 +89,15 @@ The share sheet of the system comes first, because it knows the apps and people.
 - tablet: The share sheet of the system as a popover, or this panel.
 - tv: Only the QR code, large, to go on with a phone.
 - watch: Send to one of the last people, or show the QR code.
-- Equivalent to [Refer a friend with a status list](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/refer-a-friend.md) in Loyalty points and referrals: Your link to copy, a field to invite by email, and one row per friend with where it stands.
+- Equivalent to [Refer a friend with a status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/refer-a-friend.md) in Loyalty points and referrals: Your link to copy, a field to invite by email, and one row per friend with where it stands.
 
 ## Also consider
 
-- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
-- [Publish to the web](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/publish-to-web.md): Make a public page from a private document, with a preview of what everybody will see.
-- [General access selector](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
-- Alternative to [Social links](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/social-links.md) in Links: A row of network icons, each with a name, that opens your account there.
-- Alternative to [Publish and share a form](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/publish-a-form.md) in Form and field builders: Link, QR code or website code, when it opens and closes, and what people see now.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
+- [Publish to the web](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/publish-to-web.md): Make a public page from a private document, with a preview of what everybody will see.
+- [General access selector](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
+- Alternative to [Social links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/social-links.md) in Links: A row of network icons, each with a name, that opens your account there.
+- Alternative to [Publish and share a form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/publish-a-form.md) in Form and field builders: Link, QR code or website code, when it opens and closes, and what people see now.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Each total is a tile in the colour of its line; press it to add the line or take it away.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three to six totals of one unit above one chart: channels, shops, plans, campaigns
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Total, change and line in one place; No separate legend; Several lines can be compared
 - Costs: Tiles take 90 px of height; Works for one unit and up to six lines
 - Seen in: Pinterest Gestalt
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/data-tiles-as-legend.html (add `?state=one-line`, `?state=all-lines`, `?state=with-last-year`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/data-tiles-as-legend.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/data-tiles-as-legend-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/data-tiles-as-legend.html (add `?state=one-line`, `?state=all-lines`, `?state=with-last-year`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/data-tiles-as-legend.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/data-tiles-as-legend-phone.jpg)
 
 ## Anatomy
 
@@ -68,12 +68,12 @@ Tiles slide sideways, the next one is always partly in view.
 
 ## The same job elsewhere
 
-- phone: Tiles in a row that slides, one or two lines. See [Figures on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/stat-tiles-on-phone/)
-- tablet: The same row above a wide chart. See [Figures on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/stat-tiles-on-tablet/component.json): Draw across the days with a finger, two fingers or a pencil, and every figure counts just those days. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/stat-tiles-on-tablet/)
-- tv: Tiles light up in turn with their line. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
+- phone: Tiles in a row that slides, one or two lines. See [Figures on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/stat-tiles-on-phone/)
+- tablet: The same row above a wide chart. See [Figures on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/stat-tiles-on-tablet/component.json): Draw across the days with a finger, two fingers or a pencil, and every figure counts just those days. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/stat-tiles-on-tablet/)
+- tv: Tiles light up in turn with their line. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
 
 ## Also consider
 
-- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
-- [Interactive legend](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/legend-that-switches.md) in Chart legends, tooltips and goal lines: Press a name in the legend to hide or show its line, or press Only to see it alone.
-- [Direct labels on the lines](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/names-on-the-lines.md) in Chart legends, tooltips and goal lines: Each line has its name and latest value at its end, so there is no legend.
+- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
+- [Interactive legend](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/legend-that-switches.md) in Chart legends, tooltips and goal lines: Press a name in the legend to hide or show its line, or press Only to see it alone.
+- [Direct labels on the lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/names-on-the-lines.md) in Chart legends, tooltips and goal lines: Each line has its name and latest value at its end, so there is no legend.

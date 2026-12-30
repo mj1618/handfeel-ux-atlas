@@ -3,7 +3,7 @@
 
 Address, delivery and card are filled in from last time. Check three lines and pay.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Signed-in customers who have bought before: food, supplies, office and pet shops.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press when nothing has changed; Three short lines are quick to check; Changing one thing does not reopen the rest
 - Costs: Easy to send it to an old address without noticing; Needs a sign-in and stored cards; Saved cards expire, so every line needs a way to fail well
 - Seen in: Shop Pay, Shopify (filled-in parts shown as summaries), Link by Stripe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/returning-customer-checkout.html (add `?state=change-address`, `?state=card-expired`, `?state=price-changed`, `?state=refused`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/returning-customer-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/returning-customer-checkout-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/returning-customer-checkout.html (add `?state=change-address`, `?state=card-expired`, `?state=price-changed`, `?state=refused`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/previews/returning-customer-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/previews/returning-customer-checkout-phone.jpg)
 
 ## Anatomy
 
@@ -84,13 +84,13 @@ Fits one screen without scrolling, Pay included. Change stands beside the name o
 
 ## Also consider
 
-- [Express wallet checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/express-wallet-checkout.md): A wallet button on top fills in address and card, so there is no form.
-- [Saved address picker](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
-- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
-- [My account pages](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages.md): Let customers track orders, change their details and manage a subscription.
-- Alternative to [Buy now button](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/buy-now-button.md) in Add to cart, buy now and pay buttons: Skips the cart: one check of address, card and total, then it is paid.
-- Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
-- Alternative to [Returning customer: check and confirm](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/known-customer.md) in Booking details forms and widgets: Everything is filled in already; read it, change a line if you must, confirm in one press.
+- [Express wallet checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/express-wallet-checkout.md): A wallet button on top fills in address and card, so there is no form.
+- [Saved address picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md): Let customers track orders, change their details and manage a subscription.
+- Alternative to [Buy now button](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/buy-now-button.md) in Add to cart, buy now and pay buttons: Skips the cart: one check of address, card and total, then it is paid.
+- Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
+- Alternative to [Returning customer: check and confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/known-customer.md) in Booking details forms and widgets: Everything is filled in already; read it, change a line if you must, confirm in one press.
 
 ## Tested by agents, not by people
 

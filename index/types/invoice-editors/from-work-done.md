@@ -3,7 +3,7 @@
 
 Tick the hours, products and costs not billed yet, and the invoice writes itself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses that log work first and bill later: agencies, trades, IT support, clinics, law firms.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing is retyped and little is forgotten; The same hour cannot be billed twice; Each line can be traced to who did what
 - Costs: Only as good as what was logged; Needs time, stock and costs in one product; Something typed in by hand is on no job, so it has no history
 - Seen in: Clockify, Cliniko
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/from-work-done.html (add `?state=nothing-chosen`, `?state=one-line`, `?state=many`, `?state=nothing-left`, `?state=draft-made`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/from-work-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/from-work-done-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/from-work-done.html (add `?state=nothing-chosen`, `?state=one-line`, `?state=many`, `?state=nothing-left`, `?state=draft-made`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/from-work-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/from-work-done-phone.jpg)
 
 ## Anatomy
 
@@ -86,10 +86,10 @@ The list takes the whole width, with date and quantity under the name. The invoi
 
 ## Also consider
 
-- [Weekly timesheet](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
-- [Full-page invoice form](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Batch invoicing](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/many-in-one-go.md): Bill all customers together: look at the few odd ones first, then send the rest.
+- [Weekly timesheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
+- [Full-page invoice form](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Batch invoicing](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/many-in-one-go.md): Bill all customers together: look at the few odd ones first, then send the rest.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Drag questions from the left onto the real form, and set the chosen one at the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms with 15 or more questions, rules, or two columns, made by people who build them often.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The middle is always the form as people will see it; All kinds of question in sight, nothing to remember; Outline makes 50 questions manageable
 - Costs: Needs a wide screen for all three panels; Eyes travel between the form and the panel; Most work to build
 - Seen in: HubSpot, Jotform, Fillout
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/drag-and-drop-builder.html (add `?state=empty`, `?state=condition`, `?state=errors`, `?state=long-form`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/drag-and-drop-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/drag-and-drop-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/drag-and-drop-builder.html (add `?state=empty`, `?state=condition`, `?state=errors`, `?state=long-form`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/previews/drag-and-drop-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/previews/drag-and-drop-builder-phone.jpg)
 
 ## Anatomy
 
@@ -75,15 +75,15 @@ The form fills the screen. A bar at the bottom has Outline and Add question, bot
 
 ## The same job elsewhere
 
-- phone: Form first, tiles and settings in sheets from the bottom. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/)
+- phone: Form first, tiles and settings in sheets from the bottom. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-atlas/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/drag-to-place-add-button/)
 - tablet: Two panels: the form, and one side that changes between adding and settings.
 - desktop: The same three panels, with panels that can be hidden and more keys.
 
 ## Also consider
 
-- [Inline question cards](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/inline-question-cards.md): Press a question and it opens as a card where you edit everything about it.
-- [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/drag-and-drop-grid.md) in Page builders and publishing: Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
-- [Form logic flowchart](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/logic-flowchart.md): The form drawn as boxes, with a line from each answer to what comes next.
-- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
-- Alternative to [Custom field manager](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/custom-field-manager.md): A table of the fields on your records, with how full each is and where it is used.
-- Alternative to [Form from existing fields](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/form-from-fields.md): Switch on the record fields you want to ask for; each answer goes into its field.
+- [Inline question cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/inline-question-cards.md): Press a question and it opens as a card where you edit everything about it.
+- [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/drag-and-drop-grid.md) in Page builders and publishing: Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
+- [Form logic flowchart](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/logic-flowchart.md): The form drawn as boxes, with a line from each answer to what comes next.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
+- Alternative to [Custom field manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/custom-field-manager.md): A table of the fields on your records, with how full each is and where it is used.
+- Alternative to [Form from existing fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/form-from-fields.md): Switch on the record fields you want to ask for; each answer goes into its field.

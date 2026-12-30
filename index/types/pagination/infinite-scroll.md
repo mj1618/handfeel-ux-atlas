@@ -3,7 +3,7 @@
 
 Scrolling loads more by itself, and a rail shows the month you are at and lets you jump.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pagination.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md
 Rebuild it with the product's own components. 
 
 - Best for: Photos, files, messages and history in time order, in the thousands
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to press while browsing; Any month with one press or drag on the rail; The rail tells the truth about the length; A jump can be undone
 - Costs: The most work: fixed heights, fetching around the window, focus; Needs an order people can think in, such as time or the alphabet; Whatever comes after the list is hard to reach; Find in page in the browser only sees what is drawn
 - Seen in: Google Photos
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/pagination/infinite-scroll.html (add `?state=march-2025`, `?state=after-a-jump`, `?state=loading`, `?state=failed`, `?state=end`, `?state=few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/pagination/previews/infinite-scroll.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/pagination/previews/infinite-scroll-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pagination/infinite-scroll.html (add `?state=march-2025`, `?state=after-a-jump`, `?state=loading`, `?state=failed`, `?state=end`, `?state=few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pagination/previews/infinite-scroll.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pagination/previews/infinite-scroll-phone.jpg)
 
 ## Anatomy
 
@@ -77,17 +77,17 @@ The rail stays, 68 px wide, with a 44 px handle. While it is held, the month is 
 ## The same job elsewhere
 
 - phone: The same rail at the right edge, with a large month label beside the thumb while it is held.
-- tv: Hold right on the remote to run along with a preview, let go to land. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
-- car: No endless lists while driving: a few rows at a time, and more when parked. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
-- watch: Two buttons walk back and forward in time, one entry at a time. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
+- tv: Hold right on the remote to run along with a preview, let go to land. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/)
+- car: No endless lists while driving: a few rows at a time, and more when parked. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
+- watch: Two buttons walk back and forward in time, one entry at a time. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/)
 
 ## Also consider
 
-- [Load more button](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/load-more.md): A button at the end adds the next rows under the ones you have.
-- [Previous and next only](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/next-and-previous.md): Two buttons, Newer and Older, with the dates you are looking at between them.
-- [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
-- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- Alternative to [Back to top button](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/back-to-top-button.md) in Scroll areas, sticky parts and back to top: After two screens a button appears that jumps to the top, and back again.
+- [Load more button](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/load-more.md): A button at the end adds the next rows under the ones you have.
+- [Previous and next only](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/next-and-previous.md): Two buttons, Newer and Older, with the dates you are looking at between them.
+- [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+- [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- Alternative to [Back to top button](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/back-to-top-button.md) in Scroll areas, sticky parts and back to top: After two screens a button appears that jumps to the top, and back again.
 
 ## Tested by agents, not by people
 

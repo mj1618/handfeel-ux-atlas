@@ -3,7 +3,7 @@
 
 You are booked. Below that, up to three extras, each added with one press until the day before.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels, salons and clinics that want the shortest booking and have two or three extras most people understand.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Does not slow the booking or put it at risk; Can be opened again from the reminder, when people know what they need; One press, no second payment
 - Costs: Seen by fewer people than a step before paying; Longer time may be gone by then
 - Seen in: Chekin
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/extras-after-booking.html (add `?state=added`, `?state=day-before`, `?state=one-taken`, `?state=too-late`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/extras-after-booking.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/extras-after-booking-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/extras-after-booking.html (add `?state=added`, `?state=day-before`, `?state=one-taken`, `?state=too-late`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/previews/extras-after-booking.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/previews/extras-after-booking-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ Cards stand under each other, the bill comes last.
 
 ## Also consider
 
-- [Add-ons with a running total](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/add-ons-with-total.md): A step with longer time, add-ons and things to take. The total and end time follow.
-- [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
-- [Transactional emails](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- [Add-ons with a running total](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/add-ons-with-total.md): A step with longer time, add-ons and things to take. The total and end time follow.
+- [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.

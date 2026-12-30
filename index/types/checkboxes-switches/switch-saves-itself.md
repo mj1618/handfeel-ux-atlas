@@ -3,7 +3,7 @@
 
 Slide it on or off; it saves by itself, so there is no Save button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. 
 
 - Best for: Settings that stand alone and can be reversed: notifications, features, visibility
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press and it is done; Nothing to forget to save; It always shows what is really on
 - Costs: Every row needs a saving and a not-saved state; No moment to look over several changes; A stray press takes effect too
 - Seen in: GitHub (Primer ToggleSwitch)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/switch-saves-itself.html (add `?state=loading`, `?state=saving`, `?state=offline`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/switch-saves-itself-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/switch-saves-itself.html (add `?state=loading`, `?state=saving`, `?state=offline`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/switch-saves-itself-phone.jpg)
 
 ## Anatomy
 
@@ -75,20 +75,20 @@ The same rows at full width, at least 64 px high and pressed anywhere. The messa
 - phone: The same rows in the system settings style, saved at once. A short vibration when the switch lands, and a second one if it slides back.
 - watch: One full-width button per setting, filled when on, four at most, with the state as a word on it.
 - tv: A list row with the word On or Off at the end. OK flips it, and focus stays on the row.
-- car: Large rows with the state as a word. Longer explanations disappear while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
-- home: Say it: turn off low stock alerts. The speaker repeats what is now true, or says why it could not. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/)
+- car: Large rows with the state as a word. Longer explanations disappear while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
+- home: Say it: turn off low stock alerts. The speaker repeats what is now true, or says why it could not. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/)
 
 ## Also consider
 
-- [Checkbox](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/plain-checkbox.md): Tick as many as you like; nothing changes until you press Save.
-- [Switch that reveals settings](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/switch-opens-its-settings.md): Turn it on and its settings open underneath; turn it off and they fold away.
-- [Timed switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/on-for-a-while.md): Choose for how long when you turn it on; it turns itself off again.
-- [Multi-select toggle group](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
-- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
-- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
-- Alternative to [Notification switch list](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
-- Alternative to [Toggle button (Follow, Following)](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/stays-on.md) in Buttons: Press once and it stays on. Press again and it is off.
-- Alternative to [Three-state switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/yes-no-or-inherited.md): Three positions: On, Off, or Default, which follows the company’s setting.
+- [Checkbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/plain-checkbox.md): Tick as many as you like; nothing changes until you press Save.
+- [Switch that reveals settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/switch-opens-its-settings.md): Turn it on and its settings open underneath; turn it off and they fold away.
+- [Timed switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/on-for-a-while.md): Choose for how long when you turn it on; it turns itself off again.
+- [Multi-select toggle group](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- Alternative to [Notification switch list](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
+- Alternative to [Toggle button (Follow, Following)](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/stays-on.md) in Buttons: Press once and it stays on. Press again and it is off.
+- Alternative to [Three-state switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/yes-no-or-inherited.md): Three positions: On, Off, or Default, which follows the company’s setting.
 
 ## Tested by agents, not by people
 

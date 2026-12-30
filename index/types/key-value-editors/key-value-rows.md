@@ -3,7 +3,7 @@
 
 One row per pair: a box for the name, a box for the value, a cross to remove it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Up to about twenty free pairs: variables, headers, extra details of a product or customer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood at once; Quick from the keyboard: Enter goes on to the next box and the next row; A list pasted into a name box splits into rows
 - Costs: A mistyped name looks like any other name; Long lists get tall, twice as tall on a phone; Long values are cut off in the box
 - Seen in: Vercel, Postman
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/key-value-rows.html (add `?state=empty`, `?state=errors`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/previews/key-value-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/previews/key-value-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/key-value-editors/key-value-rows.html (add `?state=empty`, `?state=errors`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/key-value-editors/previews/key-value-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/key-value-editors/previews/key-value-rows-phone.jpg)
 
 ## Anatomy
 
@@ -81,9 +81,9 @@ Each pair becomes a block: the name above the value, the cross at the right of t
 
 ## Also consider
 
-- [Bulk edit as text](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/bulk-edit-as-text.md): Switch the rows to plain text, one NAME=value per line, and paste or edit them all.
-- [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
-- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- Alternative to [Choose from known names](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/known-names.md): Pick a name from a searchable list. The value gets the right control: menu, switch, number.
-- Alternative to [Hidden values](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/hidden-values.md): Values are dots. Show one for 30 seconds, copy it, or replace it without seeing it.
-- Alternative to [A value for each environment](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/value-per-environment.md): One row per name, one column each for default, test and live. Empty means default.
+- [Bulk edit as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors/bulk-edit-as-text.md): Switch the rows to plain text, one NAME=value per line, and paste or edit them all.
+- [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Choose from known names](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors/known-names.md): Pick a name from a searchable list. The value gets the right control: menu, switch, number.
+- Alternative to [Hidden values](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors/hidden-values.md): Values are dots. Show one for 30 seconds, copy it, or replace it without seeing it.
+- Alternative to [A value for each environment](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors/value-per-environment.md): One row per name, one column each for default, test and live. Empty means default.

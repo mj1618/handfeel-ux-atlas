@@ -3,7 +3,7 @@
 
 Enter your web address; name, logo, hours and services are found for you to check.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses with a public site, in products that show their name, logo and prices to customers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Checking is quicker than typing; The first page already looks like their business; Every fact can be traced to its page
 - Costs: Old websites give old facts; Useless without a site, so a second way is needed; Reading sites of any kind is hard to build well
 - Seen in: HoneyBook, Quotient
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/from-your-website.html (add `?state=start`, `?state=reading`, `?state=blocked`, `?state=no-website`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/from-your-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/from-your-website-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/from-your-website.html (add `?state=start`, `?state=reading`, `?state=blocked`, `?state=no-website`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/from-your-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/from-your-website-phone.jpg)
 
 ## Anatomy
 
@@ -87,11 +87,11 @@ The facts come first, with the name of each above its value, and the preview bel
 
 ## Also consider
 
-- [Describe it, get a draft](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/describe-it.md): Write what your business does in a sentence, then correct the draft set-up.
-- [Import from another app](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/import-from-another-app.md) in Imports and exports: Connect your old app and tick what should come over: customers, orders, notes.
-- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
-- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
-- Alternative to [Colours from your logo](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/from-logo.md) in Colour pickers: Upload your logo and choose from the colours found in it.
+- [Describe it, get a draft](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/describe-it.md): Write what your business does in a sentence, then correct the draft set-up.
+- [Import from another app](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/import-from-another-app.md) in Imports and exports: Connect your old app and tick what should come over: customers, orders, notes.
+- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
+- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- Alternative to [Colours from your logo](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/from-logo.md) in Colour pickers: Upload your logo and choose from the colours found in it.
 
 ## Tested by agents, not by people
 

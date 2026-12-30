@@ -3,7 +3,7 @@
 
 A clothing drop floats in a swimming pool; loud signs, tile letters, and sizes you press to buy.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Young brands that sell in drops: streetwear, skate, music merch, sneakers, posters, limited runs with a story and a sense of humour.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Remembered after one visit: the page is a place, not a grid; Buying is one press on a size, with the number left beside it; Shop policy gets read, because the rules are the joke
 - Costs: The whole page depends on one joke; the next drop needs a new one or a new pool; A lot of artwork, and pictures must be cut out; Heavy pictures need care on old phones
 - Seen in: Awake NY: one flat, strong blue page with a single huge three-dimensional graphic and tiny facts below, Palace: full-screen world of its own, with heavy condensed capitals and a few words of navigation, Stüssy: large scene pictures first, the range as a plain list of words beside them
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/bold-streetwear-shop.html (add `?state=limit`, `?state=order-error`, `?state=ordered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/previews/bold-streetwear-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/previews/bold-streetwear-shop-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/shop-home-designs/bold-streetwear-shop.html (add `?state=limit`, `?state=order-error`, `?state=ordered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/shop-home-designs/previews/bold-streetwear-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/shop-home-designs/previews/bold-streetwear-shop-phone.jpg)
 
 ## Anatomy
 
@@ -90,7 +90,7 @@ At 390 px the name breaks into NO, RUN, NING with the hood in the free corner. O
 
 ## Also consider
 
-- [Dark gadget shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/gadget-shop.md): A dark bench of machines you can switch on: the only colour on the page is their own light.
-- [Quiet luxury shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/luxury-minimal-shop.md): A few objects on one long table, in soft daylight, with very little text and no boxes.
-- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
-- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
+- [Dark gadget shop](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs/gadget-shop.md): A dark bench of machines you can switch on: the only colour on the page is their own light.
+- [Quiet luxury shop](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs/luxury-minimal-shop.md): A few objects on one long table, in soft daylight, with very little text and no boxes.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.

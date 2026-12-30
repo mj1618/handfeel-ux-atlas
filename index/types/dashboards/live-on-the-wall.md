@@ -3,7 +3,7 @@
 
 A few very large numbers that update by themselves, for a screen on the wall.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: Front desks, kitchens, warehouses and support rooms where a team shares a screen
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Readable from across the room; Everybody sees the same without asking; Shows by itself when it is out of date
 - Costs: Nothing can be looked up on it; No past, no money, no comparison; Needs a live source, and care about what visitors may see
 - Seen in: Geckoboard
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/live-on-the-wall.html (add `?state=calm`, `?state=no-teacher`, `?state=stale`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/live-on-the-wall-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/live-on-the-wall.html (add `?state=calm`, `?state=no-teacher`, `?state=stale`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/previews/live-on-the-wall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/previews/live-on-the-wall-phone.jpg)
 
 ## Anatomy
 
@@ -71,18 +71,18 @@ On a screen that hangs upright the type is larger and the classes stand in two c
 ## The same job elsewhere
 
 - tv: Open the address in the browser of the TV. The remote needs only OK for full screen.
-- phone: The next class and its number stay at the top of the phone while something else is open. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- phone: The next class and its number stay at the top of the phone while something else is open. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/)
 - tablet: On a stand at the front desk, with the check-in list beside the numbers.
 - watch: Minutes to the next class and how many are here, on the watch face.
-- Equivalent to [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- Equivalent to [Line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
-- Equivalent to [Chart tooltip](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/tooltip-at-the-point.md) in Chart legends, tooltips and goal lines: Point at a line and a small box over the point gives the month, name and value.
+- Equivalent to [Stat with comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- Equivalent to [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- Equivalent to [Chart tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/tooltip-at-the-point.md) in Chart legends, tooltips and goal lines: Point at a line and a small box over the point gives the month, name and value.
 
 ## Also consider
 
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md): A short list of things to do, each with its button. Figures come after.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
-- [Front desk check-in list](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/front-desk.md) in Appointment booking pages: A large list of who comes next, with Here, Form and Paid as buttons in each row.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/what-needs-you.md): A short list of things to do, each with its button. Figures come after.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+- [Front desk check-in list](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/front-desk.md) in Appointment booking pages: A large list of who comes next, with Here, Form and Paid as buttons in each row.
 
 ## Tested by agents, not by people
 

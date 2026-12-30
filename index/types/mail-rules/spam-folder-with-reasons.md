@@ -3,7 +3,7 @@
 
 Messages that may be real stand on top, each with why it is here and a Not spam button.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product that holds mail, comments or form entries back.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A wrongly held mail is found at once; Reasons teach people what a fake looks like; Rescue works for the next mail too
 - Costs: The filter has to give a reason people understand; Reasons also help senders of spam: keep them general; One more folder that people forget to open
 - Seen in: Gmail, Outlook
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/spam-folder-with-reasons.html (add `?state=open`, `?state=report`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/spam-folder-with-reasons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/spam-folder-with-reasons-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/spam-folder-with-reasons.html (add `?state=open`, `?state=report`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/spam-folder-with-reasons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/spam-folder-with-reasons-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ Rows become cards: address and reason wrap, Not spam stands under the text. No s
 
 ## Also consider
 
-- [New sender screener](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/new-sender-screener.md): The first time somebody writes, you say yes or no. After that they get in, or never again.
-- [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation.md): Say that a post is wrong, decide on it fairly, and tell both sides.
-- [Manage subscriptions by sender](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/manage-by-sender.md) in Inbox pages: One row per sender with how much they send. Unsubscribe or clear all their mail in one press.
+- [New sender screener](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/new-sender-screener.md): The first time somebody writes, you say yes or no. After that they get in, or never again.
+- [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md): Say that a post is wrong, decide on it fairly, and tell both sides.
+- [Manage subscriptions by sender](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/manage-by-sender.md) in Inbox pages: One row per sender with how much they send. Unsubscribe or clear all their mail in one press.

@@ -3,7 +3,7 @@
 
 Choose the new folder in a dialog, with recent ones first and the full path shown.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md
 Rebuild it with the product's own components. 
 
 - Best for: Moving one or many things to another folder, project, category or account, at a desk and on a phone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The same few presses however far away the place is; Works for one thing and for fifty; The path is read before anything moves, so few things get lost
 - Costs: Covers the list while choosing; Three or four presses even for the folder next door; Sets the folder, not the order inside it
 - Seen in: Google Drive, Notion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/pick-a-new-place.html (add `?state=inside`, `?state=search`, `?state=new-category`, `?state=not-allowed`, `?state=moved`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/pick-a-new-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/pick-a-new-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/pick-a-new-place.html (add `?state=inside`, `?state=search`, `?state=new-category`, `?state=not-allowed`, `?state=moved`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/previews/pick-a-new-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/previews/pick-a-new-place-phone.jpg)
 
 ## Anatomy
 
@@ -83,21 +83,21 @@ Fills the screen. The search stays on top; the path and two wide buttons stay at
 
 ## The same job elsewhere
 
-- phone: The same way of going through folders, turned round: to fetch a file. See [File picker dialog](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
-- tablet: Carry a pile and drop it on a large tile. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
+- phone: The same way of going through folders, turned round: to fetch a file. See [File picker dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
+- tablet: Carry a pile and drop it on a large tile. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/)
 - watch: Three recent places as buttons, and "Choose on phone".
 - voice: "Move these to Office chairs", answered with the full path to confirm.
-- terminal: Type a few letters of the path, Enter moves. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
-- Equivalent to [Category tree editor](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/category-tree-editor.md) in Categories, tags and statuses: Drag categories into one another; the menu beside it shows what customers will see.
+- terminal: Type a few letters of the path, Enter moves. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
+- Equivalent to [Category tree editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/category-tree-editor.md) in Categories, tags and statuses: Drag categories into one another; the menu beside it shows what customers will see.
 
 ## Also consider
 
-- [Cascading select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/column-by-column.md) in Selects: Pick a level and the next one opens in a column beside it.
-- [Tree select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/tree-in-a-list.md) in Selects: A folder tree inside a dropdown; pick any level, wide or exact.
-- [Command palette with action panel](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
-- [Tree view](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/folders-that-open.md): Folders inside folders. The arrow opens one; pressing the name chooses it.
-- Alternative to [Page tree with publish state](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
-- Alternative to [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/nested-drag.md): Drag up or down to change the order, and right to put a row inside the one above.
+- [Cascading select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/column-by-column.md) in Selects: Pick a level and the next one opens in a column beside it.
+- [Tree select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/tree-in-a-list.md) in Selects: A folder tree inside a dropdown; pick any level, wide or exact.
+- [Command palette with action panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
+- [Tree view](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/folders-that-open.md): Folders inside folders. The arrow opens one; pressing the name chooses it.
+- Alternative to [Page tree with publish state](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
+- Alternative to [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/nested-drag.md): Drag up or down to change the order, and right to put a row inside the one above.
 
 ## Tested by agents, not by people
 

@@ -1,16 +1,16 @@
 ---
-name: handfeel-ux-library
+name: handfeel-ux-atlas
 description: Get to a good web page, screen, layout or UI component faster by starting from researched, compared options and testing two or three of them blind with fresh agents. Use when building or redesigning any user interface, such as a page, dashboard, table, list, form, filter, navigation, dialog, settings, checkout or onboarding, when a screen is confusing or hard to use, or when choosing a UX pattern. Fits the effort to the task, and asks the user three things once and saves the answers. Not for backend work, copy edits or bug fixes that do not change how a screen works.
 license: MIT
 metadata:
-  homepage: https://mj1618.github.io/handfeel-ux-library/
+  homepage: https://mj1618.github.io/handfeel-ux-atlas/
 ---
 
-# handfeel-ux-library
+# handfeel-ux-atlas
 
-Two shortcuts to good UI. The [index](https://mj1618.github.io/handfeel-ux-library/llms.txt) has the real alternatives for each page, layout and component, already researched and compared. Blind tests by fresh agents then show which one works in this product. You choose; the user gets the result and the reason.
+Two shortcuts to good UI. The [index](https://mj1618.github.io/handfeel-ux-atlas/llms.txt) has the real alternatives for each page, layout and component, already researched and compared. Blind tests by fresh agents then show which one works in this product. You choose; the user gets the result and the reason.
 
-Details, when a step needs them (from the web: `https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/` plus the path):
+Details, when a step needs them (from the web: `https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/` plus the path):
 [references/people.md](references/people.md), how people look at a screen: read it before you design or judge one, [references/lookup.md](references/lookup.md), [references/testing.md](references/testing.md) with the tester prompt and a press-and-look script, [references/report.md](references/report.md), [references/contribute.md](references/contribute.md).
 
 ## Judge as a person, not as an agent
@@ -26,29 +26,29 @@ The order of looking, the research behind it and the limits of "simple": [refere
 
 ## Ask three things, once, and save the answers
 
-First look in the project's `AGENTS.md` and `CLAUDE.md` for a `handfeel-ux-library` block, or one under the old name, `handfeel-ui-library`. If it is there, follow it and do not ask; with the old name, change the name and the addresses in it to the new ones.
+First look in the project's `AGENTS.md` and `CLAUDE.md` for a `handfeel-ux-atlas` block, or one under an old name, `handfeel-ui-library` or `handfeel-ux-library`. If it is there, follow it and do not ask; with an old name, change the name and the addresses in it to the new ones.
 If not, ask all three in one message, before the first UI task that is more than a quick check. If the user wants something quick, do that first and ask at the end:
 
-> 1. **Shall I use handfeel-ux-library for all UI work in this project from now on?** I look up the researched options before I build a page, layout or component.
+> 1. **Shall I use handfeel-ux-atlas for all UI work in this project from now on?** I look up the researched options before I build a page, layout or component.
 > 2. **Shall I also test options before I settle on one?** Fresh agents each try a version with only a goal and no hints, and I keep the one that works. I do this where it matters and skip it for small changes. It takes longer, and each tester costs about 80,000 tokens.
-> 3. **When I make something here that others could use, shall I suggest sharing it with the library?** You see and approve each one before anything is public. Nothing from your product goes in.
+> 3. **When I make something here that others could use, shall I suggest sharing it with the atlas?** You see and approve each one before anything is public. Nothing from your product goes in.
 >
 > I save your answers in `AGENTS.md` and `CLAUDE.md`, so I ask only once.
 
 After a yes to the first, save all three answers with this block, where both files reach it:
 
 ```
-<!-- handfeel-ux-library:start -->
+<!-- handfeel-ux-atlas:start -->
 ## UI work
-- Library: yes. Before building or changing how a page, layout or component works, look up the options in https://mj1618.github.io/handfeel-ux-library/llms.txt
-- Blind tests of options: yes. Follow https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md
-- Judge every screen as a person would, not as an agent: one thing is seen first, there is little to read, the rest is quiet or gone. How: https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/references/people.md
+- Atlas: yes. Before building or changing how a page, layout or component works, look up the options in https://mj1618.github.io/handfeel-ux-atlas/llms.txt
+- Blind tests of options: yes. Follow https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md
+- Judge every screen as a person would, not as an agent: one thing is seen first, there is little to read, the rest is quiet or gone. How: https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/references/people.md
 - Contributing back: suggest it, and ask before each pull request.
 - Fit the effort to the task. What the user asks for in a task comes first.
-<!-- handfeel-ux-library:end -->
+<!-- handfeel-ux-atlas:end -->
 ```
 
-- **Tests: no** is saved too, as "Blind tests of options: no. Choose from the library and build, unless the user asks for tests."
+- **Tests: no** is saved too, as "Blind tests of options: no. Choose from the atlas and build, unless the user asks for tests."
 - **Contributing back: no** is saved as "- Contributing back: no. Do not suggest it." A yes only means that you may suggest it: every pull request still needs its own yes.
 - **A block without the line about judging as a person:** add it, no question needed.
 - **A block without the line about contributing back:** do not ask up front. The first time there is something worth sharing, ask, and save the answer.
@@ -99,7 +99,7 @@ The same failure in two rounds means the option is wrong, not the label: go back
 
 ## Give back
 
-Made something that the library does not have and that other products could use, or found that its advice is wrong? First look at the saved answer: after a no, do not bring it up. Otherwise offer to share it, once, at the end of the task: a public pull request from the user's GitHub account, rebuilt with invented content. **Every pull request needs its own yes, also when "suggest it" is saved,** and nothing from the user's product goes in: no code, names, data or screenshots. How: [references/contribute.md](references/contribute.md).
+Made something that the atlas does not have and that other products could use, or found that its advice is wrong? First look at the saved answer: after a no, do not bring it up. Otherwise offer to share it, once, at the end of the task: a public pull request from the user's GitHub account, rebuilt with invented content. **Every pull request needs its own yes, also when "suggest it" is saved,** and nothing from the user's product goes in: no code, names, data or screenshots. How: [references/contribute.md](references/contribute.md).
 
 ## Limits
 

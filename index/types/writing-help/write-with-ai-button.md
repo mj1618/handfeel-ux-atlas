@@ -3,7 +3,7 @@
 
 Press a button in an empty field, give a few words, and get a draft to use or discard.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/writing-help.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
 Rebuild it with the product's own components. 
 
 - Best for: Descriptions, job ads, posts and emails that many people have to write and few like to start.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody stares at an empty field; Facts come from the record, so they are not retyped; The field stays untouched until you choose
 - Costs: Texts start to sound alike; The whole draft has to be read; Cannot repair text you already have
 - Seen in: Shopify, Gmail, Google Docs
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/write-with-ai-button.html (add `?state=writing`, `?state=draft`, `?state=over-your-own-text`, `?state=used`, `?state=failed`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/previews/write-with-ai-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/previews/write-with-ai-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/write-with-ai-button.html (add `?state=writing`, `?state=draft`, `?state=over-your-own-text`, `?state=used`, `?state=failed`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/write-with-ai-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/write-with-ai-button-phone.jpg)
 
 ## Anatomy
 
@@ -78,16 +78,16 @@ The same form in one column inside the field's box, not a dialog, so the field s
 ## The same job elsewhere
 
 - phone: The same form under the field, with the microphone of the keyboard for the few words.
-- voice: Say the points, hear the draft read back, then say use it or another one. See [Voice input](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/talk-to-it.md) in Prompt boxes: Press Speak, see your words appear, fix the doubtful one, then send.
+- voice: Say the points, hear the draft read back, then say use it or another one. See [Voice input](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/talk-to-it.md) in Prompt boxes: Press Speak, see your words appear, fix the doubtful one, then send.
 - tablet: The form stands beside the field when there is room, so field and draft are both in sight.
 
 ## Also consider
 
-- [Rewrite selected text](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/change-what-you-marked.md): Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
-- [AI-drafted reply](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
-- [Saved replies](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
-- [Guided template editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/guided-template.md) in Text and block editors: The headings are there; each asks a question, and your answer becomes the text.
-- Alternative to [Inline autocomplete](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/it-goes-on-for-you.md): Grey words finish your sentence; Tab takes them, typing on ignores them.
+- [Rewrite selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/change-what-you-marked.md): Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
+- [AI-drafted reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
+- [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
+- [Guided template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/guided-template.md) in Text and block editors: The headings are there; each asks a question, and your answer becomes the text.
+- Alternative to [Inline autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/it-goes-on-for-you.md): Grey words finish your sentence; Tab takes them, typing on ignores them.
 
 ## Tested by agents, not by people
 

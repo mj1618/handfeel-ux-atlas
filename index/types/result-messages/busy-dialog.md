@@ -3,7 +3,7 @@
 
 A window over the screen says what is running. Nothing else can be pressed until it ends.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/result-messages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work of 1 to 60 seconds during which a change elsewhere would do harm: closing a month, changing the plan, moving data
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody changes something halfway through; No doubt about whether it is running; One clear end: done, failed or cancelled
 - Costs: People can do nothing else; Feels broken when it takes longer than announced; A lost connection can lock people in, if you do not plan for it
 - Seen in: SAP Fiori (busy dialog), Siemens Industrial Experience (loading modal)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/busy-dialog.html (add `?state=no-cancel`, `?state=slow`, `?state=failed`, `?state=done`, `?state=page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/busy-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/busy-dialog-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/result-messages/busy-dialog.html (add `?state=no-cancel`, `?state=slow`, `?state=failed`, `?state=done`, `?state=page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/result-messages/previews/busy-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/result-messages/previews/busy-dialog-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ The same window in the middle, as wide as the screen allows, with Cancel at full
 
 ## Also consider
 
-- [Loading overlay on one part](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/loading-overlay.md): A veil covers only the form or card that is being saved. The rest of the page works on.
-- [Background task tray](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
-- [Staged progress steps](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
-- [Long-wait loading message](https://mj1618.github.io/handfeel-ux-library/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
+- [Loading overlay on one part](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/loading-overlay.md): A veil covers only the form or card that is being saved. The rest of the page works on.
+- [Background task tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
+- [Staged progress steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
+- [Long-wait loading message](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.

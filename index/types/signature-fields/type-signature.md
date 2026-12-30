@@ -3,7 +3,7 @@
 
 Type your name and see it as a signature. Choose a style if you like.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offers, orders, forms and staff papers signed at a computer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fastest first signature with a keyboard; Always readable; Easy to build and to use with a screen reader
 - Costs: Some people do not feel they have signed; Anybody can type a name, so the record must hold more; Script fonts differ between computers
 - Seen in: DocuSign, Zoho Sign
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/type-signature.html (add `?state=error`, `?state=long-name`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/type-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/type-signature-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/signature-fields/type-signature.html (add `?state=error`, `?state=long-name`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/signature-fields/previews/type-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/signature-fields/previews/type-signature-phone.jpg)
 
 ## Anatomy
 
@@ -72,8 +72,8 @@ The styles stand under each other, 52 px high. The button fills the width.
 
 ## Also consider
 
-- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.
-- [Tick to agree](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/tick-to-agree.md): Read the terms, tick one box, press one button. No signature is drawn.
-- [Quote with e-signature](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
-- Alternative to [Draw your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-signature.md): An empty box with a line. Sign on it with a finger, pen or mouse.
-- Alternative to [Read, then accept](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/read-then-accept.md) in Terms and consent checkboxes: The full text is on the page with its main points on top. Accept works once you reach the end.
+- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.
+- [Tick to agree](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/tick-to-agree.md): Read the terms, tick one box, press one button. No signature is drawn.
+- [Quote with e-signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
+- Alternative to [Draw your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-signature.md): An empty box with a line. Sign on it with a finger, pen or mouse.
+- Alternative to [Read, then accept](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/read-then-accept.md) in Terms and consent checkboxes: The full text is on the page with its main points on top. Accept works once you reach the end.

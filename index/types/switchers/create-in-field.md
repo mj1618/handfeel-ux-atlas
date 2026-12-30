@@ -3,7 +3,7 @@
 
 No switching: each new bill has a Company field that says where it is saved.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Creating things for several companies in one go, such as a pile of bills, posts or tasks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The most costly mistake is visible at the moment it counts; A wrong choice is fixed in the form, or moved later; One list shows all companies
 - Costs: One more field in every form; Rules, tax and categories differ and must follow the choice
 - Seen in: GitHub, with Owner when creating a repository, LinkedIn, with a choice of who comments beside the post
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/create-in-field.html (add `?state=choosing`, `?state=changed`, `?state=wrong-company`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/create-in-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/create-in-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/create-in-field.html (add `?state=choosing`, `?state=changed`, `?state=wrong-company`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/create-in-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/create-in-field-phone.jpg)
 
 ## Anatomy
 
@@ -80,10 +80,10 @@ One column. The list of companies is a sheet from the bottom, and Save, with the
 
 ## Also consider
 
-- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
-- [Switcher with All workspaces](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
-- [Selects](https://mj1618.github.io/handfeel-ux-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
-- [Search and pick fields](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
+- [Switcher with All workspaces](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
+- [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md): Let someone pick one thing, or a few, from a list.
+- [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
 
 ## Tested by agents, not by people
 

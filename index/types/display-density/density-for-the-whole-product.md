@@ -3,7 +3,7 @@
 
 Choose it once in the account menu, and every page, form and list follows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/display-density.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools that are open all day and have many dense pages: accounting, support, mail, operations.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Chosen once, true everywhere; Reached from any page, and the page behind shows the result; Automatic suits most people without a choice
 - Costs: Every component must work in both sizes, for ever; Somebody with one crowded table has to change everything; Hidden in the account menu until it is needed
 - Seen in: Gmail, Amazon Web Services console, Slack
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/density-for-the-whole-product.html (add `?state=open`, `?state=comfortable`, `?state=compact`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/density-for-the-whole-product.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/density-for-the-whole-product-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/density-for-the-whole-product.html (add `?state=open`, `?state=comfortable`, `?state=compact`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/density-for-the-whole-product.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/density-for-the-whole-product-phone.jpg)
 
 ## Anatomy
 
@@ -67,13 +67,13 @@ The menu is a sheet. Compact takes away space between parts and the second line 
 
 ## The same job elsewhere
 
-- phone: Leave it out and follow the text size of the phone. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
-- tablet: Automatic is comfortable, and compact as soon as a mouse or trackpad is connected. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
-- terminal: A setting with fewer empty lines and no boxes. See [Settings in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/settings-pages-on-terminal/component.json): Filter all settings as you type, see which file each value comes from, and change it for here or everywhere. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/settings-pages-on-terminal/)
+- phone: Leave it out and follow the text size of the phone. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
+- tablet: Automatic is comfortable, and compact as soon as a mouse or trackpad is connected. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/)
+- terminal: A setting with fewer empty lines and no boxes. See [Settings in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/settings-pages-on-terminal/component.json): Filter all settings as you type, see which file each value comes from, and change it for here or everywhere. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/settings-pages-on-terminal/)
 
 ## Also consider
 
-- [Display settings with a preview](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/display-settings-with-preview.md): A settings page where a sample list shows each change before you save.
-- [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
-- [Density switch on the table](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/density-switch.md): Compact, Standard or Comfortable: one press above the table changes the rows.
-- Alternative to [Accessibility settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.
+- [Display settings with a preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/display-settings-with-preview.md): A settings page where a sample list shows each change before you save.
+- [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+- [Density switch on the table](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/density-switch.md): Compact, Standard or Comfortable: one press above the table changes the rows.
+- Alternative to [Accessibility settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.

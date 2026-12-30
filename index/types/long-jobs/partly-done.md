@@ -3,7 +3,7 @@
 
 The result counts what worked, then lists what failed, by cause, to fix and resend.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: The end of any batch over about 20 items: sending, importing, paying, updating.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: 1,233 good ones are not lost behind 12 bad ones; Fixed in place, without a file; Only the failed ones run again
 - Costs: A stored reason for every item; Each cause needs its own fix; Hundreds of failures need a file as well
 - Seen in: HubSpot imports, Toast menu imports, GitHub Actions re-runs
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/partly-done.html (add `?state=fixing`, `?state=retried`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/partly-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/partly-done-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/partly-done.html (add `?state=fixing`, `?state=retried`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/partly-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/partly-done-phone.jpg)
 
 ## Anatomy
 
@@ -89,13 +89,13 @@ Each row has the name with Skip on the first line and the field under it at full
 
 ## Also consider
 
-- [Fix problems while it runs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/fix-while-it-runs.md): Failed ones show under the bar at once. Fix one and it goes back into the queue.
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Expandable alert](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/opens-to-the-list.md) in Alerts and inline messages: One line says how many failed. Open it to see each one with its reason and fix.
-- [Import preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
-- Alternative to [Import result page](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/what-came-in.md) in Imports and exports: See how many rows were added, updated, skipped or left out, open each list, or undo it all.
-- Alternative to [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
-- Alternative to [Agent result with evidence](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
+- [Fix problems while it runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/fix-while-it-runs.md): Failed ones show under the bar at once. Fix one and it goes back into the queue.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Expandable alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/opens-to-the-list.md) in Alerts and inline messages: One line says how many failed. Open it to see each one with its reason and fix.
+- [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- Alternative to [Import result page](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/what-came-in.md) in Imports and exports: See how many rows were added, updated, skipped or left out, open each list, or undo it all.
+- Alternative to [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
+- Alternative to [Agent result with evidence](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
 
 ## Tested by agents, not by people
 

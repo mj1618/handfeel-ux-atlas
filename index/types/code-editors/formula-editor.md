@@ -3,7 +3,7 @@
 
 Type a formula with suggestions, read it back in words, and see it work on real rows.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calculated columns in tables and reports, for people who know spreadsheets.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The result stands in real rows before the column exists; A sentence says what the formula does; Functions and fields are found by what they do
 - Costs: Needs a parser, types and sentences for every function; People who never used a spreadsheet stay out
 - Seen in: Notion, Metabase, Tableau
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/formula-editor.html (add `?state=mistake`, `?state=number`, `?state=empty`, `?state=suggestions`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/formula-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/formula-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/formula-editor.html (add `?state=mistake`, `?state=number`, `?state=empty`, `?state=suggestions`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/formula-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/formula-editor-phone.jpg)
 
 ## Anatomy
 
@@ -67,10 +67,10 @@ Formula, sentence and rows in one column. The fields and functions follow below,
 
 ## The same job elsewhere
 
-- phone: A finished calculation shown as a field. See [Calculated field](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/calculated-field.md) in Fields that depend on other fields: The answer stands as text, not in a box, and changes as you type in the fields above.
+- phone: A finished calculation shown as a field. See [Calculated field](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/calculated-field.md) in Fields that depend on other fields: The answer stands as text, not in a box, and changes as you type in the fields above.
 
 ## Also consider
 
-- [Formula builder](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/formula-builder.md): Pick a ready-made formula, or build one from steps that each show the value so far.
-- [Calculated field](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/calculated-field.md) in Fields that depend on other fields: The answer stands as text, not in a box, and changes as you type in the fields above.
-- [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
+- [Formula builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-builder.md): Pick a ready-made formula, or build one from steps that each show the value so far.
+- [Calculated field](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/calculated-field.md) in Fields that depend on other fields: The answer stands as text, not in a box, and changes as you type in the fields above.
+- [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.

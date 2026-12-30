@@ -3,7 +3,7 @@
 
 A page of its own says "Checking" for 3 seconds, then takes you where you were going.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A site under attack, pages that get scraped, ticket and sneaker sales
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Robots never reach the page, so it costs you nothing to serve; Covers a whole site with one switch; Most people press nothing
 - Costs: Everybody waits, on the first page they ever see of you; A person who fails sees nothing of the site, not even how to reach you; Search engines, screen readers and old browsers need exceptions
 - Seen in: Cloudflare challenge pages
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/full-page-check.html (add `?state=asks`, `?state=failed`, `?state=cookies-off`, `?state=through`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/full-page-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/full-page-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/full-page-check.html (add `?state=asks`, `?state=failed`, `?state=cookies-off`, `?state=through`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/full-page-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/full-page-check-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ One column from the top, the same words. The foot wraps into two lines.
 
 ## Also consider
 
-- [Tick box: I am not a robot](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/tick-box-check.md): Press one box. It checks for a second, then shows a tick or a way on.
-- [Invisible check in the background](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/unseen-check.md): Nothing to do: the check runs while you type, and only a doubtful visit is asked.
-- [Error and no-access pages](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md): See why a page did not open, and carry on.
+- [Tick box: I am not a robot](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/tick-box-check.md): Press one box. It checks for a second, then shows a tick or a way on.
+- [Invisible check in the background](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/unseen-check.md): Nothing to do: the check runs while you type, and only a doubtful visit is asked.
+- [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md): See why a page did not open, and carry on.

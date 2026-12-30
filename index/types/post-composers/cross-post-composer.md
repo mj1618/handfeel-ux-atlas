@@ -3,7 +3,7 @@
 
 Write once for all networks, change it for one where needed, and see each result.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/post-composers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who posts the same news on two or more networks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One text instead of four; Mistakes such as a cut-off text are seen before posting; Can start from a product, page or event that exists already
 - Costs: Every network has its own rules, and they change; Previews take much room, above all on a phone; People forget that a changed text no longer follows the shared one
 - Seen in: Buffer, Odoo Social Marketing, Typefully
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/cross-post-composer.html (add `?state=too-long`, `?state=own-text`, `?state=no-picture`, `?state=from-product`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/cross-post-composer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/cross-post-composer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/cross-post-composer.html (add `?state=too-long`, `?state=own-text`, `?state=no-picture`, `?state=from-product`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/cross-post-composer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/cross-post-composer-phone.jpg)
 
 ## Anatomy
 
@@ -83,8 +83,8 @@ One column: networks, tabs, text, then the previews. Post stays at the bottom, w
 
 ## Also consider
 
-- [Social media calendar](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/social-media-calendar.md): Weeks or months of posts, one row per network; drag a post to another day.
-- [Post queue with fixed times](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/post-queue.md): Set the times once; every new post takes the next free one.
-- [Block email editor](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/built-in-blocks.md) in Email campaigns and sequences: Build the email from blocks: add, drag and type right in it, with settings at the side.
-- Alternative to [Full-screen photo post](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/photo-post-in-steps.md): Pictures first: choose, crop, then write the caption, one step per screen.
-- Alternative to [Thread composer](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/thread-composer.md): Write several short posts under each other and send them as one thread.
+- [Social media calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/social-media-calendar.md): Weeks or months of posts, one row per network; drag a post to another day.
+- [Post queue with fixed times](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/post-queue.md): Set the times once; every new post takes the next free one.
+- [Block email editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/built-in-blocks.md) in Email campaigns and sequences: Build the email from blocks: add, drag and type right in it, with settings at the side.
+- Alternative to [Full-screen photo post](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/photo-post-in-steps.md): Pictures first: choose, crop, then write the caption, one step per screen.
+- Alternative to [Thread composer](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/thread-composer.md): Write several short posts under each other and send them as one thread.

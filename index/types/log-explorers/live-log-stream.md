@@ -3,7 +3,7 @@
 
 New lines arrive at the bottom while you watch. Scroll up and it pauses.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: Watching what happens right now: after a release, while testing, during a fault.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Press a button in the product and see it here a second later; Raw lines, nothing left out or interpreted; Pause, open a line, and keep only what it has in common
 - Costs: Faster than about ten lines a second nobody can read it; No picture of how much or since when; Following, pausing and catching up are easy to get wrong
 - Seen in: Datadog, Grafana, Google Cloud Logging, Vercel
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/live-log-stream.html (add `?state=paused`, `?state=filtered`, `?state=line-open`, `?state=nothing-yet`, `?state=connection-lost`, `?state=busy`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/live-log-stream.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/live-log-stream-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/live-log-stream.html (add `?state=paused`, `?state=filtered`, `?state=line-open`, `?state=nothing-yet`, `?state=connection-lost`, `?state=busy`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/live-log-stream.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/live-log-stream-phone.jpg)
 
 ## Anatomy
 
@@ -81,16 +81,16 @@ Time, level and part on the first line, the text under it in at most two lines. 
 
 ## The same job elsewhere
 
-- terminal: The lines run in the terminal itself; a key turns the same moment into bars. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
+- terminal: The lines run in the terminal itself; a key turns the same moment into bars. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/)
 - phone: A quick look with one filter; use a message for new errors instead of watching.
 - tv: On a wall screen show counts and a trend, not lines that nobody can read.
 
 ## Also consider
 
-- [Log histogram with drill-in](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/log-histogram.md): Bars show lines per minute. Drag over the peak to read just those, and what was new.
-- [Request log with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/request-log.md): One line per request. Press one to see beside it what was sent, what came back and why.
-- [Job log with folding steps](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/step-log.md): The output of one run, folded into its steps. The step that failed is already open.
-- Alternative to [Auto-scroll to newest (stick to bottom)](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/stays-at-the-newest-line.md) in Scroll areas, sticky parts and back to top: Follows new lines until you scroll up, then offers a jump back down.
+- [Log histogram with drill-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/log-histogram.md): Bars show lines per minute. Drag over the peak to read just those, and what was new.
+- [Request log with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/request-log.md): One line per request. Press one to see beside it what was sent, what came back and why.
+- [Job log with folding steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/step-log.md): The output of one run, folded into its steps. The step that failed is already open.
+- Alternative to [Auto-scroll to newest (stick to bottom)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/stays-at-the-newest-line.md) in Scroll areas, sticky parts and back to top: Follows new lines until you scroll up, then offers a jump back down.
 
 ## Tested by agents, not by people
 

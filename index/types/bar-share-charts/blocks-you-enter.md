@@ -3,7 +3,7 @@
 
 Larger share, larger block. Press a block to see what is inside it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Two or three levels with many parts: costs, storage, products in categories, pages in sections.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Hundreds of things fit in one picture; Large things are found without reading; Category, kind and product with the same single press
 - Costs: Areas are hard to compare; the list has to do that; Small blocks have no room for a name; Negative amounts have no block; Shows sizes only: what grew or fell needs another chart
 - Seen in: amCharts (drill-down treemap), Splunk (small blocks collected in one), Kibana (treemap)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/blocks-you-enter.html (add `?state=inside`, `?state=products`, `?state=many-products`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/blocks-you-enter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/blocks-you-enter-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/blocks-you-enter.html (add `?state=inside`, `?state=products`, `?state=many-products`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/blocks-you-enter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/blocks-you-enter-phone.jpg)
 
 ## Anatomy
 
@@ -81,12 +81,12 @@ The map is 340 px high with the list below it at full length. Small blocks have 
 
 ## Also consider
 
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
-- [Stacked share bar](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
-- [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
-- Alternative to [Drill-down table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
-- Alternative to [Drill-down chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/press-a-bar-to-go-deeper.md): Press a bar to see what is inside it, level by level, down to the single orders.
-- Alternative to [Top N with others](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/top-few-and-the-rest.md): The largest few have a bar each; everything else is summed in one grey bar you can open.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
+- [Stacked share bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
+- [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
+- Alternative to [Drill-down table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
+- Alternative to [Drill-down chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/press-a-bar-to-go-deeper.md): Press a bar to see what is inside it, level by level, down to the single orders.
+- Alternative to [Top N with others](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/top-few-and-the-rest.md): The largest few have a bar each; everything else is summed in one grey bar you can open.
 
 ## Tested by agents, not by people
 

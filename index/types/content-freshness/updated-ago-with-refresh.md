@@ -3,7 +3,7 @@
 
 The age of the figures counts up beside a Refresh button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prices, stock, balances, reports and dashboards that come from somewhere else.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows how far to trust the figures; Failed refreshes cannot be mistaken for new figures; Nothing moves while somebody reads
 - Costs: Invites people to press Refresh all the time; New figures wait for a press; Needs the time of the source, not of the page
 - Seen in: Looker, Power BI
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/updated-ago-with-refresh.html (add `?state=just-now`, `?state=new-prices-waiting`, `?state=just-changed`, `?state=late`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/previews/updated-ago-with-refresh.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/previews/updated-ago-with-refresh-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/content-freshness/updated-ago-with-refresh.html (add `?state=just-now`, `?state=new-prices-waiting`, `?state=just-changed`, `?state=late`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/content-freshness/previews/updated-ago-with-refresh.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/content-freshness/previews/updated-ago-with-refresh-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ Age and Refresh stand on one line under the title. The age is always visible. Pu
 
 ## Also consider
 
-- [Stale content while refreshing](https://mj1618.github.io/handfeel-ux-library/index/types/loading/keep-the-old.md) in Loading states: The old rows stay on screen, greyed out, until the new rows replace them.
-- [Live-updating table](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/live-rows.md) in Data tables: Figures change by themselves and are marked; rows only move when you press Sort again.
-- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
-- [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+- [Stale content while refreshing](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/keep-the-old.md) in Loading states: The old rows stay on screen, greyed out, until the new rows replace them.
+- [Live-updating table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/live-rows.md) in Data tables: Figures change by themselves and are marked; rows only move when you press Sort again.
+- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
+- [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.

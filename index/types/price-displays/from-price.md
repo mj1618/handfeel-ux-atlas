@@ -3,7 +3,7 @@
 
 Shows the lowest price until you have chosen, then the exact one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/price-displays.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things with sizes, materials or extras, and services priced by size
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One figure in a list, even with 40 versions; The price follows each choice, no surprise in the cart; Shows what each choice adds
 - Costs: The first figure is rarely the one people pay; Needs a price for every combination; Hides that most versions cost much more
 - Seen in: WooCommerce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/from-price.html (add `?state=half-chosen`, `?state=exact`, `?state=sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/previews/from-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/previews/from-price-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/from-price.html (add `?state=half-chosen`, `?state=exact`, `?state=sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/previews/from-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/previews/from-price-phone.jpg)
 
 ## Anatomy
 
@@ -75,5 +75,5 @@ The groups stand under each other. If the price scrolls away, repeat it in a bar
 
 ## Also consider
 
-- [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers.md): Choose the exact version of a product and see which ones can be had.
-- [Product configurator](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
+- [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md): Choose the exact version of a product and see which ones can be had.
+- [Product configurator](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.

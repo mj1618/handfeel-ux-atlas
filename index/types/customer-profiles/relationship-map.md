@@ -3,7 +3,7 @@
 
 A small chart of the customer’s people: who approves, who orders and who pays.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Large sales, key accounts, families and care, with three to twenty people involved
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Gaps show: no approver known, or never spoken to; A new colleague sees on one page who does what; The path of an order shows who can hold it up
 - Costs: Has to be drawn by hand and kept up; More than twenty people do not fit; Says little about what is open today
 - Seen in: Microsoft Dynamics 365, Pipeliner CRM
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/relationship-map.html (add `?state=path-of-an-order`, `?state=someone-left`, `?state=list`, `?state=one-person`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/relationship-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/relationship-map-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/relationship-map.html (add `?state=path-of-an-order`, `?state=someone-left`, `?state=list`, `?state=one-person`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/relationship-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/relationship-map-phone.jpg)
 
 ## Anatomy
 
@@ -70,14 +70,14 @@ Always the indented list with roles as labels, no map. A press opens the person 
 
 ## The same job elsewhere
 
-- phone: An indented list with roles, and a sheet for each person. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- phone: An indented list with roles, and a sheet for each person. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
 - tablet: The same map. Drag with a finger after a short hold.
 - desktop: A wide map on a second screen in a sales meeting.
 
 ## Also consider
 
-- [Company page with contacts by role](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/company-page-with-contacts.md): One page per company: who to contact for what, filtered by location.
-- [Org chart](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.
+- [Company page with contacts by role](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/company-page-with-contacts.md): One page per company: who to contact for what, filtered by location.
+- [Org chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.
 
 ## Tested by agents, not by people
 

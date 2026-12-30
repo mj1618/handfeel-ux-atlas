@@ -3,7 +3,7 @@
 
 A bar on each page says who checked it and when. Old pages go back to their owner.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Support answers, prices, policies, health and safety: anything people act on without asking again
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Readers know at once whether they can rely on it; Old pages come back by themselves, a few at a time; A page without an owner is seen, not forgotten; Checking takes one press when nothing has changed
 - Costs: Steady work: 100 pages checked twice a year are four a week; One press too easily becomes a habit without reading; Too many warnings and nobody sees them any more; A long flat list is poor for looking around
 - Seen in: Guru, Notion, Slab
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/verified-knowledge-pages.html (add `?state=due`, `?state=out-of-date`, `?state=no-owner`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/previews/verified-knowledge-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/previews/verified-knowledge-pages-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/verified-knowledge-pages.html (add `?state=due`, `?state=out-of-date`, `?state=no-owner`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/verified-knowledge-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/verified-knowledge-pages-phone.jpg)
 
 ## Anatomy
 
@@ -85,17 +85,17 @@ First the list with its three tabs, then the page over the full width with a way
 
 - phone: The queue as one page at a time with Still right and Fix it at the bottom edge: the check fits into a minute of waiting.
 - watch: "3 pages to check" as a message only. The text is too long to judge on a wrist.
-- desktop: When a machine wrote or changed many pages, check a few of them until you are sure of the rest. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
+- desktop: When a machine wrote or changed many pages, check a few of them until you are sure of the rest. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/)
 
 ## Also consider
 
-- [Wiki pages as a database table](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/pages-as-a-database.md): Every page is a row with kind, topic, owner and state. Show them as a table or a board.
-- [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md): All pages in a folding tree at the left, the open page beside it.
-- [What changed since you last read](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/changes-since-last-read.md): Only the lines that changed in pages you know, old crossed out and new marked.
-- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- Alternative to [Out-of-date warning banner](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/out-of-date-banner.md) in Last updated and content freshness: A warning above the text says the page may be wrong, and which part.
-- Alternative to [Knowledge source library](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/knowledge-source-library.md) in AI assistant setup: A table of everything the assistant reads, and the questions it could not answer.
-- Alternative to [Verified badge with an end date](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/verified-badge.md) in Last updated and content freshness: Someone vouches for the page until a set date, and the badge shows in lists too.
+- [Wiki pages as a database table](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/pages-as-a-database.md): Every page is a row with kind, topic, owner and state. Show them as a table or a board.
+- [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/wiki-page-with-page-tree.md): All pages in a folding tree at the left, the open page beside it.
+- [What changed since you last read](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/changes-since-last-read.md): Only the lines that changed in pages you know, old crossed out and new marked.
+- [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Out-of-date warning banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/out-of-date-banner.md) in Last updated and content freshness: A warning above the text says the page may be wrong, and which part.
+- Alternative to [Knowledge source library](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/knowledge-source-library.md) in AI assistant setup: A table of everything the assistant reads, and the questions it could not answer.
+- Alternative to [Verified badge with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/verified-badge.md) in Last updated and content freshness: Someone vouches for the page until a set date, and the badge shows in lists too.
 
 ## Tested by agents, not by people
 

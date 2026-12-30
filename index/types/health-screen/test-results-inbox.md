@@ -3,7 +3,7 @@
 
 Results sorted by how unusual they are; none can be signed without saying what happens next.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/health-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics where each doctor or team reads 10 to 100 results, letters and reports a day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Unusual results come first, usual ones are signed together; Shows what never came back; The patient’s message is written in the same step
 - Costs: Needs a link to the labs and clean patient data; The usual range decides the order, and it does not fit everybody; One more list to empty each day
 - Seen in: Elation
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/test-results-inbox.html (add `?state=next-step-chosen`, `?state=not-back-yet`, `?state=patient-unclear`, `?state=all-read`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/previews/test-results-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/previews/test-results-inbox-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/test-results-inbox.html (add `?state=next-step-chosen`, `?state=not-back-yet`, `?state=patient-unclear`, `?state=all-read`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/test-results-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/test-results-inbox-phone.jpg)
 
 ## Anatomy
 
@@ -86,15 +86,15 @@ The list fills the screen and shows the value in each row. A press opens the res
 
 ## The same job elsewhere
 
-- phone: The unusual ones only, to read and to hand on. A full sign-off after a fingerprint. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
-- watch: Only what the lab phoned about: name, value, “I take it”. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
-- tablet: List and result side by side in landscape. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
+- phone: The unusual ones only, to read and to hand on. A full sign-off after a fingerprint. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/)
+- watch: Only what the lab phoned about: name, value, “I take it”. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
+- tablet: List and result side by side in landscape. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/)
 - voice: Reads out how many are unusual. No names in a shared room.
 
 ## Also consider
 
-- [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Queue with a stop line](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/safe-to-stop.md) in Work queues and triage: Say when you are back. A line in the list shows how far you must get before you can stop.
-- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- [Results table by date](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/results-table-by-date.md) in Health record and test result pages: One row per test, one column per date. Values outside the usual range say low or high.
+- [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Queue with a stop line](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/safe-to-stop.md) in Work queues and triage: Say when you are back. A line in the list shows how far you must get before you can stop.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Results table by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/results-table-by-date.md) in Health record and test result pages: One row per test, one column per date. Values outside the usual range say low or high.

@@ -3,7 +3,7 @@
 
 A box that grows as you type, takes files, and swaps Send for Stop while it works.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: General chat, and as the base for every other option here
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Needs no explaining; Text is never lost: offline, too long or failed, it stays; Simple to build and to extend
 - Costs: An empty box says little about what is possible; People name every record and file themselves, and a name shared by two customers is settled for them; You wait or stop; there is no way to add something in between
 - Seen in: AI Elements (growing field, files, send button that follows the state), UI5 Web Components (prompt field with a limit and a label)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/standard-prompt-box.html (add `?state=in-use`, `?state=long-paste`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/standard-prompt-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/standard-prompt-box-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/standard-prompt-box.html (add `?state=in-use`, `?state=long-paste`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/standard-prompt-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/standard-prompt-box-phone.jpg)
 
 ## Anatomy
 
@@ -84,23 +84,23 @@ Same box at full width, fixed at the bottom of a conversation above the keyboard
 ## The same job elsewhere
 
 - phone: The same box fixed above the keyboard, with a microphone as the second button.
-- terminal: A line at the bottom of the screen; the plan is read and commented on there. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- terminal: A line at the bottom of the screen; the plan is read and commented on there. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 - watch: No box: one press to speak, the words shown to confirm.
 - tv: Hold the microphone button on the remote; the words appear on the screen.
 
 ## Also consider
 
-- [Context-aware prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/it-knows-where-you-are.md): A chip in the box names the record you are looking at; remove it to ask about everything.
-- [Auto-growing chat input](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/line-that-grows.md) in Message composers: One line that grows as you type. Enter sends, Shift+Enter starts a new line.
-- [Textarea with counter](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/grows-and-counts.md) in Text fields: The box grows as you type and counts. Text over the limit is marked, not cut off.
-- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- [Prompt suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/start-from-examples.md): Real requests under the box. Press one, change the marked word, send.
-- [Interrupt and redirect](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
-- [Voice input](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/talk-to-it.md): Press Speak, see your words appear, fix the doubtful one, then send.
-- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
-- Alternative to [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
-- Alternative to [Model picker](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/model-picker.md): A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
-- Alternative to [AI-drafted reply](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
+- [Context-aware prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/it-knows-where-you-are.md): A chip in the box names the record you are looking at; remove it to ask about everything.
+- [Auto-growing chat input](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/line-that-grows.md) in Message composers: One line that grows as you type. Enter sends, Shift+Enter starts a new line.
+- [Textarea with counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/grows-and-counts.md) in Text fields: The box grows as you type and counts. Text over the limit is marked, not cut off.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [Prompt suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/start-from-examples.md): Real requests under the box. Press one, change the marked word, send.
+- [Interrupt and redirect](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
+- [Voice input](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/talk-to-it.md): Press Speak, see your words appear, fix the doubtful one, then send.
+- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
+- Alternative to [AI chat answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
+- Alternative to [Model picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/model-picker.md): A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
+- Alternative to [AI-drafted reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
 
 ## Tested by agents, not by people
 

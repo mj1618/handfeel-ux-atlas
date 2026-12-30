@@ -3,7 +3,7 @@
 
 Drag over the hours you are free. The darkest hours suit the most people.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/polls.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding a time in a week that is still open: study groups, committees, volunteers, interviews.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to guess good times first; Shows every overlap, not only a few times; Fills itself from a calendar
 - Costs: Small cells for a finger; People have to learn to drag
 - Seen in: When2meet
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/paint-free-hours.html (add `?state=empty`, `?state=first-one`, `?state=everybody-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/paint-free-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/paint-free-hours-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/paint-free-hours.html (add `?state=empty`, `?state=first-one`, `?state=everybody-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/paint-free-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/paint-free-hours-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ One grid at a time, with a switch between My free hours and Everybody. The grid 
 
 ## Also consider
 
-- [Date poll](https://mj1618.github.io/handfeel-ux-library/index/types/polls/date-poll.md): Each time is a row: say yes, if needed or no. The time that suits most is marked.
-- [Paintable availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/paint-the-week.md) in Opening hours and booking rules: Drag over a grid of the week to open hours, and drag over open hours to close them.
-- [Meeting time finder](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
+- [Date poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/date-poll.md): Each time is a row: say yes, if needed or no. The time that suits most is marked.
+- [Paintable availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/paint-the-week.md) in Opening hours and booking rules: Drag over a grid of the week to open hours, and drag over open hours to close them.
+- [Meeting time finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.

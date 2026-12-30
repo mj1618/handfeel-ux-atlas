@@ -3,7 +3,7 @@
 
 Shows your unsaved work, keeps it, and tries again by itself.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Server failures, above all right after somebody pressed Save
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing typed is lost, and people can see that; They may leave: the save finishes without them and says so; Support has the report before anybody calls
 - Costs: Needs a copy on the device and saves that cannot double; Retries must be spread out, or they keep the server down; More to build than a static page, which you still need as a last resort
 - Seen in: GOV.UK (says what happened to the answers), Carbon for IBM Products (general full-page error)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/broken-try-again.html (add `?state=still-failing`, `?state=page-only`, `?state=offline`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/broken-try-again.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/broken-try-again-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/broken-try-again.html (add `?state=still-failing`, `?state=page-only`, `?state=offline`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/broken-try-again.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/broken-try-again-phone.jpg)
 
 ## Anatomy
 
@@ -83,21 +83,21 @@ One column. Try again and Leave it for later take the full width, one under the 
 
 ## The same job elsewhere
 
-- phone: Apps skip the page: the item goes into the list marked as waiting, and a slim line counts what has not gone out. See [Offline queue indicator](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
+- phone: Apps skip the page: the item goes into the list marked as waiting, and a slim line counts what has not gone out. See [Offline queue indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
 - watch: One line "Not sent. Kept." and a buzz when it has gone. The full text is on the phone.
 - car: Spoken once: "Not sent yet. I will keep trying." Nothing to press while driving.
 - terminal: The error, the path of the kept file and the command that tries again, with a non-zero exit code.
 
 ## Also consider
 
-- [Simple error page](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
-- [Section error with retry](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/one-part-failed.md): Only the failed block shows an error and Try again; the rest still works.
-- [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/down-for-work.md): Says until when, what still works, and opens by itself when it is over.
-- [Offline queue indicator](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
-- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
-- Alternative to [Offline banner](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/offline-banner.md) in Offline, sync and live presence: A line at the top says you are offline, what still works, and when it tries again.
-- Alternative to [Help after an error](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-after-an-error.md) in Need help blocks and help menus: When something fails twice, help appears there with a reference for the call.
-- Alternative to [AI error message with retry](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-error-with-retry.md) in AI warnings and limits: Says in the chat why no full answer came, keeps what is there, and offers the step that helps.
+- [Simple error page](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
+- [Section error with retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/one-part-failed.md): Only the failed block shows an error and Try again; the rest still works.
+- [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/down-for-work.md): Says until when, what still works, and opens by itself when it is over.
+- [Offline queue indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- Alternative to [Offline banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/offline-banner.md) in Offline, sync and live presence: A line at the top says you are offline, what still works, and when it tries again.
+- Alternative to [Help after an error](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-after-an-error.md) in Need help blocks and help menus: When something fails twice, help appears there with a reference for the call.
+- Alternative to [AI error message with retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-error-with-retry.md) in AI warnings and limits: Says in the chat why no full answer came, keeps what is there, and offers the step that helps.
 
 ## Tested by agents, not by people
 

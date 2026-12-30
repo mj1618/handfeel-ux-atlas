@@ -3,7 +3,7 @@
 
 Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, mailboxes, shops and other services that let people allow access on their own page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No passwords, codes or numbers in your product; Proof and working connection in one go; People choose exactly what they share
 - Costs: Every partner has to be built and kept working; Access ends after some months and must be renewed; People leave your page, and some do not come back
 - Seen in: QuickBooks Online, Plaid, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/let-them-do-it.html (add `?state=choose-bank`, `?state=not-listed`, `?state=bank-window`, `?state=choose-accounts`, `?state=connected`, `?state=refused`, `?state=access-ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/let-them-do-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/let-them-do-it-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/let-them-do-it.html (add `?state=choose-bank`, `?state=not-listed`, `?state=bank-window`, `?state=choose-accounts`, `?state=connected`, `?state=refused`, `?state=access-ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/let-them-do-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/let-them-do-it-phone.jpg)
 
 ## Anatomy
 
@@ -80,18 +80,18 @@ The two lists stand below each other and the buttons take the full width. The ba
 
 ## The same job elsewhere
 
-- phone: The service opens in its own app, face or finger says yes, and the link returns to the same step. See [Social sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/providers-first.md) in Sign-in: Buttons to continue with an account you already have, with the last used one marked.
-- tv: A code or QR on the screen, and the permission is given on the phone. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/)
-- terminal: The command opens the browser for the yes and carries on when it has come. See [Sign-in on the command line](https://mj1618.github.io/handfeel-ux-library/components/terminal/sign-in-on-terminal/component.json): Run login, say yes in the browser and carry on. A code for servers, and a token for scripts. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/sign-in-on-terminal/)
+- phone: The service opens in its own app, face or finger says yes, and the link returns to the same step. See [Social sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/providers-first.md) in Sign-in: Buttons to continue with an account you already have, with the last used one marked.
+- tv: A code or QR on the screen, and the permission is given on the phone. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/)
+- terminal: The command opens the browser for the yes and carries on when it has come. See [Sign-in on the command line](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/sign-in-on-terminal/component.json): Run login, say yes in the browser and carry on. A code for servers, and a token for scripts. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/sign-in-on-terminal/)
 - desktop: The system browser opens, never a web view inside the app, and a link brings the person back.
 
 ## Also consider
 
-- [Integration directory](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
-- [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
-- [Micro-deposit verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/small-deposit-proof.md): We send 1 cent with a code to your bank account, and you type the code here.
-- [Import from another app](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/import-from-another-app.md) in Imports and exports: Connect your old app and tick what should come over: customers, orders, notes.
-- [Automatic DNS setup](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/automatic-dns.md): We find your domain host. You approve the changes there once, and nothing is copied.
-- Alternative to [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/one-yes-with-plain-rights.md) in Allow an app to use your account (OAuth consent): One page says who asks, what it can and cannot do, then Allow or Cancel.
-- Alternative to [API key manager](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
-- Alternative to [Connect a social or store channel](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/connect-a-sales-channel.md) in Integrations, API keys and webhooks: Four steps on one page: sign in there, choose the page, choose the products, publish.
+- [Integration directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
+- [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- [Micro-deposit verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/small-deposit-proof.md): We send 1 cent with a code to your bank account, and you type the code here.
+- [Import from another app](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/import-from-another-app.md) in Imports and exports: Connect your old app and tick what should come over: customers, orders, notes.
+- [Automatic DNS setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/automatic-dns.md): We find your domain host. You approve the changes there once, and nothing is copied.
+- Alternative to [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/one-yes-with-plain-rights.md) in Allow an app to use your account (OAuth consent): One page says who asks, what it can and cannot do, then Allow or Cancel.
+- Alternative to [API key manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
+- Alternative to [Connect a social or store channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connect-a-sales-channel.md) in Integrations, API keys and webhooks: Four steps on one page: sign in there, choose the page, choose the products, publish.

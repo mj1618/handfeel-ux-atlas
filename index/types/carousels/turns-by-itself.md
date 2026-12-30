@@ -3,7 +3,7 @@
 
 The slides turn every 7 seconds until somebody looks, presses or stops them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/carousels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Screens nobody touches, and 2 to 4 offers of which one is enough.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Several messages get their turn without a press; The filling bar shows how long there is to read
 - Costs: Takes attention away from everything around it; Too fast for slow readers, too slow for others; Many rules to get right, and tests by others found it is often skipped
 - Seen in: Shopify themes, News and shop home pages
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/turns-by-itself.html (add `?state=waiting`, `?state=stopped`, `?state=reduced-motion`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/previews/turns-by-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/previews/turns-by-itself-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/carousels/turns-by-itself.html (add `?state=waiting`, `?state=stopped`, `?state=reduced-motion`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/carousels/previews/turns-by-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/carousels/previews/turns-by-itself-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ Picture on top. Stop and the bars stay under the text; the arrows go, swiping do
 
 ## Also consider
 
-- [Carousel with arrows and dots](https://mj1618.github.io/handfeel-ux-library/index/types/carousels/one-slide-with-arrows.md): One large slide; arrows, dots or a swipe bring the next, and a count says how many.
-- [Hero sections](https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
-- [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections.md): Tell shoppers what is on offer, what it applies to and when it ends.
+- [Carousel with arrows and dots](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels/one-slide-with-arrows.md): One large slide; arrows, dots or a swipe bring the next, and a count says how many.
+- [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
+- [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md): Tell shoppers what is on offer, what it applies to and when it ends.

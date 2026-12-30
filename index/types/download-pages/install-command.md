@@ -3,7 +3,7 @@
 
 One line for your terminal with a Copy button, for each system and package tool.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/download-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Command line tools, libraries, servers, anything developers install
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Faster than any installer; Goes into scripts, notes and agents as it is; Updates with the package tool
 - Costs: Asks for trust: a script from the web; Several package tools to look after
 - Seen in: Homebrew, rustup, Ollama, Node.js
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/install-command.html (add `?state=linux`, `?state=windows`, `?state=copied`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/install-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/install-command-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/install-command.html (add `?state=linux`, `?state=windows`, `?state=copied`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-command-phone.jpg)
 
 ## Anatomy
 
@@ -70,11 +70,11 @@ The command wraps and Copy fills the width below it. Few install there, so the l
 ## The same job elsewhere
 
 - terminal: The same line typed or pasted; the answer says what comes next.
-- desktop: An installer with a window. See [Download button for this device](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/this-device-button.md): One big button already names your system; other devices stand below.
+- desktop: An installer with a window. See [Download button for this device](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/this-device-button.md): One big button already names your system; other devices stand below.
 - phone: Send the line to your computer.
 
 ## Also consider
 
-- [Code block with copy button](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/copyable-code-block.md) in Code blocks and snippets: A box with code and a Copy button that takes the code only, not the $ or line numbers.
-- [Code tabs by language](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/code-language-tabs.md) in Code blocks and snippets: One tab per language. Choose Python once and every example shows Python.
-- [Table of all files](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/all-files-table.md): Every installer in one table with system, kind, size and checksum; pick a version above it.
+- [Code block with copy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/copyable-code-block.md) in Code blocks and snippets: A box with code and a Copy button that takes the code only, not the $ or line numbers.
+- [Code tabs by language](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/code-language-tabs.md) in Code blocks and snippets: One tab per language. Choose Python once and every example shows Python.
+- [Table of all files](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/all-files-table.md): Every installer in one table with system, kind, size and checksum; pick a version above it.

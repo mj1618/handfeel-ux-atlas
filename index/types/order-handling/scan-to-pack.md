@@ -3,7 +3,7 @@
 
 Scan each item as it goes in the box; a wrong or extra item is caught at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-handling.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 - Best for: A packing table with a scanner and label printer, from about 30 parcels a day or with items that look alike.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Wrong size or colour is caught before the box is closed; Hands stay on the parcel, not on a mouse; New staff can pack from pictures on the first day
 - Costs: Needs barcodes, a scanner and a label printer; Every item must be handled one by one; Missing codes slow it down, so counting by hand must work
 - Seen in: Ordoro, Starshipit
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/scan-to-pack.html (add `?state=wrong`, `?state=missing`, `?state=label`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/previews/scan-to-pack.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/previews/scan-to-pack-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/scan-to-pack.html (add `?state=wrong`, `?state=missing`, `?state=label`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/scan-to-pack.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/scan-to-pack-phone.jpg)
 
 ## Anatomy
 
@@ -77,18 +77,18 @@ The scan field and its message stay on top, the order below. The camera or a sma
 
 ## The same job elsewhere
 
-- phone: The camera reads a code and opens the matching thing. See [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
-- tablet: Codes scanned one after the other become counted lines. See [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
-- Equivalent to [Pick list to tick off](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/pick-list.md) in Printed documents and PDFs: Place first, large quantities, a box to tick and room to write, in the order you walk.
+- phone: The camera reads a code and opens the matching thing. See [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
+- tablet: Codes scanned one after the other become counted lines. See [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- Equivalent to [Pick list to tick off](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/pick-list.md) in Printed documents and PDFs: Place first, large quantities, a box to tick and room to write, in the order you walk.
 
 ## Also consider
 
-- [Batch picking list](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/batch-picking.md): Fetch items for 20 orders in one walk; the screen says which box gets how many.
-- [Order list by next action](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/by-next-step.md): Orders are sorted by what they need next, with one button per row for that step.
-- [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
-- [Full-screen packing mode](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
-- Alternative to [Barcode stocktake](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
-- Alternative to [Bulk shipping labels](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/bulk-labels.md): Buy and print all labels at once; only orders with a problem ask you something.
+- [Batch picking list](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/batch-picking.md): Fetch items for 20 orders in one walk; the screen says which box gets how many.
+- [Order list by next action](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/by-next-step.md): Orders are sorted by what they need next, with one button per row for that step.
+- [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- [Full-screen packing mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
+- Alternative to [Barcode stocktake](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
+- Alternative to [Bulk shipping labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/bulk-labels.md): Buy and print all labels at once; only orders with a problem ask you something.
 
 ## Tested by agents, not by people
 

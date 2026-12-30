@@ -3,7 +3,7 @@
 
 A wide table; press a row and a panel slides over its right side.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md
 Rebuild it with the product's own components. 
 
 - Best for: Scanning and sorting a wide table and checking a few rows: orders, invoices, customers, bookings
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The table keeps all its columns and its order; The panel is gone when you do not need it; Peek, or open the whole page: both from the same row; Previous and next without closing
 - Costs: The panel covers the right-hand columns, here from Nights to Asked; Three ways to open need explaining: press, double press, Enter; On a small laptop little of the table is left
 - Seen in: Notion (side peek)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/peek-from-a-table.html (add `?state=closed`, `?state=nothing-found`, `?state=item-gone`, `?state=full-page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/previews/peek-from-a-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/peek-from-a-table.html (add `?state=closed`, `?state=nothing-found`, `?state=item-gone`, `?state=full-page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/previews/peek-from-a-table-phone.jpg)
 
 ## Anatomy
 
@@ -76,21 +76,21 @@ The table becomes a list with three lines a row: name and time, cottage and date
 
 ## The same job elsewhere
 
-- phone: A sheet from the bottom with stops, over the list. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
-- tablet: The panel sits beside the table in landscape and over it in portrait. See [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- terminal: The preview beside the list can be switched on and off. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- phone: A sheet from the bottom with stops, over the list. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
+- tablet: The panel sits beside the table in landscape and over it in portrait. See [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- terminal: The preview beside the list can be switched on and off. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 - desktop: A quick look with the space bar in a file manager, closed with the same key.
-- Equivalent to [Table with side preview](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
+- Equivalent to [Table with side preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 
 ## Also consider
 
-- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
-- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- [Modal drawer](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- [Record page with previous and next](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
-- Alternative to [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- Alternative to [Full-width page](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/full-width-work-area.md) in Page layouts, grids and sections: A table or board takes all the room, with title and tools in one slim line.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- [Modal drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- [Record page with previous and next](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+- Alternative to [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- Alternative to [Full-width page](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/full-width-work-area.md) in Page layouts, grids and sections: A table or board takes all the room, with title and tools in one slim line.
 
 ## Tested by agents, not by people
 

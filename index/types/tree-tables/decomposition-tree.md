@@ -3,7 +3,7 @@
 
 Press a part and it splits into the next column. You choose the field for each split.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Exploring where money, time or stock goes when no fixed order of levels fits.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The order of the splits is free; The path stays in sight from left to right; Bars show the largest part at once
 - Costs: One path at a time; Takes a wide screen; Only one figure for each part
 - Seen in: Power BI
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/decomposition-tree.html (add `?state=start`, `?state=location-first`, `?state=five-splits`, `?state=long-list`, `?state=one-part`, `?state=bills`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/previews/decomposition-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/previews/decomposition-tree-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/tree-tables/decomposition-tree.html (add `?state=start`, `?state=location-first`, `?state=five-splits`, `?state=long-list`, `?state=one-part`, `?state=bills`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/tree-tables/previews/decomposition-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/tree-tables/previews/decomposition-tree-phone.jpg)
 
 ## Anatomy
 
@@ -79,8 +79,8 @@ One column at a time. Parts already chosen stand on top as one line each, with t
 
 ## Also consider
 
-- [Pivot table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/two-directions.md): Choose what goes down and what goes across. Each crossing shows the figure for both.
-- [Drill-down table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/press-a-figure.md): Press a name to split it further, or any figure to see the records behind it. The trail leads back.
-- [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/blocks-you-enter.md) in Bar and share charts: Larger share, larger block. Press a block to see what is inside it.
-- [Metric tree](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
-- [Tree opened to the biggest changes](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/opens-where-it-changed.md): Compares two periods and opens the few lines that changed most. The rest is folded into "other" rows.
+- [Pivot table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/two-directions.md): Choose what goes down and what goes across. Each crossing shows the figure for both.
+- [Drill-down table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/press-a-figure.md): Press a name to split it further, or any figure to see the records behind it. The trail leads back.
+- [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/blocks-you-enter.md) in Bar and share charts: Larger share, larger block. Press a block to see what is inside it.
+- [Metric tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
+- [Tree opened to the biggest changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/opens-where-it-changed.md): Compares two periods and opens the few lines that changed most. The rest is folded into "other" rows.

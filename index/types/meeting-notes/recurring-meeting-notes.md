@@ -3,7 +3,7 @@
 
 One page for a meeting that repeats. What is still open from earlier dates stands on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weekly team meetings, one-on-ones, project meetings with a customer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing open is forgotten or copied by hand; All decisions of a series can be searched in one place; Shows how often something has been put off
 - Costs: The page grows long; Needs the habit of ticking things off; New members can read everything earlier
 - Seen in: Fellow, Microsoft Teams
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/recurring-meeting-notes.html (add `?state=first-meeting`, `?state=all-done`, `?state=all-decisions`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/recurring-meeting-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/recurring-meeting-notes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/recurring-meeting-notes.html (add `?state=first-meeting`, `?state=all-done`, `?state=all-decisions`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/recurring-meeting-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/recurring-meeting-notes-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ No list of dates; Earlier at the bottom does that. The date of an open task move
 
 ## Also consider
 
-- [Shared agenda with live notes](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/shared-agenda.md): The agenda is the page. Everybody writes notes, decisions and tasks under the topic at hand.
-- [Action items and decisions list](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/action-items-and-decisions.md): Two short lists: what was decided, and who does what by when. One press sends the tasks on.
-- [Task list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/list-with-detail-panel.md) in Task lists and task pages: The list stays on the left; the task you pick opens beside it, ready to edit.
-- Alternative to [Morning brief](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/morning-brief.md) in AI summaries: What needs you today, gathered from mail, calendar and orders, and a short brief for each meeting.
+- [Shared agenda with live notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/shared-agenda.md): The agenda is the page. Everybody writes notes, decisions and tasks under the topic at hand.
+- [Action items and decisions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/action-items-and-decisions.md): Two short lists: what was decided, and who does what by when. One press sends the tasks on.
+- [Task list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/list-with-detail-panel.md) in Task lists and task pages: The list stays on the left; the task you pick opens beside it, ready to edit.
+- Alternative to [Morning brief](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/morning-brief.md) in AI summaries: What needs you today, gathered from mail, calendar and orders, and a short brief for each meeting.

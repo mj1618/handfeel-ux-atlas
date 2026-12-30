@@ -3,7 +3,7 @@
 
 Two weeks before the charge: the day, the sum, the card, and three ways to answer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Yearly plans, large sums, and anything people may have forgotten.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise on the bank statement, fewer refunds; Finds an expired card before the plan stops; One answer and it never asks again
 - Costs: Some people will leave because you reminded them; Needs the email, the notice and the billing page to agree; One more card on the start page for two weeks
 - Seen in: Wix: email 30 days before, Stripe Billing: email some days before, by setting, GetProspect: a week before a pause ends
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/renewal-reminder.html (add `?state=card-expires`, `?state=renewal-off`, `?state=renewed`, `?state=member`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/renewal-reminder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/renewal-reminder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/subscription-changes/renewal-reminder.html (add `?state=card-expires`, `?state=renewal-off`, `?state=renewed`, `?state=member`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/subscription-changes/previews/renewal-reminder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/subscription-changes/previews/renewal-reminder-phone.jpg)
 
 ## Anatomy
 
@@ -76,8 +76,8 @@ Buttons full width under each other, Keep on top. The change dialog is a sheet.
 
 ## Also consider
 
-- [Auto-renew switch](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/auto-renew-switch.md): A switch beside each subscription, with a sentence that says when it renews or ends.
-- [Trial ending notice](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-ending-notice.md) in Trial status and trial end: Three days before the end, one notice says what is charged and when, or that nothing is.
-- [Renewal or cancelled email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/renewal-email.md) in Transactional emails: Says what renews or ends, on which day and for how much, with one button to change it.
-- [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
-- Alternative to [Price change email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/price-change-email.md) in Transactional emails: Old and new price side by side, from which day, why, and what you can do about it.
+- [Auto-renew switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/auto-renew-switch.md): A switch beside each subscription, with a sentence that says when it renews or ends.
+- [Trial ending notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-ending-notice.md) in Trial status and trial end: Three days before the end, one notice says what is charged and when, or that nothing is.
+- [Renewal or cancelled email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/renewal-email.md) in Transactional emails: Says what renews or ends, on which day and for how much, with one button to change it.
+- [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
+- Alternative to [Price change email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/price-change-email.md) in Transactional emails: Old and new price side by side, from which day, why, and what you can do about it.

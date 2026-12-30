@@ -3,7 +3,7 @@
 
 One trade in its own words: a normal day before and after, a firm like theirs, their price.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades, teams or roles that make up a good part of your sales
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People recognise themselves in the first lines; Before and after shows the gain without a list of functions; Good landing place for adverts and search
 - Costs: Needs somebody who knows the trade; Every page needs its own proof; Fourteen pages to keep true
 - Seen in: Asana (Marketing), Xero (industries), Stripe (by industry)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/solution-page.html (add `?state=large-firm`, `?state=day-before`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/solution-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/solution-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/solution-pages/solution-page.html (add `?state=large-firm`, `?state=day-before`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/solution-pages/previews/solution-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/solution-pages/previews/solution-page-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ One column. The day shows one side at a time, with a switch Now / With Planwick 
 
 ## Also consider
 
-- [Audience split home page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/audience-split-home-page.md) in Landing pages: Visitors pick their group first, and each group gets its own page and button.
-- [Start from your situation](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/start-from-your-situation.md) in Services sections and pages: Press a sentence such as “I am hiring my first person” and see only what you need, in order.
-- [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
-- [Use case page with a ready set-up](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/ready-set-up-page.md): Look through a finished set-up with your own name in it, then press Use this set-up.
+- [Audience split home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/audience-split-home-page.md) in Landing pages: Visitors pick their group first, and each group gets its own page and button.
+- [Start from your situation](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/start-from-your-situation.md) in Services sections and pages: Press a sentence such as “I am hiring my first person” and see only what you need, in order.
+- [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
+- [Use case page with a ready set-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/ready-set-up-page.md): Look through a finished set-up with your own name in it, then press Use this set-up.

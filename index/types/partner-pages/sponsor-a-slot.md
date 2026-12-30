@@ -3,7 +3,7 @@
 
 Choose one thing, such as the coffee or a newsletter date, and see your name on it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Events, newsletters, podcasts and clubs with single things or dates to sell
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A small firm can take part; They see what they buy; Nobody has to ask what is still free
 - Costs: Many small sponsors to look after; The list must be right every day; A picture for each kind of thing
 - Seen in: TLDR (share of places booked, preview of the advert), Vue.js (one top place, shown as vacant)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/sponsor-a-slot.html (add `?state=held`, `?state=sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/sponsor-a-slot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/sponsor-a-slot-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/sponsor-a-slot.html (add `?state=held`, `?state=sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsor-a-slot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsor-a-slot-phone.jpg)
 
 ## Anatomy
 
@@ -70,6 +70,6 @@ The list, then the picture and the form. While they are out of view a bar at the
 
 ## Also consider
 
-- [Sponsors by level](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/sponsors-by-level.md): Sponsor logos in rows by level: the more a firm gave, the larger its logo.
-- [Ways to give page](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give/ways-to-give-page.md) in Donation pages and forms: Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
-- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers.md): Choose which tickets and how many for an event, museum or attraction.
+- [Sponsors by level](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsors-by-level.md): Sponsor logos in rows by level: the more a firm gave, the larger its logo.
+- [Ways to give page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/ways-to-give-page.md) in Donation pages and forms: Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
+- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many for an event, museum or attraction.

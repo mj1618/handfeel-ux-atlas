@@ -3,7 +3,7 @@
 
 Copy first, type the name, 30 days to change your mind, then a certificate.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that companies buy. Many contracts and privacy laws ask for it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody deletes a company by accident or in anger; Both dates are clear, for the data and for the backups; The certificate ends the talk with the lawyers
 - Costs: Slow on purpose: a hurried customer has to wait; Every system that holds data must take part; A workspace that waits still costs money
 - Seen in: Slack, GitHub
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/delete-workspace-data.html (add `?state=copy-ready`, `?state=waiting`, `?state=deleted`, `?state=not-an-owner`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/delete-workspace-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/delete-workspace-data-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/delete-workspace-data.html (add `?state=copy-ready`, `?state=waiting`, `?state=deleted`, `?state=not-an-owner`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/delete-workspace-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/delete-workspace-data-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ The same three steps in one column. Dates stand above their text.
 
 ## Also consider
 
-- [Danger zone panel](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/danger-zone-panel.md) in Action panels (single settings): A red-edged box at the end with transfer, archive and delete.
-- [Delete account flow](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
-- [Download your data](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
-- Alternative to [Leave or close a workspace](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/leave-or-close.md) in Organisation and branch settings: Choose to leave alone or close it for all, settle what is still open, then go.
+- [Danger zone panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels/danger-zone-panel.md) in Action panels (single settings): A red-edged box at the end with transfer, archive and delete.
+- [Delete account flow](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
+- [Download your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
+- Alternative to [Leave or close a workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/leave-or-close.md) in Organisation and branch settings: Choose to leave alone or close it for all, settle what is still open, then go.

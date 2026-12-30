@@ -3,7 +3,7 @@
 
 Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, company sites and landing pages made by people who are not designers. The default for a page builder.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The page looks right whatever people do; Works on phones without a second layout; Order, hiding and settings are all in one list
 - Costs: Every section type has to be designed and built; A wish outside the sections cannot be met; Words are typed in a panel, away from where they appear
 - Seen in: Shopify theme editor: sections in a sidebar tree, preview in the middle, hide by eye, phone preview, HubSpot page editor: modules in a tree, dragged into columns, Squarespace: pages stacked from ready sections
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/section-builder.html (add `?state=adding`, `?state=hidden`, `?state=phone-view`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/section-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/section-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/section-builder.html (add `?state=adding`, `?state=hidden`, `?state=phone-view`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/section-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/section-builder-phone.jpg)
 
 ## Anatomy
 
@@ -89,10 +89,10 @@ Two tabs under the bar: Sections and Page. Sections is the same list with 44 px 
 
 ## Also consider
 
-- [Inline visual editing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/inline-editing.md): Press a text or picture on the finished page and change it right there. The design stays locked.
-- [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/drag-and-drop-grid.md): Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
-- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
-- [Trees and reordering](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
-- Alternative to [Page tree with publish state](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/page-tree.md): All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
-- Alternative to [Block inserter](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/add-a-block.md): Press the plus between two parts and pick a block by its picture. It lands right there.
-- Alternative to [Content fields with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/fields-beside-live-preview.md) in Content management pages: Fill in fields at the left and see the real page change at the right; click the page to find a field.
+- [Inline visual editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/inline-editing.md): Press a text or picture on the finished page and change it right there. The design stays locked.
+- [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/drag-and-drop-grid.md): Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
+- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+- [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- Alternative to [Page tree with publish state](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/page-tree.md): All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
+- Alternative to [Block inserter](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/add-a-block.md): Press the plus between two parts and pick a block by its picture. It lands right there.
+- Alternative to [Content fields with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/fields-beside-live-preview.md) in Content management pages: Fill in fields at the left and see the real page change at the right; click the page to find a field.

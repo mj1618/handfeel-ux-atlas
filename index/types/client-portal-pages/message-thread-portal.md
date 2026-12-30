@@ -3,7 +3,7 @@
 
 One conversation with your contact. Requests and files appear in it as cards.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Clients with one named contact and a lot to talk about: agencies, advisers, coaches, small studios.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A request comes with the talk that led to it; Asking back is one line, in the same place; Feels like the chat apps clients already use
 - Costs: Older requests and files scroll away, so the pinned list is a must; On a phone the pinned list is behind a bar, so older requests take one press more; Steps and photos are a page away, unless somebody writes about them; Creates the hope of a quick answer, also on Sunday
 - Seen in: YourTradebase, Basecamp
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/message-thread-portal.html (add `?state=nothing-to-do`, `?state=new-project`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/previews/message-thread-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/previews/message-thread-portal-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/message-thread-portal.html (add `?state=nothing-to-do`, `?state=new-project`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/previews/message-thread-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/previews/message-thread-portal-phone.jpg)
 
 ## Anatomy
 
@@ -80,15 +80,15 @@ The left column becomes one bar on top: "5 things need you", with the most urgen
 ## The same job elsewhere
 
 - phone: The same thread in the text app of the phone, where each card is a link to its request.
-- watch: Read the last message and answer with a short reply. Cards say "Open on your phone". See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/)
+- watch: Read the last message and answer with a short reply. Cards say "Open on your phone". See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ux-atlas/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/wrist-touch-messages/)
 - email: Each message as an email. A reply lands in the thread.
 - car: Read out by the phone, answered by voice. Requests wait until later.
 
 ## Also consider
 
-- [Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
-- [Inbox pages](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
-- [Next step first](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
+- [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
+- [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
 
 ## Tested by agents, not by people
 

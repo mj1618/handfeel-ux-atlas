@@ -3,7 +3,7 @@
 
 We find your domain host. You approve the changes there once, and nothing is copied.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers without technical knowledge whose domain is at a host that supports Domain Connect or a similar link.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No copying, so no wrong names or values; Shows all changes before anything happens; Existing mail rules are extended and not replaced
 - Costs: Works with some hosts only; The person still needs the login at the host; You keep a template with each host and still build the manual way
 - Seen in: Resend, SendGrid, Lettermint, Vercel (as the host)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/automatic-dns.html (add `?state=enter-domain`, `?state=approve-there`, `?state=cancelled`, `?state=checking`, `?state=done`, `?state=by-hand`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/automatic-dns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/automatic-dns-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/automatic-dns.html (add `?state=enter-domain`, `?state=approve-there`, `?state=cancelled`, `?state=checking`, `?state=done`, `?state=by-hand`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/automatic-dns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/automatic-dns-phone.jpg)
 
 ## Anatomy
 
@@ -78,11 +78,11 @@ Add or Change stands above each purpose, and the values take the full width. The
 ## The same job elsewhere
 
 - phone: The same page. The host’s sign-in fills in from the phone’s password manager, which makes this the best way to set up a domain there.
-- terminal: The command opens the host in the browser for the yes and waits for the records. See [Sign-in on the command line](https://mj1618.github.io/handfeel-ux-library/components/terminal/sign-in-on-terminal/component.json): Run login, say yes in the browser and carry on. A code for servers, and a token for scripts. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/sign-in-on-terminal/)
+- terminal: The command opens the host in the browser for the yes and waits for the records. See [Sign-in on the command line](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/sign-in-on-terminal/component.json): Run login, say yes in the browser and carry on. A code for servers, and a token for scripts. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/sign-in-on-terminal/)
 
 ## Also consider
 
-- [DNS record verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/copy-and-check.md): Copy the records to your domain host, and each is checked and compared on its own.
-- [OAuth connection](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/let-them-do-it.md): Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
-- [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/send-to-helper.md): Send a link that shows only these steps. You both see which ones are done.
-- Alternative to [Change the workspace address](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/change-the-address.md) in Organisation and branch settings: Type a new web address, see if it is free, what follows by itself and what you must change.
+- [DNS record verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/copy-and-check.md): Copy the records to your domain host, and each is checked and compared on its own.
+- [OAuth connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/let-them-do-it.md): Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
+- [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/send-to-helper.md): Send a link that shows only these steps. You both see which ones are done.
+- Alternative to [Change the workspace address](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/change-the-address.md) in Organisation and branch settings: Type a new web address, see if it is free, what follows by itself and what you must change.

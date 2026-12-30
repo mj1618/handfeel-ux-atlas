@@ -3,7 +3,7 @@
 
 The video fills the whole width on a dark ground. Everything else is below it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/video-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Films, product launches, demos with small print on the screen, and evenings
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing beside the film pulls at the eye; Largest picture without leaving the page, so small text can be read; Controls get out of the way by themselves; The film stays in a corner while you read below
 - Costs: Next, parts and transcript are out of sight; Controls that disappear have to be woken first; A weak or small recording looks worse; Little of the page is seen at first, so newcomers may not know where they are
 - Seen in: YouTube
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/theatre-mode-page.html (add `?state=playing`, `?state=captions`, `?state=small-player`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/previews/theatre-mode-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/previews/theatre-mode-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/theatre-mode-page.html (add `?state=playing`, `?state=captions`, `?state=small-player`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/theatre-mode-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/theatre-mode-page-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ There is no larger width to gain: the film goes edge to edge in 16:9 with its co
 
 ## The same job elsewhere
 
-- tv: The normal form there: film in full, controls only when asked for. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
+- tv: The normal form there: film in full, controls only when asked for. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/)
 - phone: Full screen by turning the phone.
 - tablet: Full width in landscape, small player when scrolling.
 - spatial: The film as a large screen in a dimmed room.
 
 ## Also consider
 
-- [Watch page with up next list](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-up-next-list.md): The player and its facts on the left, a list of what to watch next on the right.
-- [Image lightbox](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+- [Watch page with up next list](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-up-next-list.md): The player and its facts on the left, a list of what to watch next on the right.
+- [Image lightbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Each review already has a draft; change what you want and post the ticked ones.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/review-management.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Ten or more reviews a week, most of them kind.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Minutes for a whole week; Good reviews get an answer too; Each draft says where its facts come from
 - Costs: Easy to post without reading; Sounds alike after a while; A wrong fact is public at once
 - Seen in: Durable, Trustpilot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/drafted-replies.html (add `?state=editing`, `?state=posted`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/drafted-replies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/drafted-replies-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/drafted-replies.html (add `?state=editing`, `?state=posted`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/drafted-replies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/drafted-replies-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Review, then draft below it. The button to post stays at the bottom across the f
 
 ## Also consider
 
-- [Review inbox](https://mj1618.github.io/handfeel-ux-library/index/types/review-management/review-inbox.md): Reviews in a list, low and unanswered first; open one, see the booking, answer.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- [Review inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/review-inbox.md): Reviews in a list, low and unanswered first; open one, see the booking, answer.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.

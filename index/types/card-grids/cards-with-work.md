@@ -3,7 +3,7 @@
 
 Each card shows a state and has its own switch, button and menu.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Integrations, projects, low stock, devices and campaigns: up to about 30 things that need looking after
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The job is done without leaving the page; What needs doing stands first, so no sorting is needed; Results and errors show where the press was
 - Costs: Several targets per card, so only its head can be the link; Each action needs saving, failing and undo states; About nine cards on a desktop screen, four on a phone
 - Seen in: Tremor Blocks, PatternFly
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/cards-with-work.html (add `?state=menu`, `?state=working`, `?state=ordered`, `?state=failed`, `?state=nothing-to-do`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/cards-with-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/cards-with-work-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/cards-with-work.html (add `?state=menu`, `?state=working`, `?state=ordered`, `?state=failed`, `?state=nothing-to-do`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/previews/cards-with-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/previews/cards-with-work-phone.jpg)
 
 ## Anatomy
 
@@ -82,21 +82,21 @@ One column. The card keeps its parts and order, controls grow to 44 px, and the 
 
 ## The same job elsewhere
 
-- phone: One column of cards; the menu is a sheet. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- phone: One column of cards; the menu is a sheet. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - tablet: Two columns with the same parts.
-- watch: One item per screen: name, state, and one button for the next step. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- watch: One item per screen: name, state, and one button for the next step. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/)
 - home: A tile per device: press to switch it, hold for its settings.
 - voice: "Three products are low. Order the usual fifty cushions?".
 
 ## Also consider
 
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
-- [Row action with overflow menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/actions-on-the-row.md) in Menus: Each row shows its main action as a button, with the rest behind three dots.
-- [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- Alternative to [Clickable card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
-- Alternative to [Separate cards](https://mj1618.github.io/handfeel-ux-library/index/types/cards/separate-cards.md) in Cards and containers: Every item has its own card with its own text and buttons.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
+- [Row action with overflow menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/actions-on-the-row.md) in Menus: Each row shows its main action as a button, with the rest behind three dots.
+- [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Clickable card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
+- Alternative to [Separate cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/separate-cards.md) in Cards and containers: Every item has its own card with its own text and buttons.
 
 ## Tested by agents, not by people
 

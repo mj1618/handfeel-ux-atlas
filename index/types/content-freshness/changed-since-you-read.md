@@ -3,7 +3,7 @@
 
 A short list of what is new for you, with each change marked in the text.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Price lists, policies and instructions that the same people come back to.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seconds instead of reading it all again; Old and new stand side by side; Quiet for first visits and when nothing changed
 - Costs: The page must remember when each person read it; Needs a good summary of each change; A rewritten page has no useful list
 - Seen in: Wikipedia, Confluence (a dot only)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/changed-since-you-read.html (add `?state=read`, `?state=nothing-changed`, `?state=first-visit`, `?state=rewritten`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/previews/changed-since-you-read.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/previews/changed-since-you-read-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/content-freshness/changed-since-you-read.html (add `?state=read`, `?state=nothing-changed`, `?state=first-visit`, `?state=rewritten`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/content-freshness/previews/changed-since-you-read.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/content-freshness/previews/changed-since-you-read-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The same box in the full width. Tables keep the old and new value in one cell.
 
 ## Also consider
 
-- [What changed since you last read](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/changes-since-last-read.md) in Team wiki pages: Only the lines that changed in pages you know, old crossed out and new marked.
-- [Changes since your last visit](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/changes-since-last-visit.md) in Change history and audit logs: Fields that changed since you last opened the record are highlighted, with the old value.
-- [Summary of changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/summary-of-changes.md) in Versions and suggested changes: Changes as a short list by topic, old and new value side by side, money first.
-- [Changelog and release pages](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
+- [What changed since you last read](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/changes-since-last-read.md) in Team wiki pages: Only the lines that changed in pages you know, old crossed out and new marked.
+- [Changes since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/changes-since-last-visit.md) in Change history and audit logs: Fields that changed since you last opened the record are highlighted, with the old value.
+- [Summary of changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/summary-of-changes.md) in Versions and suggested changes: Changes as a short list by topic, old and new value side by side, money first.
+- [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.

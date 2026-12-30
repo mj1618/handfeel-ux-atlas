@@ -3,7 +3,7 @@
 
 Field, comparison and value in rows, with the number and names that match beside them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Segments, order rules, inbox rules and any other list of records that exists already.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One pattern for every field and every product; Mistakes show at once in the count; Each row shows how much it narrows; One missing record can be looked up, with the condition that keeps it out
 - Costs: Looks like a form, so people must translate their wish into fields; The count needs a fast query; One level of logic only: a second case with or means a second rule
 - Seen in: HubSpot, Klaviyo, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/condition-rows.html (add `?state=one-row`, `?state=none-match`, `?state=all-match`, `?state=removed-field`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/condition-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/condition-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/condition-rows.html (add `?state=one-row`, `?state=none-match`, `?state=all-match`, `?state=removed-field`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/condition-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/condition-rows-phone.jpg)
 
 ## Anatomy
 
@@ -86,19 +86,19 @@ Each condition takes two lines: field and remove, then comparison and value (thr
 
 ## The same job elsewhere
 
-- phone: A sheet with one line per condition and the count in the button at the bottom. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- phone: A sheet with one line per condition and the count in the button at the bottom. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
 - tablet: Rule and matches stay side by side in landscape, and the matches move below in portrait.
-- terminal: The same conditions typed as field:value, with the count printed below. See [Query language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/typed-query.md) in Filters: Type field:value in one line, with suggestions and errors at the exact word.
+- terminal: The same conditions typed as field:value, with the count printed below. See [Query language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/typed-query.md) in Filters: Type field:value in one line, with suggestions and errors at the exact word.
 - email: A weekly message with what the rule caught, and a link to change it.
 
 ## Also consider
 
-- [Nested AND/OR groups](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/nested-groups.md): Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
-- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/sentence.md): The rule is one readable sentence; press an underlined word to change it.
-- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
-- Alternative to [Vertical step builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
-- Alternative to [Create rule from example](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/from-example.md): Start from one record and tick which of its facts make the rule.
-- Alternative to [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md): Before it goes live, see which past records the rule would have caught, held or missed.
+- [Nested AND/OR groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/nested-groups.md): Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
+- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/sentence.md): The rule is one readable sentence; press an underlined word to change it.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
+- Alternative to [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- Alternative to [Create rule from example](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/from-example.md): Start from one record and tick which of its facts make the rule.
+- Alternative to [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md): Before it goes live, see which past records the rule would have caught, held or missed.
 
 ## Tested by agents, not by people
 

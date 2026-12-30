@@ -3,7 +3,7 @@
 
 No photo needed: pick letters and a colour, or put a small figure together from parts.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and communities where many people do not want to show a photo, schools, games.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody has a picture that can be told apart; No photo, no permission, no checking of uploads; Always sharp and light to load
 - Costs: Says nothing about how somebody looks; Parts must suit very different people, and never do for all; Drawing a good set is real work
 - Seen in: Google Account (initials by default, illustrations to choose), DiceBear (figures from parts), Games and learning apps
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/initials-or-avatar-builder.html (add `?state=initials`, `?state=one-name`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/previews/initials-or-avatar-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/previews/initials-or-avatar-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/initials-or-avatar-builder.html (add `?state=initials`, `?state=one-name`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/initials-or-avatar-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/initials-or-avatar-builder-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ The preview stays at the top, 96 px, while the rows scroll under it. Every choic
 
 ## Also consider
 
-- [Profile picture upload](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/profile-picture-upload.md): The round picture with Change and Remove; a chosen photo is positioned in a circle.
-- [Picture found from email or website](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/picture-from-email-or-website.md): Type an email or web address and the photo or logo appears by itself, ready to keep or remove.
-- [Emoji and icon pickers](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers.md): Find the right emoji or icon among hundreds, by look or by word.
+- [Profile picture upload](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/profile-picture-upload.md): The round picture with Change and Remove; a chosen photo is positioned in a circle.
+- [Picture found from email or website](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/picture-from-email-or-website.md): Type an email or web address and the photo or logo appears by itself, ready to keep or remove.
+- [Emoji and icon pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md): Find the right emoji or icon among hundreds, by look or by word.

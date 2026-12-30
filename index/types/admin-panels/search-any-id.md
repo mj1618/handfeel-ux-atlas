@@ -3,7 +3,7 @@
 
 Paste an email, payment ID or card digits and land on it, with all that belongs to it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support teams that start from a ticket, a screenshot or a bank statement
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody needs to know which table to open; A clue leads to the whole customer in one step; Near misses are caught: two digits swapped
 - Costs: Search must cover every kind of record; Useless without a clue; Easy access to personal data, so searches must be logged
 - Seen in: Stripe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/search-any-id.html (add `?state=first-time`, `?state=found-payment`, `?state=several`, `?state=almost-right`, `?state=no-access`, `?state=part-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/previews/search-any-id.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/previews/search-any-id-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/search-any-id.html (add `?state=first-time`, `?state=found-payment`, `?state=several`, `?state=almost-right`, `?state=no-access`, `?state=part-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/search-any-id.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/search-any-id-phone.jpg)
 
 ## Anatomy
 
@@ -77,13 +77,13 @@ The same field on top. Examples stand in one column. The result shows the found 
 
 ## The same job elsewhere
 
-- phone: The field sits above the keyboard, with paste as the first key. See [Search on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/)
-- tablet: Digits of a phone number or card on large keys. See [Finding a customer at a tablet till](https://mj1618.github.io/handfeel-ux-library/components/tablet/comboboxes-on-tablet/component.json): Ask for the last three digits of a phone number, tap them on big keys, and the customer is on the sale. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/comboboxes-on-tablet/)
+- phone: The field sits above the keyboard, with paste as the first key. See [Search on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/)
+- tablet: Digits of a phone number or card on large keys. See [Finding a customer at a tablet till](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/comboboxes-on-tablet/component.json): Ask for the last three digits of a phone number, tap them on big keys, and the customer is on the sale. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/comboboxes-on-tablet/)
 - terminal: admin find pay_81920 prints the record and its account.
 
 ## Also consider
 
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
-- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
-- [Admin panel with a table per record type](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/tables-per-kind-of-record.md): Pick Accounts, Users or Payments in the menu; each has a table, a form and a history.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
+- [Admin panel with a table per record type](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/tables-per-kind-of-record.md): Pick Accounts, Users or Payments in the menu; each has a table, a form and a history.

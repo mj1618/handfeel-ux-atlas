@@ -3,7 +3,7 @@
 
 A large search bar under the headline; its button says how many results are waiting.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md
 Rebuild it with the product's own components. 
 
 - Best for: Travel, property, jobs, venues, large help sites: visitors know what they want from a big range
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The first press is already the job; It shows what the service covers: places, days, sizes; Dead ends are seen before searching
 - Costs: Says little about why to choose you; Useless without good data behind it; An open field asks for knowledge that new visitors may not have
 - Seen in: Peerspace (activity, place, day), GOV.UK (search with the most used links beneath), NHS website for England (search at the top)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/search-hero.html (add `?state=choosing-area`, `?state=no-room-fits`, `?state=returning`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/search-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/search-hero-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/heroes/search-hero.html (add `?state=choosing-area`, `?state=no-room-fits`, `?state=returning`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/heroes/previews/search-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/heroes/previews/search-hero-phone.jpg)
 
 ## Anatomy
 
@@ -80,9 +80,9 @@ The fields stack in one card with the button as the last row, all of it on the f
 
 ## Also consider
 
-- [Search and product finder](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
-- [Hero with a form](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/form-in-the-hero.md): The promise on the left, a short form on the right. Sending it is the main action.
-- [Interactive hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/try-it-right-here.md): A small working tool in the hero: move a slider and your own price changes at once.
+- [Search and product finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
+- [Hero with a form](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/form-in-the-hero.md): The promise on the left, a short form on the right. Sending it is the main action.
+- [Interactive hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/try-it-right-here.md): A small working tool in the hero: move a slider and your own price changes at once.
 
 ## Tested by agents, not by people
 

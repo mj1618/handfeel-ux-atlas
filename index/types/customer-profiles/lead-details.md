@@ -3,7 +3,7 @@
 
 One new enquiry: what they asked for, how far you are, and a button to make them a customer.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Somebody who asked for a price, a demo or a call and has not bought yet, in a team that answers such enquiries every day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The message they wrote stays on top, so nobody asks for it again; Four short questions show at once what is still unknown; Turning a lead into a customer keeps the message, talks and notes; A small card of the person offers call, message and email in one press
 - Costs: One more kind of record, and people ask where somebody belongs; Stages are only true if somebody moves them; Needs a check for companies that are on file already
 - Seen in: Odoo CRM
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/lead-details.html (add `?state=contact-card`, `?state=good-fit`, `?state=make-customer`, `?state=customer`, `?state=not-a-fit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/lead-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/lead-details-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/lead-details.html (add `?state=contact-card`, `?state=good-fit`, `?state=make-customer`, `?state=customer`, `?state=not-a-fit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/lead-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/lead-details-phone.jpg)
 
 ## Anatomy
 
@@ -81,14 +81,14 @@ One column. Call, Message and Email share a row, Make customer is as wide as the
 
 ## The same job elsewhere
 
-- phone: Message, stage and the next step on one screen, Call under the thumb, and one tap after the call says how it went. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/)
+- phone: Message, stage and the next step on one screen, Call under the thumb, and one tap after the call says how it went. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/)
 - watch: “New lead: Tobias Renner, 8 desks” with Call and Later.
 - car: The message read aloud, then “Call him?”.
 - voice: “What do we know about Tobias?” is answered with the request, the stage and what is still open.
 
 ## Also consider
 
-- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
-- [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/log-a-call.md): After a call, press how it went, write a line, and set the next step in one form.
-- [Pipeline board](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
-- [Required fields per stage](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
+- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
+- [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/log-a-call.md): After a call, press how it went, write a line, and set the next step in one form.
+- [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
+- [Required fields per stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.

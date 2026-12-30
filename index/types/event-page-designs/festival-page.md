@@ -3,7 +3,7 @@
 
 One long drawn creature runs through flat, loud colours from the title to the footer.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A music, food or street festival with many acts over several days, where the mood sells the ticket and the line-up is what people read.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The drawing is remembered and works again on shirts, wristbands and signs; Each day has its own ground colour, so a long line-up stays easy to scan; The line leads the eye on, so people scroll as far as the tickets
 - Costs: Needs an illustrator with one good idea, and code that draws the line for every width; So loud that it cannot sit inside a quiet company site; Heavy names take room, and more than about ten acts a day need a smaller size
 - Seen in: End of the Road (line-up names set inside symmetrical drawn plants on a loud pattern), Laneway Festival (a drawn world of creatures behind the choice of city), Green Man (cut-paper edges and hand-made lettering over film)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/festival-page.html (add `?state=error`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/festival-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/festival-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/event-page-designs/festival-page.html (add `?state=error`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/event-page-designs/previews/festival-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/event-page-designs/previews/festival-page-phone.jpg)
 
 ## Anatomy
 
@@ -90,6 +90,6 @@ The title is stretched to tall letters in two rows and the head looks out from b
 
 ## Also consider
 
-- [Poster event page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/poster-event-page.md): One evening as a screen-printed poster: the drawn title fills the screen, three inks, no photos.
-- [Conference schedule page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/conference-schedule-page.md): The timetable is the hero: rooms are coloured lines and your own day is drawn through them.
-- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
+- [Poster event page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs/poster-event-page.md): One evening as a screen-printed poster: the drawn title fills the screen, three inks, no photos.
+- [Conference schedule page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs/conference-schedule-page.md): The timetable is the hero: rooms are coloured lines and your own day is drawn through them.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.

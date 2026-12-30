@@ -3,7 +3,7 @@
 
 Press the title to change the view, press the month to change the period.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md
 Rebuild it with the product's own components. 
 
 - Best for: One table looked at in different ways all day: saved views, boards, sales by period.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The heading says exactly which numbers you see; Any number of views in the space of one line; Changing the view keeps the period, and the other way round
 - Costs: Other views are out of sight until the heading is opened; The period moves sideways when the view name gets longer; Two choices are the limit for one heading
 - Seen in: Salesforce Lightning
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/title-is-a-menu.html (add `?state=open`, `?state=saved-view`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/previews/title-is-a-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/previews/title-is-a-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/page-headers/title-is-a-menu.html (add `?state=open`, `?state=saved-view`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/page-headers/previews/title-is-a-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/page-headers/previews/title-is-a-menu-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ The heading takes the whole row and breaks before the second part, never inside 
 
 ## The same job elsewhere
 
-- phone: Native: the title in the bar has a small arrow and opens a menu or a half-height sheet. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- phone: Native: the title in the bar has a small arrow and opens a menu or a half-height sheet. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
 - tablet: There is room to show the first few views as tabs, with the rest in the menu.
 - watch: Views are pages to swipe through. The period is turned with the crown.
 - voice: The heading is the question itself: how did the kitchen best sellers do in November?.
 
 ## Also consider
 
-- [Page header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-with-tabs.md): Title and tabs in one block. The main button changes with the tab you are on.
-- [Date ranges and periods](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
-- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
-- [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md): Let people see what they can do with something, and do it.
-- Alternative to [Previous and next period stepper](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/step-through-periods.md) in Date ranges and periods: The period stands between two arrows, so last week is one press away.
+- [Page header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/title-with-tabs.md): Title and tabs in one block. The main button changes with the tab you are on.
+- [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+- [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md): Let people see what they can do with something, and do it.
+- Alternative to [Previous and next period stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/step-through-periods.md) in Date ranges and periods: The period stands between two arrows, so last week is one press away.
 
 ## Tested by agents, not by people
 

@@ -4,9 +4,9 @@ Hand everything below the line to one fresh sub-agent per batch, never the build
 
 ---
 
-You are the tester for one part of handfeel-ux-library, a UX index of the different ways to do a page, layout or component. People and agents choose between options by reading your results, so they have to be true.
+You are the tester for one part of handfeel-ux-atlas, a UX index of the different ways to do a page, layout or component. People and agents choose between options by reading your results, so they have to be true.
 
-Repo: `{{REPO}}`. Types: {{TYPES}}. **Read `skills/handfeel-ux-library/references/people.md` first: you judge as a person would, not as a bot.** A full screen is no effort for you and too much for a person. Then read `docs/webkit-spec.md` sections 0, 3 and 5, and `scripts/README.md` for `drive.mjs` and `measure.mjs`.
+Repo: `{{REPO}}`. Types: {{TYPES}}. **Read `skills/handfeel-ux-atlas/references/people.md` first: you judge as a person would, not as a bot.** A full screen is no effort for you and too much for a person. Then read `docs/webkit-spec.md` sections 0, 3 and 5, and `scripts/README.md` for `drive.mjs` and `measure.mjs`.
 
 1. **Goals.** From `job` only, write 3 to 5 goals in a busy person's words, using no word that is printed on the screen. The same goals for every option. Include one hard case.
 2. **Use every option**, at 1280 and at 390 px, before reading its code or spec: take a picture, press a place (x, y), look again. Use `--live` or many steps in one run. Record per goal: reached, presses, wrong turns,

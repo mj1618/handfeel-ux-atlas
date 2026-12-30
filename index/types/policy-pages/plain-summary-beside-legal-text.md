@@ -3,7 +3,7 @@
 
 Each section has a short everyday summary next to the exact words.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Products for the public, and terms that people should understand before they agree
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The gist of the whole text by reading one column; The proof is on the same line, one press away; Every section is covered, also the unpleasant ones
 - Costs: Two texts to write, check and translate; A mistake in the summary can become a dispute; Twice the scrolling on a phone; No contents list in view, only a menu, and no find field
 - Seen in: GitHub (short version at the start of a section), Pinterest, Webflow
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/plain-summary-beside-legal-text.html (add `?state=summary-being-checked`, `?state=united-kingdom`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/plain-summary-beside-legal-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/plain-summary-beside-legal-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/plain-summary-beside-legal-text.html (add `?state=summary-being-checked`, `?state=united-kingdom`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/plain-summary-beside-legal-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/plain-summary-beside-legal-text-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ One column. In each section: heading, box with the summary, then the clauses in 
 ## The same job elsewhere
 
 - phone: The summary stands above the clauses of its section, with its own label.
-- desktop: A slider that rewrites the text simpler, for documents without a checked summary. See [Reading Level Slider](https://mj1618.github.io/handfeel-ux-library/components/desktop/reading-level-slider/component.json): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/reading-level-slider/)
+- desktop: A slider that rewrites the text simpler, for documents without a checked summary. See [Reading Level Slider](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/reading-level-slider/component.json): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/reading-level-slider/)
 - voice: Reads the short sentences and offers "read me the exact words" after each section.
 - print: Two columns on paper, with "not the contract" in the head of the narrow one.
 
 ## Also consider
 
-- [Layered policy page](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/layered-policy-page.md): Six key points that open to more, then to the exact clauses, then the full text.
-- [Policy with table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
-- [Article with margin notes (sidenotes)](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-margin-notes.md) in Article and blog post pages: Footnotes stand in the margin, next to the line they belong to.
-- Alternative to [Key points box (TL;DR)](https://mj1618.github.io/handfeel-ux-library/index/types/article-parts/key-points-box.md) in Parts of an article: Three to five main points in a tinted box above the text, each with a link to its part.
-- Alternative to [Guided contract signing](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
-- Alternative to [Small print and footnotes](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/small-print-and-footnotes.md) in Names, IDs and terms in text: Conditions in small text under the button, behind a star, in numbered notes or at the foot.
+- [Layered policy page](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/layered-policy-page.md): Six key points that open to more, then to the exact clauses, then the full text.
+- [Policy with table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
+- [Article with margin notes (sidenotes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/article-with-margin-notes.md) in Article and blog post pages: Footnotes stand in the margin, next to the line they belong to.
+- Alternative to [Key points box (TL;DR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/key-points-box.md) in Parts of an article: Three to five main points in a tinted box above the text, each with a link to its part.
+- Alternative to [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
+- Alternative to [Small print and footnotes](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/small-print-and-footnotes.md) in Names, IDs and terms in text: Conditions in small text under the button, behind a star, in numbered notes or at the foot.
 
 ## Tested by agents, not by people
 

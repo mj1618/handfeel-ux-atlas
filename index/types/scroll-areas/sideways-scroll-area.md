@@ -3,7 +3,7 @@
 
 Wide content moves left and right inside its frame, the page stays still.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables by week or month, rows of cards or pictures, code, wide charts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Columns keep a readable width; The page below stays close; Natural with a finger
 - Costs: Many people with a mouse never find what is hidden; Hard to compare the first column with the last; Two directions at once are awkward on a phone
 - Seen in: Week and month tables in accounting and planning tools, Rows of products in shops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/sideways-scroll-area.html (add `?state=middle`, `?state=start`, `?state=fits`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/previews/sideways-scroll-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/previews/sideways-scroll-area-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/sideways-scroll-area.html (add `?state=middle`, `?state=start`, `?state=fits`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/sideways-scroll-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/sideways-scroll-area-phone.jpg)
 
 ## Anatomy
 
@@ -70,14 +70,14 @@ The first column shrinks to 128 px and its names wrap, so two weeks fit beside i
 
 ## The same job elsewhere
 
-- phone: The same with the first column narrow; for cards, a swipe. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
+- phone: The same with the first column narrow; for cards, a swipe. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - tablet: More columns at once; arrows are not needed.
-- desktop: Windows in a row that moves sideways. See [Scrolling Tile Strip](https://mj1618.github.io/handfeel-ux-library/components/desktop/scrolling-tile-strip/component.json): Tile windows in columns on an endless sideways strip, so opening one more never shrinks the ones you are using. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/scrolling-tile-strip/)
+- desktop: Windows in a row that moves sideways. See [Scrolling Tile Strip](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/scrolling-tile-strip/component.json): Tile windows in columns on an endless sideways strip, so opening one more never shrinks the ones you are using. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/scrolling-tile-strip/)
 - tv: A row where focus moves and the row follows.
 - watch: Turn it into a list from top to bottom.
 
 ## Also consider
 
-- [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
-- [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/priority-columns.md) in Tables on small screens: The table keeps the columns that fit. Press a row to unfold the others.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
+- [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/priority-columns.md) in Tables on small screens: The table keeps the columns that fit. Press a row to unfold the others.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.

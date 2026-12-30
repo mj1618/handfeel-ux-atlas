@@ -3,7 +3,7 @@
 
 No password: we email a link and a code that sign you in.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: People who come now and then: bookings, invoices, newsletters, public services.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to remember, reset or steal from you; Proves the address in the same move, so joining needs nothing more; One field
 - Costs: Every visit waits for a mail; Whoever has the mailbox has the account; Breaks when the mail opens in another browser, unless there is a code too
 - Seen in: Slack (a code by email)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/link-by-email.html (add `?state=sent`, `?state=expired`, `?state=other-device`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/link-by-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/link-by-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/link-by-email.html (add `?state=sent`, `?state=expired`, `?state=other-device`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/link-by-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/link-by-email-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ The same. The mail app is on the phone, so the link is the main way and the code
 
 - phone: A text with a code instead of a mail, filled in by the keyboard.
 - email: The mail is half of the design: button first, code second, how long, and what if it was not you.
-- tv: The code goes the other way: shown on the TV, typed on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
-- Equivalent to [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- tv: The code goes the other way: shown on the TV, typed on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
+- Equivalent to [Single-page sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
 
 ## Also consider
 
-- [Email and password sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-and-password.md): Type email and password in one form, then sign in.
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
-- [Password reset by email link](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
-- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- [Email-only sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/email-only.md) in Sign-up and joining: Type your email, open the link we send, and you are in. No password.
-- Alternative to [Email with one button](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
-- Alternative to [Check your email](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/check-your-email.md) in Sign-in messages: link sent, expired, locked, failed: Says which address got the link, sends it again, and lets you correct the address.
+- [Email and password sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/email-and-password.md): Type email and password in one form, then sign in.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
+- [Password reset by email link](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Email-only sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/email-only.md) in Sign-up and joining: Type your email, open the link we send, and you are in. No password.
+- Alternative to [Email with one button](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
+- Alternative to [Check your email](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/check-your-email.md) in Sign-in messages: link sent, expired, locked, failed: Says which address got the link, sends it again, and lets you correct the address.
 
 ## Tested by agents, not by people
 

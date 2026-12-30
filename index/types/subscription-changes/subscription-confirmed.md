@@ -3,7 +3,7 @@
 
 Says the plan is on and what was paid, then offers one next step.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every plan that is bought or changed online.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Proof of the payment without waiting for the email; One step instead of a tour; Has honest forms for "being checked" and "declined"
 - Costs: Only one function gets attention; The step has to be chosen well for each plan; Seen once, so it cannot teach
 - Seen in: Stripe Billing: hosted pages for payments that need a check, Upgrade pages of most software plans
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/subscription-confirmed.html (add `?state=pending`, `?state=starts-later`, `?state=declined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/subscription-confirmed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/subscription-confirmed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/subscription-changes/subscription-confirmed.html (add `?state=pending`, `?state=starts-later`, `?state=declined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/subscription-changes/previews/subscription-confirmed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/subscription-changes/previews/subscription-confirmed-phone.jpg)
 
 ## Anatomy
 
@@ -72,6 +72,6 @@ Same order in one column. The step comes before the payment details.
 
 ## Also consider
 
-- [New features checklist after an upgrade](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/new-features-checklist.md): A list of what the new plan adds. Each row is set up right there.
-- [What happens next page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/what-happens-next.md) in Order confirmation and thank-you pages: A dated list shows every step after the order, and marks the ones you have to do.
-- [Receipt email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/receipt-email.md) in Transactional emails: The whole receipt is in the email: items, total, tax and address. No click needed.
+- [New features checklist after an upgrade](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/new-features-checklist.md): A list of what the new plan adds. Each row is set up right there.
+- [What happens next page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/what-happens-next.md) in Order confirmation and thank-you pages: A dated list shows every step after the order, and marks the ones you have to do.
+- [Receipt email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/receipt-email.md) in Transactional emails: The whole receipt is in the email: items, total, tax and address. No click needed.

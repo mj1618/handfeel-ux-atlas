@@ -3,7 +3,7 @@
 
 Everything on one page in groups. A bar of group names stays on top and jumps.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Restaurants, cafes, services and small shops with up to about 60 things.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The whole range without filters or pages; Scrolling is enough, so nothing has to be learned; The bar shows where you are and what else there is
 - Costs: A long page; No way to sort or filter, and no figures to compare; Depends on group names people understand
 - Seen in: WooCommerce Restaurant Ordering, Food delivery apps
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/menu-with-sticky-categories.html (add `?state=empty`, `?state=jumped`, `?state=choosing`, `?state=sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/menu-with-sticky-categories.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/menu-with-sticky-categories-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/menu-with-sticky-categories.html (add `?state=empty`, `?state=jumped`, `?state=choosing`, `?state=sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/menu-with-sticky-categories.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/menu-with-sticky-categories-phone.jpg)
 
 ## Anatomy
 
@@ -76,17 +76,17 @@ One column. The bar of groups scrolls sideways and is cut off in the middle of a
 - phone: The usual form for food: one column, bar of groups, basket bar.
 - kiosk: Groups down the left side, large cards at the right, the order always in view.
 - tv: Groups as a row on top; left and right move between them.
-- car: Only past orders while driving, the whole menu when parked. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- car: Only past orders while driving, the whole menu when parked. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
 
 ## Also consider
 
-- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md): Choose version, pack and quantity on the card. The basket stays open beside it.
-- [Sticky section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
-- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- Alternative to [Menu with a section bar](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/menu-with-section-bar.md) in Restaurant menus and dish options: One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
-- Alternative to [Product grid with subcategory chips](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/subcategory-chips.md) in Shop categories: menu and pages: All products show at once; a strip of subcategories above them narrows the grid in place.
-- Alternative to [Service and price list page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md): Choose version, pack and quantity on the card. The basket stays open beside it.
+- [Sticky section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- Alternative to [Menu with a section bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/menu-with-section-bar.md) in Restaurant menus and dish options: One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
+- Alternative to [Product grid with subcategory chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/subcategory-chips.md) in Shop categories: menu and pages: All products show at once; a strip of subcategories above them narrows the grid in place.
+- Alternative to [Service and price list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
 
 ## Tested by agents, not by people
 

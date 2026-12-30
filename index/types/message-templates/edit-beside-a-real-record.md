@@ -3,7 +3,7 @@
 
 Write on the left, and see on the right what one chosen customer gets, as you type.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-templates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Messages with many fields or two channels, and people who want to be sure before it goes to everybody.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to imagine the result; Hard cases can be looked at one after another: no first name, long names, no email; Length and cost of a text message are those of a real person
 - Costs: Shows real customer data on a settings page; Two halves on a phone, one at a time; One good example can hide a bad one, so people have to press Next
 - Seen in: Fresha: preview per channel (email, text message, WhatsApp) while editing, and a test email
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/edit-beside-a-real-record.html (add `?state=text-message`, `?state=no-first-name`, `?state=long-name`, `?state=no-email`, `?state=unknown-field`, `?state=edited`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/previews/edit-beside-a-real-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/previews/edit-beside-a-real-record-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/message-templates/edit-beside-a-real-record.html (add `?state=text-message`, `?state=no-first-name`, `?state=long-name`, `?state=no-email`, `?state=unknown-field`, `?state=edited`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/message-templates/previews/edit-beside-a-real-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/message-templates/previews/edit-beside-a-real-record-phone.jpg)
 
 ## Anatomy
 
@@ -78,8 +78,8 @@ Write and See it are two halves behind a switch at the top. The place in the tex
 
 ## Also consider
 
-- [Text with merge fields](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/text-with-merge-fields.md): Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
-- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
-- [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
-- Alternative to [Block email builder](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/block-email-builder.md): Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone.
-- Alternative to [Locked layout with editable parts](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/only-the-changeable-parts.md): Shows the finished email; only the three parts with a dashed line can be typed in.
+- [Text with merge fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/text-with-merge-fields.md): Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
+- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+- [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
+- Alternative to [Block email builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/block-email-builder.md): Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone.
+- Alternative to [Locked layout with editable parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/only-the-changeable-parts.md): Shows the finished email; only the three parts with a dashed line can be typed in.

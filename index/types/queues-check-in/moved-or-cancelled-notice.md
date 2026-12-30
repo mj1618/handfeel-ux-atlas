@@ -3,7 +3,7 @@
 
 The old time struck through, the new one below it, and two answers: keep the ticket or get a refund.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Events, courses, appointments and trips that were booked and then changed.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: What changed is seen in one look; People answer without writing; You know who will come
 - Costs: Not everybody reads it in time; Offering refunds costs money
 - Seen in: Ticketmaster, Humanitix
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/moved-or-cancelled-notice.html (add `?state=new-place`, `?state=cancelled`, `?state=no-new-date`, `?state=kept`, `?state=refunded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/moved-or-cancelled-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/moved-or-cancelled-notice-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/moved-or-cancelled-notice.html (add `?state=new-place`, `?state=cancelled`, `?state=no-new-date`, `?state=kept`, `?state=refunded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/moved-or-cancelled-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/moved-or-cancelled-notice-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ One column. Each answer has its button across the full width.
 
 ## Also consider
 
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- [Transactional emails](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
-- [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.

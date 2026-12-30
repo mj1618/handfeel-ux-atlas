@@ -3,7 +3,7 @@
 
 Repair requests as cards in four columns, from new to done. Moving one asks who comes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/property-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams with more than about five open repairs who coordinate tenants, trades and owners
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody sees what nobody has answered and what waits for an owner; A card cannot say “Booked” without a person and a time; Works with dragging, with a menu and with the keyboard
 - Costs: Late or old cards hide in a long column unless the order brings them up; Four columns need a wide screen; A card shows little, so the request has to be opened for photos and history
 - Seen in: Landlord Studio (New, In progress, Completed; cards are dragged), TurboTenant requests board (a column per status), August (list or board: New, Acknowledged, Waiting on the tenant, In progress, Resolved)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/maintenance-request-board.html (add `?state=booking-a-visit`, `?state=waiting-for-owner`, `?state=nothing-found`, `?state=nothing-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/previews/maintenance-request-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/previews/maintenance-request-board-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/maintenance-request-board.html (add `?state=booking-a-visit`, `?state=waiting-for-owner`, `?state=nothing-found`, `?state=nothing-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/previews/maintenance-request-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/previews/maintenance-request-board-phone.jpg)
 
 ## Anatomy
 
@@ -83,21 +83,21 @@ One column at a time under four tabs with counts: New, Owner, Booked, Done. A fi
 
 ## The same job elsewhere
 
-- phone: One column at a time with counts. The menu moves a card. See [Board on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/)
-- tablet: Two columns side by side, cards can be dragged with a finger after a long press. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
-- tv: In the office: open emergencies and today’s visits, without names of tenants. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
-- watch: A new emergency with Ring and “I take it”. See [Board on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/)
+- phone: One column at a time with counts. The menu moves a card. See [Board on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/kanban-on-phone/)
+- tablet: Two columns side by side, cards can be dragged with a finger after a long press. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/)
+- tv: In the office: open emergencies and today’s visits, without names of tenants. See [Board on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/)
+- watch: A new emergency with Ring and “I take it”. See [Board on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/kanban-on-watch/)
 - print: The firm gets a job sheet with address, problem, photo, key and phone number.
 
 ## Also consider
 
-- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
-- [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Staff day timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
-- [Dispatch board with map](https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
-- [Property list with detail](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/property-list-with-detail.md): Every home in one list, the ones that need something on top, and one home open beside it.
-- Alternative to [Corrective action from a failed check](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/corrective-action.md) in Inspections and safety checklists: Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Staff day timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
+- [Dispatch board with map](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
+- [Property list with detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/property-list-with-detail.md): Every home in one list, the ones that need something on top, and one home open beside it.
+- Alternative to [Corrective action from a failed check](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/corrective-action.md) in Inspections and safety checklists: Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
 
 ## Tested by agents, not by people
 

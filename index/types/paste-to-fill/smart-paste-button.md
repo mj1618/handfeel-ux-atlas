@@ -3,7 +3,7 @@
 
 Copy an email, press one button, and the empty fields fill in. Undo takes it back.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill.md
+One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New customers, contacts, orders and tickets that start from an email or a chat message.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press on the form people already use; Needs almost no room; Never touches what was typed
 - Costs: The source is in another window, so checking is from memory; The browser may refuse to read the clipboard; Words that found no field are not shown
 - Seen in: Power Apps and Dynamics 365: Smart paste in the form, .NET Smart Components: Smart Paste button
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/smart-paste-button.html (add `?state=empty`, `?state=some-already-filled`, `?state=nothing-found`, `?state=clipboard-blocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/smart-paste-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/smart-paste-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/paste-to-fill/smart-paste-button.html (add `?state=empty`, `?state=some-already-filled`, `?state=nothing-found`, `?state=clipboard-blocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/paste-to-fill/previews/smart-paste-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/paste-to-fill/previews/smart-paste-button-phone.jpg)
 
 ## Anatomy
 
@@ -85,8 +85,8 @@ The button is as wide as the screen, above the fields. The browser shows its own
 
 ## Also consider
 
-- [Paste box with highlighted source](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/paste-and-review.md): The pasted text stays on the left; every word that was used is marked with its field.
-- [Paste an address](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/paste-and-split.md) in Address and place fields: Paste a whole address from an email. It is split into the fields for you.
-- [Voice to form](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/speak-then-check.md) in Speaking instead of typing: Tell it once in your own words. The fields fill in, and you check them before saving.
-- [Textarea with templates](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/filled-from-a-template.md) in Text fields: Pick a ready-made text, then press Tab to jump from blank to blank.
-- Alternative to [Suggested values to accept](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/suggestions-to-accept.md): New values appear under each field. Nothing changes until you press Accept.
+- [Paste box with highlighted source](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/paste-and-review.md): The pasted text stays on the left; every word that was used is marked with its field.
+- [Paste an address](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/paste-and-split.md) in Address and place fields: Paste a whole address from an email. It is split into the fields for you.
+- [Voice to form](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/speak-then-check.md) in Speaking instead of typing: Tell it once in your own words. The fields fill in, and you check them before saving.
+- [Textarea with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/filled-from-a-template.md) in Text fields: Pick a ready-made text, then press Tab to jump from blank to blank.
+- Alternative to [Suggested values to accept](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/suggestions-to-accept.md): New values appear under each field. Nothing changes until you press Accept.

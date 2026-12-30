@@ -3,7 +3,7 @@
 
 Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-cards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whoever checks and books costs each week or at the end of the month
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The figures say what is still to do, and show it with one press; Kind and receipt are fixed in the row, without opening anything; Several are approved together, and what cannot be is left with a reason
 - Costs: Five columns: on a phone every row becomes a tall block; One cost with several receipts or people does not fit a row; Shows costs one by one, not as a trip or project
 - Seen in: Pleo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/expense-list.html (add `?state=receipt-missing`, `?state=open-expense`, `?state=several-selected`, `?state=nothing-found`, `?state=loading`, `?state=error`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/expense-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/expense-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/expense-list.html (add `?state=receipt-missing`, `?state=open-expense`, `?state=several-selected`, `?state=nothing-found`, `?state=loading`, `?state=error`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/expense-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/expense-list-phone.jpg)
 
 ## Anatomy
 
@@ -74,14 +74,14 @@ The figures scroll sideways. Each expense is a block: tick, shop, amount, then k
 
 ## The same job elsewhere
 
-- phone: People add their part on the phone: photo, kind, done. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
+- phone: People add their part on the phone: photo, kind, done. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
 - tablet: The same table without the kind column; the kind is in the drawer.
 - email: A weekly mail to each person with their missing receipts. A reply with a photo is matched by amount and day.
 - watch: A tap after paying: "Add the receipt" sends a reminder to the phone.
 
 ## Also consider
 
-- [Receipt matching for card purchases](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/card-receipt-matching.md) in Bills, receipts and expense claims: The card lists every purchase; add receipts and each finds its own.
-- [Expense report](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/expense-report.md) in Bills, receipts and expense claims: All costs of a trip in one table with one total, sent for approval together.
-- [Transaction table with running balance](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transaction-table-with-running-balance.md) in Transaction history pages: One month as a table: date, name, out, in, and the balance after every line.
-- [Card page for the holder](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/my-card.md): Your own card: what is left, a Freeze button, and the receipts you still owe.
+- [Receipt matching for card purchases](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/card-receipt-matching.md) in Bills, receipts and expense claims: The card lists every purchase; add receipts and each finds its own.
+- [Expense report](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/expense-report.md) in Bills, receipts and expense claims: All costs of a trip in one table with one total, sent for approval together.
+- [Transaction table with running balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transaction-table-with-running-balance.md) in Transaction history pages: One month as a table: date, name, out, in, and the balance after every line.
+- [Card page for the holder](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/my-card.md): Your own card: what is left, a Freeze button, and the receipts you still owe.

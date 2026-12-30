@@ -3,7 +3,7 @@
 
 Three required steps, then “You can start now”, with the optional ones kept quiet below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with a clear minimum: sending an invoice, opening a shop, taking a booking.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Says exactly what stands between them and the first result; A real moment of “ready”, early; Optional work never looks like a duty; Still useful weeks later as a short list of ideas
 - Costs: You have to decide what is truly required, and stay honest about it; Optional steps stand below as plain names, so fewer people do them at once; Needs a page of its own, or much of the home page; The count and the minutes leave the optional steps out, so nobody sees how long everything takes
 - Seen in: Stripe, Square
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/musts-then-extras.html (add `?state=problem`, `?state=ready`, `?state=later`, `?state=finished`, `?state=away`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/previews/musts-then-extras.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/previews/musts-then-extras-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/musts-then-extras.html (add `?state=problem`, `?state=ready`, `?state=later`, `?state=finished`, `?state=away`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/previews/musts-then-extras.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/previews/musts-then-extras-phone.jpg)
 
 ## Anatomy
 
@@ -89,13 +89,13 @@ One column. The button goes under the text of its row, 44 px high. In the ready 
 
 ## Also consider
 
-- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/card-with-one-open.md): All steps in one card on the home page, with the next one open.
-- [Setup page grouped by area](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/setup-page-by-area.md): Areas on the left with their progress, the tasks of one area on the right.
-- [Application with approval](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
-- [Quick-create dialog](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
-- Alternative to [Business verification checklist](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/business-verification-checklist.md) in Selling something: What is due now and by when, what can wait, and what you can already do.
-- Alternative to [Profile completeness meter](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/profile-completeness.md): A ring shows how much of your profile is filled in, what to add next and what that brings.
-- Alternative to [Verification pending](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/verification-pending.md) in Identity verification (ID and selfie): Shows since when we check, until when, what you can do now and what waits.
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/card-with-one-open.md): All steps in one card on the home page, with the next one open.
+- [Setup page grouped by area](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/setup-page-by-area.md): Areas on the left with their progress, the tasks of one area on the right.
+- [Application with approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
+- [Quick-create dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- Alternative to [Business verification checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/business-verification-checklist.md) in Selling something: What is due now and by when, what can wait, and what you can already do.
+- Alternative to [Profile completeness meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/profile-completeness.md): A ring shows how much of your profile is filled in, what to add next and what that brings.
+- Alternative to [Verification pending](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/verification-pending.md) in Identity verification (ID and selfie): Shows since when we check, until when, what you can do now and what waits.
 
 ## Tested by agents, not by people
 

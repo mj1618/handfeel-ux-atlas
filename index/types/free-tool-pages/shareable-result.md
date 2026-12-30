@@ -3,7 +3,7 @@
 
 Answer a few questions and get a big result with its own link and picture to send on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Scores, grades, tests, benchmarks and checks: website grader, readiness test, how do I compare
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every shared result brings new visitors; A page of its own can be opened again and discussed; The big number is easy to remember
 - Costs: One press later than a live answer; You must say exactly what others will see
 - Seen in: Website Carbon
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/shareable-result.html (add `?state=questions`, `?state=visitor`, `?state=on-time`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/shareable-result.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/shareable-result-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/shareable-result.html (add `?state=questions`, `?state=visitor`, `?state=on-time`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/shareable-result.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/shareable-result-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ The card fills the width at 320 px high, then the link and buttons. Offer the ph
 
 ## Also consider
 
-- [Results with targeted practice](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/results-with-targeted-practice.md) in Quizzes and tests: The result lists topics, weakest first. One button starts a short round on that topic.
-- [Share menu](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
-- [Calculator page with explanation](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/calculator-page.md): The answer changes as you type; below it stands how it was worked out, with your numbers.
+- [Results with targeted practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/results-with-targeted-practice.md) in Quizzes and tests: The result lists topics, weakest first. One button starts a short round on that topic.
+- [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- [Calculator page with explanation](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/calculator-page.md): The answer changes as you type; below it stands how it was worked out, with your numbers.

@@ -3,7 +3,7 @@
 
 Only black lines of one width on white: figures, buildings, chart and form are all drawn.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Design, architecture, craft and professional studios, and calm products for few people; also e-paper and print.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Calm, and unlike any other product; Prints and works on e-paper as it is; colour vision does not matter; Progress is seen as a drawing that gets finished
 - Costs: Nothing shouts: an urgent thing needs words and a place at the top; Line drawings have to be made for every item, or by a rule; Thin figures need size, so fewer fit on a screen
 - Seen in: TRMNL: black and white e-paper dashboards with thin rules and large figures, Teenage Engineering: product menu drawn in one thin line, Edward Tufte on sparklines: small line charts without frames or colour
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/mono-line-dashboard.html (add `?state=error`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/previews/mono-line-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/previews/mono-line-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/mono-line-dashboard.html (add `?state=error`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/previews/mono-line-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/previews/mono-line-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -86,6 +86,6 @@ The plumb line stays at the left edge. Figures stack, each building becomes a ro
 
 ## Also consider
 
-- [Editorial report look](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/editorial-dashboard.md): The day as a printed report: a headline with the finding, one huge figure, a drawn chart.
-- [Soft cards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/soft-card-dashboard.md): Pale rounded cards in soft light, with drawn objects such as towels and bags as the data.
-- Alternative to [Dense trading-desk look](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/dense-terminal-dashboard.md): A blue text-mode screen: one letter width, thin frames, everything at once, run by keys.
+- [Editorial report look](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/editorial-dashboard.md): The day as a printed report: a headline with the finding, one huge figure, a drawn chart.
+- [Soft cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/soft-card-dashboard.md): Pale rounded cards in soft light, with drawn objects such as towels and bags as the data.
+- Alternative to [Dense trading-desk look](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/dense-terminal-dashboard.md): A blue text-mode screen: one letter width, thin frames, everything at once, run by keys.

@@ -3,7 +3,7 @@
 
 A short list of titles in the side column, and one link between two paragraphs.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Help pages, guides, documentation and long articles whose readers need a second page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: There when the question comes up, not at the end; Takes little room, needs no pictures; Shows what else exists on the subject
 - Costs: Easy to overlook in a side column; On a phone the column goes below the text; Leads people away before they have finished
 - Seen in: GOV.UK related content
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/related-links.html (add `?state=many-links`, `?state=one-link`, `?state=no-links`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/related-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/related-links-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/related-links.html (add `?state=many-links`, `?state=one-link`, `?state=no-links`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/related-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/related-links-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ The box in the text stays. The side list follows after the last paragraph, befor
 
 ## Also consider
 
-- [Related articles at the end](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/related-articles.md): Three cards after the last line of an article, each with the reason why it is there.
-- [Article with sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sidebar.md) in Article and blog post pages: A side column shows the series, related articles, a sign-up and the author.
-- [Inline text link](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/link-in-a-sentence.md) in Links: Underlined words inside a sentence that say where they lead.
-- [Three-column docs](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
+- [Related articles at the end](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/related-articles.md): Three cards after the last line of an article, each with the reason why it is there.
+- [Article with sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/article-with-sidebar.md) in Article and blog post pages: A side column shows the series, related articles, a sign-up and the author.
+- [Inline text link](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/link-in-a-sentence.md) in Links: Underlined words inside a sentence that say where they lead.
+- [Three-column docs](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.

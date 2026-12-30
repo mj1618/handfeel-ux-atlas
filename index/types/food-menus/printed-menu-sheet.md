@@ -3,7 +3,7 @@
 
 The whole menu on one sheet without pictures, in columns, quick to read and to print.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/food-menus.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Menus people read before they come, tables with staff who take the order, and places that also hang the menu in the window.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: About 30 dishes in one look, easy to compare by price; The same page is the website, the window and the table card; Nothing to learn
 - Costs: Long and dense on a phone; Letters for allergens must be looked up; No pictures and no ordering
 - Seen in: Square Websites
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/printed-menu-sheet.html (add `?state=large-text`, `?state=one-letter-marked`, `?state=public-holiday`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/printed-menu-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/printed-menu-sheet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/printed-menu-sheet.html (add `?state=large-text`, `?state=one-letter-marked`, `?state=public-holiday`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/printed-menu-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/printed-menu-sheet-phone.jpg)
 
 ## Anatomy
 
@@ -69,11 +69,11 @@ One column in the same order, 14 px text or 18 px large. The key stays at the en
 ## The same job elsewhere
 
 - eink: A frame in the window or on the table that shows the same sheet and is changed from the office.
-- print: One A4 page from the same data. See [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
+- print: One A4 page from the same data. See [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
 - tv: The board above the counter: the same columns, larger, without descriptions.
 
 ## Also consider
 
-- [Menu with a section bar](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/menu-with-section-bar.md): One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
-- [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
-- [Restaurant page designs](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs.md): Give a restaurant, cafe or food stall a page that looks like the place.
+- [Menu with a section bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/menu-with-section-bar.md): One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
+- [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
+- [Restaurant page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md): Give a restaurant, cafe or food stall a page that looks like the place.

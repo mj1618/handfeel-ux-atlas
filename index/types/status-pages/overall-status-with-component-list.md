@@ -3,7 +3,7 @@
 
 One sentence says how things are; below it, a line for each service with its state.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Nearly every service: the public page that the footer, the help menu and every message link to.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The first line answers most visits; The state of the service somebody uses is one look away; The same page works on quiet days and bad days; People know it from many products
 - Costs: The story of a long problem is folded away; Regions are only named in words; Says nothing about the visitor’s own account or network; On quiet days people may not believe it
 - Seen in: GitHub Status, Statuspage, Transport for London
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/overall-status-with-component-list.html (add `?state=all-fine`, `?state=down`, `?state=not-updating`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/overall-status-with-component-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/overall-status-with-component-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/overall-status-with-component-list.html (add `?state=all-fine`, `?state=down`, `?state=not-updating`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/overall-status-with-component-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/overall-status-with-component-list-phone.jpg)
 
 ## Anatomy
 
@@ -89,13 +89,13 @@ The same column with 16 px at the edges. Notes wrap under the name, the state st
 
 ## Also consider
 
-- [Incident timeline page](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/incident-timeline-page.md): One problem fills the page: the latest news, what still works, and every update by time.
-- [Service status by region](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/service-by-region-grid.md): A table with services down and regions across; only cells with trouble have colour.
-- [Personal service status](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/personal-service-status.md): Signed in, it says whether you are affected, and shows only the services you use.
-- [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
-- Alternative to [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
-- Alternative to [Slim footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/slim-line.md) in Footers: One quiet line with five or six small links, and whether everything is working.
-- Alternative to [Automation list with status](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/automation-list.md) in Automation overviews and runs: One row per automation: last result, next run and an on switch, broken ones on top.
+- [Incident timeline page](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/incident-timeline-page.md): One problem fills the page: the latest news, what still works, and every update by time.
+- [Service status by region](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/service-by-region-grid.md): A table with services down and regions across; only cells with trouble have colour.
+- [Personal service status](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/personal-service-status.md): Signed in, it says whether you are affected, and shows only the services you use.
+- [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- Alternative to [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- Alternative to [Slim footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/slim-line.md) in Footers: One quiet line with five or six small links, and whether everything is working.
+- Alternative to [Automation list with status](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/automation-list.md) in Automation overviews and runs: One row per automation: last result, next run and an on switch, broken ones on top.
 
 ## Tested by agents, not by people
 

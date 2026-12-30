@@ -3,7 +3,7 @@
 
 One post or film fills the screen; swipe up for the next.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Short films and strong pictures on phones, looked at for a few minutes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No choosing: the next one is one swipe away; A film gets the whole screen; Everything is under the thumb
 - Costs: Takes away overview, choice and time; No groups and no list: only search finds a post, and the news may not be shown; Text posts look poor, and films cost a lot to make
 - Seen in: YouTube Shorts
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/full-screen-one-at-a-time-feed.html (add `?state=paused`, `?state=answers`, `?state=end`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/full-screen-one-at-a-time-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/full-screen-one-at-a-time-feed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/full-screen-one-at-a-time-feed.html (add `?state=paused`, `?state=answers`, `?state=end`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/full-screen-one-at-a-time-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/full-screen-one-at-a-time-feed-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ The home of this layout. The stage fills everything under the top bar, the four 
 
 ## The same job elsewhere
 
-- tv: The remote: up and down change the film, the middle button pauses. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
+- tv: The remote: up and down change the film, the middle button pauses. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/)
 - phone: The same page; a swipe to the side opens the shop that posted.
 - car: Not while driving. Offer the titles as audio, or nothing.
-- Equivalent to [Video post](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/video-post.md) in Social posts and likes: The video plays without sound when it is in view, with captions and the time left.
+- Equivalent to [Video post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/video-post.md) in Social posts and likes: The video plays without sound when it is in view, with captions and the time left.
 
 ## Also consider
 
-- [Masonry picture feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/masonry-picture-feed.md): A wall of pictures in columns; press one to read it, or save it for later.
-- [Single-column feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
-- [One message at a time](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/one-at-a-time.md) in Inbox pages: Shows one new message with four large buttons, then the next.
+- [Masonry picture feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/masonry-picture-feed.md): A wall of pictures in columns; press one to read it, or save it for later.
+- [Single-column feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
+- [One message at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/one-at-a-time.md) in Inbox pages: Shows one new message with four large buttons, then the next.
 
 ## Tested by agents, not by people
 

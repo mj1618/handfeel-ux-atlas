@@ -3,7 +3,7 @@
 
 Sold out or not out yet: order today, with the arrival day and payment day shown.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Goods that come again on a known date, and new products before they are out.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Keeps the sale while the shelf is empty; People know what they pay and when; Tells you the demand before the delivery
 - Costs: A date that moves means emails and cancellations; Card may be refused weeks later; A cart with two dates needs explaining
 - Seen in: Musician's Friend and Office Depot (order while out of stock, described by Baymard), Shopify pre-orders
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/order-now-arrives-later.html (add `?state=pre-order`, `?state=in-cart`, `?state=date-moved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/previews/order-now-arrives-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/previews/order-now-arrives-later-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/order-now-arrives-later.html (add `?state=pre-order`, `?state=in-cart`, `?state=date-moved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/previews/order-now-arrives-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/previews/order-now-arrives-later-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ Same order. The three steps stay a list, never side by side. The button keeps it
 
 ## Also consider
 
-- [Back in stock alert](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/tell-me-when-back.md): Sold out turns the buy button into a request for one email about this version.
-- [Low stock message](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/low-stock.md): Shows the real number left when few remain, and splits an order that asks for more.
-- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
-- Alternative to [In stock with delivery date](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/in-stock-with-arrival-day.md): One line says it is in stock, which day it arrives, and until when to order.
+- [Back in stock alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/tell-me-when-back.md): Sold out turns the buy button into a request for one email about this version.
+- [Low stock message](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/low-stock.md): Shows the real number left when few remain, and splits an order that asks for more.
+- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
+- Alternative to [In stock with delivery date](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/in-stock-with-arrival-day.md): One line says it is in stock, which day it arrives, and until when to order.

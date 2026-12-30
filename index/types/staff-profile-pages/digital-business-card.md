@@ -3,7 +3,7 @@
 
 Name, role and ways to reach; one press downloads the contact for your phone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Links in email signatures and messages, staff pages, and the end of an article or invoice
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works on every phone and computer, without an app; No typing, no wrong digit; The same details as card, block or line
 - Costs: The file must still be opened to be saved; A saved contact does not change when you do; You do not learn who saved it
 - Seen in: Blinq, HiHello
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/digital-business-card.html (add `?state=saved`, `?state=moved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/digital-business-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/digital-business-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/staff-profile-pages/digital-business-card.html (add `?state=saved`, `?state=moved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/staff-profile-pages/previews/digital-business-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/staff-profile-pages/previews/digital-business-card-phone.jpg)
 
 ## Anatomy
 
@@ -66,14 +66,14 @@ The card fills the width. All buttons are 48 px high, and Save contact is in rea
 
 ## The same job elsewhere
 
-- phone: The phone’s own contact card with its share button. See [Share menu](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- phone: The phone’s own contact card with its share button. See [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
 - watch: A card with the code only, one press from the watch face.
 - print: The paper card, with the same address printed small.
 - voice: “Call Helen from Marlow and Finch”.
 
 ## Also consider
 
-- [Digital business card with QR code](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/business-card-with-qr-code.md): Turn the card over and hold out the code; their camera opens your contact.
-- [Link in bio page](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/link-in-bio-page.md) in Public profile pages: One narrow column: picture, one line and a short list of large links.
-- [Contact channels grid](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
-- Alternative to [Swap contact details both ways](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/swap-contact-details.md): Their card on the left, yours on the right; one press sends both.
+- [Digital business card with QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/business-card-with-qr-code.md): Turn the card over and hold out the code; their camera opens your contact.
+- [Link in bio page](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/link-in-bio-page.md) in Public profile pages: One narrow column: picture, one line and a short list of large links.
+- [Contact channels grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
+- Alternative to [Swap contact details both ways](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/swap-contact-details.md): Their card on the left, yours on the right; one press sends both.

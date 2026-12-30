@@ -3,7 +3,7 @@
 
 One part per page, with a list of parts on top and the next part named at the end.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Guides, courses and manuals read in order, or where search brings people straight to one part.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Short pages, little scrolling; Each part has its own address, for search and sharing; The next part is named where you finish reading; Works without script; On a wide screen any part is one press away
 - Costs: The browser's search misses the other parts; A page load for every part, and two presses on a phone unless it is the next one; Hard to skim or compare parts
 - Seen in: GOV.UK
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/guide-in-pages.html (add `?state=first`, `?state=last`, `?state=one-page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/guide-in-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/guide-in-pages-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/guide-in-pages.html (add `?state=first`, `?state=last`, `?state=one-page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/guide-in-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/guide-in-pages-phone.jpg)
 
 ## Anatomy
 
@@ -77,19 +77,19 @@ Same order, but the list is folded to its line and opens in place, one column wi
 
 - phone: The same page, Next above Previous, both full width.
 - tablet: Same page; in landscape the list may stay open at the side.
-- eink: Turn by chapter, with your place pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
+- eink: Turn by chapter, with your place pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/)
 - watch: One card for each part; swipe for the next.
 - voice: Reads one part, then asks "Next is Pay. Go on?".
-- Equivalent to [Single-page manual](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/single-page-manual.md) in Documentation pages: The whole manual on one page, with a contents list and a search inside it.
+- Equivalent to [Single-page manual](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/single-page-manual.md) in Documentation pages: The whole manual on one page, with a contents list and a search inside it.
 
 ## Also consider
 
-- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md): The page's headings stay beside the text, and the one you are reading is marked.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- [Pagination and loading more](https://mj1618.github.io/handfeel-ux-library/index/types/pagination.md): Let someone move through a long list and find their place again.
-- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
-- Alternative to [Reading progress bar](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/reading-progress-line.md) in Scroll areas, sticky parts and back to top: A thin line on top fills up as you read, with the minutes that are left.
-- Alternative to [Recording with chapters](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-table-of-contents.md): The page's headings stay beside the text, and the one you are reading is marked.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md): Let someone move through a long list and find their place again.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [Reading progress bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/reading-progress-line.md) in Scroll areas, sticky parts and back to top: A thin line on top fills up as you read, with the minutes that are left.
+- Alternative to [Recording with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
 
 ## Tested by agents, not by people
 

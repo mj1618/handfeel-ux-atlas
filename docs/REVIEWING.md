@@ -6,7 +6,7 @@ A review answers four questions: does a person see at once what matters, can som
 
 ## The rules that make it worth something
 
-1. **Judge as a person, not as a bot.** This comes before everything else. Agents take in a full screen without effort; people look at two or three spots, read a fifth of the words and take the first thing that seems right. Read [people.md](../skills/handfeel-ux-library/references/people.md) first and do its look before you use the piece. That a goal was reached is the least it must do. What was found only by reading everything counts as a fault, and "all the information is there" is never a strength.
+1. **Judge as a person, not as a bot.** This comes before everything else. Agents take in a full screen without effort; people look at two or three spots, read a fifth of the words and take the first thing that seems right. Read [people.md](../skills/handfeel-ux-atlas/references/people.md) first and do its look before you use the piece. That a goal was reached is the least it must do. What was found only by reading everything counts as a fault, and "all the information is there" is never a strength.
 2. **Fresh eyes.** The reviewer has not built the piece, and uses it before reading its code, its spec or an earlier review. With agents: a new agent that gets the prompt and nothing else.
 3. **Goals, not instructions.** A goal is what a busy person wants, in words that are not on the screen. "Send the plumber his money", not "press Pay invoice".
 4. **Real use.** Pictures of the screen and real pointer, touch and key events in a real browser (`scripts/drive.mjs`). Never set state by script.
@@ -17,7 +17,7 @@ A review answers four questions: does a person see at once what matters, can som
 
 ```
 node scripts/status.mjs --review      built and not reviewed, most useful first
-gh pr list --repo mj1618/handfeel-ux-library --search "Review:"
+gh pr list --repo mj1618/handfeel-ux-atlas --search "Review:"
 ```
 
 Open a draft pull request `Review: <piece id>` before you start, so nobody does it twice. Set up once: `npm install && npx playwright install chromium`.
@@ -29,7 +29,7 @@ Prompt: [prompts/web-test.md](../prompts/web-test.md). Format of the record: [we
 | Step | What you do | Done when |
 |---|---|---|
 | 1. Names and pictures | Look only at names and preview pictures | You can say what each option is and how it differs. If not, that is a blocker |
-| 1b. The look | `node scripts/glance.mjs <type> --out <dir>`, then the six steps of [people.md](../skills/handfeel-ux-library/references/people.md) for every option: blurred picture first, then the sharp one, before any text or code | Written down for each: what the eye lands on first, second and third, whether that answers the main goal, and what can go |
+| 1b. The look | `node scripts/glance.mjs <type> --out <dir>`, then the six steps of [people.md](../skills/handfeel-ux-atlas/references/people.md) for every option: blurred picture first, then the sharp one, before any text or code | Written down for each: what the eye lands on first, second and third, whether that answers the main goal, and what can go |
 | 2. Goals | From `job` alone, write 3 to 5 goals, one of them a hard case. The same for every option | No goal uses a word from the screen |
 | 3. Use | Every goal on every option, at 1280 and 390 px | Per goal: reached, found by glance, scan or read, presses, wrong turns, first press right, ease out of 7 (at most 4 when found by reading) |
 | 4. Break | Keyboard only, double presses, very long text, nothing found, Escape, back, both ends, 360 px, dark theme | Every fault is written down before anything is repaired |

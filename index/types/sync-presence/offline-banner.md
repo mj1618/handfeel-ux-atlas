@@ -3,7 +3,7 @@
 
 A line at the top says you are offline, what still works, and when it tries again.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every web app that cannot save without a connection. The first thing to build.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Cheap: one check and one line; Nobody loses work, because nothing pretends to save; Says how old the page is
 - Costs: Work stops, apart from reading and writing drafts; The page moves down once when the line comes; Easy to show too often on a shaky connection
 - Seen in: Slack: a grey banner with the time of the last update
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/offline-banner.html (add `?state=trying`, `?state=hours`, `?state=slow`, `?state=back-online`, `?state=online`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/offline-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/offline-banner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/offline-banner.html (add `?state=trying`, `?state=hours`, `?state=slow`, `?state=back-online`, `?state=online`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/offline-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/offline-banner-phone.jpg)
 
 ## Anatomy
 
@@ -75,15 +75,15 @@ The sentence wraps to two or three lines. The countdown and Try now stand in a r
 
 ## The same job elsewhere
 
-- phone: Phones lose the signal all day, so keep changes on the device instead of turning them off. See [Offline queue indicator](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/waiting-to-send.md): “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
+- phone: Phones lose the signal all day, so keep changes on the device instead of turning them off. See [Offline queue indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/waiting-to-send.md): “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
 - tv: A full-screen message only when nothing can be played, with the network name and Try again.
-- kiosk: The till says which payments still work without a connection. See [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale.md): Ring up a sale for the person at the counter, take the money, and close the cash drawer.
+- kiosk: The till says which payments still work without a connection. See [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md): Ring up a sale for the person at the counter, take the money, and close the cash drawer.
 - watch: A small crossed-out phone at the top of the screen, and the time of the last data.
 
 ## Also consider
 
-- [Offline queue indicator](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/waiting-to-send.md): “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
-- [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
-- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
-- Alternative to [Reconnect prompt](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/connection-expired.md) in Integrations, API keys and webhooks: A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.
-- Alternative to [Offline drafts](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/work-made-offline.md): Reports written without a signal wait in a list on the device; finish and send them later.
+- [Offline queue indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/waiting-to-send.md): “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
+- [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
+- Alternative to [Reconnect prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connection-expired.md) in Integrations, API keys and webhooks: A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.
+- Alternative to [Offline drafts](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/work-made-offline.md): Reports written without a signal wait in a list on the device; finish and send them later.

@@ -3,7 +3,7 @@
 
 A plain dot: something is new here, no number and no hurry.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/count-badges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: What is new, activity, files somebody added, updates in settings
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Calm: no number to work down; Fits where a number does not; Can lead step by step to something deep in a menu
 - Costs: Says nothing about what or how much; Easy to miss, and easy to ignore
 - Seen in: Carbon uses a badge without a number when the amount is unknown or does not matter, MUI has a dot form for simple states, Slack shows a dot on the app icon for activity that is not addressed to you
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/unread-dot.html (add `?state=menu`, `?state=seen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/previews/unread-dot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/previews/unread-dot-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/count-badges/unread-dot.html (add `?state=menu`, `?state=seen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/count-badges/previews/unread-dot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/count-badges/previews/unread-dot-phone.jpg)
 
 ## Anatomy
 
@@ -62,12 +62,12 @@ Same dot. On a menu button it leads into the menu, then to the entry.
 
 ## The same job elsewhere
 
-- phone: Dot on a tab of the bar at the bottom. See [Phone navigation](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
-- watch: The usual sign for waiting notifications. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
-- tv: A dot beside an entry of the side menu. See [App layout on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/app-shells-on-tv/component.json): A strip of icons at the left opens into a menu when you press left. Back always leads one step nearer to it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/app-shells-on-tv/)
+- phone: Dot on a tab of the bar at the bottom. See [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
+- watch: The usual sign for waiting notifications. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
+- tv: A dot beside an entry of the side menu. See [App layout on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/app-shells-on-tv/component.json): A strip of icons at the left opens into a menu when you press left. Back always leads one step nearer to it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/app-shells-on-tv/)
 
 ## Also consider
 
-- [Number badge](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/number-badge.md): A small number on an icon or button says how many are waiting.
-- [New or Beta label](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/new-or-beta-label.md): A small word beside a feature: New, Beta, Updated.
-- [People and avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md): Show who somebody is, and let people get to them.
+- [Number badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges/number-badge.md): A small number on an icon or button says how many are waiting.
+- [New or Beta label](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges/new-or-beta-label.md): A small word beside a feature: New, Beta, Updated.
+- [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md): Show who somebody is, and let people get to them.

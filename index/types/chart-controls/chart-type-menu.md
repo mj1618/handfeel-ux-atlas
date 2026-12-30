@@ -3,7 +3,7 @@
 
 A menu shows every type drawn with your figures, and says why some do not fit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Report builders and analytics where people make their own charts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see the result before they choose; Teaches which chart suits which figures; Automatic is right for most people
 - Costs: Two presses instead of one; The menu covers part of the chart
 - Seen in: Metabase, PostHog, Grafana
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/chart-type-menu.html (add `?state=per-channel`, `?state=by-product-group`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/chart-type-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/chart-type-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/chart-type-menu.html (add `?state=per-channel`, `?state=by-product-group`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/chart-type-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/chart-type-menu-phone.jpg)
 
 ## Anatomy
 
@@ -75,5 +75,5 @@ A sheet from below with one column.
 
 ## Also consider
 
-- [Chart type switcher](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/chart-type-switcher.md): A row of buttons draws the same figures as a line, bars, an area, a donut or a table.
-- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/choose-the-parts.md) in Report builders: Pick a measure, a split and filters in a side panel; the chart follows at once.
+- [Chart type switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/chart-type-switcher.md): A row of buttons draws the same figures as a line, bars, an area, a donut or a table.
+- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/choose-the-parts.md) in Report builders: Pick a measure, a split and filters in a side panel; the chart follows at once.

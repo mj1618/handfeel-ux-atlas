@@ -3,7 +3,7 @@
 
 Hover or press a name to see a small card with role, local time and contact buttons.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md
 Rebuild it with the product's own components. 
 
 - Best for: Comments, messages and documents in companies where people do not all know each other
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "who is this?" in half a second and keeps your place in the text; Prevents a call at 3:41 in the morning; A short message can be sent from the card
 - Costs: Hidden: nothing in the text says that somebody has left or is away until the card is open; Opens when nobody asked if the wait is too short; Needs its own form for touch and keyboard
 - Seen in: GitHub, Microsoft Teams
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/card-on-hover-or-press.html (add `?state=closed`, `?state=loading`, `?state=failed`, `?state=restricted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/previews/card-on-hover-or-press.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/previews/card-on-hover-or-press-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/card-on-hover-or-press.html (add `?state=closed`, `?state=loading`, `?state=failed`, `?state=restricted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/card-on-hover-or-press.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/card-on-hover-or-press-phone.jpg)
 
 ## Anatomy
 
@@ -75,19 +75,19 @@ A press opens the card as a sheet at the bottom with a cross and the two buttons
 
 ## The same job elsewhere
 
-- phone: Pressing the name opens a sheet with the same facts and buttons. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- phone: Pressing the name opens a sheet with the same facts and buttons. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - car: Press the name: call, or read out where they are. No card to read while driving.
-- desktop: The same behaviour for links to orders, files and pages. See [Link preview hover card](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
+- desktop: The same behaviour for links to orders, files and pages. See [Link preview hover card](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
 - voice: "Who is Ambrose Quill?" Role, local time, then "Shall I send a message?".
 
 ## Also consider
 
-- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-line.md): A picture or initials, the name beside it, and one detail under it.
-- [Link preview hover card](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
-- [Modal drawer](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
-- Alternative to [Profile form with preview](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/profile-with-preview.md) in Profile and account security: Edit your photo and details, and see the card that others see change beside it.
-- Alternative to [Contact card](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-card.md): Picture, name, role and every way to reach one person, always in view.
-- Alternative to [Customer context panel](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
+- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-line.md): A picture or initials, the name beside it, and one detail under it.
+- [Link preview hover card](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
+- [Modal drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
+- Alternative to [Profile form with preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/profile-with-preview.md) in Profile and account security: Edit your photo and details, and see the card that others see change beside it.
+- Alternative to [Contact card](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-card.md): Picture, name, role and every way to reach one person, always in view.
+- Alternative to [Customer context panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
 
 ## Tested by agents, not by people
 

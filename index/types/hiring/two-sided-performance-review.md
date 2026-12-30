@@ -3,7 +3,7 @@
 
 Employee and manager answer the same questions, then see both answers side by side.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hiring.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Half-yearly or yearly talks between one person and their manager, in teams of any size.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Neither side writes towards the other; Where the two differ is visible before the talk; It ends in aims and in what the manager does for them, not in a grade; Notes from the whole period help against judging only December
 - Costs: Both have to write, and one is always late; About an hour of work for each; Side by side can feel like a contest when the two are far apart
 - Seen in: Culture Amp, Reflektive, BambooHR
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/two-sided-performance-review.html (add `?state=manager-writes`, `?state=employee-writes`, `?state=something-missing`, `?state=waiting-for-the-other`, `?state=ready-to-sign`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/previews/two-sided-performance-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/previews/two-sided-performance-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/two-sided-performance-review.html (add `?state=manager-writes`, `?state=employee-writes`, `?state=something-missing`, `?state=waiting-for-the-other`, `?state=ready-to-sign`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/two-sided-performance-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/two-sided-performance-review-phone.jpg)
 
 ## Anatomy
 
@@ -87,6 +87,6 @@ Each question once, with both answers under each other, each with face and name.
 
 ## Also consider
 
-- [Side-by-side diff](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Blind interview scorecards](https://mj1618.github.io/handfeel-ux-library/index/types/hiring/blind-interview-scorecards.md): Each interviewer scores alone; the others’ scores show only after yours is in.
+- [Side-by-side diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Blind interview scorecards](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/blind-interview-scorecards.md): Each interviewer scores alone; the others’ scores show only after yours is in.

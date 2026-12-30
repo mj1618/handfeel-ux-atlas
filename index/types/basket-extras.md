@@ -5,7 +5,7 @@ Settle the small choices of an order without slowing down the people who do not 
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 9 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: store notices, cart notices, gratuity, add a tip, tip selector, gift wrapping, gift message, this is a gift, saved for later, move to wishlist, buy now pay later, bnpl, pay in 4, pay in parts, substitution preferences, item replacement, out of stock choice, order options, cart extras.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -38,47 +38,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Shop notices in the cart (`shop-notices`)
 
 Messages about stock, price and delivery, each at the line it is about. Best for: Every shop where stock, prices or codes can change after something was added. Avoid when: The message is about the whole company, such as a closed office: use a banner.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/shop-notices.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/shop-notices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/shop-notices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/shop-notices.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/shop-notices.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/shop-notices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/shop-notices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/shop-notices.html)
 
 ### 2. Tip picker (`tip-picker`)
 
 Press a percent and see at once what it comes to. No tip is one of the choices. Best for: Food, deliveries, taxis, salons and other services paid in the app or shop. Avoid when: The country does not tip, or the staff do not get it. Then leave it out.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/tip-picker.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/tip-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/tip-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/tip-picker.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/tip-picker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/tip-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/tip-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/tip-picker.html)
 
 ### 3. Gift options with wrap and message (`gift-options`)
 
 One switch opens wrapping, a card with your words, and a parcel without prices. Best for: Shops where people buy presents for one person at a time. Avoid when: Presents for several people in one order.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/gift-options.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/gift-options.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/gift-options-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/gift-options.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/gift-options.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/gift-options.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/gift-options-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/gift-options.html)
 
 ### 4. Save for later in the cart (`save-for-later`)
 
 Put a line below the cart. It stays there, out of the total, until you want it. Best for: Shops with large carts, repeat visits and things people think about. Avoid when: Food for today, tickets and other things that are bought at once or not at all.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/save-for-later.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/save-for-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/save-for-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/save-for-later.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/save-for-later.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/save-for-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/save-for-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/save-for-later.html)
 
 ### 5. Buy now, pay later choice (`pay-later-choice`)
 
 Pay now, in 4 parts or by month, with every date and the full cost shown before you choose. Best for: Orders from about $50 to $1,500 with a lending partner. Avoid when: Small orders, or customers who are easily pushed into debt.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/pay-later-choice.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/pay-later-choice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/pay-later-choice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/pay-later-choice.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/pay-later-choice.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/pay-later-choice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/pay-later-choice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/pay-later-choice.html)
 
 ### 6. Substitution preferences (`substitution-preferences`)
 
 One rule for the whole order, and a second choice only for items that often run out. Best for: Groceries, flowers, parts: anything packed later from changing stock. Avoid when: Stock is exact, or nothing can stand in for anything else.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/substitution-preferences.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/substitution-preferences.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/substitution-preferences-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/substitution-preferences.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/substitution-preferences.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/substitution-preferences.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/substitution-preferences-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/substitution-preferences.html)
 
 ### 7. Approve replacements while they pack (`approve-replacements`)
 
 The packer suggests something else in a chat, and you press yes, another one, or leave it out. Best for: Same-day orders packed by a person while the customer has the phone at hand. Avoid when: Orders packed at night or by machines.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/approve-replacements.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/approve-replacements.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/approve-replacements-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/approve-replacements.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/approve-replacements.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/approve-replacements.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/approve-replacements-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/approve-replacements.html)
 
 ### 8. Gifts for several people, by address or link (`gift-recipients`)
 
 Say who gets which present. Type their address, or let them fill it in by a link. Best for: Christmas, staff and customer presents, and people whose address you do not know. Avoid when: One present for one person: the gift switch is quicker.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/gift-recipients.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/gift-recipients.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/gift-recipients-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/gift-recipients.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/gift-recipients.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/gift-recipients.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/gift-recipients-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/gift-recipients.html)
 
 ### 9. Tip after delivery, shared by person (`tip-after-service`)
 
 After the order arrives, choose an amount and move it between the people who helped. Best for: Deliveries, rides, restaurants and salons where several people serve. Avoid when: Paying in a shop, where nobody comes back to the page.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/tip-after-service.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/tip-after-service.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/tip-after-service-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/tip-after-service.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/tip-after-service.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/tip-after-service.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/tip-after-service-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/tip-after-service.html)
 
 ## Pitfalls
 
@@ -95,6 +95,6 @@ After the order arrives, choose an amount and move it between the people who hel
 
 ## Often used with it
 
-[Shopping carts](https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages.md), [Payment fields](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md)
+[Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=basket-extras. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=basket-extras. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.json

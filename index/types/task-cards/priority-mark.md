@@ -3,7 +3,7 @@
 
 Bars, a flag, a word or a code that shows the level, and stays clear without colour.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any place that shows tasks: rows, cards, search results, emails and exports.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read in a glance down a column; Bars show more and less without a legend; Urgent has its own shape
 - Costs: Marks alone have to be learned: give them a name on hover; Flags are the least clear of the four when they are small; P1 to P4 means nothing to people outside the team
 - Seen in: Todoist
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/priority-mark.html (add `?state=without-colour`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/priority-mark.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/priority-mark-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/priority-mark.html (add `?state=without-colour`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/priority-mark.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/priority-mark-phone.jpg)
 
 ## Anatomy
 
@@ -67,7 +67,7 @@ The same marks. There is no hover, so use words or put the word in the open task
 
 ## Also consider
 
-- [Status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/quiet-dot-and-word.md) in Status badges and tags: A small coloured label, or a dot and a word, that says what state something is in.
-- [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges.md): Show that something is waiting or new, and how much, without opening it.
-- [Priority picker](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/priority-picker.md): Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium or Low.
-- Alternative to [Level mark](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/level-mark.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars, a battery or a shape shows low, medium or high, with a word beside it.
+- [Status badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/quiet-dot-and-word.md) in Status badges and tags: A small coloured label, or a dot and a word, that says what state something is in.
+- [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md): Show that something is waiting or new, and how much, without opening it.
+- [Priority picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/priority-picker.md): Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium or Low.
+- Alternative to [Level mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/level-mark.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars, a battery or a shape shows low, medium or high, with a word beside it.

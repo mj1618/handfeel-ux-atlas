@@ -3,7 +3,7 @@
 
 Fill in a form and watch the finished document beside it, then download it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Invoices, contracts, quotes, email signatures, QR codes, CVs, policies, name badges
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see at once what each field is for; The result looks like the product you sell; Their own details stay for the next time
 - Costs: More typing than any other tool here; On a phone form and preview cannot be seen together
 - Seen in: Invoice Generator, Shopify invoice generator, Wise invoice generator
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/document-generator.html (add `?state=blank`, `?state=preview`, `?state=downloaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/document-generator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/document-generator-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/document-generator.html (add `?state=blank`, `?state=preview`, `?state=downloaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/document-generator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/document-generator-phone.jpg)
 
 ## Anatomy
 
@@ -77,5 +77,5 @@ Fill in and See invoice are two buttons on top that switch the view. A bar at th
 
 ## Also consider
 
-- [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
-- [Template gallery pages](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
+- [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
+- [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.

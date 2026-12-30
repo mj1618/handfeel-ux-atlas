@@ -3,7 +3,7 @@
 
 A page of things to do and to know, each linked to its message.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: People who get far more than they can read and open the inbox to find out what to do.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "what do I have to do?" without opening anything; Due dates decide the order, not arrival; Replies start from a suggestion; Newsletters and receipts go in one press for each group
 - Costs: Can be wrong or leave something out; People have to check it until they trust it; Takes seconds and money to write, and needs a fallback; Things that are not a task, such as an advert, are far down the page
 - Seen in: Gmail (AI Inbox, in beta when checked)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/summary-first.html (add `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/summary-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/summary-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/summary-first.html (add `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/summary-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/summary-first-phone.jpg)
 
 ## Anatomy
 
@@ -84,12 +84,12 @@ One column. The reply button sits under its line, the message opens as a full sc
 
 ## Also consider
 
-- [Split inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
-- [One message at a time](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/one-at-a-time.md): Shows one new message with four large buttons, then the next.
-- [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
-- Alternative to [Daily digest](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/daily-digest-feed.md) in Feed pages: Once a day, one finished page: open questions, the best posts, the rest as titles.
-- Alternative to [One-line summaries in a list](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/one-line-in-the-list.md) in AI summaries: Each row shows what the conversation wants, instead of its first words.
-- Alternative to [Morning brief](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/morning-brief.md) in AI summaries: What needs you today, gathered from mail, calendar and orders, and a short brief for each meeting.
+- [Split inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
+- [One message at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/one-at-a-time.md): Shows one new message with four large buttons, then the next.
+- [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- Alternative to [Daily digest](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/daily-digest-feed.md) in Feed pages: Once a day, one finished page: open questions, the best posts, the rest as titles.
+- Alternative to [One-line summaries in a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/one-line-in-the-list.md) in AI summaries: Each row shows what the conversation wants, instead of its first words.
+- Alternative to [Morning brief](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/morning-brief.md) in AI summaries: What needs you today, gathered from mail, calendar and orders, and a short brief for each meeting.
 
 ## Tested by agents, not by people
 

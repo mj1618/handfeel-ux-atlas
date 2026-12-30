@@ -3,7 +3,7 @@
 
 A red-edged box at the end with transfer, archive and delete.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/action-panels.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last block on the settings page of a workspace, project, shop or account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Kept away from daily settings; What will be lost is there before the first press; Milder ways, archive and transfer, stand right above delete
 - Costs: People who want to leave have to scroll; Red draws the eye to what most people never need
 - Seen in: GitHub repository settings
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/danger-zone-panel.html (add `?state=scheduled`, `?state=archived`, `?state=blocked`, `?state=not-owner`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/previews/danger-zone-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/previews/danger-zone-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/action-panels/danger-zone-panel.html (add `?state=scheduled`, `?state=archived`, `?state=blocked`, `?state=not-owner`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/action-panels/previews/danger-zone-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/action-panels/previews/danger-zone-panel-phone.jpg)
 
 ## Anatomy
 
@@ -69,14 +69,14 @@ Buttons go under their text at full width. The question fills the width, with it
 
 ## The same job elsewhere
 
-- phone: Red text rows in the last group. Delete opens a page that asks for the name. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- phone: Red text rows in the last group. Delete opens a page that asks for the name. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
 - watch: Left out. Such steps belong on a larger screen.
 - tv: Left out, apart from signing out and removing the device.
 
 ## Also consider
 
-- [Type to confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/type-its-name.md) in Confirmations and undo: The delete button stays locked until you type the name.
-- [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
-- Alternative to [Leave or close a workspace](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/leave-or-close.md) in Organisation and branch settings: Choose to leave alone or close it for all, settle what is still open, then go.
-- Alternative to [Delete all data of a workspace](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.
+- [Type to confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/type-its-name.md) in Confirmations and undo: The delete button stays locked until you type the name.
+- [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- Alternative to [Leave or close a workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/leave-or-close.md) in Organisation and branch settings: Choose to leave alone or close it for all, settle what is still open, then go.
+- Alternative to [Delete all data of a workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.

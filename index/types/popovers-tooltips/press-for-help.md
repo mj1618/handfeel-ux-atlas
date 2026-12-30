@@ -3,7 +3,7 @@
 
 Press a small ? and a short explanation opens and stays until you close it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md
 Rebuild it with the product's own components. 
 
 - Best for: Terms, rules and totals that some people need explained, in forms, tables and reports.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works the same by mouse, touch and keyboard; Stays open while people fill in the field; Room for a link or a small calculation
 - Costs: One press more than text on the page; Many question marks make a form look difficult; Easy to overlook
 - Seen in: IBM Carbon, as the toggletip
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/press-for-help.html (add `?state=closed`, `?state=one-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/previews/press-for-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/previews/press-for-help-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/press-for-help.html (add `?state=closed`, `?state=one-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/previews/press-for-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/previews/press-for-help-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ The same popover, as wide as the column, under the field. The ? gets a target of
 
 ## The same job elsewhere
 
-- phone: A bottom sheet when the explanation is longer than about 60 words. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- phone: A bottom sheet when the explanation is longer than about 60 words. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - tablet: The same popover, with a trigger of 44 px.
 - watch: A line of text at the end of the page. There is no room for a trigger.
 - kiosk: A large button with a word, Help with this step, that opens a full panel.
@@ -79,13 +79,13 @@ The same popover, as wide as the column, under the field. The ? gets a target of
 
 ## Also consider
 
-- [Show details link](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/details-link.md) in Accordions and show more: One small link in the page; press it and a short explanation opens right below.
-- [Tooltip](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/name-of-the-icon.md): Point at an icon or focus it, and a small label says its name and shortcut.
-- [Alert dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
-- [Contextual hint](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/one-hint-when-needed.md) in Product tours, hints and what’s new: After you do something the slow way three times, one tip shows the faster way.
-- Alternative to [Help behind a question mark](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/help-behind-a-button.md) in Field labels, help text and required marks: Press ? or “Where do customers see this?” and a short explanation opens.
-- Alternative to [Help widget](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
-- Alternative to [Tooltip tour](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/tooltip-tour.md) in Product tours, hints and what’s new: A small card points at one thing after another; press Next to go on.
+- [Show details link](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/details-link.md) in Accordions and show more: One small link in the page; press it and a short explanation opens right below.
+- [Tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/name-of-the-icon.md): Point at an icon or focus it, and a small label says its name and shortcut.
+- [Alert dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
+- [Contextual hint](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/one-hint-when-needed.md) in Product tours, hints and what’s new: After you do something the slow way three times, one tip shows the faster way.
+- Alternative to [Help behind a question mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels/help-behind-a-button.md) in Field labels, help text and required marks: Press ? or “Where do customers see this?” and a short explanation opens.
+- Alternative to [Help widget](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
+- Alternative to [Tooltip tour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/tooltip-tour.md) in Product tours, hints and what’s new: A small card points at one thing after another; press Next to go on.
 
 ## Tested by agents, not by people
 

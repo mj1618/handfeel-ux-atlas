@@ -3,7 +3,7 @@
 
 A sentence for each sponsor: what it pays for, who it is, and a link.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clubs, charities, conferences and open projects that want to be open about money
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Visitors learn what sponsors do for them; Gifts of things count as much as money; Works without logos, read aloud and in print
 - Costs: Takes room and reading; No firm stands out; A sentence has to be agreed with each
 - Seen in: FOSDEM, curl
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/sponsors-list.html (add `?state=many`, `?state=text-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/sponsors-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/sponsors-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/sponsors-list.html (add `?state=many`, `?state=text-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsors-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsors-list-phone.jpg)
 
 ## Anatomy
 
@@ -65,10 +65,10 @@ Logo above the sentence, the shares after the list.
 
 - print: A page in the yearly report, same sentences.
 - voice: “The hall is paid for by Meridian Bank”, said from the stage.
-- phone: The same list, groups stay on top while it scrolls. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
+- phone: The same list, groups stay on top while it scrolls. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/)
 
 ## Also consider
 
-- [Sponsors by level](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/sponsors-by-level.md): Sponsor logos in rows by level: the more a firm gave, the larger its logo.
-- [Mission and impact page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
-- [A to Z directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/a-to-z-directory.md) in Directory pages: All names in one alphabet, with letters to jump to and a field to narrow it.
+- [Sponsors by level](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsors-by-level.md): Sponsor logos in rows by level: the more a firm gave, the larger its logo.
+- [Mission and impact page](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
+- [A to Z directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/a-to-z-directory.md) in Directory pages: All names in one alphabet, with letters to jump to and a field to narrow it.

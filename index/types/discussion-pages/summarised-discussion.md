@@ -3,7 +3,7 @@
 
 A short summary with links to the posts comes first, the discussion follows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long discussions that people join late, and decisions that have to be understood later.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Advice, exceptions and result on one screen; A press on a number shows the words behind a line; A second summary holds only what is new to you, with one press
 - Costs: It can be wrong or unfair to somebody; It ages with every new post; People answer the summary and not the posts
 - Seen in: Discourse (topic summary by AI)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/summarised-discussion.html (add `?state=source-open`, `?state=out-of-date`, `?state=reported`, `?state=closed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/previews/summarised-discussion.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/previews/summarised-discussion-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/discussion-pages/summarised-discussion.html (add `?state=source-open`, `?state=out-of-date`, `?state=reported`, `?state=closed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/discussion-pages/previews/summarised-discussion.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/discussion-pages/previews/summarised-discussion-phone.jpg)
 
 ## Anatomy
 
@@ -86,16 +86,16 @@ The summary runs from edge to edge. The numbers are 28 px high with a 44 px targ
 
 - email: Once a week: what is new in the discussions you follow, each line with a link.
 - voice: Reads the two first sentences; "who says that?" reads the post.
-- phone: Pinch the text to its summary, spread to get the posts back. See [Pinch to Fold Summary](https://mj1618.github.io/handfeel-ux-library/components/phone/pinch-to-fold-summary/component.json): Pinch an article and it folds up like paper into a short summary; spread to unfold it again. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/pinch-to-fold-summary/)
+- phone: Pinch the text to its summary, spread to get the posts back. See [Pinch to Fold Summary](https://mj1618.github.io/handfeel-ux-atlas/components/phone/pinch-to-fold-summary/component.json): Pinch an article and it folds up like paper into a short summary; spread to unfold it again. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/pinch-to-fold-summary/)
 
 ## Also consider
 
-- [Chronological thread](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/chronological-thread.md): All replies in the order they came, with a bar at the side that jumps in time.
-- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
-- [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
-- [AI answer above results](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/answer-above-results.md) in Search results pages: Ask a question: a short written answer with its sources stands above the list.
-- Alternative to [Summary card above the record](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-card-on-top.md) in AI summaries: Three lines stand above a long record, each with a button to the sentence it came from.
-- Alternative to [Grouped by solution](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/grouped-by-solution.md): Each suggestion once, with how many tried it and how many it worked for.
+- [Chronological thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/chronological-thread.md): All replies in the order they came, with a bar at the side that jumps in time.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- [AI answer above results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/answer-above-results.md) in Search results pages: Ask a question: a short written answer with its sources stands above the list.
+- Alternative to [Summary card above the record](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-card-on-top.md) in AI summaries: Three lines stand above a long record, each with a button to the sentence it came from.
+- Alternative to [Grouped by solution](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/grouped-by-solution.md): Each suggestion once, with how many tried it and how many it worked for.
 
 ## Tested by agents, not by people
 

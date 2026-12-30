@@ -3,7 +3,7 @@
 
 One article large, three small ones beside it; the size says which matters most.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The top of a news page, a magazine or a company home page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Clear where to start; Four articles above the fold; Also carries links to earlier articles on the same subject
 - Costs: Needs a good picture in a large size; Needs a decision every week; The largest is taken for the newest
 - Seen in: CSS-Tricks front page, BBC News
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/large-lead-article.html (add `?state=no-picture`, `?state=one-article`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/large-lead-article.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/large-lead-article-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/large-lead-article.html (add `?state=no-picture`, `?state=one-article`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/large-lead-article.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/large-lead-article-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ The lead picture runs edge to edge at the top, title below. The three follow as 
 
 ## Also consider
 
-- [News front page](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/newspaper-front-page.md) in Blog and news front pages: Stories in different sizes, placed by an editor: the biggest matters most.
-- [Featured post with card grid](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
-- [Bento grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
-- Alternative to [Most read list](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/most-read-list.md): Ten numbered titles in the order of how many people read them, for today, week or year.
+- [News front page](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/newspaper-front-page.md) in Blog and news front pages: Stories in different sizes, placed by an editor: the biggest matters most.
+- [Featured post with card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
+- [Bento grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
+- Alternative to [Most read list](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/most-read-list.md): Ten numbered titles in the order of how many people read them, for today, week or year.

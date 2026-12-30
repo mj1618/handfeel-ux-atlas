@@ -3,7 +3,7 @@
 
 The last row adds what you typed as a new record, after similar names.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms where new customers, suppliers or items turn up mid-task
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody leaves a half-filled form to add a customer; Similar names and an email check stop most duplicates; Only a name and an email are needed now
 - Costs: Thin records that somebody must complete later; One more row to read in every search; The similar-name rule needs tuning to your own names
 - Seen in: Power Apps lookup columns, Salesforce Lightning lookups
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/create-if-missing.html (add `?state=empty`, `?state=no-match`, `?state=adding`, `?state=created`, `?state=cannot-add`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/create-if-missing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/create-if-missing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/comboboxes/create-if-missing.html (add `?state=empty`, `?state=no-match`, `?state=adding`, `?state=created`, `?state=cannot-add`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/comboboxes/previews/create-if-missing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/comboboxes/previews/create-if-missing-phone.jpg)
 
 ## Anatomy
 
@@ -84,13 +84,13 @@ The search is a full screen with the add row under the results. Adding closes it
 
 ## Also consider
 
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/company-lookup.md): Pick a company from the public register; its number and address fill in.
-- [Tag picker](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
-- [Quick-create dialog](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
-- Alternative to [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/duplicate-check.md) in Validation and errors: Existing records that match appear beside the form as you type. Pick one instead.
-- Alternative to [Searchable menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
-- Alternative to [Stacked drawers](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/drawer-over-drawer.md) in Drawers and sheets: A second drawer opens on top. The first one waits at its edge, unchanged.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/company-lookup.md): Pick a company from the public register; its number and address fill in.
+- [Tag picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
+- [Quick-create dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- Alternative to [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/duplicate-check.md) in Validation and errors: Existing records that match appear beside the form as you type. Pick one instead.
+- Alternative to [Searchable menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
+- Alternative to [Stacked drawers](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/drawer-over-drawer.md) in Drawers and sheets: A second drawer opens on top. The first one waits at its edge, unchanged.
 
 ## Tested by agents, not by people
 

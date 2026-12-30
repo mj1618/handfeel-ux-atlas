@@ -3,7 +3,7 @@
 
 Four places in the bar, the rest in a sheet under More. You choose which four.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md
 Rebuild it with the product's own components. 
 
 - Best for: Business apps with six to twelve places, where each person uses a different few.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The busiest places are one press away and all others two; People can put their own places in the bar; Shows what waits behind More, with a dot and a line for each place
 - Costs: What is under More is noticed and used less; Two people's bars can differ, which makes help and training harder; More to build: sheet, swapping, and saving the choice
 - Seen in: Zoho CRM on Android, where people pin modules to the bar, iOS, which adds a More tab when tabs do not fit
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/bar-with-more.html (add `?state=bar`, `?state=edit-bar`, `?state=under-more`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/previews/bar-with-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/previews/bar-with-more-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-navigation/bar-with-more.html (add `?state=bar`, `?state=edit-bar`, `?state=under-more`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-navigation/previews/bar-with-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-navigation/previews/bar-with-more-phone.jpg)
 
 ## Anatomy
 
@@ -80,20 +80,20 @@ This is the phone form. Sideways the bar is 44 px high and the sheet scrolls. On
 
 ## The same job elsewhere
 
-- tablet: All places in a sidebar that people put in their own order. See [Customizable sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
-- desktop: The same idea at the top: what does not fit goes under More. See [Priority-plus navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
+- tablet: All places in a sidebar that people put in their own order. See [Customizable sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
+- desktop: The same idea at the top: what does not fit goes under More. See [Priority-plus navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
 - watch: The two or three favourites first, then one row that says All.
 - car: Four fixed places. No changing while driving.
 - tv: Favourites first in the row, All as the last one.
-- Equivalent to [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
-- Equivalent to [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/tabs-below-on-phone.md) in App shells: A sidebar on a computer, a bar with four places at the bottom of a phone.
+- Equivalent to [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
+- Equivalent to [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/tabs-below-on-phone.md) in App shells: A sidebar on a computer, a bar with four places at the bottom of a phone.
 
 ## Also consider
 
-- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
-- [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md): A Menu button opens a panel from the side with every place in it.
-- [Tabs with a More menu](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
-- Alternative to [Scrollable tabs at the top](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/scrolling-row.md): All places in one row at the top. Scroll the row or swipe the page to the next.
+- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
+- [Hamburger menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/menu-drawer.md): A Menu button opens a panel from the side with every place in it.
+- [Tabs with a More menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
+- Alternative to [Scrollable tabs at the top](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/scrolling-row.md): All places in one row at the top. Scroll the row or swipe the page to the next.
 
 ## Tested by agents, not by people
 

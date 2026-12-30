@@ -3,7 +3,7 @@
 
 One large search field on top; results show the answer, and asking comes last.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Customer communities of a product, where most visitors have one problem and come once.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The shortest way from a problem to an answer that exists; Fewer questions asked twice, because asking comes after searching; Newcomers need to know neither boards nor words of the forum
 - Costs: Regulars scroll past the same large field every day; New topics are far down the page; Only as good as the search: it must forgive wrong words
 - Seen in: Gmail Help Community ("Describe your issue"), Zapier Community
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/search-first-community-home.html (add `?state=results`, `?state=nothing-found`, `?state=board-open`, `?state=new-since`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/previews/search-first-community-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/previews/search-first-community-home-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/forum-home-pages/search-first-community-home.html (add `?state=results`, `?state=nothing-found`, `?state=board-open`, `?state=new-since`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/forum-home-pages/previews/search-first-community-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/forum-home-pages/previews/search-first-community-home-phone.jpg)
 
 ## Anatomy
 
@@ -81,14 +81,14 @@ Title, field and examples, then the boards two in a row. The lists follow below.
 
 - phone: Same order; the field can be spoken into.
 - voice: Ask, hear the marked answer, then "Shall I post your question?".
-- web: The same start for articles written by the company. See [Searchable FAQ](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
+- web: The same start for articles written by the company. See [Searchable FAQ](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
 
 ## Also consider
 
-- [Question and answer board](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/question-and-answer-board.md): Only questions, each with its number of answers, Solved, and the answer in the list.
-- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
-- [Search results pages](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
-- Alternative to [Forum categories table](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/forum-categories-table.md): A table of boards, each with what it is for, its size and its latest topic.
+- [Question and answer board](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/question-and-answer-board.md): Only questions, each with its number of answers, Solved, and the answer in the list.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
+- Alternative to [Forum categories table](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/forum-categories-table.md): A table of boards, each with what it is for, its size and its latest topic.
 
 ## Tested by agents, not by people
 

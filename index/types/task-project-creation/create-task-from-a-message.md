@@ -3,7 +3,7 @@
 
 Press Make a task on an email or chat message; title and date are filled in from its words.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams whose work arrives in mail, chat, comments or a support inbox.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is typed twice; The message stays attached to the task; The conversation shows that somebody took it on
 - Costs: The guessed title needs a look every time; Reading dates from text is work, and sometimes wrong; A button on every message adds some noise
 - Seen in: Linear, Google Tasks, Todoist
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/create-task-from-a-message.html (add `?state=form-open`, `?state=created`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/previews/create-task-from-a-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/previews/create-task-from-a-message-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/create-task-from-a-message.html (add `?state=form-open`, `?state=created`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/previews/create-task-from-a-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/previews/create-task-from-a-message-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ The button says “Task”. The form takes the full width under the message, wit
 
 ## Also consider
 
-- [Create task dialog](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation/create-task-dialog.md): A small dialog with a title and a description; person, date and priority are chips below.
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
-- [Inbox pages](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
-- [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill.md): Turn an email, card or note into filled fields, and check them.
+- [Create task dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/create-task-dialog.md): A small dialog with a title and a description; person, date and priority are chips below.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
+- [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md): Turn an email, card or note into filled fields, and check them.

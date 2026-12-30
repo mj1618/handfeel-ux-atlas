@@ -3,7 +3,7 @@
 
 The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any inbox that also has a calendar: work mail, client portals, booking and project tools.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The clash is seen before the answer, not after it; One press answers, and the calendar is right at once; What was changed is marked, so nobody goes to the old place
 - Costs: Needs access to the calendar and the standard for invitations between mail programs; Takes the upper half of the message pane; A second calendar that is not connected makes “You are free” wrong
 - Seen in: Gmail and Google Calendar: Yes, No, Maybe at the top of the email, Outlook: accept, tentative or decline, and propose a new time, Zoho Calendar: note with the answer, one date or all of them
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/invitation-with-answers.html (add `?state=free`, `?state=changed`, `?state=cancelled`, `?state=repeating`, `?state=suggest-a-time`, `?state=answered`, `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/invitation-with-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/invitation-with-answers-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/invitation-with-answers.html (add `?state=free`, `?state=changed`, `?state=cancelled`, `?state=repeating`, `?state=suggest-a-time`, `?state=answered`, `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/invitation-with-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/invitation-with-answers-phone.jpg)
 
 ## Anatomy
 
@@ -89,16 +89,16 @@ The message fills the screen. Facts and the clash line come first, then the thre
 
 ## The same job elsewhere
 
-- phone: The invitation in the calendar app, with the same three buttons above the day. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
-- watch: What, when, clash in one line, and three answers. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
-- car: Read out, answered by voice: “It clashes with the measure-up. Say yes anyway?”. See [Calendar in a car](https://mj1618.github.io/handfeel-ux-library/components/car/calendars-on-car/component.json): The next stop with its drive time, and whether you will be late. Navigate or tell them with one press. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/calendars-on-car/)
-- tablet: Card and day side by side, as on a computer. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
-- email without a calendar: The three answers as links that open a page. See [Event invitation email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/event-invitation-email.md) in Newsletters and promotion emails: What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
+- phone: The invitation in the calendar app, with the same three buttons above the day. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/)
+- watch: What, when, clash in one line, and three answers. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/)
+- car: Read out, answered by voice: “It clashes with the measure-up. Say yes anyway?”. See [Calendar in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/calendars-on-car/component.json): The next stop with its drive time, and whether you will be late. Navigate or tell them with one press. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/calendars-on-car/)
+- tablet: Card and day side by side, as on a computer. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/)
+- email without a calendar: The three answers as links that open a page. See [Event invitation email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/event-invitation-email.md) in Newsletters and promotion emails: What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
 
 ## Also consider
 
-- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
-- [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
-- [Event invitation email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/event-invitation-email.md) in Newsletters and promotion emails: What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
-- [Event invitation page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-invitation-page.md) in Event pages: Somebody invites you by name; answer Yes, Maybe or No with one press.
-- [Approve or decline by email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
+- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
+- [Agenda list](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
+- [Event invitation email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/event-invitation-email.md) in Newsletters and promotion emails: What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
+- [Event invitation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-invitation-page.md) in Event pages: Somebody invites you by name; answer Yes, Maybe or No with one press.
+- [Approve or decline by email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.

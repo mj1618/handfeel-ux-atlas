@@ -3,7 +3,7 @@
 
 Plugins at the left, the settings of the chosen one at the right. Changes save by themselves.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three to thirty plugins with up to about eight settings each.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No going back and forth between plugins; Settings, rights and switch are on one screen; Nothing to save
 - Costs: Little room for long settings; A mistake counts at once, so risky settings need their own page
 - Seen in: Visual Studio Code, Google Chrome
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/settings-beside-the-list.html (add `?state=switched-off`, `?state=stopped`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/settings-beside-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/settings-beside-the-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/settings-beside-the-list.html (add `?state=switched-off`, `?state=stopped`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/previews/settings-beside-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/previews/settings-beside-the-list-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ First the list with switches. A press opens the panel as a page of its own with 
 
 ## Also consider
 
-- [Plugin settings page](https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers/plugin-settings-page.md): One page for one plugin: on or off, its settings in sections, a live preview, and Save.
-- [Installed plugins list](https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers/installed-plugins-list.md): Every plugin in one table: what it does, its version, when it was last used, and a switch.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Plugin settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/plugin-settings-page.md): One page for one plugin: on or off, its settings in sections, a live preview, and Save.
+- [Installed plugins list](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/installed-plugins-list.md): Every plugin in one table: what it does, its version, when it was last used, and a switch.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.

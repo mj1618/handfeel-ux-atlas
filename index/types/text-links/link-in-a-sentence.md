@@ -3,7 +3,7 @@
 
 Underlined words inside a sentence that say where they lead.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-links.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Help texts, articles, hints under fields, names in tables
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows it; Takes no extra room; The sentence explains it
 - Costs: Easy to miss when skimming; Many in one text make it hard to read; Small target on a phone
 - Seen in: GOV.UK underlines links in text and shows visited ones, IBM Carbon underlines inline links and gives them no icon, GitLab underlines links in body text, not in the interface
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/link-in-a-sentence.html (add `?state=visited`, `?state=opened`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/previews/link-in-a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/previews/link-in-a-sentence-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/link-in-a-sentence.html (add `?state=visited`, `?state=opened`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/previews/link-in-a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/previews/link-in-a-sentence-phone.jpg)
 
 ## Anatomy
 
@@ -79,9 +79,9 @@ Line height of about 1.7 in texts with links, so two links above each other are 
 
 ## Also consider
 
-- [Link with arrow](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/link-with-arrow.md): A short link on its own line, with an arrow after the last word.
-- [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/ranked-actions.md) in Buttons: One filled button for the main action, outlined and plain ones for the rest.
-- [Link preview hover card](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
-- Alternative to [Phone, email and address links](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/phone-email-and-map-links.md): Press the number to call, the email to write, or get directions. Copy is beside it.
-- Alternative to [External link](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/external-link.md): A small arrow and the words "opens in new tab" say that you leave this site.
-- Alternative to [Related links beside the text](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/related-links.md) in Article cards, lists and related articles: A short list of titles in the side column, and one link between two paragraphs.
+- [Link with arrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/link-with-arrow.md): A short link on its own line, with an arrow after the last word.
+- [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/ranked-actions.md) in Buttons: One filled button for the main action, outlined and plain ones for the rest.
+- [Link preview hover card](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
+- Alternative to [Phone, email and address links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/phone-email-and-map-links.md): Press the number to call, the email to write, or get directions. Copy is beside it.
+- Alternative to [External link](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/external-link.md): A small arrow and the words "opens in new tab" say that you leave this site.
+- Alternative to [Related links beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/related-links.md) in Article cards, lists and related articles: A short list of titles in the side column, and one link between two paragraphs.

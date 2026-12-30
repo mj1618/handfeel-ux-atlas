@@ -3,7 +3,7 @@
 
 All, Draft, Sent, Overdue and Paid as tabs with a number each, and the search row below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists that are worked through by status: orders, tickets, invoices, applications.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The most used filter takes one press; The numbers show where work is waiting, before anybody looks
 - Costs: A row more over the table; One status at a time; Every count must be kept right and fast
 - Seen in: Shop and invoicing admin lists, GitHub has Open and Closed above its lists
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/tabs-with-counts.html (add `?state=overdue`, `?state=other-tab`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/previews/tabs-with-counts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/previews/tabs-with-counts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/list-toolbars/tabs-with-counts.html (add `?state=overdue`, `?state=other-tab`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/list-toolbars/previews/tabs-with-counts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/list-toolbars/previews/tabs-with-counts-phone.jpg)
 
 ## Anatomy
 
@@ -65,11 +65,11 @@ The tabs scroll sideways and fade at the edge, with the chosen one in view. Belo
 ## The same job elsewhere
 
 - phone: The same tabs as a strip that scrolls, or a menu in the title.
-- watch: One status per screen, with its number. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
-- tv: Tabs along the top, moved with left and right. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
+- watch: One status per screen, with its number. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
+- tv: Tabs along the top, moved with left and right. See [List on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/)
 
 ## Also consider
 
-- [Saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
-- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
-- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- [Saved view tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
+- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.

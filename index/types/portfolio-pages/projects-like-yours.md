@@ -3,17 +3,17 @@
 
 Say what you plan and the budget; the closest projects come first, with the reason.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Visitors ask “have you done one like mine, and what did it cost?”. Grids leave them to work it out, and a filter without a match shows nothing. Here three answers put all projects in order, the closest stands beside the visitor’s own plan, a missing match is said openly, and the answers go into the enquiry. Closest existing: filters, and tools that find similar projects for the studio after an enquiry. It fails if costs are hidden, reasons are vague or old prices are read as an offer.
+A new idea of this atlas, not seen in a product yet. Visitors ask “have you done one like mine, and what did it cost?”. Grids leave them to work it out, and a filter without a match shows nothing. Here three answers put all projects in order, the closest stands beside the visitor’s own plan, a missing match is said openly, and the answers go into the enquiry. Closest existing: filters, and tools that find similar projects for the studio after an enquiry. It fails if costs are hidden, reasons are vague or old prices are read as an offer.
 
 - Best for: Builders, architects, agencies and event firms with mixed work, whose visitors ask what theirs would cost.
 - Avoid when: You will not publish costs, have fewer than eight projects, or do one kind of work.
 - Gains: Answers the visitor’s real question on the first screen; Never an empty result: the nearest work, and an honest sentence; Cost and time come before the first call, so fewer enquiries lead nowhere; The enquiry arrives with kind, budget and hard part
 - Costs: Costs must be published and kept true; Somebody has to describe each project with the same three facts; Less impressive as a first sight than pictures alone; One wrong answer puts the wrong project first; it takes all three to be exact; With few projects the same ones keep winning; On a phone the questions fill half of the first screen
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/projects-like-yours.html (add `?state=shop-with-fixed-date`, `?state=nothing-close`, `?state=project-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/previews/projects-like-yours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/previews/projects-like-yours-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/projects-like-yours.html (add `?state=shop-with-fixed-date`, `?state=nothing-close`, `?state=project-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/projects-like-yours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/projects-like-yours-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ The sentence becomes three labelled fields, one below the other, and the picture
 
 ## The same job elsewhere
 
-- phone: Three fields, then the closest project. One question at a time if there are more than three. See [Matching questionnaire directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
+- phone: Three fields, then the closest project. One question at a time if there are more than three. See [Matching questionnaire directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
 - voice: “Have you done an extension for about 300,000?” It names the closest project, its cost and time, and offers to send pictures.
 - tablet: In the first meeting: the architect sets the three answers together with the client and turns the tablet round.
 - email: The automatic reply to an enquiry, with the two closest projects and what they cost.
 
 ## Also consider
 
-- [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
-- [Matching questionnaire directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
-- [Filterable directory list](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
-- [Request a quote page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
-- Alternative to [Services with proof](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/services-with-proof.md) in Services sections and pages: Beside each service stands one finished job with the figure before and after.
-- Alternative to [Credentials and cases profile](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/credentials-and-cases-profile.md) in Staff profile pages: Closed cases with their results first, then training; press “Mine is similar” to ask about one.
+- [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
+- [Matching questionnaire directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
+- [Filterable directory list](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
+- [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+- Alternative to [Services with proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/services-with-proof.md) in Services sections and pages: Beside each service stands one finished job with the figure before and after.
+- Alternative to [Credentials and cases profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/credentials-and-cases-profile.md) in Staff profile pages: Closed cases with their results first, then training; press “Mine is similar” to ask about one.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Every change of one product in a list, with who, why and the count after it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-control.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Answering "where did it go?" for one product, and undoing a wrong entry properly.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Reads like a bank statement; The chart shows the odd jump at once; Wrong entries are put right without rewriting the past
 - Costs: You have to spot the cause yourself; Long for fast sellers, so sales must be summed by day; Only useful if every change passes through the system
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/stock-history.html (add `?state=only-corrections`, `?state=correct`, `?state=corrected`, `?state=older`, `?state=nothing-delivered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/stock-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/stock-history-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/stock-history.html (add `?state=only-corrections`, `?state=correct`, `?state=corrected`, `?state=older`, `?state=nothing-delivered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/stock-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/stock-history-phone.jpg)
 
 ## Anatomy
 
@@ -72,16 +72,16 @@ The chart stays, lower. Entries are cards: what happened and the change on top, 
 
 ## The same job elsewhere
 
-- phone: The same reading as a bank statement: signed amounts, with the balance beside them. See [Transaction history pages](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
+- phone: The same reading as a bank statement: signed amounts, with the balance beside them. See [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
 - tablet: Chart and list side by side, a point selects its entry.
 - voice: "What happened to the rope swings this week?" gives the total sold, moved and corrected.
 
 ## Also consider
 
-- [Stock difference finder](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/find-the-difference.md): For each count that differs it names the likely cause, and one press repairs it.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- Alternative to [Stock by location](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
+- [Stock difference finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/find-the-difference.md): For each count that differs it names the likely cause, and one press repairs it.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
 
 ## Tested by agents, not by people
 

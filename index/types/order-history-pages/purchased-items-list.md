@@ -3,7 +3,7 @@
 
 Every product you ever bought, once, with how often, your quantity and Buy again.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Food, office and cleaning supplies, pet food, spare parts: anything bought again
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A whole reorder without leaving the page; 149 orders shrink to 18 lines; Shows what is already on its way, so nobody orders twice; A place to offer the successor of something no longer sold
 - Costs: Orders on the way are a strip of day buttons and a note per product, not a list; Invoices and returns are two presses away, behind the dates of a product, and there are no totals; Needs an order list beside it for everything else; Lists what people would rather forget, so let them hide a product
 - Seen in: Walmart (Easy Reorder), Grocery sites in Baymard's research
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-history-pages/purchased-items-list.html (add `?state=searched`, `?state=no-longer-sold`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-history-pages/previews/purchased-items-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-history-pages/previews/purchased-items-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-history-pages/purchased-items-list.html (add `?state=searched`, `?state=no-longer-sold`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-history-pages/previews/purchased-items-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-history-pages/previews/purchased-items-list-phone.jpg)
 
 ## Anatomy
 
@@ -80,20 +80,20 @@ Picture at the left. Name and price, then how often, then quantity and Buy again
 
 ## The same job elsewhere
 
-- phone: Scanning the empty packet jumps to its line, quantity ready. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- phone: Scanning the empty packet jumps to its line, quantity ready. See [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - home: "We are out of coffee." "Three bags of house blend again, for $96?" Yes adds it, nothing is paid by voice alone.
 - watch: The five things bought most, one tap adds the usual quantity to the basket.
 - kiosk: After the loyalty card, big tiles with the usual things before the full menu.
-- Equivalent to [Reorder home page](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/reorder-home-page.md) in Storefront: finding and buying: The shop opens with your last order filled in. Change the numbers and send it.
+- Equivalent to [Reorder home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/reorder-home-page.md) in Storefront: finding and buying: The shop opens with your last order filled in. Change the numbers and send it.
 
 ## Also consider
 
-- [Order cards by date](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/order-cards-by-date.md): One card per order, newest first, with pictures, arrival day and its next action.
-- [Shopping carts](https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
-- [Personalised home with Buy again](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/personal-home-for-returning-customers.md) in Shop home pages: Signed-in customers see what is running low, their order and past buys.
-- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
-- [Saved list with add to basket](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/saved-list-with-add-to-basket.md) in Saved items and wish list pages: Everything you saved in one list, with today's price and a buy button on each row.
-- Alternative to [Order page with item actions](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-with-item-actions.md) in Order detail pages: Every item has its own buttons: buy again, return, review, get help, track or cancel.
+- [Order cards by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/order-cards-by-date.md): One card per order, newest first, with pictures, arrival day and its next action.
+- [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
+- [Personalised home with Buy again](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/personal-home-for-returning-customers.md) in Shop home pages: Signed-in customers see what is running low, their order and past buys.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
+- [Saved list with add to basket](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/saved-list-with-add-to-basket.md) in Saved items and wish list pages: Everything you saved in one list, with today's price and a buy button on each row.
+- Alternative to [Order page with item actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/order-with-item-actions.md) in Order detail pages: Every item has its own buttons: buy again, return, review, get help, track or cancel.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Pick a measure, a split and filters in a side panel; the chart follows at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: People who make their own reports every month and know the words of the business: shop owners, team leads, analysts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each choice shows its effect at once; Four kinds of choices cover most questions; Every figure opens the orders behind it
 - Costs: The person has to know what to measure; A filter on a total is not possible; Two splits are the readable limit
 - Seen in: Shopify, HubSpot, Google Analytics
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/choose-the-parts.html (add `?state=empty`, `?state=too-many`, `?state=nothing`, `?state=restricted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/choose-the-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/choose-the-parts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/choose-the-parts.html (add `?state=empty`, `?state=too-many`, `?state=nothing`, `?state=restricted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/choose-the-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/choose-the-parts-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ Only the result is on the page. A bar at the bottom has "Change parts", which op
 
 - phone: The finished chart fills the screen; measure, split and period are three rows in a sheet, changed one at a time.
 - tablet: Same panel beside the chart in landscape, as a drawer in portrait.
-- tv: Nobody builds there: the saved report runs on the wall. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: Nobody builds there: the saved report runs on the wall. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: Ask for a saved report by name and hear the total and the largest part.
 
 ## Also consider
 
-- [Report templates by question](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/start-from-a-question.md): A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
-- [Pivot table builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/pivot-table-builder.md): Drag fields into rows, columns, values and filters; the table turns as you move them.
-- [Metric explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
-- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
-- Alternative to [Column and grouping report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
-- Alternative to [Single report explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
-- Alternative to [Chart type menu with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/chart-type-menu.md) in Chart controls: type, time step, breakdown and records: A menu shows every type drawn with your figures, and says why some do not fit.
+- [Report templates by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/start-from-a-question.md): A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
+- [Pivot table builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/pivot-table-builder.md): Drag fields into rows, columns, values and filters; the table turns as you move them.
+- [Metric explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
+- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
+- Alternative to [Column and grouping report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
+- Alternative to [Single report explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
+- Alternative to [Chart type menu with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/chart-type-menu.md) in Chart controls: type, time step, breakdown and records: A menu shows every type drawn with your figures, and says why some do not fit.
 
 ## Tested by agents, not by people
 

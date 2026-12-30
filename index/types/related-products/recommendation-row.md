@@ -3,7 +3,7 @@
 
 A row of product cards under the page, with a heading that says why they are there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/related-products.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
 Rebuild it with the product's own components. 
 
 - Best for: Every shop with more than about 30 products: people who are not sure yet, and small extras to add on the way.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works for any product, and can fill itself; Never stands between a person and the buy button; Known by everybody, nothing to learn
 - Costs: Many people never scroll that far; One poor suggestion makes the whole row look like advertising; No total: each extra is added by itself
 - Seen in: Shopify (related products section), WooCommerce (related products and upsells)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/recommendation-row.html (add `?state=few`, `?state=loading`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/recommendation-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/recommendation-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/related-products/recommendation-row.html (add `?state=few`, `?state=loading`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/related-products/previews/recommendation-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/related-products/previews/recommendation-row-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ The row scrolls sideways with the finger and the next card always peeks in by ab
 
 ## Also consider
 
-- [Compare with similar products](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/compare-with-similar-products.md): A table with this product first and three similar ones beside it, line by line.
-- [Frequently bought together](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/frequently-bought-together.md): This product plus two or three others with tick boxes, one total and one button.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- [Shop the look page](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
-- Alternative to [Sale products with old and new prices](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/deal-product-row.md) in Promotion and sale sections: A row of reduced products, each with old price, new price and an Add button.
-- Alternative to [Scrolling shelf with See all](https://mj1618.github.io/handfeel-ux-library/index/types/carousels/shelf-that-scrolls-sideways.md) in Carousels and scrolling shelves: A titled row of cards that runs off the edge; swipe along it, or press See all.
-- Alternative to [Featured product](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/one-featured-product.md): One product inside another page, with a large picture, its choices, price and buy button.
+- [Compare with similar products](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/compare-with-similar-products.md): A table with this product first and three similar ones beside it, line by line.
+- [Frequently bought together](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/frequently-bought-together.md): This product plus two or three others with tick boxes, one total and one button.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [Shop the look page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
+- Alternative to [Sale products with old and new prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/deal-product-row.md) in Promotion and sale sections: A row of reduced products, each with old price, new price and an Add button.
+- Alternative to [Scrolling shelf with See all](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels/shelf-that-scrolls-sideways.md) in Carousels and scrolling shelves: A titled row of cards that runs off the edge; swipe along it, or press See all.
+- Alternative to [Featured product](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/one-featured-product.md): One product inside another page, with a large picture, its choices, price and buy button.
 
 ## Tested by agents, not by people
 

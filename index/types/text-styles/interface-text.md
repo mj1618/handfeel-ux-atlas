@@ -3,7 +3,7 @@
 
 Seven sizes and weights for a whole product, each with one job.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-styles.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every screen of an application
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see the order of importance without reading; Few decisions for whoever builds the next screen; Dense enough for tables and forms
 - Costs: Tiring when used for long text; Needs discipline: every exception weakens the set
 - Seen in: Primer has titles, subtitle, body in three sizes and caption, Carbon keeps a condensed set for product screens
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/interface-text.html (add `?state=one-style-shown`, `?state=text-at-150-percent`, `?state=long-words`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/interface-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/interface-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/interface-text.html (add `?state=one-style-shown`, `?state=text-at-150-percent`, `?state=long-words`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/interface-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/interface-text-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ The same sizes. Page title 22 to 24 px. Do not make text smaller to fit: let it 
 
 ## Also consider
 
-- [Long reading text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/long-reading-text.md): Larger text, more space between lines and a narrow column for reading.
-- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- [Long reading text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/long-reading-text.md): Larger text, more space between lines and a narrow column for reading.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.

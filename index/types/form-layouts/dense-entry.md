@@ -3,7 +3,7 @@
 
 The whole record on one screen, filled with the keyboard only. Enter moves on.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Back offices that key in dozens of records a day from paper or by phone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A record without touching the mouse; No scrolling, the last entries are below to check against; Repeated answers stay or are copied with one key
 - Costs: Has to be learned; Small fields and side labels are harder to read; Little room for help or long messages
 - Seen in: Dynamics 365 Business Central (Quick Entry)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/dense-entry.html (add `?state=half`, `?state=problem`, `?state=correcting`, `?state=first`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/dense-entry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/dense-entry-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/dense-entry.html (add `?state=half`, `?state=problem`, `?state=correcting`, `?state=first`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/dense-entry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/dense-entry-phone.jpg)
 
 ## Anatomy
 
@@ -81,16 +81,16 @@ The blocks stand one below the other and the fields grow to finger size. The foo
 
 ## The same job elsewhere
 
-- phone: One column with large fields. Speed comes from kept answers and scanning, not from keys. See [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
+- phone: One column with large fields. Speed comes from kept answers and scanning, not from keys. See [Single-column form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
 - terminal: The same screen in text: fields at fixed places, Enter moves on, function keys along the bottom.
 - voice: Dictate the form in its fixed order. It reads back only numbers and dates.
 
 ## Also consider
 
-- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
-- [Edit form in side panel](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/beside-the-list.md): The form opens in a panel on the right while the list stays in view.
-- [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
-- [Bill capture with document view](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- [Edit form in side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/beside-the-list.md): The form opens in a panel on the right while the list stays in view.
+- [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
+- [Bill capture with document view](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
 
 ## Tested by agents, not by people
 

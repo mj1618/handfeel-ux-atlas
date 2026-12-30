@@ -3,7 +3,7 @@
 
 A wall of pictures in columns; press one to read it, or save it for later.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Ideas, craft, design, shops and food: places where people look around and collect.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Eight to ten pictures at once: the eye chooses, not the order; Every picture keeps its own shape; Saving takes one press and makes people come back
 - Costs: Does not show what is new or when you are done; Text posts and questions get lost between pictures; Weak pictures make the whole page weak
 - Seen in: Pinterest
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/masonry-picture-feed.html (add `?state=open`, `?state=saved`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/masonry-picture-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/masonry-picture-feed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/masonry-picture-feed.html (add `?state=open`, `?state=saved`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/masonry-picture-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/masonry-picture-feed-phone.jpg)
 
 ## Anatomy
 
@@ -73,14 +73,14 @@ Two columns, 12 px apart. Save is always visible, as a round 44 px button on the
 
 - phone: Two columns; hold a picture to save it without opening.
 - tablet: Three or four columns; pinch to change their number.
-- tv: Rows instead of columns, because a remote cannot move through uneven columns. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: Rows instead of columns, because a remote cannot move through uneven columns. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 
 ## Also consider
 
-- [Masonry grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
-- [Full-screen one-at-a-time feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/full-screen-one-at-a-time-feed.md): One post or film fills the screen; swipe up for the next.
-- [Single-column feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
-- Alternative to [Picture post](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/picture-post.md) in Social posts and likes: The picture fills the width, one or up to four in a grid, with the text below.
+- [Masonry grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+- [Full-screen one-at-a-time feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/full-screen-one-at-a-time-feed.md): One post or film fills the screen; swipe up for the next.
+- [Single-column feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
+- Alternative to [Picture post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/picture-post.md) in Social posts and likes: The picture fills the width, one or up to four in a grid, with the text below.
 
 ## Tested by agents, not by people
 

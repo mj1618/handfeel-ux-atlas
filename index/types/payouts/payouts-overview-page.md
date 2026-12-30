@@ -3,7 +3,7 @@
 
 The payout on its way, with amount and arrival day, then what is still held and why.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The normal first page: a shop, marketplace or booking product that sends money to its users on a schedule.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers "how much and when" without a press; Every held dollar has a reason and a day; Works for the first payout, a pause and a failure
 - Costs: Shows only the last few payouts; You must know the arrival day, or say that it is a guess
 - Seen in: Shopify, Etsy, eBay
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/payouts-overview-page.html (add `?state=held-open`, `?state=first-payout`, `?state=nothing-coming`, `?state=failed`, `?state=negative`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/payouts-overview-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/payouts-overview-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/payouts-overview-page.html (add `?state=held-open`, `?state=first-payout`, `?state=nothing-coming`, `?state=failed`, `?state=negative`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/previews/payouts-overview-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/previews/payouts-overview-page-phone.jpg)
 
 ## Anatomy
 
@@ -80,9 +80,9 @@ One column. The three steps turn into a vertical line. Amounts stay on the right
 
 ## Also consider
 
-- [Earnings by order](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/earnings-by-order.md): Every sale as a row, grouped by the day its money reaches your bank.
-- [Payout history list](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payout-history-list.md): All payouts in one table with status and bank reference; search by the amount you see.
-- [Cash flow overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
-- Alternative to [Payment methods for customers](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/ways-to-be-paid.md) in Integrations, API keys and webhooks: Switch on cards, wallets and bank payments, with fee, days until paid and a test payment.
-- Alternative to [Withdraw balance form](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/withdraw-balance.md): Type how much to take out, pick free or instant, and see what you get before you press.
-- Alternative to [Account balance card](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/balance-card.md) in Sending and asking for money: One large figure: what you can really spend. Balance, pending and overdraft stand under it.
+- [Earnings by order](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/earnings-by-order.md): Every sale as a row, grouped by the day its money reaches your bank.
+- [Payout history list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/payout-history-list.md): All payouts in one table with status and bank reference; search by the amount you see.
+- [Cash flow overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
+- Alternative to [Payment methods for customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/ways-to-be-paid.md) in Integrations, API keys and webhooks: Switch on cards, wallets and bank payments, with fee, days until paid and a test payment.
+- Alternative to [Withdraw balance form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/withdraw-balance.md): Type how much to take out, pick free or instant, and see what you get before you press.
+- Alternative to [Account balance card](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/balance-card.md) in Sending and asking for money: One large figure: what you can really spend. Balance, pending and overdraft stand under it.

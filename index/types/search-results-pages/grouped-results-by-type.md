@@ -3,7 +3,7 @@
 
 The best three or four of every kind on one page, each group with See all.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: One search over a whole business, a library or a site, by people who do not know where the answer is
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every kind is seen without a choice first; Each group can look right for its kind; Whole empty kinds take no room
 - Costs: The page is long: two screens at a desk for five kinds, more on a phone; Nobody can say which result is the best of all; After See all there is one filter at most: status for orders, nothing for messages
 - Seen in: Franklin University library, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/grouped-results-by-type.html (add `?state=one-group`, `?state=one-kind-open`, `?state=no-match`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/grouped-results-by-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/grouped-results-by-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/grouped-results-by-type.html (add `?state=one-group`, `?state=one-kind-open`, `?state=no-match`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/grouped-results-by-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/grouped-results-by-type-phone.jpg)
 
 ## Anatomy
 
@@ -64,15 +64,15 @@ The name, count and See all go above each group. Product pictures become a strip
 
 ## The same job elsewhere
 
-- phone: The same groups in the list under the search field while typing. See [Grouped global search](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
+- phone: The same groups in the list under the search field while typing. See [Grouped global search](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
 - tv: One row of pictures per kind.
 - voice: "I found products, orders and messages. Which one?".
 
 ## Also consider
 
-- [Tabs by result type](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/tabs-by-result-type.md): One tab per kind of result, each with its own layout and its own count.
-- [Grouped global search](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
-- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- [Tabs by result type](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/tabs-by-result-type.md): One tab per kind of result, each with its own layout and its own count.
+- [Grouped global search](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
+- [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A price range narrows with each answer. Your email comes last, only to keep it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Painting, roofing, moving, cleaning, printing: prices that follow a few facts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Something in return for every answer; Shows what makes it dear; Filters by budget before you spend time
 - Costs: The rules have to be right and kept up to date; People remember the lowest figure; Some take the figure and never write
 - Seen in: Roofr Instant Estimator
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/estimate-while-you-answer.html (add `?state=three-answers`, `?state=all-answered`, `?state=small-job`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/previews/estimate-while-you-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/previews/estimate-while-you-answer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/estimate-while-you-answer.html (add `?state=three-answers`, `?state=all-answered`, `?state=small-job`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/previews/estimate-while-you-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/previews/estimate-while-you-answer-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ The range and its bar stay at the top while the questions scroll under them. Wha
 
 ## Also consider
 
-- [Instant quote form](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/instant-quote-form.md) in Quotes and approvals by customers: Answer a few questions and watch a price range get narrower beside them.
-- [Calculator with live result](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
-- [Quote that fits a budget](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/fit-to-budget.md) in Quotes and approvals by customers: Type what you can spend, and see which lines change and what you give up.
+- [Instant quote form](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/instant-quote-form.md) in Quotes and approvals by customers: Answer a few questions and watch a price range get narrower beside them.
+- [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
+- [Quote that fits a budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/fit-to-budget.md) in Quotes and approvals by customers: Type what you can spend, and see which lines change and what you give up.

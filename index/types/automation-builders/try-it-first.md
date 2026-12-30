@@ -3,7 +3,7 @@
 
 Choose a real person and see every email and task they would get, with nothing sent.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything that reaches customers or costs money, and people who build an automation a few times a year.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the real words with real names, so gaps are seen; Finds missing owners, names and addresses before customers do; Takes away the fear of turning it on
 - Costs: One person is not everybody: the case that breaks may not be tried; What people will do later has to be supposed; Every kind of step needs its own preview
 - Seen in: HubSpot, Airtable, Klaviyo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/try-it-first.html (add `?state=problem`, `?state=not-started`, `?state=ask-first`, `?state=choose`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/previews/try-it-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/previews/try-it-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/try-it-first.html (add `?state=problem`, `?state=not-started`, `?state=ask-first`, `?state=choose`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/try-it-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/try-it-first-phone.jpg)
 
 ## Anatomy
 
@@ -82,20 +82,20 @@ First the list of people, then the result over the whole width, with Try somebod
 ## The same job elsewhere
 
 - phone: The same in two screens: choose a person, then read their days.
-- terminal: A dry run: the plan with every effect is printed and waits for a yes. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- terminal: A dry run: the plan with every effect is printed and waits for a yes. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 - tablet: Both columns side by side.
 - voice: No good form: words and dates have to be read.
 
 ## Also consider
 
-- [Automation run history](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/run-history.md): One row per person, one column per step: see who got what, who is stuck, and carry on.
-- [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
-- [Test run first](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/try-a-few-first.md) in Progress and long jobs: Run 10 first, look at the results, then run the other 1,240 or change something.
-- [Import preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
-- [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
-- Alternative to [AI assistant builder with test chat](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/ai-assistant-builder.md) in AI product pages: Set up a chatbot at the left and talk to it at the right; a wrong answer is corrected on the spot.
-- Alternative to [Run detail by step](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/run-detail.md) in Automation overviews and runs: One run from top to bottom, opened at the step that failed, with the field to repair it.
-- Alternative to [Backfill past records](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/backfill.md) in Automation overviews and runs: After a rule changes, see every older record it got wrong, before and after, and correct them.
+- [Automation run history](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/run-history.md): One row per person, one column per step: see who got what, who is stuck, and carry on.
+- [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
+- [Test run first](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/try-a-few-first.md) in Progress and long jobs: Run 10 first, look at the results, then run the other 1,240 or change something.
+- [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
+- Alternative to [AI assistant builder with test chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/ai-assistant-builder.md) in AI product pages: Set up a chatbot at the left and talk to it at the right; a wrong answer is corrected on the spot.
+- Alternative to [Run detail by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-detail.md) in Automation overviews and runs: One run from top to bottom, opened at the step that failed, with the field to repair it.
+- Alternative to [Backfill past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/backfill.md) in Automation overviews and runs: After a rule changes, see every older record it got wrong, before and after, and correct them.
 
 ## Tested by agents, not by people
 

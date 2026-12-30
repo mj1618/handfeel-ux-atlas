@@ -3,7 +3,7 @@
 
 One typewriter-width font, ruled lines and an exact drawing with dimensions that people can change.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Makers of parts and instruments, engineering services, hardware, developer tools and anything bought by numbers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says "exact" before a word is read, and proves it with a live drawing; Numbers line up by themselves and are easy to compare; Fast and cheap: lines and one font, no pictures
 - Costs: Mono text runs a quarter wider and is slow to read in long pieces; Cold to people who are not from the trade; A cliche when the drawing and numbers are decoration
 - Seen in: Oxide: labels like "Fig. 1", a small terminal and a machine drawn with leader lines, Monaspace: a typeface page that shows letters with their construction points on a dark grid
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/monospace-technical-hero.html (add `?state=error`, `?state=confirmed`, `?state=pressed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/monospace-technical-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/monospace-technical-hero-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/monospace-technical-hero.html (add `?state=error`, `?state=confirmed`, `?state=pressed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/previews/monospace-technical-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/previews/monospace-technical-hero-phone.jpg)
 
 ## Anatomy
 
@@ -85,6 +85,6 @@ The side view fills the width with its three dimensions; the end view goes. Valu
 
 ## Also consider
 
-- [Swiss grid hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/grid-hero.md): White page, one huge tight headline, and flat bars that stand on the columns of a strict grid.
-- [Dark product landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
-- Alternative to [Developer landing page](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/developers-landing-page.md) in Solution pages: Install command and sample on the first screen, and a request you can send right there.
+- [Swiss grid hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/grid-hero.md): White page, one huge tight headline, and flat bars that stand on the columns of a strict grid.
+- [Dark product landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- Alternative to [Developer landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/developers-landing-page.md) in Solution pages: Install command and sample on the first screen, and a request you can send right there.

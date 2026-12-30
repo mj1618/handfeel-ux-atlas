@@ -3,7 +3,7 @@
 
 Press a star and it is saved. Then a short question appears that fits your score.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ratings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: After a delivery, a stay, a repair or a support conversation, when a team will act on the answers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The score is kept even if the person leaves, and one press takes it back; Reasons can be counted, because most people press a button instead of typing; A bad score can lead to a person who helps
 - Costs: Somebody has to answer those who ask for contact; The reasons need care: a missing one ends up under Something else; The card grows after the press, so it needs room below
 - Seen in: Airbnb: other options after a high than after a low rating, Zendesk: reasons after a negative rating, ServiceM8
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/score-then-why.html (add `?state=low`, `?state=high`, `?state=sent`, `?state=not-saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/score-then-why.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/score-then-why-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/score-then-why.html (add `?state=low`, `?state=high`, `?state=sent`, `?state=not-saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/score-then-why.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/score-then-why-phone.jpg)
 
 ## Anatomy
 
@@ -87,13 +87,13 @@ Full width card. Reasons are 44 px high and wrap. The question opens under the s
 
 ## Also consider
 
-- [Star rating](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
-- [Write a review](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/write-a-review.md): Stars, headline, text and photos in one form, with a preview of what others will see.
-- [In-app survey card](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/in-app-survey.md): After a task, a small card in the corner asks one question. You can ignore or close it.
-- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
-- Alternative to [Feedback on an answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/rate-the-answer.md) in AI answers and sources: Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
-- Alternative to [NPS survey in email](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/one-to-ten-from-a-message.md): Press a number from 0 to 10 in the email. The page that opens already has your answer.
-- Alternative to [Emoji faces, then a comment](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/faces-then-words.md) in Feedback widgets and forms: Press one of five faces. That counts as an answer, and a comment field opens under it.
+- [Star rating](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
+- [Write a review](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/write-a-review.md): Stars, headline, text and photos in one form, with a preview of what others will see.
+- [In-app survey card](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/in-app-survey.md): After a task, a small card in the corner asks one question. You can ignore or close it.
+- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+- Alternative to [Feedback on an answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/rate-the-answer.md) in AI answers and sources: Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
+- Alternative to [NPS survey in email](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/one-to-ten-from-a-message.md): Press a number from 0 to 10 in the email. The page that opens already has your answer.
+- Alternative to [Emoji faces, then a comment](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/faces-then-words.md) in Feedback widgets and forms: Press one of five faces. That counts as an answer, and a comment field opens under it.
 
 ## Tested by agents, not by people
 

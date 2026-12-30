@@ -3,7 +3,7 @@
 
 The arrival day is the page title, with the steps under it. Items and sums come below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Most online shops. Half of all visits to an order are about where it is.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The question people came with is answered before they read anything else; A delay is said in one sentence, with old day, new day and reason; One clear next action for each state
 - Costs: With several parcels only one can be large; The page changes with every state, so each needs its own words
 - Seen in: Shopify order status page, Large online shops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/status-first-order.html (add `?state=just-placed`, `?state=late`, `?state=all-delivered`, `?state=returned`, `?state=cancelled`, `?state=no-tracking`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/status-first-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/status-first-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/status-first-order.html (add `?state=just-placed`, `?state=late`, `?state=all-delivered`, `?state=returned`, `?state=cancelled`, `?state=no-tracking`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/previews/status-first-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/previews/status-first-order-phone.jpg)
 
 ## Anatomy
 
@@ -73,15 +73,15 @@ The main block runs edge to edge with two buttons side by side. Rows put their b
 
 ## The same job elsewhere
 
-- phone: The arrival time stands on the lock screen; a tap opens this page at the parcel. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/)
-- watch: One order fills the screen: the day and a ring of steps. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/)
-- email: The same title and steps, sent at each stage, with a link to this page. See [Order status email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/order-status-email.md) in Transactional emails: The same email comes at each stage, with the arrival day on top and all stages below.
+- phone: The arrival time stands on the lock screen; a tap opens this page at the parcel. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/status-trackers-on-phone/)
+- watch: One order fills the screen: the day and a ring of steps. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/status-trackers-on-watch/)
+- email: The same title and steps, sent at each stage, with a link to this page. See [Order status email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/order-status-email.md) in Transactional emails: The same email comes at each stage, with the arrival day on top and all stages below.
 
 ## Also consider
 
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
-- [Order grouped by parcel](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-by-parcel.md): Each parcel is a block with its own arrival day, steps, items and tracking number.
-- Alternative to [Guest order lookup](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/guest-order-lookup.md): Type order number and email, then a code from the email. The order opens without an account.
-- Alternative to [Receipt-style order page](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-as-receipt.md): The page is the receipt on paper: lines, tax, address. Print, save or email it.
-- Alternative to [Order timeline with messages](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-timeline-with-messages.md): Parcels, payments, refunds and messages on one dated list, with a box to write.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
+- [Order grouped by parcel](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/order-by-parcel.md): Each parcel is a block with its own arrival day, steps, items and tracking number.
+- Alternative to [Guest order lookup](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/guest-order-lookup.md): Type order number and email, then a code from the email. The order opens without an account.
+- Alternative to [Receipt-style order page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/order-as-receipt.md): The page is the receipt on paper: lines, tax, address. Print, save or email it.
+- Alternative to [Order timeline with messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/order-timeline-with-messages.md): Parcels, payments, refunds and messages on one dated list, with a box to write.

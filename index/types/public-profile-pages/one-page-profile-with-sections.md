@@ -3,7 +3,7 @@
 
 Everything on one long page: about, work, services and reviews under each other.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who are read before a decision: mentors, candidates, consultants, speakers, teachers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing hides behind a tab, so visitors see parts they did not look for; Follow and Message are in reach from top to bottom, also on a phone; You choose the order, so the strongest part comes first; An empty part leaves no hole
 - Costs: Long: the demo fills about four screens on a phone, and only with samples; Only a sample of each part, so finding one thing takes a second page; On a phone there is no list of parts, so everything is reached by scrolling; Somebody has to decide the order and what the best few are
 - Seen in: LinkedIn
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/one-page-profile-with-sections.html (add `?state=own`, `?state=new`, `?state=private`, `?state=left`, `?state=company`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/previews/one-page-profile-with-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/previews/one-page-profile-with-sections-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/one-page-profile-with-sections.html (add `?state=own`, `?state=new`, `?state=private`, `?state=left`, `?state=company`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/one-page-profile-with-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/one-page-profile-with-sections-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ One column without the list of parts. Pictures go two by two. When the header ha
 ## The same job elsewhere
 
 - phone: One column, and Follow and Message in a bar at the bottom once the header is gone.
-- tablet: The list of parts becomes one row under the header. See [Sticky section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
+- tablet: The list of parts becomes one row under the header. See [Sticky section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
 - eink: The best form for paper-like screens: one document, turned by pages, with the full lists after it.
 - voice: Read the line about the person, then name the parts and let the listener choose one.
 - print: The same page as a one-page profile: header, About, checks and the samples. No buttons.
 
 ## Also consider
 
-- [Profile header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/profile-header-with-tabs.md): Name and picture on top; projects, services, reviews and more in tabs below.
-- [Trust profile](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/trust-profile.md): Rating, finished jobs, answer time and checks first, with a booking box beside them.
-- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
-- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
-- [Company summary with sections](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/company-summary-with-sections.md) in About pages: Two sentences say what you do; short blocks cover team, history, figures and jobs.
+- [Profile header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/profile-header-with-tabs.md): Name and picture on top; projects, services, reviews and more in tabs below.
+- [Trust profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/trust-profile.md): Rating, finished jobs, answer time and checks first, with a booking box beside them.
+- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- [Company summary with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/company-summary-with-sections.md) in About pages: Two sentences say what you do; short blocks cover team, history, figures and jobs.
 
 ## Tested by agents, not by people
 

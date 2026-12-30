@@ -3,7 +3,7 @@
 
 Each field asks a whole question in large type, with the reason under it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/field-labels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms for the public, first set-up, applications and surveys of up to about eight questions.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to work out what a label means; A yes or no replaces "(optional)", so nothing is asked in vain; The reason stands where the doubt comes up; Reads well aloud and on a phone
 - Costs: The tallest form: 536 px for four questions in our demo; Slow to look over and to find one field again; Questions are longer to translate and to quote in errors and reports; The record page needs short names for the same fields
 - Seen in: GOV.UK Design System (label or legend as the page heading), Tax and insurance applications, Conversational survey forms
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/question-as-label.html (add `?state=yes-asks-more`, `?state=with-errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/previews/question-as-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/previews/question-as-label-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/field-labels/question-as-label.html (add `?state=yes-asks-more`, `?state=with-errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/field-labels/previews/question-as-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/field-labels/previews/question-as-label-phone.jpg)
 
 ## Anatomy
 
@@ -69,14 +69,14 @@ The same form at full width. Two or three questions fill the screen. For more th
 
 ## The same job elsewhere
 
-- phone: One question on each screen, with the button above the keyboard. See [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- phone: One question on each screen, with the button above the keyboard. See [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - voice: The same questions read out, one after the other.
 - kiosk: One question a screen, with large answers to press.
 
 ## Also consider
 
-- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- [Label and hint above](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/label-and-hint-above.md): Label, one line of help, then the field. Both stay visible while you type.
-- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
-- Alternative to [Required and optional marks](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/required-and-optional-marks.md): A star, the word “optional”, both in words, or one line for the whole form.
-- Alternative to [Form that says why it asks](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/why-we-ask.md) in Form layouts: A line under a field says why you ask. More shows who sees it and how long it is kept.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Label and hint above](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels/label-and-hint-above.md): Label, one line of help, then the field. Both stay visible while you type.
+- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
+- Alternative to [Required and optional marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels/required-and-optional-marks.md): A star, the word “optional”, both in words, or one line for the whole form.
+- Alternative to [Form that says why it asks](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/why-we-ask.md) in Form layouts: A line under a field says why you ask. More shows who sees it and how long it is kept.

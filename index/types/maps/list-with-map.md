@@ -3,7 +3,7 @@
 
 The same places as a list and as pins. Point at one and it lights up in the other.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/maps.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, pick-up points, branches, customers or jobs near an address.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Facts and position at the same time; Every place can be reached without the map; Holds from 3 to a few thousand places
 - Costs: Two views have to stay in step; Needs a wide screen, a phone shows one at a time; Costs work: grouping, search by area, distances
 - Seen in: Fleetio, Pipedrive, Salesforce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/list-with-map.html (add `?state=searched-here`, `?state=none-near`, `?state=many`, `?state=no-location`, `?state=no-map`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/previews/list-with-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/previews/list-with-map-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/maps/list-with-map.html (add `?state=searched-here`, `?state=none-near`, `?state=many`, `?state=no-location`, `?state=no-map`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/maps/previews/list-with-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/maps/previews/list-with-map-phone.jpg)
 
 ## Anatomy
 
@@ -82,25 +82,25 @@ List first. A dark button at the bottom centre changes between Map and List. On 
 
 ## The same job elsewhere
 
-- phone: The list as a sheet over the map with three heights, when the map is half the job. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
-- phone: The whole page for a phone: list first, one button swaps to the map. See [List first with map toggle](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/list-first-with-map-toggle.md) in Map and list search pages: A full-width list sorted by distance. One button swaps it for the map.
+- phone: The list as a sheet over the map with three heights, when the map is half the job. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
+- phone: The whole page for a phone: list first, one button swaps to the map. See [List first with map toggle](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/list-first-with-map-toggle.md) in Map and list search pages: A full-width list sorted by distance. One button swaps it for the map.
 - tablet: Landscape: the same split. Portrait: map on top at 45% of the height.
 - watch: The three nearest with distance and a direction arrow.
 - car: Six large rows by minutes, no typing, one button: Go.
 - tv: A short list that the remote moves through. The map follows.
 - voice: “The nearest is Lime Newsagency, 400 metres, open until eight. Next one?”.
-- Equivalent to [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- Equivalent to [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 
 ## Also consider
 
-- [Location card with directions](https://mj1618.github.io/handfeel-ux-library/index/types/maps/one-place.md): Address, opening hours and the way in as text, with one place on a map beside it.
-- [Live team map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/live-fleet.md): Vans move on the map as they drive. Type an address to see who is closest in minutes.
-- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
-- [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
-- [Address and place fields](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md): Let someone give a correct address with little typing.
-- [Office locations page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
-- Alternative to [Map pin](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-pins.md) in Markers, pop-ups and map controls: A pin marks each place, with a dot, number, icon, picture or name.
-- Alternative to [Side panel and bottom sheet](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-side-panel.md) in Markers, pop-ups and map controls: Press a pin and all its facts open beside the map, or in a sheet on a phone.
+- [Location card with directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/one-place.md): Address, opening hours and the way in as text, with one place on a map beside it.
+- [Live team map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/live-fleet.md): Vans move on the map as they drive. Type an address to see who is closest in minutes.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+- [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
+- [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.
+- [Office locations page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- Alternative to [Map pin](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-pins.md) in Markers, pop-ups and map controls: A pin marks each place, with a dot, number, icon, picture or name.
+- Alternative to [Side panel and bottom sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-side-panel.md) in Markers, pop-ups and map controls: Press a pin and all its facts open beside the map, or in a sheet on a phone.
 
 ## Tested by agents, not by people
 

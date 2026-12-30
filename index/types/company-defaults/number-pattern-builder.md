@@ -3,7 +3,7 @@
 
 Put text, year, branch and number together as parts, and see the next real numbers.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Several branches, yearly counts, countries with rules for invoice numbers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No pattern language to learn; The next numbers of each branch and the first of next year are visible; Refuses a pattern that would repeat a number
 - Costs: One document kind at a time; More freedom means more odd numbers; Counters per branch and year have to be exact
 - Seen in: ERPNext: naming series, Odoo: parts of the first number decide the count
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/number-pattern-builder.html (add `?state=plain-number`, `?state=could-clash`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/number-pattern-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/number-pattern-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/number-pattern-builder.html (add `?state=plain-number`, `?state=could-clash`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/number-pattern-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/number-pattern-builder-phone.jpg)
 
 ## Anatomy
 
@@ -76,4 +76,4 @@ The next invoices come first, then the parts, which wrap. Move with the arrow bu
 
 ## Also consider
 
-- [Document numbering table](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/numbering-table.md): One row per kind of document: prefix, next number, yearly restart, and the result.
+- [Document numbering table](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/numbering-table.md): One row per kind of document: prefix, next number, yearly restart, and the result.

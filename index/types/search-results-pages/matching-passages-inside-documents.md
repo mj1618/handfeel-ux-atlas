@@ -3,7 +3,7 @@
 
 Each document lists the places where your words stand. Press one to open it there.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long texts: contracts, policies, manuals, help pages, reports and transcripts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The sentence often answers the question without opening anything; Opens at the sentence, not on page 1, so nobody searches twice; Shows how much a document says about the words, and under which headings; The next place is one key away
 - Costs: Two or three documents fill a screen; Common words bring many places that say little; Text has to be split by page and heading before it can be searched; Nothing to show for drawings, pictures and scans
 - Seen in: Pagefind (sub-results on documentation sites), Visual Studio Code (search across files)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/matching-passages-inside-documents.html (add `?state=two-words`, `?state=opened-at-a-place`, `?state=short-records`, `?state=no-text`, `?state=no-match`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/matching-passages-inside-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/matching-passages-inside-documents-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/matching-passages-inside-documents.html (add `?state=two-words`, `?state=opened-at-a-place`, `?state=short-records`, `?state=no-text`, `?state=no-match`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/matching-passages-inside-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/matching-passages-inside-documents-phone.jpg)
 
 ## Anatomy
 
@@ -87,16 +87,16 @@ Places are full-width rows under the title: heading at the left, page at the rig
 ## The same job elsewhere
 
 - phone: Places as full-width rows; the document opens as a full page with the place bar on top.
-- terminal: File, line number and the matching line, with the text around it at the right. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- terminal: File, line number and the matching line, with the text around it at the right. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 - voice: Names the document and section and reads the sentence, then asks "Next place?".
 
 ## Also consider
 
-- [Simple results list](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
-- [AI answer above results](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/answer-above-results.md): Ask a question: a short written answer with its sources stands above the list.
-- [Results with preview pane](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-preview-pane.md): The list stays at the left; the chosen result is open beside it.
-- [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
-- Alternative to [Highlighted text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/highlighted-text.md) in Text styles and lists: Marks the words that match a search, or what a reader selected to keep.
+- [Simple results list](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
+- [AI answer above results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/answer-above-results.md): Ask a question: a short written answer with its sources stands above the list.
+- [Results with preview pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-with-preview-pane.md): The list stays at the left; the chosen result is open beside it.
+- [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
+- Alternative to [Highlighted text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/highlighted-text.md) in Text styles and lists: Marks the words that match a search, or what a reader selected to keep.
 
 ## Tested by agents, not by people
 

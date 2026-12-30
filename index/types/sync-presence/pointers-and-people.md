@@ -3,7 +3,7 @@
 
 Everybody’s pointer moves over the page with a name; press a face to follow it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans, boards, slides and drawings that a few people arrange at the same moment.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: “This one” needs no words; Two people do not grab the same thing; Following replaces sharing a screen
 - Costs: Movement all the time, which tires some people; Many updates per second to send; Pointers can cover what you want to read
 - Seen in: Figma: named pointers, and following with a coloured border
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/pointers-and-people.html (add `?state=many`, `?state=following`, `?state=idle`, `?state=pointers-hidden`, `?state=not-live`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/pointers-and-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/pointers-and-people-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/pointers-and-people.html (add `?state=many`, `?state=following`, `?state=idle`, `?state=pointers-hidden`, `?state=not-live`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/pointers-and-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/pointers-and-people-phone.jpg)
 
 ## Anatomy
 
@@ -80,14 +80,14 @@ A finger has no pointer: others see you only while you touch. You see their arro
 
 ## The same job elsewhere
 
-- desktop: The same plan with talk at the pointer as the main thing. See [Live Cursor Chat](https://mj1618.github.io/handfeel-ux-library/components/desktop/live-cursor-chat/component.json): Press slash and type: your words appear beside your moving cursor, letter by letter, then vanish a few seconds later. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/live-cursor-chat/)
-- desktop: Presence with voice: how close you stand decides whom you hear. See [Proximity Audio Floor](https://mj1618.github.io/handfeel-ux-library/components/desktop/proximity-audio-floor/component.json): Walk a small avatar around a shared floor; people's video and voice fade in as you approach and out as you leave. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/proximity-audio-floor/)
+- desktop: The same plan with talk at the pointer as the main thing. See [Live Cursor Chat](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/live-cursor-chat/component.json): Press slash and type: your words appear beside your moving cursor, letter by letter, then vanish a few seconds later. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/live-cursor-chat/)
+- desktop: Presence with voice: how close you stand decides whom you hear. See [Proximity Audio Floor](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/proximity-audio-floor/component.json): Walk a small avatar around a shared floor; people's video and voice fade in as you approach and out as you leave. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/proximity-audio-floor/)
 - tablet: The tip of the pencil is the pointer, shown to others while it hovers.
-- phone: A count and a list with places instead of moving arrows. See [Live presence avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.
+- phone: A count and a list with places instead of moving arrows. See [Live presence avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.
 - spatial: A ray and a small head with a name for each person round the same model.
 
 ## Also consider
 
-- [Live presence avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.
-- [Collision warning](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/colleague-is-on-it.md): “Priya is writing a reply” stands above your own reply, before you answer twice.
-- [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
+- [Live presence avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.
+- [Collision warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/colleague-is-on-it.md): “Priya is writing a reply” stands above your own reply, before you answer twice.
+- [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md): Say something about one thing, get an answer, and close the matter.

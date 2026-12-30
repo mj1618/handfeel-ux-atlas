@@ -3,7 +3,7 @@
 
 A short form; beside it the days it costs, what is left, and who else is away.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/leave.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Everybody who already knows roughly when they want to go. The standard form in any HR, rota or payroll product.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two dates are enough: weekends, holidays and own days off are left out by themselves; The sum is on the page, so nobody works out future leave by hand; A clash shows before asking, with other dates to press; Half days, unpaid, sick and overlapping leave fit the same form
 - Costs: Finding good dates is guesswork: change the dates, look, change again; One leave at a time; The sum has up to six lines, more than a flat yearly allowance needs
 - Seen in: Gusto, Deputy, BambooHR
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/leave-request-with-balance.html (add `?state=nothing-chosen`, `?state=half-day`, `?state=not-enough`, `?state=team-too-small`, `?state=overlaps-booked-leave`, `?state=sick-during-leave`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/previews/leave-request-with-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/previews/leave-request-with-balance-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/leave-request-with-balance.html (add `?state=nothing-chosen`, `?state=half-day`, `?state=not-enough`, `?state=team-too-small`, `?state=overlaps-booked-leave`, `?state=sick-during-leave`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/leave-request-with-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/leave-request-with-balance-phone.jpg)
 
 ## Anatomy
 
@@ -85,20 +85,20 @@ One column: form, then the sum, then the team. A bar at the bottom always shows 
 
 ## The same job elsewhere
 
-- phone: Full-screen form with the amount in the bottom bar. Dates open in place. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/)
+- phone: Full-screen form with the amount in the bottom bar. Dates open in place. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/)
 - chat: In the work chat: "Off Thursday and Friday" gets a card back with the days, what is left and a Send button.
-- watch: Only the answer: "Grace approved 22 Mar to 1 Apr". Asking stays on the phone. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- watch: Only the answer: "Grace approved 22 Mar to 1 Apr". Asking stays on the phone. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
 - kiosk: At the staff terminal in a shop or warehouse: sign in with a PIN, two dates, the amount, Send. For people without a work computer.
 - voice: "Am I free on Friday, and how much leave do I have on 1 April?" Reads the sum, and asks before sending.
 
 ## Also consider
 
-- [Suggested leave dates](https://mj1618.github.io/handfeel-ux-library/index/types/leave/suggested-leave-dates.md): Say how long you want to be away; get dates that use the fewest leave days and fit the team.
-- [Year calendar leave planner](https://mj1618.github.io/handfeel-ux-library/index/types/leave/year-calendar-leave-planner.md): The whole year on one page: drag over days, add several leaves, request them together.
-- [Start and end date fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
-- Alternative to [Employee self-service home](https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen/employee-self-service-home.md) in HR screens: Your next shift, what you still have to do, days of leave left and your last pay, on one page.
-- Alternative to [Open shifts and swaps](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/open-shifts-and-swaps.md) in Shift rosters: Staff take open shifts, or swap and give away their own, without calling the planner.
-- Alternative to [Leave balance over time](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-balance-over-time.md): A line shows the balance day by day: earned, taken, and what ends with the leave year.
+- [Suggested leave dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/suggested-leave-dates.md): Say how long you want to be away; get dates that use the fewest leave days and fit the team.
+- [Year calendar leave planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/year-calendar-leave-planner.md): The whole year on one page: drag over days, add several leaves, request them together.
+- [Start and end date fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
+- Alternative to [Employee self-service home](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen/employee-self-service-home.md) in HR screens: Your next shift, what you still have to do, days of leave left and your last pay, on one page.
+- Alternative to [Open shifts and swaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/open-shifts-and-swaps.md) in Shift rosters: Staff take open shifts, or swap and give away their own, without calling the planner.
+- Alternative to [Leave balance over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-balance-over-time.md): A line shows the balance day by day: earned, taken, and what ends with the leave year.
 
 ## Tested by agents, not by people
 

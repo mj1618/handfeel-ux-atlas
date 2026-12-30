@@ -3,7 +3,7 @@
 
 Shows what is known about a number, and can ask the caller first.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-screens.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small firms and anybody who gets calls from numbers they do not know.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You decide with facts; Asking first costs the caller seconds and you nothing; Spam looks different before you read it
 - Costs: Needs a source for spam reports and speech to text; Some callers hang up on a machine
 - Seen in: Google Phone, iPhone
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/caller-id-and-call-screening.html (add `?state=asking`, `?state=blocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/caller-id-and-call-screening.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/caller-id-and-call-screening-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/caller-id-and-call-screening.html (add `?state=asking`, `?state=blocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/caller-id-and-call-screening.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/caller-id-and-call-screening-phone.jpg)
 
 ## Anatomy
 
@@ -71,9 +71,9 @@ One card fills the screen, with the buttons at the bottom. In the picture on a p
 - watch: Known, unknown or suspected spam as one word above the number; only decline.
 - voice: The speaker says "unknown number from Geelong" and asks whether to find out who it is.
 - car: Unknown numbers are asked by themselves; the result is read aloud.
-- Equivalent to [New sender screener](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/new-sender-screener.md) in Mail rules, spam and away replies: The first time somebody writes, you say yes or no. After that they get in, or never again.
+- Equivalent to [New sender screener](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/new-sender-screener.md) in Mail rules, spam and away replies: The first time somebody writes, you say yes or no. After that they get in, or never again.
 
 ## Also consider
 
-- [Incoming call card](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/incoming-call-card.md): A card in the corner says who calls and why: answer, decline or reply.
-- [Full-screen incoming call with slide to answer](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/full-screen-incoming-call.md): The caller fills the screen; slide the green knob to the right to answer.
+- [Incoming call card](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/incoming-call-card.md): A card in the corner says who calls and why: answer, decline or reply.
+- [Full-screen incoming call with slide to answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/full-screen-incoming-call.md): The caller fills the screen; slide the green knob to the right to answer.

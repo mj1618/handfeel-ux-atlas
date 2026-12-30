@@ -3,7 +3,7 @@
 
 A slim header with the seller, then all their products with kinds beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Sellers with twenty to several hundred ready-made things, and visitors who want to see more of the range.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shopping goes on: products and prices are in the first screen; Kinds, search and order are always beside the goods; Everything is on one page, so the browser can search it; Works without any effort from the seller
 - Costs: The person behind the shop is one line at the top and a part far below; Reviews start after the goods: a jump link is needed; All shops look alike
 - Seen in: Etsy: goods, reviews, story and policies on one shop page
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/seller-storefront-with-product-grid.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/previews/seller-storefront-with-product-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/previews/seller-storefront-with-product-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/seller-storefront-with-product-grid.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/seller-storefront-with-product-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/seller-storefront-with-product-grid-phone.jpg)
 
 ## Anatomy
 
@@ -87,19 +87,19 @@ One column. Kinds become a row that scrolls sideways, and the links to repairs a
 
 ## The same job elsewhere
 
-- phone: Two in a row, kinds as a sideways row, order from below. See [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- phone: Two in a row, kinds as a sideways row, order from below. See [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
 - tablet: The left column stays in landscape. In portrait the kinds move above the grid.
 - tv: One row per kind, moved through with the arrows. The seller is the title on top.
 - voice: Says the kinds with their numbers, then the three best sellers of the chosen kind with prices.
 
 ## Also consider
 
-- [Seller page with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/seller-page-with-tabs.md): Cover and name on top; shop, services, reviews and about in tabs below.
-- [Seller panel on the product page](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/seller-panel-on-product-page.md): Press "Sold by" and the seller opens beside the product, not on a new page.
-- [All products grid](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/all-products-on-the-front-page.md) in Shop home pages: The whole shop as one grid with prices; pressing a category filters it.
-- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- Alternative to [Portfolio grid profile](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/portfolio-grid-profile.md) in Public profile pages: A page full of work pictures, with the person in one slim line on top.
-- Alternative to [Maker story page](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/maker-story-page.md): The workshop and how things are made come first, with products in the story.
+- [Seller page with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-page-with-tabs.md): Cover and name on top; shop, services, reviews and about in tabs below.
+- [Seller panel on the product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-panel-on-product-page.md): Press "Sold by" and the seller opens beside the product, not on a new page.
+- [All products grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/all-products-on-the-front-page.md) in Shop home pages: The whole shop as one grid with prices; pressing a category filters it.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- Alternative to [Portfolio grid profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/portfolio-grid-profile.md) in Public profile pages: A page full of work pictures, with the person in one slim line on top.
+- Alternative to [Maker story page](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/maker-story-page.md): The workshop and how things are made come first, with products in the story.
 
 ## Tested by agents, not by people
 

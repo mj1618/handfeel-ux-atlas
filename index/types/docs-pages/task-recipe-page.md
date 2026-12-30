@@ -3,7 +3,7 @@
 
 One question per page: the working answer first, the explanation below it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Questions that arrive from search engines, support replies and chat, and jobs people repeat with other values
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Solved without scrolling, often without reading more than one line; The usual next wish is a press away and rewrites the code; What goes wrong is listed by what you see, so people recognise it; One column, so it works on every screen
 - Costs: Many small pages that repeat the same facts and go out of date one by one; Does not show what else is possible; A question that is a little different has to go through search or the folded lists; Somebody has to know which questions people really ask
 - Seen in: Go by Example, Kubernetes tasks
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/docs-pages/task-recipe-page.html (add `?state=another-date`, `?state=trouble`, `?state=old-version`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/docs-pages/previews/task-recipe-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/docs-pages/previews/task-recipe-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/task-recipe-page.html (add `?state=another-date`, `?state=trouble`, `?state=old-version`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/task-recipe-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/task-recipe-page-phone.jpg)
 
 ## Anatomy
 
@@ -84,19 +84,19 @@ The same column at full width. Title, answer, variations and the whole request f
 
 ## The same job elsewhere
 
-- phone: The same short answers in a panel inside the app, chosen by the screen you are on. See [Help widget](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
+- phone: The same short answers in a panel inside the app, chosen by the screen you are on. See [Help widget](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
 - voice: The answer sentence is read out, and the code is sent to the phone or the mail.
 - terminal: A command that prints five to eight ready examples for a tool, one line each.
 - watch: Does not make sense: nothing can be copied or typed there.
 
 ## Also consider
 
-- [Three-column docs](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
-- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
-- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
-- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
-- Alternative to [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md): Steps on the left, the whole file on the right with the new lines marked.
-- Alternative to [Upgrade guide between versions](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/upgrade-guide-between-versions.md) in Changelog and release pages: Pick the version you have and the one you want, and get one checklist for the jump.
+- [Three-column docs](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
+- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
+- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- Alternative to [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md): Steps on the left, the whole file on the right with the new lines marked.
+- Alternative to [Upgrade guide between versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upgrade-guide-between-versions.md) in Changelog and release pages: Pick the version you have and the one you want, and get one checklist for the jump.
 
 ## Tested by agents, not by people
 

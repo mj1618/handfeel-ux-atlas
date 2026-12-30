@@ -3,7 +3,7 @@
 
 One large story on top, then three short ones with a small picture and a link each.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A shop, a school, a software company or a club that has three or four pieces of news a month for the same readers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Something in it for most readers, even when the lead story is not for them; The same frame every month: quick to fill, quick to scan; News that is too small for its own email gets a place
 - Costs: Needs real stories every month, or readers stop opening it; Clicks spread over four links; The most pictures and text to prepare of all options
 - Seen in: 1Password, Zapier and Wealthsimple newsletters, shown in the Knock collection, Newsletter category at Really Good Emails
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/newsletter-with-stories.html (add `?state=long-issue`, `?state=one-story`, `?state=story-page`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/newsletter-with-stories.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/newsletter-with-stories-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/newsletter-with-stories.html (add `?state=long-issue`, `?state=one-story`, `?state=story-page`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/newsletter-with-stories.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/newsletter-with-stories-phone.jpg)
 
 ## Anatomy
 
@@ -79,13 +79,13 @@ The sheet fills the width with 20 px at the sides. The lead button goes across. 
 
 ## The same job elsewhere
 
-- phone: A notification with the lead headline only, and only for people who asked for it. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
-- watch: Sender and subject. Reading waits for the phone. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
-- web page: The page where all issues and stories can be found later. See [Blog and news front pages](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
+- phone: A notification with the lead headline only, and only for people who asked for it. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
+- watch: Sender and subject. Reading waits for the phone. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/)
+- web page: The page where all issues and stories can be found later. See [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md): See what is new and pick something worth reading.
 
 ## Also consider
 
-- [Letter-style newsletter](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/letter-newsletter.md): Plain text from one person, without logo or pictures. One link, and you can reply.
-- [Daily or weekly digest](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/digest-email.md) in Transactional emails: Many updates in one email: what waits for you on top, the rest grouped by topic.
-- [New products email with a product grid](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/new-products-email.md): Six products in two columns, each with a picture, one line and its price.
-- Alternative to [Product update email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/product-update-email.md): Each new feature gets a picture of the screen, two sentences and a link that opens it.
+- [Letter-style newsletter](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/letter-newsletter.md): Plain text from one person, without logo or pictures. One link, and you can reply.
+- [Daily or weekly digest](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/digest-email.md) in Transactional emails: Many updates in one email: what waits for you on top, the rest grouped by topic.
+- [New products email with a product grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/new-products-email.md): Six products in two columns, each with a picture, one line and its price.
+- Alternative to [Product update email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/product-update-email.md): Each new feature gets a picture of the screen, two sentences and a link that opens it.

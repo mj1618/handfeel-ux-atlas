@@ -3,7 +3,7 @@
 
 Photos, names and job titles fill the page, grouped by department.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/about-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Agencies, clinics, schools, law firms and small companies, where people choose the people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Trust: these are real people with names; Visitors see whom to ask, and reach the right person at once; Job seekers see who they would work with
 - Costs: Out of date after every hire and every goodbye; Needs photos in one style and everybody’s consent; Says little about the product, so that has to go into the first lines; Invites cold sales calls to named people
 - Seen in: Nielsen Norman Group (leadership, experts, assistants)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/team-page.html (add `?state=person-open`, `?state=no-photo`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/previews/team-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/previews/team-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/about-pages/team-page.html (add `?state=person-open`, `?state=no-photo`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/about-pages/previews/team-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/about-pages/previews/team-page-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ Cards turn into rows: photo 96 px at the left, name, title and line at the right
 
 ## The same job elsewhere
 
-- phone: The faces become rows. If people only need somebody to call, a short list of ways to get in touch is quicker. See [Contact channels grid](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
-- desktop: Inside the company: the same faces by team, with search, phone numbers and who is away today. See [Staff photo grid by team](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/staff-photo-grid-by-team.md) in Staff directories and org charts: Large photos with name and job, grouped by team, your own team first.
+- phone: The faces become rows. If people only need somebody to call, a short list of ways to get in touch is quicker. See [Contact channels grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
+- desktop: Inside the company: the same faces by team, with search, phone numbers and who is away today. See [Staff photo grid by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/staff-photo-grid-by-team.md) in Staff directories and org charts: Large photos with name and job, grouped by team, your own team first.
 - kiosk: A screen in reception: large faces by floor. A press calls that person to the desk.
 - email: The signature: photo, name, title and one way to answer.
 
 ## Also consider
 
-- [Company summary with sections](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
-- [Staff photo grid by team](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/staff-photo-grid-by-team.md) in Staff directories and org charts: Large photos with name and job, grouped by team, your own team first.
-- [Trust profile](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
-- [Careers page, culture first](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/careers-page-with-culture-first.md) in Job board and careers pages: Shows the people, a working day and the hard parts first, then the open jobs.
-- Alternative to [Speakers section](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/people-on-stage.md) in Text and content sections on marketing pages: Everybody who speaks, with face, name and subject. Press one for their sessions.
+- [Company summary with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
+- [Staff photo grid by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/staff-photo-grid-by-team.md) in Staff directories and org charts: Large photos with name and job, grouped by team, your own team first.
+- [Trust profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
+- [Careers page, culture first](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/careers-page-with-culture-first.md) in Job board and careers pages: Shows the people, a working day and the hard parts first, then the open jobs.
+- Alternative to [Speakers section](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/people-on-stage.md) in Text and content sections on marketing pages: Everybody who speaks, with face, name and subject. Press one for their sessions.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Title and tabs in one block. The main button changes with the tab you are on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to six sections of one subject: products, deliveries, returns, suppliers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Sections are visible without opening anything; The title is said once, not in every section; Each section has its own main action in the same place
 - Costs: The button changes its meaning, so its words must name the thing; From five sections on the row scrolls on a phone; Tempts teams to add a tab instead of thinking about where something belongs
 - Seen in: Carbon for IBM Products
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/title-with-tabs.html (add `?state=many-tabs`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/previews/title-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/previews/title-with-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/page-headers/title-with-tabs.html (add `?state=many-tabs`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/page-headers/previews/title-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/page-headers/previews/title-with-tabs-phone.jpg)
 
 ## Anatomy
 
@@ -69,19 +69,19 @@ Title and main button in one row, the tabs in a 44 px row below. Four short name
 
 ## The same job elsewhere
 
-- phone: Up to three parts become a segmented control under the title. More become a list you step into. See [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
-- tablet: In landscape the parts may stand at the side, with the content beside them. See [Vertical tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/down-the-side.md) in Tabs: Section names in a list on the left, with groups and a tick when complete.
-- tv: A row of words at the top. Moving onto a word shows its content, without a press. See [Tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md): Switch between sections of the same page or record.
+- phone: Up to three parts become a segmented control under the title. More become a list you step into. See [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
+- tablet: In landscape the parts may stand at the side, with the content beside them. See [Vertical tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/down-the-side.md) in Tabs: Section names in a list on the left, with groups and a tick when complete.
+- tv: A row of words at the top. Moving onto a word shows its content, without a press. See [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md): Switch between sections of the same page or record.
 
 ## Also consider
 
-- [Title with primary action](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-and-action.md): The page title on the left, one main button on the right, the rest in a menu.
-- [Title as view switcher](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-is-a-menu.md): Press the title to change the view, press the month to change the period.
-- [Tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md): Switch between sections of the same page or record.
-- [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md): Show people where they are, and take them a level up, back, or to a part of the page.
-- Alternative to [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- Alternative to [Profile header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
-- Alternative to [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- [Title with primary action](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/title-and-action.md): The page title on the left, one main button on the right, the rest in a menu.
+- [Title as view switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/title-is-a-menu.md): Press the title to change the view, press the month to change the period.
+- [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md): Switch between sections of the same page or record.
+- [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md): Show people where they are, and take them a level up, back, or to a part of the page.
+- Alternative to [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- Alternative to [Profile header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
+- Alternative to [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 
 ## Tested by agents, not by people
 

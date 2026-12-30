@@ -3,7 +3,7 @@
 
 Tick tags from a shared list, or type a new one; near matches are shown first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md
 Rebuild it with the product's own components. 
 
 - Best for: Labels that many people use to find things again: customers, tickets, files, products
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Stops "Remote", "remotee" and "remotes" from living side by side; One press tags many records and leaves the others alone; New words without a trip to settings
 - Costs: Needs somebody to merge and prune now and then; A typo is one Enter away from a new tag for everyone, when nothing is near it; Changes apply at once, so Undo has to be good
 - Seen in: GitHub labels, Front, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/shared-tags.html (add `?state=open`, `?state=mixed`, `?state=near-duplicate`, `?state=new-tag`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/previews/shared-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/previews/shared-tags-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/multi-selects/shared-tags.html (add `?state=open`, `?state=mixed`, `?state=near-duplicate`, `?state=new-tag`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/multi-selects/previews/shared-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/multi-selects/previews/shared-tags-phone.jpg)
 
 ## Anatomy
 
@@ -81,17 +81,17 @@ The panel is a sheet from the bottom, 84% high, with rows of 52 px, and it does 
 
 ## The same job elsewhere
 
-- phone: The same list in a sheet; long-press a record to select several, then Tag in the bar at the bottom. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- phone: The same list in a sheet; long-press a record to select several, then Tag in the bar at the bottom. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - voice: "Tag this as remote." When the word is new it asks: "There is no tag remotes. Use Remote?".
 
 ## Also consider
 
-- [Combobox with create option](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
-- [Bulk edit form](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
-- [Multi-select with chips](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/chips-in-the-field.md): Every pick becomes a removable chip inside the text field.
-- Alternative to [Removable chips](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/removable-chips.md) in Status badges and tags: Each tag has a small cross; press it and the tag is gone, with Undo.
-- Alternative to [Folders and labels](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/folders-and-labels.md) in Inbox pages: Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
-- Alternative to [Category list with side form](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/category-list-side-form.md) in Categories, tags and statuses: The list on the left, one small form beside it to add a category or edit the chosen one.
+- [Combobox with create option](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
+- [Bulk edit form](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+- [Multi-select with chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/chips-in-the-field.md): Every pick becomes a removable chip inside the text field.
+- Alternative to [Removable chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/removable-chips.md) in Status badges and tags: Each tag has a small cross; press it and the tag is gone, with Undo.
+- Alternative to [Folders and labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/folders-and-labels.md) in Inbox pages: Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
+- Alternative to [Category list with side form](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/category-list-side-form.md) in Categories, tags and statuses: The list on the left, one small form beside it to add a category or edit the chosen one.
 
 ## Tested by agents, not by people
 

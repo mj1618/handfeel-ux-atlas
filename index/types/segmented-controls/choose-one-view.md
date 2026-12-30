@@ -3,7 +3,7 @@
 
 All choices sit in one row; click one and the view changes at once.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to five short choices that show the same data another way or narrow a list: Day, Week, Month; List, Board, Calendar; All, Open, Refunded.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The choice and its alternatives are visible together; One click, no menu to open; The chosen part also says what is on screen
 - Costs: Needs the width of all the words; Stops working after about five parts; Looks like tabs, so people may expect separate pages
 - Seen in: GitHub, Apple Health, IBM Carbon, Adobe Spectrum
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/choose-one-view.html (add `?state=loading`, `?state=error`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/previews/choose-one-view-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/segmented-controls/choose-one-view.html (add `?state=loading`, `?state=error`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/segmented-controls/previews/choose-one-view-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ It fills the width in equal parts, 44 px high. Three or four short words fit at 
 
 ## Also consider
 
-- [Segmented control that becomes a dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/folds-to-a-menu.md): A row of choices when there is room; one dropdown button when there is not.
-- [Tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md): Switch between sections of the same page or record.
-- [Selects](https://mj1618.github.io/handfeel-ux-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
-- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
-- Alternative to [Native select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
-- Alternative to [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
-- Alternative to [Yes or no question](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/yes-or-no.md) in Radio groups and choice cards: Yes and No as two equal boxes side by side, with neither selected at the start.
+- [Segmented control that becomes a dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls/folds-to-a-menu.md): A row of choices when there is room; one dropdown button when there is not.
+- [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md): Switch between sections of the same page or record.
+- [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md): Let someone pick one thing, or a few, from a list.
+- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
+- Alternative to [Native select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
+- Alternative to [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- Alternative to [Yes or no question](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/yes-or-no.md) in Radio groups and choice cards: Yes and No as two equal boxes side by side, with neither selected at the start.
 
 ## Tested by agents, not by people
 

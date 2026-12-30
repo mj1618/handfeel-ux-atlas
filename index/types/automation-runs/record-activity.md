@@ -3,7 +3,7 @@
 
 On the order itself: what automations will send, what they sent, and why some did not run.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support and sales staff who are asked “why did I get this?” or “where is my email?”, and know the customer, not the automation.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers a customer’s question without leaving the order; Shows what is still to come, so it can be stopped in time; Explains a missing email with the condition that was not met
 - Costs: The reasons for not starting have to be stored, or worked out again; One more tab on a page that is often full; A problem of all orders looks like a problem of this one
 - Seen in: Customer.io (journeys on a profile), HubSpot (why a record did or did not enrol), Shopify (search Flow runs from an order)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/record-activity.html (add `?state=why-not`, `?state=one-failed`, `?state=paused`, `?state=new-order`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/previews/record-activity.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/previews/record-activity-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/record-activity.html (add `?state=why-not`, `?state=one-failed`, `?state=paused`, `?state=new-order`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/record-activity.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/record-activity-phone.jpg)
 
 ## Anatomy
 
@@ -85,8 +85,8 @@ One column. Icon and name first, the time below, the buttons in a row under it. 
 
 ## Also consider
 
-- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
-- [Record history panel](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
-- [Automation run history](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
-- [Planned actions you can stop](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/runs-unless-stopped.md) in To-do cards and insights: Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
-- [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
+- [Automation run history](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
+- [Planned actions you can stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/runs-unless-stopped.md) in To-do cards and insights: Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
+- [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.

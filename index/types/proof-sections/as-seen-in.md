@@ -3,7 +3,7 @@
 
 A row of newspaper and podcast names, each opening its article. Two quotes and a dated list below.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that papers, trade magazines or podcasts have really written about, above all while the name is still unknown
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known names lend trust to an unknown one; Journalists are seen as outsiders; Every claim can be opened and read; The dated list also serves journalists
 - Costs: A logo alone says only that you were mentioned; Articles disappear or go behind a paywall; Some papers forbid the use of their logo; Sends visitors away, just when they were reading
 - Seen in: Untitled UI (row of six mastheads, 32 px high), Duna (cards with masthead and headline), Superlist (two mastheads with a quote each)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/as-seen-in.html (add `?state=all-articles`, `?state=logos-only`, `?state=quotes`, `?state=one-article`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/as-seen-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/as-seen-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/proof-sections/as-seen-in.html (add `?state=all-articles`, `?state=logos-only`, `?state=quotes`, `?state=one-article`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/proof-sections/previews/as-seen-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/proof-sections/previews/as-seen-in-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ Papers two by two, an odd last one across both columns. No sliding row. Quotes b
 
 ## Also consider
 
-- [Customer logo strip](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
-- [Outside review score and awards](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/review-score-from-outside.md): Your stars on other review sites, side by side; press one to read reviews. Awards below.
-- [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/many-voices.md): Many short quotes in columns; press a topic to read only those, problems included.
+- [Customer logo strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
+- [Outside review score and awards](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/review-score-from-outside.md): Your stars on other review sites, side by side; press one to read reviews. Awards below.
+- [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/many-voices.md): Many short quotes in columns; press a topic to read only those, problems included.

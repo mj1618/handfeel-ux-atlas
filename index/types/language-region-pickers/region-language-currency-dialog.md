@@ -3,7 +3,7 @@
 
 Three choices in one dialog, with a real price and delivery date before you save.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Travel, shops and marketplaces that serve many countries from one site
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Any mix works: Germany, in English, in euros; The price, delivery and date are seen before anything changes; Says at once when something in the basket cannot be sent there
 - Costs: Four presses or more, and a Save; The button in the header is easy to miss, as it looks like a detail; Needs prices and delivery rules for every currency and country
 - Seen in: Skyscanner, iHerb, Airbnb, Revolve
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/language-region-pickers/region-language-currency-dialog.html (add `?state=changed`, `?state=basket-item`, `?state=not-delivered`, `?state=saved`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/language-region-pickers/previews/region-language-currency-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/language-region-pickers/previews/region-language-currency-dialog-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/region-language-currency-dialog.html (add `?state=changed`, `?state=basket-item`, `?state=not-delivered`, `?state=saved`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/previews/region-language-currency-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/previews/region-language-currency-dialog-phone.jpg)
 
 ## Anatomy
 
@@ -87,10 +87,10 @@ A sheet from the bottom, with one field per line, and Cancel and Save always vis
 
 ## Also consider
 
-- [Language menu](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/language-menu.md): A button with the current language opens a short list, each written in its own words.
-- [Country and region page](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/country-region-page.md): One page lists every country site by continent, with its languages as links.
-- [Region suggestion banner](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/region-suggestion-banner.md): A strip on top offers the site for your country and waits for your answer.
-- [Address form](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
+- [Language menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/language-menu.md): A button with the current language opens a short list, each written in its own words.
+- [Country and region page](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/country-region-page.md): One page lists every country site by continent, with its languages as links.
+- [Region suggestion banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/region-suggestion-banner.md): A strip on top offers the site for your country and waits for your answer.
+- [Address form](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
 
 ## Tested by agents, not by people
 

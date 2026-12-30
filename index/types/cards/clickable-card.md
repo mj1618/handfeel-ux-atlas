@@ -3,7 +3,7 @@
 
 The whole card is one link; buttons and menus on it still work by themselves.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects, articles, products and people that have their own page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A very large target, good for thumbs; Room for a name, a state and a date before the press; One tab stop and one short name per card
 - Costs: Text on the card cannot be selected; Own buttons need care, or a press near them opens the page
 - Seen in: IBM Carbon has a clickable tile with hover, focus and disabled states, Inclusive Components shows how to stretch the title link over the card
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/clickable-card.html (add `?state=looks`, `?state=open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/clickable-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/clickable-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/clickable-card.html (add `?state=looks`, `?state=open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/clickable-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/clickable-card-phone.jpg)
 
 ## Anatomy
 
@@ -72,18 +72,18 @@ One column. Button and menu are at least 44 px, so a thumb does not open the car
 ## The same job elsewhere
 
 - phone: A full-width card in one column; hold for its menu.
-- tablet: A two or three column grid. See [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- tablet: A two or three column grid. See [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - tv: A tile that grows in focus; OK opens it, hold OK for the menu.
 - watch: One tappable card per screen height.
 - car: Large tiles with a name and one fact, at most six.
 
 ## Also consider
 
-- [Card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- [Cards with actions](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
-- [Selectable cards](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/select-several.md) in Card grids: Tick several cards, then use one bar to change them all.
-- [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
-- Alternative to [Article card](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/article-card.md) in Article cards, lists and related articles: Picture on top, then topic, title, one line and date; the whole card is one link.
-- Alternative to [Link with arrow](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/link-with-arrow.md) in Links: A short link on its own line, with an arrow after the last word.
-- Alternative to [Task card](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/task-card.md) in Task cards, due dates and priority: A small box with title, date, person and priority. Tick it or change date and person right there.
+- [Card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [Cards with actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
+- [Selectable cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/select-several.md) in Card grids: Tick several cards, then use one bar to change them all.
+- [Radio cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- Alternative to [Article card](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/article-card.md) in Article cards, lists and related articles: Picture on top, then topic, title, one line and date; the whole card is one link.
+- Alternative to [Link with arrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/link-with-arrow.md) in Links: A short link on its own line, with an arrow after the last word.
+- Alternative to [Task card](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/task-card.md) in Task cards, due dates and priority: A small box with title, date, person and priority. Tick it or change date and person right there.

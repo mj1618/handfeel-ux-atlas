@@ -3,7 +3,7 @@
 
 One button opens all filters in a sheet; "Show 34 companies" applies them.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Any list with several filters on a phone, and slow lists where each change costs a wait
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Room for large targets, sliders and charts of the spread; Several choices cost one reload; The number on the button ends the guessing, and no one lands on an empty list
 - Costs: The list is covered while choosing; Filters are out of sight, so the page has to say in words what is on; A choice that was not confirmed is easy to lose
 - Seen in: Shopify storefront themes (filters move to a drawer on phones), IBM Carbon (several filters with a batch update)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/sheet-with-a-count.html (add `?state=closed`, `?state=none-left`, `?state=slow`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/sheet-with-a-count.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/sheet-with-a-count-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/sheet-with-a-count.html (add `?state=closed`, `?state=none-left`, `?state=slow`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/sheet-with-a-count.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/sheet-with-a-count-phone.jpg)
 
 ## Anatomy
 
@@ -80,22 +80,22 @@ This is the phone form. The sheet covers all but the top 40 px and can be pulled
 
 ## The same job elsewhere
 
-- phone: Over a map, a sheet with several heights keeps the results in view while choosing. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
-- tablet: Held sideways there is room for the filters beside the list, so changes can apply at once. See [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md): All values are listed beside the results with counts; tick to narrow.
+- phone: Over a map, a sheet with several heights keeps the results in view while choosing. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
+- tablet: Held sideways there is room for the filters beside the list, so changes can apply at once. See [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md): All values are listed beside the results with counts; tick to narrow.
 - kiosk: One question for each screen ("How long?"), with the count on the Next button and a large Start again.
 - watch: No filter sheet. Offer two or three ready lists, such as Today and Late, and set them on the phone.
-- Equivalent to [No results state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/nothing-matches.md) in Empty states: Says what was not found and offers to remove one filter at a time.
-- Equivalent to [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
+- Equivalent to [No results state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/nothing-matches.md) in Empty states: Says what was not found and offers to remove one filter at a time.
+- Equivalent to [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
 
 ## Also consider
 
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md): All values are listed beside the results with counts; tick to narrow.
-- [Quick filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/one-press-chips.md): Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
-- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
-- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
-- [Hidden by filters count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/hidden-by-filters.md): The end of the list says how many rows each filter hides, and one press shows them.
-- Alternative to [Modal drawer](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md): All values are listed beside the results with counts; tick to narrow.
+- [Quick filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/one-press-chips.md): Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
+- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md): View or edit one record without leaving the page.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Hidden by filters count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/hidden-by-filters.md): The end of the list says how many rows each filter hides, and one press shows them.
+- Alternative to [Modal drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Set the times once; every new post takes the next free one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/post-composers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One person who writes several posts at a time and wants them spread out.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No date to choose for each post; Steady posting from one hour of work; Taking one out or adding one moves the rest by itself
 - Costs: A post can land on the wrong day when others move; Says nothing about other networks; Runs dry without a warning
 - Seen in: Buffer
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/post-queue.html (add `?state=paused`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/post-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/post-queue-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/post-queue.html (add `?state=paused`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/post-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/post-queue-phone.jpg)
 
 ## Anatomy
 
@@ -77,5 +77,5 @@ One column: field, queue, then the page. Hold a post to drag it, or use its menu
 
 ## Also consider
 
-- [Social media calendar](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/social-media-calendar.md): Weeks or months of posts, one row per network; drag a post to another day.
-- [Cross-post composer with previews](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.
+- [Social media calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/social-media-calendar.md): Weeks or months of posts, one row per network; drag a post to another day.
+- [Cross-post composer with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.

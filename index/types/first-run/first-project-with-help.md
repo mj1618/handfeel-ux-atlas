@@ -3,7 +3,7 @@
 
 Name your first project, get a starting list of tasks, invite people; it opens ready to work in.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products built around one kind of thing: a project, site, shop, campaign, event or course
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Ends with real work instead of settings; Nobody has to face an empty project; Teaches what a project is made of by making one; The invitation comes when there is something to look at
 - Costs: Only one project is set up, not the account; Suggested tasks fit only names we recognise; People without a real project in mind invent one and delete it
 - Seen in: Asana, Vercel
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/first-project-with-help.html (add `?state=start`, `?state=no-name`, `?state=people`, `?state=created`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/first-project-with-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/first-project-with-help-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/first-project-with-help.html (add `?state=start`, `?state=no-name`, `?state=people`, `?state=created`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/first-project-with-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/first-project-with-help-phone.jpg)
 
 ## Anatomy
 
@@ -92,8 +92,8 @@ One column: the form first, the project below it. Only the current step shows it
 
 ## Also consider
 
-- [Set up from your first entries](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/set-up-from-first-entries.md): Type your next few jobs, one per line; clients, services and team come from them.
-- [First-use empty state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
-- [Empty state with starting options](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/pick-a-way-to-start.md) in Empty states: Offers three cards: import a file, use a template, or start from scratch.
-- [Template picker](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/choose-a-template.md): Pick a ready set-up for your trade, look inside first, or start empty.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Set up from your first entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/set-up-from-first-entries.md): Type your next few jobs, one per line; clients, services and team come from them.
+- [First-use empty state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+- [Empty state with starting options](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/pick-a-way-to-start.md) in Empty states: Offers three cards: import a file, use a template, or start from scratch.
+- [Template picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/choose-a-template.md): Pick a ready set-up for your trade, look inside first, or start empty.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.

@@ -3,7 +3,7 @@
 
 One product inside another page, with a large picture, its choices, price and buy button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/related-products.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A guide, a story or a home page that talks about one product: the reader can buy it on the spot.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Buying takes one press from the text that made somebody want it; Room for a large picture and one good reason; Choices are made here, so nothing wrong lands in the basket
 - Costs: Picked and written by hand, and out of date when the product changes; Interrupts the text: more than one per page reads as advertising; Only one product, so most visitors may not care for it
 - Seen in: WooCommerce (Featured Product block), Shopify themes (featured product section)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/one-featured-product.html (add `?state=with-points`, `?state=full-width`, `?state=sold-out`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/one-featured-product.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/one-featured-product-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/related-products/one-featured-product.html (add `?state=with-points`, `?state=full-width`, `?state=sold-out`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/related-products/previews/one-featured-product.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/related-products/previews/one-featured-product-phone.jpg)
 
 ## Anatomy
 
@@ -81,8 +81,8 @@ One column: picture, points as one list, name, choices, button over the full wid
 
 ## Also consider
 
-- [Recommendation row](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/recommendation-row.md): A row of product cards under the page, with a heading that says why they are there.
-- [Featured item](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/featured-item.md) in Text and content sections on marketing pages: One story, event or product stands large with a picture, one line and one link.
-- [Quick view over the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/quick-view.md) in Product pages: A dialog over the product list shows enough to choose and buy, then closes.
-- [Shop the look page](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
-- Alternative to [Shoppable product video](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/product-video.md) in Product picture galleries: Short upright films of the product in use; choose a size and add it while you watch.
+- [Recommendation row](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/recommendation-row.md): A row of product cards under the page, with a heading that says why they are there.
+- [Featured item](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/featured-item.md) in Text and content sections on marketing pages: One story, event or product stands large with a picture, one line and one link.
+- [Quick view over the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/quick-view.md) in Product pages: A dialog over the product list shows enough to choose and buy, then closes.
+- [Shop the look page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
+- Alternative to [Shoppable product video](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries/product-video.md) in Product picture galleries: Short upright films of the product in use; choose a size and add it while you watch.

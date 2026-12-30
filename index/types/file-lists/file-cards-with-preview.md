@@ -3,7 +3,7 @@
 
 A small picture of the first page or photo, with the name below.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans, photos, designs, slides and scanned papers that people know by sight
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two PDFs are told apart before opening; Photos need no names; Quick to scan with the eyes
 - Costs: Half as many files on a screen; Previews have to be made and kept; Names are cut in the middle
 - Seen in: Gmail attachments, Slack file previews, GOV.UK attachments with a small first page
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/file-cards-with-preview.html (add `?state=preparing`, `?state=no-previews`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/previews/file-cards-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/previews/file-cards-with-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/file-lists/file-cards-with-preview.html (add `?state=preparing`, `?state=no-previews`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/file-lists/previews/file-cards-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/file-lists/previews/file-cards-with-preview-phone.jpg)
 
 ## Anatomy
 
@@ -73,8 +73,8 @@ Two columns, 12 px apart. The small icon goes, type and size stay.
 
 ## Also consider
 
-- [File list](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-rows.md): One row per file: icon, full name, type and size, date, Download and a menu.
-- [Image grid library](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/pictures-first.md) in File managers: Rows of whole pictures, as large as you like. Press one to see it big.
-- [Grid and list toggle](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
-- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
-- Alternative to [File type icons](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-type-icons.md): One icon per kind of file, as a symbol, as letters or as a small preview.
+- [File list](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists/file-rows.md): One row per file: icon, full name, type and size, date, Download and a menu.
+- [Image grid library](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/pictures-first.md) in File managers: Rows of whole pictures, as large as you like. Press one to see it big.
+- [Grid and list toggle](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
+- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
+- Alternative to [File type icons](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists/file-type-icons.md): One icon per kind of file, as a symbol, as letters or as a small preview.

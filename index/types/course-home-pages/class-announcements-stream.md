@@ -3,7 +3,7 @@
 
 The newest message from the teacher comes first, with its lessons and questions attached.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: School classes and groups with a teacher who writes every few days, and courses where plans change.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Changes reach everybody: "No class on 22 December"; Questions are asked and answered where all can read; A link to the lesson sits in the message about it
 - Costs: Empty or old without a teacher who writes; Important things slide down as new ones arrive; The course itself is one tab away
 - Seen in: Google Classroom, Canvas
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/class-announcements-stream.html (add `?state=no-posts`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/previews/class-announcements-stream.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/previews/class-announcements-stream-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/class-announcements-stream.html (add `?state=no-posts`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/previews/class-announcements-stream.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/previews/class-announcements-stream-phone.jpg)
 
 ## Anatomy
 
@@ -74,15 +74,15 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 
 - phone: The same stream, and a notification for posts by the teacher only.
 - email: Each announcement as a message. A reply goes to the stream.
-- watch: The teacher’s message in short, with "Read later". See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- watch: The teacher’s message in short, with "Read later". See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/)
 - tv: In a classroom: this week’s message in large letters.
 
 ## Also consider
 
-- [Week-by-week course plan](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/week-by-week-course-plan.md): Pick a week and see what to do before class, in class and after. It opens on this week.
-- [Feed pages](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
-- [Discussion and question pages](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
-- [Latest status update first](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
+- [Week-by-week course plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/week-by-week-course-plan.md): Pick a week and see what to do before class, in class and after. It opens on this week.
+- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
+- [Latest status update first](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
 
 ## Tested by agents, not by people
 

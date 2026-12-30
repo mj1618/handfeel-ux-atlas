@@ -3,7 +3,7 @@
 
 Flat colour blocks edge to edge, one figure in each, with a picture you can count.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small teams who glance at a shared screen: pools, gyms, shops, cafés, museums, schools, events.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each figure is found by its colour and place after a day; Read from across a room, and by people who do not like charts; The page looks like the business, not like software
 - Costs: Warnings have to use words, because every colour is taken; Pictures that count need drawing, and a limit of some hundreds; A new figure means a new layout, not one more box
 - Seen in: National Grid: Live: a coloured block per energy source with its figures, Panic Status Board: bright bars, one colour per project, on an office wall, Live tiles in Windows: flat tiles in a few sizes, each with one piece of news
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/colour-tile-dashboard.html (add `?state=error`, `?state=in`, `?state=full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/previews/colour-tile-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/previews/colour-tile-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/colour-tile-dashboard.html (add `?state=error`, `?state=in`, `?state=full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/previews/colour-tile-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/previews/colour-tile-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -84,5 +84,5 @@ One column of full-width tiles in order of use: pool, door, lockers, ice creams;
 
 ## Also consider
 
-- [Soft cards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/soft-card-dashboard.md): Pale rounded cards in soft light, with drawn objects such as towels and bags as the data.
-- [Dark control room](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/dark-control-room-dashboard.md): A lit drawing of the whole system in a dark room, with each figure at the place it is measured.
+- [Soft cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/soft-card-dashboard.md): Pale rounded cards in soft light, with drawn objects such as towels and bags as the data.
+- [Dark control room](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/dark-control-room-dashboard.md): A lit drawing of the whole system in a dark room, with each figure at the place it is measured.

@@ -3,7 +3,7 @@
 
 One press from the car park says you have arrived. The answer tells you where to wait.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, vets, kerbside pickup, workshops and offices with visitors by appointment.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press instead of a queue at the desk; The waiting room stays empty; Late people know if they still count
 - Costs: People press too early, from home; Somebody must watch the list of arrivals
 - Seen in: US Veterans Affairs (I am Here), Phreesia
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/i-am-here-button.html (add `?state=too-early`, `?state=late`, `?state=far-away`, `?state=waiting`, `?state=automatic`, `?state=come-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/i-am-here-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/i-am-here-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/i-am-here-button.html (add `?state=too-early`, `?state=late`, `?state=far-away`, `?state=waiting`, `?state=automatic`, `?state=come-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/i-am-here-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/i-am-here-button-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ This is the phone form. The button is at least 88 px high and as wide as the scr
 
 ## Also consider
 
-- [Online check-in in steps](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/online-check-in-steps.md): Some days before, confirm your details, answer a few questions and sign. You get a code for the door.
-- [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/check-in-kiosk.md): Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
-- [My place in the queue](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.
+- [Online check-in in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/online-check-in-steps.md): Some days before, confirm your details, answer a few questions and sign. You get a code for the door.
+- [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/check-in-kiosk.md): Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
+- [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.

@@ -3,7 +3,7 @@
 
 Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables, invoices, statements and reports: wherever figures are compared, added or checked.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Digits stand under each other, so the longest number is the largest; Nothing is hidden or rounded, and the total can be checked; Can be copied into a spreadsheet as it is
 - Costs: Takes width: 12 characters for a million with cents; Slow to read when only the size matters; Each country writes it differently
 - Seen in: Metabase (separators, decimals and currency set per column), Office for National Statistics (same decimals through a list)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/full-and-lined-up.html (add `?state=brackets-and-dash`, `?state=german`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/previews/full-and-lined-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/previews/full-and-lined-up-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/full-and-lined-up.html (add `?state=brackets-and-dash`, `?state=german`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/full-and-lined-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/full-and-lined-up-phone.jpg)
 
 ## Anatomy
 
@@ -75,8 +75,8 @@ The table stays a table with 3 columns at most: name, one count, the amount. Fur
 
 ## Also consider
 
-- [Short number, exact on demand](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/short-with-exact-on-demand.md): The page says 1.20M. Point, press or focus shows 1,204,330.40, ready to copy.
-- [Number with a bar (data bar)](https://mj1618.github.io/handfeel-ux-library/index/types/table-cells/number-with-a-bar.md) in Table cells: A bar behind or beside each number shows its size, so the column reads like a chart.
-- [Money with currency](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/amount-with-currency.md): The amount as it was paid, and below it the value in your currency with the day of the rate.
-- [Currency input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
-- Alternative to [Estimates and ranges](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/estimates-and-ranges.md): About, between, at least or up to: the words show how far a figure can be trusted.
+- [Short number, exact on demand](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/short-with-exact-on-demand.md): The page says 1.20M. Point, press or focus shows 1,204,330.40, ready to copy.
+- [Number with a bar (data bar)](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/number-with-a-bar.md) in Table cells: A bar behind or beside each number shows its size, so the column reads like a chart.
+- [Money with currency](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/amount-with-currency.md): The amount as it was paid, and below it the value in your currency with the day of the rate.
+- [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
+- Alternative to [Estimates and ranges](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/estimates-and-ranges.md): About, between, at least or up to: the words show how far a figure can be trusted.

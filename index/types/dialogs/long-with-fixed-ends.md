@@ -3,7 +3,7 @@
 
 Long text scrolls in the middle while the title and buttons stay in place.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Terms, details and forms that are longer than the screen but end in one answer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The buttons are always in reach; People see that there is more, and how much; Easy to read: one column, normal text size
 - Costs: People can accept without reading; An error can be out of sight; Feels tight on a low screen
 - Seen in: IBM Carbon (modal with scrolling body), Base UI (dialog with inside scrolling)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/long-with-fixed-ends.html (add `?state=scrolled`, `?state=end`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/previews/long-with-fixed-ends.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/previews/long-with-fixed-ends-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/long-with-fixed-ends.html (add `?state=scrolled`, `?state=end`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/long-with-fixed-ends.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/long-with-fixed-ends-phone.jpg)
 
 ## Anatomy
 
@@ -80,10 +80,10 @@ Fills the screen. Text is 16 px. The footer has the "more below" line above one 
 
 ## Also consider
 
-- [Small form dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
-- [Modal drawer](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
-- [Error summary with links](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
-- Alternative to [Scroll box (scroll area)](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/scroll-box.md) in Scroll areas, sticky parts and back to top: A box scrolls by itself; a shadow at its edge says there is more.
+- [Small form dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
+- [Modal drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
+- [Error summary with links](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
+- Alternative to [Scroll box (scroll area)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/scroll-box.md) in Scroll areas, sticky parts and back to top: A box scrolls by itself; a shadow at its edge says there is more.
 
 ## Tested by agents, not by people
 

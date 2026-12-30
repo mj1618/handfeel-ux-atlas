@@ -3,7 +3,7 @@
 
 One row per sign-up week shows how many are still active; press a figure to see who.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Subscriptions, apps, memberships and shops that live from people who come back
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows if newer customers leave sooner, which totals hide; Rows by source show which customers are worth their price; A change stands out as a step in one column
 - Costs: Has to be learned once: read down a column, not along a row; The newest rows have few figures; Wide: 12 weeks scroll sideways on a phone
 - Seen in: PostHog retention (cohort table, people behind a cell), Mixpanel retention (heat map and curves)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/cohort-retention-page.html (add `?state=by-source`, `?state=one-group`, `?state=new-product`, `?state=too-few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/previews/cohort-retention-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/previews/cohort-retention-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/analytics-screen/cohort-retention-page.html (add `?state=by-source`, `?state=one-group`, `?state=new-product`, `?state=too-few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/analytics-screen/previews/cohort-retention-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/analytics-screen/previews/cohort-retention-page-phone.jpg)
 
 ## Anatomy
 
@@ -80,9 +80,9 @@ The first column stays in place and the weeks scroll sideways. A press on a figu
 
 ## Also consider
 
-- [Funnels and retention](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts.md): See where people drop out, and whether customers stay.
-- [Funnel analysis page](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/funnel-analysis-page.md): Steps from top to bottom; press a loss to see who stopped there and what they saw last.
-- [Inactive customer alerts](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
-- [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
-- [Retention cohort table](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/retention-cohort-table.md) in Funnels and retention: One row per month joined; cells show how many still pay after 1, 2, 3 months.
-- Alternative to [Headcount and turnover dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen/headcount-turnover-dashboard.md) in HR screens: How many people there are against the plan, who joined and left, and why, for all or for one team.
+- [Funnels and retention](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md): See where people drop out, and whether customers stay.
+- [Funnel analysis page](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/funnel-analysis-page.md): Steps from top to bottom; press a loss to see who stopped there and what they saw last.
+- [Inactive customer alerts](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
+- [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- [Retention cohort table](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/retention-cohort-table.md) in Funnels and retention: One row per month joined; cells show how many still pay after 1, 2, 3 months.
+- Alternative to [Headcount and turnover dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen/headcount-turnover-dashboard.md) in HR screens: How many people there are against the plan, who joined and left, and why, for all or for one team.

@@ -3,7 +3,7 @@
 
 Who, how much, then a last look that names what is unusual before you pay.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payments to people and small businesses, above all the first one, by people who pay now and then
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One question per screen, hard to get wrong; Wrong names, doubles and too little money are caught before it goes; Says honestly where the money is afterwards
 - Costs: Four presses even for a payment you make every week; Amount and balance are not seen while choosing the person; No overview of planned payments
 - Seen in: Wise, Monzo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/send-a-payment.html (add `?state=name-differs`, `?state=amount`, `?state=not-enough`, `?state=check`, `?state=sent`, `?state=came-back`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/previews/send-a-payment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/previews/send-a-payment-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/banking-screen/send-a-payment.html (add `?state=name-differs`, `?state=amount`, `?state=not-enough`, `?state=check`, `?state=sent`, `?state=came-back`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/banking-screen/previews/send-a-payment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/banking-screen/previews/send-a-payment-phone.jpg)
 
 ## Anatomy
 
@@ -84,17 +84,17 @@ The same steps, one screen each. Back and the main button stand in a bar above t
 
 ## The same job elsewhere
 
-- phone: The same three steps with large number keys. The code fills itself in, or a fingerprint replaces it. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/)
-- watch: Only to people already paid: last amount, press and hold to pay. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- phone: The same three steps with large number keys. The code fills itself in, or a fingerprint replaces it. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/)
+- watch: Only to people already paid: last amount, press and hold to pay. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 - kiosk: At a bank machine: the same steps in large type, card and PIN first, and it forgets everything after a minute.
 - voice: "Pay Grace 45" reads back name, amount and account, and waits for a yes on the phone.
 
 ## Also consider
 
-- [One-page transfer form](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/one-page-transfer-form.md): All fields on one page, with the balance after and the arrival time beside them.
-- [Payments by person](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/payments-by-person.md): People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
-- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
-- [Batch bill payment](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
-- [Step-up authentication](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
-- Alternative to [Send or request money](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
-- Alternative to [Approve a payment: full screen](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/approve-payment-full-screen.md) in Company cards: An online purchase opens one full screen: amount, shop, Approve, or I am not buying this.
+- [One-page transfer form](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/one-page-transfer-form.md): All fields on one page, with the balance after and the arrival time beside them.
+- [Payments by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/payments-by-person.md): People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- [Batch bill payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
+- [Step-up authentication](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
+- Alternative to [Send or request money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
+- Alternative to [Approve a payment: full screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/approve-payment-full-screen.md) in Company cards: An online purchase opens one full screen: amount, shop, Approve, or I am not buying this.

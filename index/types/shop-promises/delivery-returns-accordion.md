@@ -3,7 +3,7 @@
 
 Four questions about this product. The short answer shows even while they are closed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Furniture, large or dear goods, and anything people ask support about before buying.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers in full, on the product page; Closed rows already hold the short answer; Cuts questions to support
 - Costs: Below the fold for most people; Somebody has to keep the texts true per product
 - Seen in: Clothing and furniture shops, Shopify themes with collapsible rows
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/delivery-returns-accordion.html (add `?state=all-closed`, `?state=no-postcode`, `?state=far-away`, `?state=cannot-return`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/delivery-returns-accordion.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/delivery-returns-accordion-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/delivery-returns-accordion.html (add `?state=all-closed`, `?state=no-postcode`, `?state=far-away`, `?state=cannot-return`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/delivery-returns-accordion.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/delivery-returns-accordion-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The short answer goes under the question. Rows are 60 px high.
 
 ## Also consider
 
-- [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.
-- [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promises-beside-buy-button.md): Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
-- [Specification-first product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
+- [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md): Let people skim what there is and open only what they need.
+- [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promises-beside-buy-button.md): Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
+- [Specification-first product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.

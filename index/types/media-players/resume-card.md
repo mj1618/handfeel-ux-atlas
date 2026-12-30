@@ -3,7 +3,7 @@
 
 One large card with the last lesson, where you stopped, and a Continue button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-players.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A course, a series or a training that people go through in order
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One clear next step; Says how much is left and on which device you stopped; Plays right there, without another page
 - Costs: Shows only one thing; Takes the best place even from people who came for something else; Useless for a library without an order
 - Seen in: Course platforms, Podcast apps, E-readers with "Continue reading"
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/resume-card.html (add `?state=next`, `?state=new`, `?state=finished`, `?state=playing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/resume-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/resume-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/resume-card.html (add `?state=next`, `?state=new`, `?state=finished`, `?state=playing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/resume-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/resume-card-phone.jpg)
 
 ## Anatomy
 
@@ -75,5 +75,5 @@ Picture on top, words and buttons below it. Both buttons share the width.
 
 ## Also consider
 
-- [Continue watching row](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/continue-watching-row.md): A row of videos you have started, each with a bar and the minutes that are left.
-- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+- [Continue watching row](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/continue-watching-row.md): A row of videos you have started, each with a bar and the minutes that are left.
+- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.

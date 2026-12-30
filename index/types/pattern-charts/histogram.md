@@ -3,7 +3,7 @@
 
 Columns count how many values fall in each range, with the middle one marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Order values, delivery times, ages, response times: what is usual, and how long is the tail
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what an average hides; “How many between” is answered at once; Large numbers of records are no problem
 - Costs: The width of the columns changes the picture; Single records are not visible
 - Seen in: IBM Carbon, chart types
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/histogram.html (add `?state=range-chosen`, `?state=narrow-columns`, `?state=few`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/histogram.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/histogram-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/histogram.html (add `?state=range-chosen`, `?state=narrow-columns`, `?state=few`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/histogram.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/histogram-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ Fewer names on the scale and columns no narrower than $20. A tap chooses one col
 
 ## Also consider
 
-- [Box plot by group](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/box-plot.md): One bar per group from low to high, the middle marked, so ranges can be compared.
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
-- [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md): One bar per group from low to high, the middle marked, so ranges can be compared.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
+- [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.

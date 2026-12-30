@@ -3,7 +3,7 @@
 
 Company details in four groups, each with its own Save.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every business product with one company per account. The version people expect.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known form: nothing to learn; A mistake in one group does not block another; Says who changed it last, and what a change does to sent documents
 - Costs: People cannot see where a detail is printed; Long on a phone; Two groups can be unsaved at once
 - Seen in: Stripe (branding, support contact and policies), Square (address, hours and bank account of a location)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/organisation-details-page.html (add `?state=changed`, `?state=error`, `?state=saved`, `?state=new`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/organisation-details-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/organisation-details-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/organisation-settings/organisation-details-page.html (add `?state=changed`, `?state=error`, `?state=saved`, `?state=new`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/organisation-settings/previews/organisation-details-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/organisation-settings/previews/organisation-details-page-phone.jpg)
 
 ## Anatomy
 
@@ -77,14 +77,14 @@ One column, the explanation above the fields. State and postcode stay side by si
 
 ## The same job elsewhere
 
-- phone: The same groups as a list of rows, each opening its own page with one Save. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
-- tablet: Groups at the left, the fields of the chosen one at the right. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
+- phone: The same groups as a list of rows, each opening its own page with one Save. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
+- tablet: Groups at the left, the fields of the chosen one at the right. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/)
 - email: A note to all owners when the name, tax number or bank details change: old value, new value, who and when.
 - print: The details printed on invoices, letterhead and packing slips.
 
 ## Also consider
 
-- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- [Company lookup](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/company-lookup.md) in Create a workspace or company account: Type your company’s name, pick it, and tax number and address are filled in.
-- [Address and place fields](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md): Let someone give a correct address with little typing.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- [Company lookup](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/company-lookup.md) in Create a workspace or company account: Type your company’s name, pick it, and tax number and address are filled in.
+- [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.

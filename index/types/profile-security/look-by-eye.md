@@ -3,7 +3,7 @@
 
 Choose theme, text size and row height from small pictures of the product.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/profile-security.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools that are open all day, on different screens and by people with different eyes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No need to know what Compact means: you see it; The page itself changes at once, so there is no doubt; Formats can differ from the language
 - Costs: Every page has to work in every theme, size and height; Pictures must be kept like the real product; Takes more room than three menus
 - Seen in: GitHub (theme settings), Slack (appearance)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/look-by-eye.html (add `?state=dark`, `?state=large-text`, `?state=compact`, `?state=other-language`, `?state=other-formats`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/previews/look-by-eye.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/previews/look-by-eye-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/look-by-eye.html (add `?state=dark`, `?state=large-text`, `?state=compact`, `?state=other-language`, `?state=other-formats`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/previews/look-by-eye.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/previews/look-by-eye-phone.jpg)
 
 ## Anatomy
 
@@ -81,16 +81,16 @@ Themes stand in rows, picture left and name right. Text sizes and row heights ar
 - terminal: A list of themes that recolours the screen as you move through it, Enter keeps it.
 - car: Follows day and night by itself. No choice while driving.
 - tv: Only text size and high contrast, shown on the real screen.
-- Equivalent to [Light, dark or system](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/light-dark-or-system.md) in Light and dark mode switch: Three buttons in a row: light, dark, or the same as your device.
+- Equivalent to [Light, dark or system](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches/light-dark-or-system.md) in Light and dark mode switch: Three buttons in a row: light, dark, or the same as your device.
 
 ## Also consider
 
-- [Settings dialog](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/in-a-window.md) in Settings pages: Settings open in a dialog, and the page behind shows each change at once.
-- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
-- [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
-- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
-- Alternative to [Theme in the account menu](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/item-in-the-account-menu.md) in Light and dark mode switch: Press your picture and choose light, dark or same as device in the menu.
-- Alternative to [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+- [Settings dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/in-a-window.md) in Settings pages: Settings open in a dialog, and the page behind shows each change at once.
+- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+- [Radio cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- Alternative to [Theme in the account menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches/item-in-the-account-menu.md) in Light and dark mode switch: Press your picture and choose light, dark or same as device in the menu.
+- Alternative to [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
 
 ## Tested by agents, not by people
 

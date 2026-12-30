@@ -3,7 +3,7 @@
 
 Read the latest issue in full beside the sign-up form, with past issues below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies and writers whose main channel is an email sent on a fixed day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People see exactly what they are signing up for; Reading starts at once, without choosing; One thing to write a month, and it fills both the email and the page
 - Costs: A poor place to look around: one issue at a time; A post is hidden inside an issue until somebody searches for it; A month without an issue is plain to see
 - Seen in: The Pragmatic Engineer archive, JavaScript Weekly
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/newsletter-archive-with-sign-up.html (add `?state=signed-up`, `?state=customers-only`, `?state=nothing-found`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/previews/newsletter-archive-with-sign-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/previews/newsletter-archive-with-sign-up-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/newsletter-archive-with-sign-up.html (add `?state=signed-up`, `?state=customers-only`, `?state=nothing-found`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/previews/newsletter-archive-with-sign-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/previews/newsletter-archive-with-sign-up-phone.jpg)
 
 ## Anatomy
 
@@ -82,17 +82,17 @@ The sign-up box moves above the issue, with field and button in one line, so the
 
 ## The same job elsewhere
 
-- phone: The sign-up as a low box above the issue. See [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
+- phone: The sign-up as a low box above the issue. See [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
 - eink: The issue as pages; the sign-up is left out, since the reader already gets it.
 - car: The issue read aloud, with one large button to skip to its next part.
 - voice: "Read me the latest issue" starts it, and "skip" goes to its next heading.
 
 ## Also consider
 
-- [Blog list by year](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
-- [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
-- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
-- [Lead capture page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- [Blog list by year](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
+- [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- [Lead capture page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Pictures scroll on the left, details on the right; press a room on the plan to see it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Homes, cars and second-hand things chosen by eye, opened one after another from a result list
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Words and pictures at the same time, with no opening and closing; The plan says where a picture was taken, and takes you there; Price and both buttons never move
 - Costs: Two areas that scroll by themselves: some people miss one; The panel is narrow, so facts and map get a single column; On a phone the idea is lost and it becomes an ordinary page; By keyboard the whole wall of pictures comes before the details, so it needs a shortcut to the booking buttons
 - Seen in: Reebok
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/split-screen-photo-wall.html (add `?state=room`, `?state=one-photo`, `?state=let`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/split-screen-photo-wall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/split-screen-photo-wall-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/split-screen-photo-wall.html (add `?state=room`, `?state=one-photo`, `?state=let`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/split-screen-photo-wall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/split-screen-photo-wall-phone.jpg)
 
 ## Anatomy
 
@@ -70,15 +70,15 @@ No split. Pictures swipe sideways on top, then title, plan, facts and the rest. 
 
 ## The same job elsewhere
 
-- phone: Pictures swipe on top, the plan opens a room as a large picture. See [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
-- tablet: The best device for it: landscape keeps both sides, each with its own finger. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- phone: Pictures swipe on top, the plan opens a room as a large picture. See [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
+- tablet: The best device for it: landscape keeps both sides, each with its own finger. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - tv: Pictures fill the screen, the details slide in from the right on demand.
 
 ## Also consider
 
-- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
 
 ## Tested by agents, not by people
 

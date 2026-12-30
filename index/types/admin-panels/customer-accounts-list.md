@@ -3,7 +3,7 @@
 
 One row per client firm: plan, state, seats used, monthly price and last activity.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software sold to firms, where staff ask who is on trial, who is late and who stopped using it
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: State, plan and use of every firm in one look; The numbers on top are also the filters; A quick look answers most questions without leaving the list
 - Costs: One more click to do anything serious; Last activity must be counted and kept; Says that something is wrong, not why
 - Seen in: Microsoft 365 Lighthouse, Stripe, Vitally
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/customer-accounts-list.html (add `?state=past-due`, `?state=gone-quiet`, `?state=quick-look`, `?state=no-results`, `?state=loading`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/previews/customer-accounts-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/previews/customer-accounts-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/customer-accounts-list.html (add `?state=past-due`, `?state=gone-quiet`, `?state=quick-look`, `?state=no-results`, `?state=loading`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/customer-accounts-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/customer-accounts-list-phone.jpg)
 
 ## Anatomy
 
@@ -79,13 +79,13 @@ Figures scroll sideways. Each firm is a card with name, owner, price, plan, last
 
 ## The same job elsewhere
 
-- phone: A list of firms by state, with search on top. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- phone: A list of firms by state, with search on top. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
 - watch: Only the count of past due firms, as a figure on the watch face.
 - tv: The five figures large on a wall screen, without names.
 
 ## Also consider
 
-- [Companies list by owner](https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists/companies-list.md) in Customer, company and lead lists: Firms grouped by who looks after them, with people, open deals and last contact.
-- [Accounts at risk, by reason](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/accounts-that-need-help.md): Failed payments, stuck trials and quiet firms, each with why and the next step in the row.
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- [Saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
+- [Companies list by owner](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/companies-list.md) in Customer, company and lead lists: Firms grouped by who looks after them, with people, open deals and last contact.
+- [Accounts at risk, by reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/accounts-that-need-help.md): Failed payments, stuck trials and quiet firms, each with why and the next step in the row.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- [Saved view tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.

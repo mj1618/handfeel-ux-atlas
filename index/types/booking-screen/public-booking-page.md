@@ -3,7 +3,7 @@
 
 Four questions on one page; each folds to one line when it is answered.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Clinics, salons, garages, tutors and studios whose customers book by themselves, often on a phone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything already answered stays in sight and can be changed without going back; No account and no page loads: about two minutes; The same page moves or cancels the booking later
 - Costs: One question is open at a time, so nobody sees all of it before starting; Free times must be checked again at the last press; With 30 services the first question needs groups and search; Staff who book for a caller have to ask for email and card number as well
 - Seen in: Fresha (service, person, time, review, card), Cliniko online bookings (deposit per kind of appointment), Jobber online booking (area check, services, time)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/public-booking-page.html (add `?state=time`, `?state=details`, `?state=pay`, `?state=time-taken`, `?state=nothing-free`, `?state=booked`, `?state=moving`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/previews/public-booking-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/previews/public-booking-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/booking-screen/public-booking-page.html (add `?state=time`, `?state=details`, `?state=pay`, `?state=time-taken`, `?state=nothing-free`, `?state=booked`, `?state=moving`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/booking-screen/previews/public-booking-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/booking-screen/previews/public-booking-page-phone.jpg)
 
 ## Anatomy
 
@@ -88,19 +88,19 @@ The same page in one column. The box at the side becomes a bar at the bottom wit
 ## The same job elsewhere
 
 - phone: The same page in one column with the summary as a bar at the bottom. No app needed.
-- tablet: At a counter: one question per screen in large type, for people who book the next visit on their way out. See [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- kiosk: Walk-ins choose a service and get the next free time today. No card fields, and it resets after a minute. See [Date of birth at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/date-time-fields-on-kiosk/component.json): Asks for the day, then the month, then the year, one big pad at a time, and reads the date back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/date-time-fields-on-kiosk/)
+- tablet: At a counter: one question per screen in large type, for people who book the next visit on their way out. See [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- kiosk: Walk-ins choose a service and get the next free time today. No card fields, and it resets after a minute. See [Date of birth at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/date-time-fields-on-kiosk/component.json): Asks for the day, then the month, then the year, one big pad at a time, and reads the date back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/date-time-fields-on-kiosk/)
 - voice: Says two free times, takes yes or another day, then texts a link for name and deposit.
 - watch: Only afterwards: the booking with time and address, and a button that rings.
 
 ## Also consider
 
-- [Service, staff, then time](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
-- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
-- [Book a call page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
-- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
-- Alternative to [Video call](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
+- [Service, staff, then time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+- [Book a call page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
+- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
+- Alternative to [Video call](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
 
 ## Tested by agents, not by people
 

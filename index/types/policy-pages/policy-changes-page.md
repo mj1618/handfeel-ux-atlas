@@ -3,7 +3,7 @@
 
 Shows only what changed, old wording beside new, and asks you to agree.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Existing customers when terms change, above all when a change needs a new yes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Five clauses to read instead of 48; Honest: what gets worse is on top; The answer is given where the proof is
 - Costs: Needs the exact wording of every version; Slow for anything that did not change: unfold the whole text, then look; Useful for a few weeks after each change; Marked text is unfamiliar to some readers
 - Seen in: Google (comparison of each version with the one before), GitHub (changes in version control)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/policy-changes-page.html (add `?state=agreed`, `?state=closing-account`, `?state=since-version-5`, `?state=nothing-new`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/policy-changes-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/policy-changes-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/policy-changes-page.html (add `?state=agreed`, `?state=closing-account`, `?state=since-version-5`, `?state=nothing-new`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/policy-changes-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/policy-changes-page-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ Old wording above new in one box. The switch takes the full width; one marked te
 
 - email: The list of changes with one line each, the date, and a link to this page. The answer is given on the page.
 - phone: The same page, opened from a notice in the app; old wording above new.
-- tablet: Two passages of a long document brought side by side by hand. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/)
+- tablet: Two passages of a long document brought side by side by hand. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/)
 - watch: A reminder shortly before the date: "Answer on your phone". Never an Agree button.
 
 ## Also consider
 
-- [Policy with table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
-- [Required action banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
-- [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
-- Alternative to [Updated terms prompt](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
-- Alternative to [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.
+- [Policy with table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
+- [Required action banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
+- [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- Alternative to [Updated terms prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
+- Alternative to [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.
 
 ## Tested by agents, not by people
 

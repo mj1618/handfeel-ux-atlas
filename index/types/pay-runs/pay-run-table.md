@@ -3,7 +3,7 @@
 
 A row per person. Type hours, overtime and extras, and the net pay beside them follows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hourly pay, overtime, commission: many figures that differ each time, entered by somebody who does it often.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fastest way to enter or paste many figures; Everybody and the totals in one view; Each net pay can be opened to see how it was worked out
 - Costs: A wrong figure among 38 rows is easy to miss; Too wide for a phone, which gets a list instead; Keyboard, paste, undo and pinned parts are a lot to build
 - Seen in: Gusto
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/pay-run-table.html (add `?state=typing`, `?state=row-open`, `?state=unusual-figure`, `?state=approved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/previews/pay-run-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/previews/pay-run-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/pay-run-table.html (add `?state=typing`, `?state=row-open`, `?state=unusual-figure`, `?state=approved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/pay-run-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/pay-run-table-phone.jpg)
 
 ## Anatomy
 
@@ -94,7 +94,7 @@ No table. A list of people with the net pay at the right and what is different b
 
 ## Also consider
 
-- [Step-by-step pay run](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/step-by-step-pay-run.md): Four questions, one per screen: who, hours, extras, is this right. Then pay.
-- [Pay run changes review](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/pay-run-changes-review.md): Shows only who gets a different amount than last time, by how much and why.
-- [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
-- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- [Step-by-step pay run](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/step-by-step-pay-run.md): Four questions, one per screen: who, hours, extras, is this right. Then pay.
+- [Pay run changes review](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-run-changes-review.md): Shows only who gets a different amount than last time, by how much and why.
+- [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.

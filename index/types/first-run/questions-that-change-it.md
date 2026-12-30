@@ -3,7 +3,7 @@
 
 Answer three short questions; a preview of your workspace changes with every answer.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Products used by different trades, teams or roles, where a few answers decide the menu and the words
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every question shows its worth at once; People see the product before they are in it; Works without writing a template for each trade
 - Costs: Stands between the person and the product, even when short; The preview has to be kept true to the real thing; Prices, names and services are still to be entered afterwards
 - Seen in: Notion, monday.com, Odoo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/questions-that-change-it.html (add `?state=several`, `?state=own-word`, `?state=finished`, `?state=skipped`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/questions-that-change-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/questions-that-change-it-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/questions-that-change-it.html (add `?state=several`, `?state=own-word`, `?state=finished`, `?state=skipped`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/questions-that-change-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/questions-that-change-it-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ The preview becomes a strip on top: the first two lines of the page and a menu o
 
 - phone: One question per screen, with the tab bar of the app at the top as the preview.
 - tablet: The same two halves in landscape; the preview on top in portrait.
-- tv: At most one question, “Who is watching?”, as large tiles; the rest is asked on the phone used to sign in. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/)
+- tv: At most one question, “Who is watching?”, as large tiles; the rest is asked on the phone used to sign in. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/)
 - terminal: A set-up command that asks the same questions, prints the resulting file and waits for yes.
 
 ## Also consider
 
-- [Template picker](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/choose-a-template.md): Pick a ready set-up for your trade, look inside first, or start empty.
-- [Describe it, get a draft](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/describe-it.md): Write what your business does in a sentence, then correct the draft set-up.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
-- Alternative to [Create workspace form](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/create-workspace-form.md) in Create a workspace or company account: Type a name; the web address fills itself in and says if it is free.
-- Alternative to [Step-by-step sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/step-by-step.md) in Sign-up and joining: One question per screen: account, company, then plan, with Back and what is left.
-- Alternative to [Setup wizard with team invites](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/setup-wizard-with-invites.md) in Create a workspace or company account: Name, company details, people, done. Every step after the name can be skipped.
+- [Template picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/choose-a-template.md): Pick a ready set-up for your trade, look inside first, or start empty.
+- [Describe it, get a draft](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/describe-it.md): Write what your business does in a sentence, then correct the draft set-up.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+- Alternative to [Create workspace form](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/create-workspace-form.md) in Create a workspace or company account: Type a name; the web address fills itself in and says if it is free.
+- Alternative to [Step-by-step sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/step-by-step.md) in Sign-up and joining: One question per screen: account, company, then plan, with Back and what is left.
+- Alternative to [Setup wizard with team invites](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/setup-wizard-with-invites.md) in Create a workspace or company account: Name, company details, people, done. Every step after the name can be skipped.
 
 ## Tested by agents, not by people
 

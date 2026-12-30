@@ -3,7 +3,7 @@
 
 A search field on top of the menu. Type a few letters, press Enter.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/menus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md
 Rebuild it with the product's own components. 
 
 - Best for: Move to, assign to and add label: picking one out of many.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Fast whatever the number of rows; Recent ones are on top, no typing needed; A missing one can be created on the spot
 - Costs: On a phone the keyboard takes half the screen; People have to know roughly what it is called; Too long to look through: 140 rows cannot be scanned
 - Seen in: GitHub, as SelectPanel, React Aria, as a menu with a search field
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/with-search-inside.html (add `?state=open`, `?state=filtered`, `?state=none`, `?state=create`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/with-search-inside.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/with-search-inside-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/with-search-inside.html (add `?state=open`, `?state=filtered`, `?state=none`, `?state=create`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/with-search-inside.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/with-search-inside-phone.jpg)
 
 ## Anatomy
 
@@ -80,18 +80,18 @@ The panel sits at the top of the screen, almost full width and half its height, 
 ## The same job elsewhere
 
 - phone: For lists used often, a full screen with the field on top and recent ones below.
-- desktop: The same choice as the second step of a command. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
-- terminal: Type scattered letters to filter a list of any length, with a preview. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- desktop: The same choice as the second step of a command. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/)
+- terminal: Type scattered letters to filter a list of any length, with a preview. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 - watch: The last five, and speaking the name for the others.
-- Equivalent to [Assignee picker](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/assignee-picker.md) in People and avatars: Press the avatar to search people and give the task to somebody else.
+- Equivalent to [Assignee picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/assignee-picker.md) in People and avatars: Press the avatar to search people and give the task to somebody else.
 
 ## Also consider
 
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Combobox with create option](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
-- [Multi-step command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/step-by-step-command.md) in Launchers and command menus: Pick a command, and the same box asks for each detail in turn.
-- Alternative to [Button with search panel](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/button-with-search-panel.md) in Search and pick fields: A button shows the value; press it for a small panel with a search box and the list.
-- Alternative to [Command palette with action panel](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Combobox with create option](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
+- [Multi-step command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/step-by-step-command.md) in Launchers and command menus: Pick a command, and the same box asks for each detail in turn.
+- Alternative to [Button with search panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/button-with-search-panel.md) in Search and pick fields: A button shows the value; press it for a small panel with a search box and the list.
+- Alternative to [Command palette with action panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
 
 ## Tested by agents, not by people
 

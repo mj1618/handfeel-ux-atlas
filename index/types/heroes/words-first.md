@@ -3,7 +3,7 @@
 
 One very large sentence, a line under it and one button. No picture at all.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md
 Rebuild it with the product's own components. 
 
 - Best for: Offers one sentence can explain, new products without good pictures, many languages, slow connections
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Understood fastest, if the sentence is good; Loads at once and never breaks; Changing it takes a minute, translating it too; Everything fits the first screen of a phone
 - Costs: A vague sentence has nothing to hide behind; No proof that the product exists or looks good; Can look unfinished next to competitors with pictures
 - Seen in: Buttondown (headline, one line and one button; drawings only at the sides), Untitled UI (simple text heroes)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/words-first.html (add `?state=long-headline`, `?state=german`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/words-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/words-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/heroes/words-first.html (add `?state=long-headline`, `?state=german`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/heroes/previews/words-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/heroes/previews/words-first-phone.jpg)
 
 ## Anatomy
 
@@ -75,12 +75,12 @@ Same order, left-aligned. 42 px headline, or 31 px with a very long word. The bu
 
 ## Also consider
 
-- [Hero with product screenshot](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/see-it-at-work.md): Headline and button on top, a large picture of the product below that plays on request.
-- [Hero with common questions](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/answers-beside-the-button.md): Beside the offer and its button, five common questions that open their answer in place.
-- [Service start page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
-- Alternative to [CTA banner](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
-- Alternative to [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
-- Alternative to [Text over an image](https://mj1618.github.io/handfeel-ux-library/index/types/images/text-over-image.md) in Images and captions: A few words stand on the photo, with a dark fade or a box behind them.
+- [Hero with product screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/see-it-at-work.md): Headline and button on top, a large picture of the product below that plays on request.
+- [Hero with common questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/answers-beside-the-button.md): Beside the offer and its button, five common questions that open their answer in place.
+- [Service start page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
+- Alternative to [CTA banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
+- Alternative to [Big type landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- Alternative to [Text over an image](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/text-over-image.md) in Images and captions: A few words stand on the photo, with a dark fade or a box behind them.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Source names stand in the text. Press one to see the exact words it came from.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: Policies, contracts, support, research, health: facts that people act on or pass on
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A statement is checked in one press, without leaving the answer; Shows contradictions, old sources and its own conclusions openly; Copied text keeps its proof
 - Costs: Marks in the text slow down reading; People trust an answer more just because it has sources, even unread ones; Needs exact passages, not only file names; A pill on a figure proves the count, not what people said. For their own words another question is needed
 - Seen in: NotebookLM (hover shows the quote, press goes to the place in the source), AI Elements (source mark with a card and the quoted words), Dovetail (links to the exact quote)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/stands-on-its-sources.html (add `?state=sources-disagree`, `?state=one-old-source`, `?state=nothing-found`, `?state=answering`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/stands-on-its-sources.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/stands-on-its-sources-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/stands-on-its-sources.html (add `?state=sources-disagree`, `?state=one-old-source`, `?state=nothing-found`, `?state=answering`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/stands-on-its-sources.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/stands-on-its-sources-phone.jpg)
 
 ## Anatomy
 
@@ -81,19 +81,19 @@ One column. A pill opens a sheet from the bottom with the statement, the marked 
 ## The same job elsewhere
 
 - phone: The source comes up as a sheet; the answer stays behind it.
-- desktop: For a pile of machine work, check a few at random until the rest can be trusted. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
+- desktop: For a pile of machine work, check a few at random until the rest can be trusted. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/)
 - voice: Says the source in the sentence: “According to your packing notes from 10 December”. Offers to send the link.
 - email: Numbers in brackets in the text and a list of links at the end.
 
 ## Also consider
 
-- [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
-- [Search across documents with AI](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/ask-the-whole-archive.md): One question reads every document and shows how many say what. Press a number to read them.
-- [AI answer above results](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/answer-above-results.md) in Search results pages: Ask a question: a short written answer with its sources stands above the list.
-- [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
-- Alternative to [Feedback on an answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/rate-the-answer.md): Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
-- Alternative to [Made with AI label](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/made-with-ai-label.md): A small label says what AI made. Press it for what it used, when, and who checked it.
-- Alternative to [Summarize button with side panel](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-on-request.md) in AI summaries: Press Summarize and it opens in a panel beside the text, short or detailed.
+- [AI chat answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
+- [Search across documents with AI](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/ask-the-whole-archive.md): One question reads every document and shows how many say what. Press a number to read them.
+- [AI answer above results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/answer-above-results.md) in Search results pages: Ask a question: a short written answer with its sources stands above the list.
+- [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Feedback on an answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/rate-the-answer.md): Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
+- Alternative to [Made with AI label](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/made-with-ai-label.md): A small label says what AI made. Press it for what it used, when, and who checked it.
+- Alternative to [Summarize button with side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-on-request.md) in AI summaries: Press Summarize and it opens in a panel beside the text, short or detailed.
 
 ## Tested by agents, not by people
 

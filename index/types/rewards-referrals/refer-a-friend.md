@@ -3,7 +3,7 @@
 
 Your link to copy, a field to invite by email, and one row per friend with where it stands.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, subscriptions and apps where a happy customer brings the next one.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole deal is in the title; Each friend has a state and a reason, so nobody has to ask; Works without points: credit, a free month or cash fit the same page
 - Costs: Needs checks against people who invite themselves; The reward comes weeks later, and that has to be said; Friends' addresses are personal data: say what is shown to whom
 - Seen in: Dropbox: invitation sent, waiting for install, completed, ineligible, Uscreen: sent, signed up, success
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/refer-a-friend.html (add `?state=empty`, `?state=yearly-limit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/refer-a-friend.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/refer-a-friend-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/rewards-referrals/refer-a-friend.html (add `?state=empty`, `?state=yearly-limit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/rewards-referrals/previews/refer-a-friend.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/rewards-referrals/previews/refer-a-friend-phone.jpg)
 
 ## Anatomy
 
@@ -69,13 +69,13 @@ Link and email under each other. Each friend is a block: name, then state and da
 
 ## The same job elsewhere
 
-- phone: Share opens the system share sheet with the message and the link. See [Share menu](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- phone: Share opens the system share sheet with the message and the link. See [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
 - email: The invitation itself: from whom, how much, until when, one button.
 - kiosk: A poster or receipt with a code to scan that carries the inviter's number.
 
 ## Also consider
 
-- [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
-- [Share menu](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
-- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
-- Alternative to [Invited by a friend page](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/invited-by-a-friend-page.md) in Partner, sponsor and referral pages: The friend’s name and words first, her gift beside them, and it stays in sight until you are in.
+- [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
+- [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
+- Alternative to [Invited by a friend page](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/invited-by-a-friend-page.md) in Partner, sponsor and referral pages: The friend’s name and words first, her gift beside them, and it stays in sight until you are in.

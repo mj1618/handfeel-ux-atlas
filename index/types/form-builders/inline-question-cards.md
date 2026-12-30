@@ -3,7 +3,7 @@
 
 Press a question and it opens as a card where you edit everything about it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-ups, enquiries, surveys and internal requests made by people who do it a few times a year.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One place to look: question, answers and settings are together; The other questions keep the look of the finished form; Works the same on a phone
 - Costs: The page jumps as cards open and close; No overview of a long form; Each card gets crowded when settings multiply
 - Seen in: Google Forms, Microsoft Forms
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/inline-question-cards.html (add `?state=new-form`, `?state=type-change`, `?state=condition`, `?state=errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/inline-question-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/inline-question-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/inline-question-cards.html (add `?state=new-form`, `?state=type-change`, `?state=condition`, `?state=errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/previews/inline-question-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/previews/inline-question-cards-phone.jpg)
 
 ## Anatomy
 
@@ -86,8 +86,8 @@ The same cards at full width. The kind of answer goes under the question, the co
 
 ## Also consider
 
-- [Document-style form builder](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/document-style-builder.md): Write the form like a page of text; type / to turn a line into a question.
-- [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/drag-and-drop-builder.md): Drag questions from the left onto the real form, and set the chosen one at the right.
-- [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/paste-or-describe.md): Paste your questions, or describe the form, and check the form it makes beside it.
-- Alternative to [Publish and share a form](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/publish-a-form.md): Link, QR code or website code, when it opens and closes, and what people see now.
-- Alternative to [Outline beside the lesson editor](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/outline-with-lesson-editor.md) in Course builders: The outline stays at the left. The lesson you pick is edited at the right.
+- [Document-style form builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/document-style-builder.md): Write the form like a page of text; type / to turn a line into a question.
+- [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/drag-and-drop-builder.md): Drag questions from the left onto the real form, and set the chosen one at the right.
+- [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/paste-or-describe.md): Paste your questions, or describe the form, and check the form it makes beside it.
+- Alternative to [Publish and share a form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/publish-a-form.md): Link, QR code or website code, when it opens and closes, and what people see now.
+- Alternative to [Outline beside the lesson editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/outline-with-lesson-editor.md) in Course builders: The outline stays at the left. The lesson you pick is edited at the right.

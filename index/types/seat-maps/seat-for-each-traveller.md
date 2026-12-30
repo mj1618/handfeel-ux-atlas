@@ -3,7 +3,7 @@
 
 Go through the travellers one by one and give each a seat, for every flight.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planes, trains and coaches with named passengers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Always clear whose seat is next; Rules for a person are checked at once; The way back can copy the way out
 - Costs: Four people on two flights are eight presses; The plan is long and scrolls; Families must still look for places together
 - Seen in: Smartpoint Cloud
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/seat-for-each-traveller.html (add `?state=all-seated`, `?state=not-allowed`, `?state=way-back`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/seat-for-each-traveller.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/seat-for-each-traveller-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/seat-for-each-traveller.html (add `?state=all-seated`, `?state=not-allowed`, `?state=way-back`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/seat-for-each-traveller.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/seat-for-each-traveller-phone.jpg)
 
 ## Anatomy
 
@@ -76,5 +76,5 @@ The travellers become a row that stays on top, with first name and seat. The cab
 
 ## Also consider
 
-- [Seat map](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
-- [Attendee names on each ticket](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/name-on-each-ticket.md) in Ticket type and quantity pickers: Each ticket is a line for a name. Fill it in now, later, or send a link.
+- [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
+- [Attendee names on each ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/name-on-each-ticket.md) in Ticket type and quantity pickers: Each ticket is a line for a name. Fill it in now, later, or send a link.

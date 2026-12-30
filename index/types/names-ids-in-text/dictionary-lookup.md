@@ -3,7 +3,7 @@
 
 Double-click any word, marked or not, and a small card shows its meaning.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reading in a second language: courses, books, long documents
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every word is covered without any editing; The page has no marks at all
 - Costs: Nobody finds it without being told; Needs a dictionary, and the first meaning is often the wrong one; A double-click may be meant for copying
 - Seen in: macOS looks up any word with a right-click or a tap with three fingers, Readers for languages such as iStoria mark which meaning is used in this chapter
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/dictionary-lookup.html (add `?state=other-form-of-the-word`, `?state=word-not-found`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/dictionary-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/dictionary-lookup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/names-ids-in-text/dictionary-lookup.html (add `?state=other-form-of-the-word`, `?state=word-not-found`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/names-ids-in-text/previews/dictionary-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/names-ids-in-text/previews/dictionary-lookup-phone.jpg)
 
 ## Anatomy
 
@@ -71,5 +71,5 @@ Press and hold selects the word, the card comes up from the bottom, so that it d
 
 ## Also consider
 
-- [Glossary tooltip](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/glossary-tooltip.md): A dotted underline marks the word; point at it or press it and a small card explains it.
-- [Summarize selected text](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.
+- [Glossary tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/glossary-tooltip.md): A dotted underline marks the word; point at it or press it and a small card explains it.
+- [Summarize selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.

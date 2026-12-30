@@ -3,7 +3,7 @@
 
 Old and new price side by side, from which day, why, and what you can do about it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A new price for people who already pay: rentals, plans, memberships, and shop prices for regular customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody finds the new price on the card first, so fewer complaints and disputes; People see what it means for them, not for a list; A choice before the day keeps some who would have left
 - Costs: It reminds everybody to compare, and some leave; Each person’s own sum has to be worked out and right; Needs to go out weeks before, and once more for those who did not answer
 - Seen in: Recurly: email template with current price, new price, first day and what was added, Google Play: email and notification to subscribers 30 or 60 days before a rise
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/price-change-email.html (add `?state=several-prices`, `?state=needs-your-yes`, `?state=price-goes-down`, `?state=reminder`, `?state=page`, `?state=old-email-opened`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/price-change-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/price-change-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/price-change-email.html (add `?state=several-prices`, `?state=needs-your-yes`, `?state=price-goes-down`, `?state=reminder`, `?state=page`, `?state=old-email-opened`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/previews/price-change-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/previews/price-change-email-phone.jpg)
 
 ## Anatomy
 
@@ -83,14 +83,14 @@ The table keeps its three columns, with smaller figures. Names wrap in the first
 
 ## The same job elsewhere
 
-- phone: One notification with both prices and the day. It opens the same page. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
-- web page: A line at the plan with the new price and its first day, until it counts. See [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
+- phone: One notification with both prices and the day. It opens the same page. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
+- web page: A line at the plan with the new price and its first day, until it counts. See [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
 - watch: The subject alone. Nobody decides this there.
 - post: A letter where the contract asks for one.
 
 ## Also consider
 
-- [Renewal or cancelled email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/renewal-email.md): Says what renews or ends, on which day and for how much, with one button to change it.
-- [Renewal reminder](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
-- [Approve or decline by email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/approval-email.md): The facts and two buttons, Approve and Decline. One more press on a page confirms.
-- [Promotion with an end date](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/promotion-with-an-end.md) in Newsletters and promotion emails: A large headline with the offer, the last day right below it, one button and the terms.
+- [Renewal or cancelled email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/renewal-email.md): Says what renews or ends, on which day and for how much, with one button to change it.
+- [Renewal reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
+- [Approve or decline by email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/approval-email.md): The facts and two buttons, Approve and Decline. One more press on a page confirms.
+- [Promotion with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/promotion-with-an-end.md) in Newsletters and promotion emails: A large headline with the offer, the last day right below it, one button and the terms.

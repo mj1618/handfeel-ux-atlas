@@ -3,7 +3,7 @@
 
 Press the button for the usual action, or the arrow for other versions of it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
 Rebuild it with the product's own components. 
 
 - Best for: One action with two to five versions, where one is chosen most of the time
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The usual action stays one press; Rare versions do not crowd the page; Can keep this person’s last choice on the button
 - Costs: Some people never open the arrow; Two targets close together; A kept choice can surprise, so it has to be said
 - Seen in: GitHub (merge button), Fluent 2 split button
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/split-with-default.html (add `?state=open`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/previews/split-with-default.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/previews/split-with-default-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/split-with-default.html (add `?state=open`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/previews/split-with-default.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/previews/split-with-default-phone.jpg)
 
 ## Anatomy
 
@@ -73,17 +73,17 @@ The main part takes the full width and the arrow is 56 px wide. The list comes u
 
 ## The same job elsewhere
 
-- desktop: Enter does the usual thing to the chosen result, and one shortcut opens every other action on it. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
+- desktop: Enter does the usual thing to the chosen result, and one shortcut opens every other action on it. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/)
 - phone: Press does the usual thing, and pressing long opens the versions in a sheet. Keep the arrow as well, a long press cannot be seen.
 - tv: The main button has the focus. Right moves to "Other ways", which opens a full list. No joined halves: both are normal buttons.
 
 ## Also consider
 
-- [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/ranked-actions.md): One filled button for the main action, outlined and plain ones for the rest.
-- [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
-- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
-- Alternative to [Button group](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/button-group.md): Related buttons in one joined strip or one row. What does not fit goes behind More.
-- Alternative to [Split New button that follows the page](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/split-new-button.md) in New button and create menu: The button creates what the page lists; its arrow offers everything else.
+- [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/ranked-actions.md): One filled button for the main action, outlined and plain ones for the rest.
+- [Dropdown menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- Alternative to [Button group](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/button-group.md): Related buttons in one joined strip or one row. What does not fit goes behind More.
+- Alternative to [Split New button that follows the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/split-new-button.md) in New button and create menu: The button creates what the page lists; its arrow offers everything else.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 One big phone on one flat, loud colour, and the colour changes with what is on the screen.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Consumer apps that do one thing you can show in one picture: food, money, shopping, photos, music, kids.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood in a second: one phone, one word, one picture; Remembered by its colour, so adverts and store pictures are half done; Few words and one kind of picture, so it stays quick to extend
 - Costs: Stands or falls with the picture on the screen; a plain screenshot looks poor here; Shows little of the app, so buyers with questions must scroll; Every new section needs a colour that holds its own beside the others
 - Seen in: Cash App: phone cut off by the lower edge on a full green field, headline left, one button right, Transit: each feature gets its own full colour panel with one phone standing out of it
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/phone-in-colour-field.html (add `?state=too-late`, `?state=wrong-number`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/previews/phone-in-colour-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/previews/phone-in-colour-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/app-download-designs/phone-in-colour-field.html (add `?state=too-late`, `?state=wrong-number`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/app-download-designs/previews/phone-in-colour-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/app-download-designs/previews/phone-in-colour-field-phone.jpg)
 
 ## Anatomy
 
@@ -88,9 +88,9 @@ At 390 px headline, sentence and form come first, then the phone at three quarte
 
 ## Also consider
 
-- [Screens that change while scrolling](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/screens-that-scroll.md): The phone stays in place while you scroll, and its screen changes with every part of the story.
-- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
-- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
-- Alternative to [Calm wellness app page](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/calm-wellness-app-page.md): The phone lies in raked sand among stones; pale, slow and quiet, ending in the same garden at night.
-- Alternative to [Sporty app page](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/sporty-app-page.md): The page is a swimming pool: huge slanted type, and a swimmer who swims down the lane as you scroll.
-- Alternative to [Download button for this device](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/this-device-button.md) in Download pages: One big button already names your system; other devices stand below.
+- [Screens that change while scrolling](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs/screens-that-scroll.md): The phone stays in place while you scroll, and its screen changes with every part of the story.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- Alternative to [Calm wellness app page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs/calm-wellness-app-page.md): The phone lies in raked sand among stones; pale, slow and quiet, ending in the same garden at night.
+- Alternative to [Sporty app page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs/sporty-app-page.md): The page is a swimming pool: huge slanted type, and a swimmer who swims down the lane as you scroll.
+- Alternative to [Download button for this device](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/this-device-button.md) in Download pages: One big button already names your system; other devices stand below.

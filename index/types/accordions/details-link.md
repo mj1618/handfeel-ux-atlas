@@ -3,7 +3,7 @@
 
 One small link in the page; press it and a short explanation opens right below.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md
+One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md
 Rebuild it with the product's own components. 
 
 - Best for: One extra piece at one spot: where to find a number, how a price is made up, a rarely used field.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Help stands exactly where the question comes up; Costs one line and does not leave the page; Opening and closing work without any script
 - Costs: Easy to overlook, so never put anything needed in it; Some people take it for a link to another page
 - Seen in: GOV.UK Design System, NSW Design System
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/accordions/details-link.html (add `?state=closed`, `?state=open`, `?state=filled-in`, `?state=error-inside`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/accordions/previews/details-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/accordions/previews/details-link-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/accordions/details-link.html (add `?state=closed`, `?state=open`, `?state=filled-in`, `?state=error-inside`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/accordions/previews/details-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/accordions/previews/details-link-phone.jpg)
 
 ## Anatomy
 
@@ -73,20 +73,20 @@ Unchanged, at the same spot. The link is 44 px high, so leave no other link righ
 
 ## The same job elsewhere
 
-- phone: The same link. For more than a screenful, open a sheet from the bottom instead. See [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
-- desktop: For a definition of one line, a popover beside an information icon keeps the page still. See [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- phone: The same link. For more than a screenful, open a sheet from the bottom instead. See [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md): View or edit one record without leaving the page.
+- desktop: For a definition of one line, a popover beside an information icon keeps the page still. See [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
 - watch: Leave it out, or put it on the next screen down.
 - kiosk: Show the help beside the field at once. People there do not explore.
 - voice: Wait for “where do I find that?” and then answer.
 
 ## Also consider
 
-- [Accordion](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/questions-that-open.md): A stack of headings. Press one to open its text below it; several can be open.
-- [Show more text](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/show-the-rest.md): The first lines are there to read; Show more opens the rest below them.
-- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
-- [Quick-create dialog](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
-- Alternative to [Help popover](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
-- Alternative to [Card with an inset panel](https://mj1618.github.io/handfeel-ux-library/index/types/cards/inset-well.md) in Cards and containers: A quiet tinted area inside a card for details that support it.
+- [Accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/questions-that-open.md): A stack of headings. Press one to open its text below it; several can be open.
+- [Show more text](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/show-the-rest.md): The first lines are there to read; Show more opens the rest below them.
+- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- [Quick-create dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- Alternative to [Help popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+- Alternative to [Card with an inset panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/inset-well.md) in Cards and containers: A quiet tinted area inside a card for details that support it.
 
 ## Tested by agents, not by people
 

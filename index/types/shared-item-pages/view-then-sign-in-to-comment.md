@@ -3,7 +3,7 @@
 
 Read everything freely. Only posting a comment asks who you are, and your words are kept.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Documents, designs and pages where guests should answer, not only read
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People judge the content before they give an address; The comment survives signing in and stays on its line; The sender gets real names with the comments
 - Costs: Three short steps before the first comment is out; Some give up at the sign-in, and their comment is never seen
 - Seen in: Coda
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/view-then-sign-in-to-comment.html (add `?state=no-comments`, `?state=draft-kept`, `?state=signed-in`, `?state=read-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/view-then-sign-in-to-comment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/view-then-sign-in-to-comment-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/view-then-sign-in-to-comment.html (add `?state=no-comments`, `?state=draft-kept`, `?state=signed-in`, `?state=read-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/previews/view-then-sign-in-to-comment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/previews/view-then-sign-in-to-comment-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Tap a line to comment on it. The box and all comments come up as a sheet from th
 
 ## Also consider
 
-- [Sign-in asked at the action (inline)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/asked-at-the-action.md) in Sign in to continue and guest access: Everything is open. Press Save or Post, and one email field opens right under it.
-- [Shared file page with top bar](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/shared-file-page.md): The document is on the page at once. A slim bar says who shared it and has Download.
-- [Sign-in dialog](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/sign-in-dialog.md) in Sign in to continue and guest access: A dialog over the page. Sign in, and the button you pressed does its work.
+- [Sign-in asked at the action (inline)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/asked-at-the-action.md) in Sign in to continue and guest access: Everything is open. Press Save or Post, and one email field opens right under it.
+- [Shared file page with top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/shared-file-page.md): The document is on the page at once. A slim bar says who shared it and has Download.
+- [Sign-in dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/sign-in-dialog.md) in Sign in to continue and guest access: A dialog over the page. Sign in, and the button you pressed does its work.

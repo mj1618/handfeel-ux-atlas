@@ -3,7 +3,7 @@
 
 Uploads run in a small corner panel while you keep working on other pages.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Dozens to thousands of files, or large ones such as video, that take minutes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Work goes on while files go up; A lost connection costs nothing; All problems collected in one place
 - Costs: Covers a corner of the page; Ends when the tab is closed, unless the server can resume; No Replace in the panel: a wrong photo that is up is changed on its own page, or by uploading one with the same name; The most work to build: resume, order, conflicts
 - Seen in: Uppy
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/background-upload-queue.html (add `?state=name-taken`, `?state=paused`, `?state=offline`, `?state=finished`, `?state=small`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/background-upload-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/background-upload-queue-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/background-upload-queue.html (add `?state=name-taken`, `?state=paused`, `?state=offline`, `?state=finished`, `?state=small`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/background-upload-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/background-upload-queue-phone.jpg)
 
 ## Anatomy
 
@@ -83,19 +83,19 @@ A bar along the bottom edge with title, bar and time. A tap anywhere on it opens
 
 ## The same job elsewhere
 
-- phone: The system uploads in the background and shows progress in a small activity at the top of the screen. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- phone: The system uploads in the background and shows progress in a small activity at the top of the screen. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/)
 - desktop: A sync app with an icon in the menu bar that uploads a whole folder.
 - watch: Only the result: "398 of 400 uploaded, 2 need you".
 - terminal: One line with a bar, the count and the time left, which can be started again.
 
 ## Also consider
 
-- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
-- [Progress toast](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
-- [Background task tray](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
-- Alternative to [Full-page drop target](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/full-page-drop-target.md): Drag files anywhere over the page; a frame and one line say where they will go.
-- Alternative to [Download page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/download-page.md) in Shared link and password pages: A list of files with their sizes, and one button that takes them all.
-- Alternative to [Ongoing activity bar](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/ongoing-activity-bar.md) in App shells: A slim bar keeps a call, timer or upload in reach on every page.
+- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
+- [Progress toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
+- [Background task tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
+- Alternative to [Full-page drop target](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/full-page-drop-target.md): Drag files anywhere over the page; a frame and one line say where they will go.
+- Alternative to [Download page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/download-page.md) in Shared link and password pages: A list of files with their sizes, and one button that takes them all.
+- Alternative to [Ongoing activity bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/ongoing-activity-bar.md) in App shells: A slim bar keeps a call, timer or upload in reach on every page.
 
 ## Tested by agents, not by people
 

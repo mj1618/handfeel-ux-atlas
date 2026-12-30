@@ -3,7 +3,7 @@
 
 Everything counts as fine until you report a problem; then confirm each area with one press.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/inspections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Daily rounds, vehicle checks and cleaning, where 19 of 20 things are fine every day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seven presses instead of twenty-two; Time goes into what is wrong; Open problems are asked about, so they do not come in twice
 - Costs: No proof that each thing was looked at; Tempts people to confirm from the door
 - Seen in: EROAD: only defects are logged, then repaired and confirmed, Michelin Connected Fleet: can it still be driven?
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/problems-only.html (add `?state=not-started`, `?state=all-confirmed`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/problems-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/problems-only-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/problems-only.html (add `?state=not-started`, `?state=all-confirmed`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/problems-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/problems-only-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Boxes over the full width, both buttons side by side. Reporting is a sheet from 
 
 ## Also consider
 
-- [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/pass-fail-checklist.md): All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
-- [One check at a time](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/one-check-at-a-time.md): One question fills the screen with three large buttons; Pass moves on by itself.
-- [Room by room, compared with last time](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/room-by-room.md): Pick a room on the plan; each check shows last time's answer and photo beside today's.
+- [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pass-fail-checklist.md): All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
+- [One check at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/one-check-at-a-time.md): One question fills the screen with three large buttons; Pass moves on by itself.
+- [Room by room, compared with last time](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/room-by-room.md): Pick a room on the plan; each check shows last time's answer and photo beside today's.

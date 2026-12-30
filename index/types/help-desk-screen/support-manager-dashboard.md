@@ -3,7 +3,7 @@
 
 Who waits too long, what everybody writes about, and who has too much, with a button for each.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Leads of teams over five who look in several times a day and share out the work
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The title is the answer: "9 people wait longer than promised"; Late work moves to people with room in two presses; 20 of 22 people with the same trouble get one answer
 - Costs: No single ticket can be read or answered here: you see who waits and pass it on; Worthless if times or absences are not kept up to date; Can feel like being watched: show load, not speed; Says nothing about how good the answers are
 - Seen in: Intercom
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/support-manager-dashboard.html (add `?state=share-out`, `?state=one-answer`, `?state=answered-together`, `?state=all-in-time`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/previews/support-manager-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/previews/support-manager-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/support-manager-dashboard.html (add `?state=share-out`, `?state=one-answer`, `?state=answered-together`, `?state=all-in-time`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/support-manager-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/support-manager-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ One column. The button is full width under the title, figures are two by two, th
 
 ## The same job elsewhere
 
-- phone: Title and the late ones first, each with "Give to". See [Dashboard in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/dashboards-on-phone/component.json): Swipe from all locations to one, settle the urgent things at the top, and pull a figure up to see what caused it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/dashboards-on-phone/)
-- tv: Waiting, late and longest wait in large figures on the wall, without names of people. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/)
-- tablet: Two columns lying down, drawers over half the screen. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/)
-- watch: The number of late ones, and a tap when it passes five. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- phone: Title and the late ones first, each with "Give to". See [Dashboard in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/dashboards-on-phone/component.json): Swipe from all locations to one, settle the urgent things at the top, and pull a figure up to see what caused it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/dashboards-on-phone/)
+- tv: Waiting, late and longest wait in large figures on the wall, without names of people. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/dashboards-on-tv/)
+- tablet: Two columns lying down, drawers over half the screen. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/dashboards-on-tablet/)
+- watch: The number of late ones, and a tap when it passes five. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
 
 ## Also consider
 
-- [Ticket table for managers](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/ticket-table-for-managers.md) in Support inboxes and tickets: All open tickets in a table, with each person’s load beside it, to share out the work.
-- [Linked incident tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/linked-incident-tickets.md) in Support inboxes and tickets: Tickets about the same fault are linked, and one answer goes to all of them.
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- [Swimlane board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
-- [Team workload by week](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/team-workload-by-week.md) in Project management pages: People down, weeks across: planned hours against the hours each person has.
-- Alternative to [AI answer review](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/ai-answer-review.md) in AI product pages: What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
+- [Ticket table for managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/ticket-table-for-managers.md) in Support inboxes and tickets: All open tickets in a table, with each person’s load beside it, to share out the work.
+- [Linked incident tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/linked-incident-tickets.md) in Support inboxes and tickets: Tickets about the same fault are linked, and one answer goes to all of them.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- [Swimlane board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
+- [Team workload by week](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/team-workload-by-week.md) in Project management pages: People down, weeks across: planned hours against the hours each person has.
+- Alternative to [AI answer review](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/ai-answer-review.md) in AI product pages: What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
 
 ## Tested by agents, not by people
 

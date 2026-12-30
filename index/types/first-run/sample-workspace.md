@@ -3,7 +3,7 @@
 
 Look around a filled example company first, then start your own account.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that look empty and hard to judge without data: accounting, CRM, bookings, analytics
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The value shows before any work is put in; Nothing can go wrong, so people press things; Stays useful later for training new staff
 - Costs: The own account still starts almost empty after all the looking; People from another trade look at work that is not theirs; The example has to stay fresh, with dates around today; Sending, bank links and invitations have to be played
 - Seen in: Xero, Pipedrive
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/sample-workspace.html (add `?state=tried`, `?state=leaving`, `?state=own`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/sample-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/sample-workspace-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/sample-workspace.html (add `?state=tried`, `?state=leaving`, `?state=own`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/sample-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/sample-workspace-phone.jpg)
 
 ## Anatomy
 
@@ -81,11 +81,11 @@ The strip takes two lines, with its buttons side by side, and scrolls away with 
 
 ## Also consider
 
-- [Sample data state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/example-filled-in.md) in Empty states: Fills the page with marked sample data until the first real data arrives.
-- [Set-up guide as home](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/set-up-guide-as-home.md) in App home pages: Shows the set-up steps that are left until the account is ready to use.
-- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
-- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
-- Alternative to [Intro carousel](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/swipe-through-intro.md): Swipe through three pages that show what the app does, or skip them at any time.
+- [Sample data state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/example-filled-in.md) in Empty states: Fills the page with marked sample data until the first real data arrives.
+- [Set-up guide as home](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/set-up-guide-as-home.md) in App home pages: Shows the set-up steps that are left until the account is ready to use.
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
+- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
+- Alternative to [Intro carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/swipe-through-intro.md): Swipe through three pages that show what the app does, or skip them at any time.
 
 ## Tested by agents, not by people
 

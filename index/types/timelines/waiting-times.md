@@ -3,17 +3,17 @@
 
 Between events it says how long nothing happened, and who it was waiting for.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Histories list what happened, so people work out the waits from the dates and guess the reason. Here each wait stands in the gap: how long, for whom, for what. Closest: the case timeline in ServiceNow splits the total between agent and customer, and time-in-status reports list the hours per status. In the pages we opened, neither puts the reason between the events. It could fail if statuses are not kept, because the sums then mislead, or if it is used to blame people.
+A new idea of this atlas, not seen in a product yet. Histories list what happened, so people work out the waits from the dates and guess the reason. Here each wait stands in the gap: how long, for whom, for what. Closest: the case timeline in ServiceNow splits the total between agent and customer, and time-in-status reports list the hours per status. In the pages we opened, neither puts the reason between the events. It could fail if statuses are not kept, because the sums then mislead, or if it is used to blame people.
 
 - Best for: Complaints, claims, repairs, building jobs and late orders, where the question is why it took so long.
 - Avoid when: Statuses are not kept up to date, or nobody waits for anybody: then a plain vertical timeline is enough.
 - Gains: Nobody has to work out days from dates; Whose turn it is stands on top, with the next action; A fair sum for both sides: the days add up to the total
 - Costs: Only as true as the statuses; Can read as blame, so customers need neutral words; Works for one case at a time, not for a whole customer; A longer list than events alone; Says since when somebody waits, not by when it must be done
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/waiting-times.html (add `?state=marked`, `?state=not-known`, `?state=customer-view`, `?state=short-waits`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/waiting-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/waiting-times-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/waiting-times.html (add `?state=marked`, `?state=not-known`, `?state=customer-view`, `?state=short-waits`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/previews/waiting-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/previews/waiting-times-phone.jpg)
 
 ## Anatomy
 
@@ -95,11 +95,11 @@ The total stands on its own line with the parts in columns under it, four parts 
 
 ## Also consider
 
-- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
-- [Horizontal timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/horizontal-timeline.md): Events sit left to right on a date scale, so gaps between them are visible.
-- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/next-above-past.md): Planned events stand above a Now line and move below it when done.
-- [Approval chain tracker](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
-- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
+- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
+- [Horizontal timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/horizontal-timeline.md): Events sit left to right on a date scale, so gaps between them are visible.
+- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md): Planned events stand above a Now line and move below it when done.
+- [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
+- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A short burst of confetti from the box you just ticked. Then it is gone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/result-messages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The end of a list, the last task of a project, a won deal
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Takes no time and no press; Feels like a reaction to your own hand
 - Costs: Says nothing by itself: the words still have to be there; Wears off quickly
 - Seen in: Asana (creatures that fly across after some tasks), CRM products (a won deal)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/confetti-burst.html (add `?state=done`, `?state=nothing-done`, `?state=switched-off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/confetti-burst.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/confetti-burst-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/result-messages/confetti-burst.html (add `?state=done`, `?state=nothing-done`, `?state=switched-off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/result-messages/previews/confetti-burst.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/result-messages/previews/confetti-burst-phone.jpg)
 
 ## Anatomy
 
@@ -71,6 +71,6 @@ The same, with pieces that fly at most 62% of the width. A short vibration goes 
 
 ## Also consider
 
-- [Full-screen celebration](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/celebration-screen.md): The whole screen celebrates a first time or a goal, then offers one next step.
-- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
-- [Milestone card to share](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/milestone-card.md): A card on the overview with the number you reached. Share it, or hide it.
+- [Full-screen celebration](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/celebration-screen.md): The whole screen celebrates a first time or a goal, then offers one next step.
+- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
+- [Milestone card to share](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/milestone-card.md): A card on the overview with the number you reached. Share it, or hide it.

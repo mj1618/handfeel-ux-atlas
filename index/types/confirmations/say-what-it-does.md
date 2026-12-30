@@ -3,7 +3,7 @@
 
 A dialog lists what will be lost and who is affected before you confirm.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Deleting something that takes other things or people with it, now and then.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The surprise comes before the act: guests invited, members losing access, tasks gone; One window handles 1 thing or 200, and those that cannot go; Everybody knows the pattern
 - Costs: Stops the work and hides the page; You must be able to count what is affected, quickly and correctly; Loses its effect when it is used for small things
 - Seen in: IBM Carbon asks for a confirmation that explains the result for deletions of moderate impact, GitHub lists the effects of deleting a repository before it goes on, Nielsen Norman Group recommends naming the act and its result in the question
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/say-what-it-does.html (add `?state=many`, `?state=empty`, `?state=counting`, `?state=working`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/say-what-it-does.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/say-what-it-does-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/say-what-it-does.html (add `?state=many`, `?state=empty`, `?state=counting`, `?state=working`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/previews/say-what-it-does.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/previews/say-what-it-does-phone.jpg)
 
 ## Anatomy
 
@@ -79,23 +79,23 @@ The window is a sheet from the bottom with a handle, at most the height of the s
 
 ## The same job elsewhere
 
-- phone: A sheet from the bottom with the same losses and two wide buttons; use the system alert only when two lines are enough. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- phone: A sheet from the bottom with the same losses and two wide buttons; use the system alert only when two lines are enough. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - tv: A full panel with the losses in large type and the remote resting on Keep; Back means keep.
 - watch: One screen: "Delete project? 41 tasks go too." with Delete below Keep. Send anything longer to the phone.
 - voice: Reads the two largest losses and asks for the act by name: "Say delete the project, or keep it.".
 
 ## Also consider
 
-- [Popover confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/ask-beside-the-button.md): A small question opens right at the delete button.
-- [Confirm only when unusual](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/ask-only-when-unusual.md): Ordinary deletions go at once. It asks only when something is unusual, and shows what.
-- [Type to confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/type-its-name.md): The delete button stays locked until you type the name.
-- [Reassign before delete](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/move-things-first.md): You choose where the contents go, then it is deleted.
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Alert dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
-- [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/cancel-and-settle.md): One dialog asks why, and what happens to the money, the booked time and the customer.
-- Alternative to [Plan change with proration](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
-- Alternative to [Change link on each row](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
-- Alternative to [Bulk edit form](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+- [Popover confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/ask-beside-the-button.md): A small question opens right at the delete button.
+- [Confirm only when unusual](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/ask-only-when-unusual.md): Ordinary deletions go at once. It asks only when something is unusual, and shows what.
+- [Type to confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/type-its-name.md): The delete button stays locked until you type the name.
+- [Reassign before delete](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/move-things-first.md): You choose where the contents go, then it is deleted.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Alert dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
+- [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/cancel-and-settle.md): One dialog asks why, and what happens to the money, the booked time and the customer.
+- Alternative to [Plan change with proration](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
+- Alternative to [Change link on each row](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
+- Alternative to [Bulk edit form](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
 
 ## Tested by agents, not by people
 

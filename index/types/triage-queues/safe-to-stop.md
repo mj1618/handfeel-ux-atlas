@@ -3,17 +3,17 @@
 
 Say when you are back. A line in the list shows how far you must get before you can stop.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Queues count to zero, which never comes, so people stay late or leave with a bad feeling. This one asks when you are back and draws the line where nothing goes late before then. Closest: deadline sorting in help desks, and UiPath, which predicts missed deadlines for a manager. None found shows the worker where to stop. It could fail if due times are wrong, if minutes are guessed, or if new urgent work keeps moving the line.
+A new idea of this atlas, not seen in a product yet. Queues count to zero, which never comes, so people stay late or leave with a bad feeling. This one asks when you are back and draws the line where nothing goes late before then. Closest: deadline sorting in help desks, and UiPath, which predicts missed deadlines for a manager. None found shows the worker where to stop. It could fail if due times are wrong, if minutes are guessed, or if new urgent work keeps moving the line.
 
 - Best for: Queues that never run empty and have due times: support, orders, claims, back office.
 - Avoid when: Items have no due time, or everything has to be done today anyway.
 - Gains: Answers "can I go home?" in one look; Shows early that it will not fit, while others can still help; Works for a weekend or a holiday as well as for tonight
 - Costs: Only as good as the due times and the usual minutes; New work can move the line during the day; People may stop at the line and never get ahead
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/safe-to-stop.html (add `?state=long-weekend`, `?state=too-much`, `?state=can-stop`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/previews/safe-to-stop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/previews/safe-to-stop-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/safe-to-stop.html (add `?state=long-weekend`, `?state=too-much`, `?state=can-stop`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/safe-to-stop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/safe-to-stop-phone.jpg)
 
 ## Anatomy
 
@@ -82,13 +82,13 @@ Title, day and list in one column. The title carries the answer, because the lin
 
 ## Also consider
 
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md): One list of everything waiting. Each row says why it is here and when it is due.
-- [Reschedule overdue items](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/spread-the-overdue.md): Late work is laid over the coming days that have room. You see every new date first.
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- [Sprint planning from backlog](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/what-fits-in.md) in Task lists and task pages: Move tasks from the backlog into the next two weeks until the days are full.
-- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- Alternative to [Data request desk](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/data-request-desk.md) in Privacy settings and data requests: Staff side: requests sorted by legal date, each with identity check, search and reply.
-- Alternative to [Test results inbox](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/test-results-inbox.md) in Health app screens: Results sorted by how unusual they are; none can be signed without saying what happens next.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md): One list of everything waiting. Each row says why it is here and when it is due.
+- [Reschedule overdue items](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/spread-the-overdue.md): Late work is laid over the coming days that have room. You see every new date first.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Sprint planning from backlog](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/what-fits-in.md) in Task lists and task pages: Move tasks from the backlog into the next two weeks until the days are full.
+- [My work today](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- Alternative to [Data request desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/data-request-desk.md) in Privacy settings and data requests: Staff side: requests sorted by legal date, each with identity check, search and reply.
+- Alternative to [Test results inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/test-results-inbox.md) in Health app screens: Results sorted by how unusual they are; none can be signed without saying what happens next.
 
 ## Tested by agents, not by people
 

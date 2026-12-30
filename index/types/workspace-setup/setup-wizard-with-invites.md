@@ -3,7 +3,7 @@
 
 Name, company details, people, done. Every step after the name can be skipped.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that need a team and company details to be useful: accounting, HR, help desk, projects.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One question at a time, with a reason; Invitations go out while people are still keen; The last page lists what was skipped, with a button each
 - Costs: Four pages before the product; Skip is pressed a lot, so the gaps need a second place; More states to build and keep
 - Seen in: Slack (prompts after the email code, then invitations), GitHub (prompts for a new organisation)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/setup-wizard-with-invites.html (add `?state=company`, `?state=people`, `?state=wrong-address`, `?state=done`, `?state=done-with-gaps`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/previews/setup-wizard-with-invites.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/previews/setup-wizard-with-invites-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/setup-wizard-with-invites.html (add `?state=company`, `?state=people`, `?state=wrong-address`, `?state=done`, `?state=done-with-gaps`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/previews/setup-wizard-with-invites.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/previews/setup-wizard-with-invites-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ Only the current step shows its name. Role goes under the email, and the main bu
 
 - phone: The same steps full screen; people are picked from the contacts, or the link is shared.
 - tablet: The same column, with the steps at the left in landscape.
-- email: The invitation: who invites, to what, one button. See [Pending invitations list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/pending-invites.md) in Team members and invitations: Everybody who has not accepted yet, with Send again, Copy link and Cancel in each row.
+- email: The invitation: who invites, to what, one button. See [Pending invitations list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/pending-invites.md) in Team members and invitations: Everybody who has not accepted yet, with Send again, Copy link and Cancel in each row.
 - chat: A set-up conversation that asks the same three things and accepts “later”.
 
 ## Also consider
 
-- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
-- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.

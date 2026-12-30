@@ -3,7 +3,7 @@
 
 Three tabs above one field: draw it, type your name, or add a picture.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts and offers sent to people you do not know, on any device
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works for everybody, with mouse, finger or keyboard; Known from signing services; People can change their mind without losing anything
 - Costs: A choice before the task can start; Three things to build and test; Few people ever use Upload
 - Seen in: DocuSign, Zoho Sign
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/draw-type-or-upload.html (add `?state=type`, `?state=upload`, `?state=error`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/draw-type-or-upload.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/draw-type-or-upload-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/signature-fields/draw-type-or-upload.html (add `?state=type`, `?state=upload`, `?state=error`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/signature-fields/previews/draw-type-or-upload.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/signature-fields/previews/draw-type-or-upload-phone.jpg)
 
 ## Anatomy
 
@@ -75,9 +75,9 @@ The tabs fill one row. The four styles stand under each other. The button fills 
 
 ## Also consider
 
-- [Draw your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-signature.md): An empty box with a line. Sign on it with a finger, pen or mouse.
-- [Type your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/type-signature.md): Type your name and see it as a signature. Choose a style if you like.
-- [Guided contract signing](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
-- Alternative to [Inspection report with problems first](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/inspection-report.md) in Inspections and safety checklists: A page to send or print: the result and each problem with its photo first, then every check.
-- Alternative to [Saved signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/saved-signature.md): Your signature from last time is already there. One press signs.
-- Alternative to [Consent form with signature](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.
+- [Draw your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-signature.md): An empty box with a line. Sign on it with a finger, pen or mouse.
+- [Type your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/type-signature.md): Type your name and see it as a signature. Choose a style if you like.
+- [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
+- Alternative to [Inspection report with problems first](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/inspection-report.md) in Inspections and safety checklists: A page to send or print: the result and each problem with its photo first, then every check.
+- Alternative to [Saved signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/saved-signature.md): Your signature from last time is already there. One press signs.
+- Alternative to [Consent form with signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.

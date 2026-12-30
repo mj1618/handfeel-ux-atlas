@@ -3,7 +3,7 @@
 
 Drop a pile of files; each has its own row, its own state and its own download.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Folders of receipts, product photos, recordings or scans that all need the same thing
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One setting for all files; A bad file does not stop the others; Finished files can be taken before the rest is done
 - Costs: Usually needs a server, so say where files go and for how long; A long list says little about quality
 - Seen in: TinyPNG, CloudConvert
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/batch-converter.html (add `?state=empty`, `?state=done`, `?state=wrong-files`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/batch-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/batch-converter-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/batch-converter.html (add `?state=empty`, `?state=done`, `?state=wrong-files`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/batch-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/batch-converter-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Rows get two lines and the target is left out. The main button stands in a bar a
 
 ## Also consider
 
-- [Drop a file, get a file](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/file-converter.md): Drop in one file, compare before and after, press Download.
-- [Background upload queue](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
-- [Progress on each table row](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/state-on-each-row.md) in Progress and long jobs: Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
+- [Drop a file, get a file](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/file-converter.md): Drop in one file, compare before and after, press Download.
+- [Background upload queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
+- [Progress on each table row](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/state-on-each-row.md) in Progress and long jobs: Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.

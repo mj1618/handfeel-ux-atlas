@@ -3,7 +3,7 @@
 
 The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables, invoices, contracts, logs, and anything printed, sorted or quoted
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Stays right for ever, also in a screenshot or a print; Rows line up and can be compared; One look settles a dispute
 - Costs: The reader works out how long ago it was; Longer than a relative time
 - Seen in: Cloudscape advises exact time when people need a specific date, and ISO form in code, GOV.UK writes 2 June without ordinals or a comma before the year
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/exact-date-time.html (add `?state=us-format`, `?state=in-a-table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/previews/exact-date-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/previews/exact-date-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/date-time-text/exact-date-time.html (add `?state=us-format`, `?state=in-a-table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/date-time-text/previews/exact-date-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/date-time-text/previews/exact-date-time-phone.jpg)
 
 ## Anatomy
 
@@ -72,16 +72,16 @@ The same text. In a row that became a card, use the date without the time, and s
 
 ## The same job elsewhere
 
-- phone: Second line of the row: date only. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- phone: Second line of the row: date only. See [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - watch: Weekday and time only, such as Tue 9:05.
 - voice: Say weekday, day and month. Add the year only when it is another one.
 - terminal: The log form, so that lines sort as text.
 
 ## Also consider
 
-- [Relative, then the date](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/relative-then-exact.md): New things say “3 minutes ago”. After a set age, such as 7 days, they show the date.
-- [Day headings with times](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/day-headings.md): The list is split by day: Today, Yesterday, Thursday 24 December. Rows show only a time.
-- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
-- Alternative to [Relative time (“3 minutes ago”)](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/relative-time.md): Says how long ago it was, counts on by itself, and shows the exact time when pressed.
-- Alternative to [Date ranges and durations](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/date-range-text.md): Two ends in one line: 4 – 8 Jan 2027, or 2:00 – 3:30 pm. What both share is said once.
-- Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/time-with-zone.md): Your time with the city beside it, and the same moment for everybody else in theirs.
+- [Relative, then the date](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/relative-then-exact.md): New things say “3 minutes ago”. After a set age, such as 7 days, they show the date.
+- [Day headings with times](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/day-headings.md): The list is split by day: Today, Yesterday, Thursday 24 December. Rows show only a time.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
+- Alternative to [Relative time (“3 minutes ago”)](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/relative-time.md): Says how long ago it was, counts on by itself, and shows the exact time when pressed.
+- Alternative to [Date ranges and durations](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/date-range-text.md): Two ends in one line: 4 – 8 Jan 2027, or 2:00 – 3:30 pm. What both share is said once.
+- Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/time-with-zone.md): Your time with the city beside it, and the same moment for everybody else in theirs.

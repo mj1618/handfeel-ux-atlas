@@ -3,7 +3,7 @@
 
 Press an amount below the price, send it, and the seller says yes, no, or names another.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Used and single things, last pieces, and larger orders between businesses
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Three ready amounts, no typing; Clear how long it stands and that it binds; The whole talk is in one place
 - Costs: Waiting for an answer; The full price looks like a mistake; Some people offer far too little
 - Seen in: eBay
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/make-an-offer.html (add `?state=too-low`, `?state=waiting`, `?state=countered`, `?state=agreed`, `?state=turned-down`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/make-an-offer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/make-an-offer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/make-an-offer.html (add `?state=too-low`, `?state=waiting`, `?state=countered`, `?state=agreed`, `?state=turned-down`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/make-an-offer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/make-an-offer-phone.jpg)
 
 ## Anatomy
 
@@ -77,12 +77,12 @@ The picture is flat, the panel below. The three answers stand below each other, 
 
 ## The same job elsewhere
 
-- phone: In the chat with the seller: the offer is a card with Accept, Another price, No. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
-- watch: “600 dollars?” Yes or No. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- phone: In the chat with the seller: the offer is a card with Accept, Another price, No. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/)
+- watch: “600 dollars?” Yes or No. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 
 ## Also consider
 
-- [Offers inbox for the seller](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/offers-inbox.md): All offers per product, best on top. Accept, name another price, or let rules answer.
-- [Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
-- [Auction page](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/auction-page.md): Write the most you would pay. The page bids for you in small steps until time runs out.
-- Alternative to [Sealed bid](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/sealed-bid.md): You hand in one secret bid. All are opened together, and the highest wins.
+- [Offers inbox for the seller](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/offers-inbox.md): All offers per product, best on top. Accept, name another price, or let rules answer.
+- [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- [Auction page](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/auction-page.md): Write the most you would pay. The page bids for you in small steps until time runs out.
+- Alternative to [Sealed bid](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/sealed-bid.md): You hand in one secret bid. All are opened together, and the highest wins.

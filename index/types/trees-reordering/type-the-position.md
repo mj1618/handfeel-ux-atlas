@@ -3,7 +3,7 @@
 
 Every row has its number in a field. Type another number to send it there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists of 50 to 500 where people know the place they want: products in a category, lessons, slides, tracks
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Any distance costs the same: one number; Exact, and works with one hand or a keyboard only; Several rows go with one number
 - Costs: Nobody sees that it works until they are told: say it above the list; You must know the number; All numbers after it change at once; Two tab stops per row: a long way through by Tab, so Down and Up go from number to number
 - Seen in: Shopify collections, for selected products, Adobe Commerce Visual Merchandiser
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/type-the-position.html (add `?state=moved`, `?state=out-of-range`, `?state=several`, `?state=searching`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/type-the-position.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/type-the-position-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/type-the-position.html (add `?state=moved`, `?state=out-of-range`, `?state=several`, `?state=searching`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/previews/type-the-position.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/previews/type-the-position-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ The best way to move far on a phone: the number pad opens, and the Move button i
 - phone: The same with the number pad and a Move button.
 - voice: "Move the Juno lamp to number three".
 - terminal: Type the line number and m to move the marked line.
-- watch: Turn the crown to the new number. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
+- watch: Turn the crown to the new number. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/)
 
 ## Also consider
 
-- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
-- [Select rows, then click where they go](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-up-and-place.md): Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
-- [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
-- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- Alternative to [Ranking question](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/rank-the-answers.md) in Radio groups and choice cards: Click answers in the order you like them, or drag them. A number shows the place.
-- Alternative to [Layers panel](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/layers-panel.md) in Canvas, whiteboard and drawing editors: Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
+- [Select rows, then click where they go](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pick-up-and-place.md): Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
+- [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Ranking question](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/rank-the-answers.md) in Radio groups and choice cards: Click answers in the order you like them, or drag them. A number shows the place.
+- Alternative to [Layers panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/layers-panel.md) in Canvas, whiteboard and drawing editors: Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.
 
 ## Tested by agents, not by people
 

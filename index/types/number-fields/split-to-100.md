@@ -3,7 +3,7 @@
 
 Give each row a share; the total says what is left until it is exactly 100%.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dividing one whole: a bill between departments, a budget, commission, ownership, traffic in a test, marks for a course.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody adds up in their head; The way out is one press: give the rest to this row; Money and percent are seen together
 - Costs: Not finished until it fits, so it needs a clear reason when saving is refused; Three equal parts are never quite equal: 33.4, 33.3, 33.3; Sliders that give way change numbers people did not touch
 - Seen in: Spliit, LaunchDarkly, GrowthBook
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/split-to-100.html (add `?state=complete`, `?state=too-much`, `?state=evenly`, `?state=not-a-number`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/split-to-100.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/split-to-100-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/split-to-100.html (add `?state=complete`, `?state=too-much`, `?state=evenly`, `?state=not-a-number`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/split-to-100.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/split-to-100-phone.jpg)
 
 ## Anatomy
 
@@ -77,14 +77,14 @@ The money moves under the name; box and cross stay on the right at 44 px. Total 
 
 ## The same job elsewhere
 
-- phone: The rows with a fixed bar at the bottom that says what is left. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/)
-- tablet: Drag the borders between the pieces of one wide bar. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/)
-- kiosk: "Split evenly" first, then plus and minus per person. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
-- terminal: sales=50 marketing=30 support=rest; it prints the total. See [Numbers with units in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/number-fields-on-terminal/component.json): Type 1.5gb, 1536mb or just 1.5; the line below says how it was read and what it costs, before Enter. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/number-fields-on-terminal/)
+- phone: The rows with a fixed bar at the bottom that says what is left. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/)
+- tablet: Drag the borders between the pieces of one wide bar. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/)
+- kiosk: "Split evenly" first, then plus and minus per person. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/)
+- terminal: sales=50 marketing=30 support=rest; it prints the total. See [Numbers with units in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/number-fields-on-terminal/component.json): Type 1.5gb, 1536mb or just 1.5; the line below says how it was read and what it costs, before Enter. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/number-fields-on-terminal/)
 
 ## Also consider
 
-- [Amount or percent field](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/amount-or-percent.md): One field with a $ and % switch that always shows the other value.
-- [Slider with number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
-- [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
-- [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/guest-picker.md): One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
+- [Amount or percent field](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/amount-or-percent.md): One field with a $ and % switch that always shows the other value.
+- [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
+- [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
+- [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/guest-picker.md): One field reads "2 adults, 1 child"; press it for a plus and minus per kind.

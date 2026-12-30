@@ -3,7 +3,7 @@
 
 One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Stays, travel, tables, classes and tickets: two to five kinds of people with one shared limit.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Several numbers take the room of one field; The limit is explained where it is reached; Rules by age stand next to the counter they are about
 - Costs: At least three presses for any change: open, plus or minus, close; Slow above about ten people: nothing can be typed or pasted; Rules between the kinds have to be right on the server too
 - Seen in: Airbnb (adults, children, infants), WP Rentals (advanced guest picker), Cloudbeds booking engine (adults and children)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/guest-picker.html (add `?state=at-the-limit`, `?state=too-many`, `?state=child-ages`, `?state=age-missing`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/guest-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/guest-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/guest-picker.html (add `?state=at-the-limit`, `?state=too-many`, `?state=child-ages`, `?state=age-missing`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/guest-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/guest-picker-phone.jpg)
 
 ## Anatomy
 
@@ -87,17 +87,17 @@ The panel is a sheet from the bottom with the title "Guests", 44 px buttons and 
 
 - phone: The same rows in a sheet from the bottom, with Done under the thumb.
 - kiosk: No field: the rows fill the screen of a ticket machine, with the price beside each kind.
-- watch: One kind per page, the crown for the number. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
+- watch: One kind per page, the crown for the number. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/)
 - voice: "Two adults and a child of seven." The answer repeats all of them and the limit.
 
 ## Also consider
 
-- [Number stepper](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
-- [Number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
-- [Check-in and check-out picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/stay-with-rules.md) in Date ranges and periods: Pick a first day, and the calendar marks which days you can leave, with prices.
-- Alternative to [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/where-when-who-bar.md) in Travel search forms: Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
-- Alternative to [Percentages that add up to 100](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/split-to-100.md): Give each row a share; the total says what is left until it is exactly 100%.
-- Alternative to [Cheapest tickets for your group](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/cheapest-for-your-group.md) in Ticket type and quantity pickers: Say who is coming, their ages and how many days. It finds the cheapest set of tickets.
+- [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
+- [Number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
+- [Check-in and check-out picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/stay-with-rules.md) in Date ranges and periods: Pick a first day, and the calendar marks which days you can leave, with prices.
+- Alternative to [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/where-when-who-bar.md) in Travel search forms: Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
+- Alternative to [Percentages that add up to 100](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/split-to-100.md): Give each row a share; the total says what is left until it is exactly 100%.
+- Alternative to [Cheapest tickets for your group](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/cheapest-for-your-group.md) in Ticket type and quantity pickers: Say who is coming, their ages and how many days. It finds the cheapest set of tickets.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Set two versions, their shares, what decides and how long, with the test in words beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Testing a page, price, offer or feature when you can wait one to four weeks for an answer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything that decides the test is on one page; People see how many shoppers each version gets; Says before the start what difference the test can show
 - Costs: Needs a known starting figure and weekly traffic to calculate with; A long page on a phone; Nothing can be changed once it runs
 - Seen in: PostHog, Mailchimp, GrowthBook
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/ab-test-setup.html (add `?state=three-versions`, `?state=too-few`, `?state=error`, `?state=running`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/previews/ab-test-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/previews/ab-test-setup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/ab-test-setup.html (add `?state=three-versions`, `?state=too-few`, `?state=error`, `?state=running`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/ab-test-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/ab-test-setup-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ One column. The versions stack, the plan comes after the form, and a bar at the 
 
 ## Also consider
 
-- [Email A/B test that sends the winner](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/email-test-winner.md): 10% get email A, 10% get B, and the other 80% get the winner a few hours later.
-- [Staged rollout](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/staged-rollout.md): Give a change to 5, 20, 50, then 100% of people, and take it back with one button.
-- [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
-- Alternative to [A/B test results](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/ab-test-results.md): Opens with the verdict in words, then shows the range the real difference lies in.
+- [Email A/B test that sends the winner](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/email-test-winner.md): 10% get email A, 10% get B, and the other 80% get the winner a few hours later.
+- [Staged rollout](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/staged-rollout.md): Give a change to 5, 20, 50, then 100% of people, and take it back with one button.
+- [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
+- Alternative to [A/B test results](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/ab-test-results.md): Opens with the verdict in words, then shows the range the real difference lies in.

@@ -3,7 +3,7 @@
 
 A row of network icons, each with a name, that opens your account there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-links.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Footers, contact pages, profiles of people and firms
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Found where people look for it; Small, and the same on every site
 - Costs: Leads people away; An old account makes the firm look closed; Icons alone exclude those who do not know them
 - Seen in: The U.S. Web Design System has a row of social icons in its footer, GOV.UK Publishing adds hidden words about the new tab to its social links
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/social-links.html (add `?state=many`, `?state=one`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/previews/social-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/previews/social-links-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/social-links.html (add `?state=many`, `?state=one`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/previews/social-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/previews/social-links-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Icons of 44 px in one row, wrapping. With words: two columns. Links open the app
 
 ## Also consider
 
-- [Multi-column footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/named-columns.md) in Footers: Contact details first, then three to five groups of links under plain headings.
-- [Contact channels grid](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
-- [Share menu](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- [Multi-column footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/named-columns.md) in Footers: Contact details first, then three to five groups of links under plain headings.
+- [Contact channels grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
+- [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.

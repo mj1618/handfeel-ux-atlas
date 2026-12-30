@@ -5,7 +5,7 @@ Ask the one thing that must be known before a person can go in.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: age gate, age verification, over 18 check, are you over 18, enter gate, splash gate, who is watching, who is using it, profile picker, choose profile, profile gate, household profiles, kids profile, child profile switch, login portal list, all sign-in options, online services list, sign-in chooser, language gate, select a language, first screen language, kiosk language screen.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Sign-in menu with several services (`sign-in-menu`)
 
 The Sign in button opens a short list of services, each with a line about it. Best for: Banks, telecoms, insurers and suites with two to six separate sign-ins. Avoid when: There is one sign-in. Or the email can decide by itself where a person belongs.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/sign-in-menu.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/sign-in-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/sign-in-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/sign-in-menu.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/sign-in-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/sign-in-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/sign-in-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/sign-in-menu.html)
 
 ### 2. Profile picker (who is watching?) (`profile-picker`)
 
 Pick your face at the start. Some ask for a PIN, and a child’s cannot be left. Best for: Video, music, games and learning at home, and shared tablets at work. Avoid when: Each person signs in with an account of their own. Then use an account chooser.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/profile-picker.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/profile-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/profile-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/profile-picker.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/profile-picker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/profile-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/profile-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/profile-picker.html)
 
 ### 3. All sign-in options on one page (`sign-in-options-page`)
 
 A page lists every service, grouped by kind of customer, with a line about each. Best for: Banks, governments, universities and large firms with more than six sign-ins. Avoid when: Two or three services. A menu under the button is quicker.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/sign-in-options-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/sign-in-options-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/sign-in-options-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/sign-in-options-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/sign-in-options-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/sign-in-options-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/sign-in-options-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/sign-in-options-page.html)
 
 ### 4. Over 18? Yes or no (`age-yes-or-no`)
 
 One question and two buttons: yes, I am 18 or older, or no. Best for: Alcohol, trailers and games where the law asks for a warning and not for proof. Avoid when: The law asks for proof, or children are harmed by what is behind it.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/age-yes-or-no.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/age-yes-or-no.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/age-yes-or-no-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/age-yes-or-no.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/age-yes-or-no.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/age-yes-or-no.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/age-yes-or-no-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/age-yes-or-no.html)
 
 ### 5. Age check by date of birth (`age-by-birth-date`)
 
 Asks when you were born, without saying which age is needed. Best for: Sign-ups and shops with an age limit, where a declared age is enough. Avoid when: Yes or no is all you need. A birth date is personal data.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/age-by-birth-date.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/age-by-birth-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/age-by-birth-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/age-by-birth-date.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/age-by-birth-date.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/age-by-birth-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/age-by-birth-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/age-by-birth-date.html)
 
 ### 6. Language choice as the first screen (`language-first-screen`)
 
 Before anything else, pick your language from a list written in its own words. Best for: First start of an app or device, and kiosks used by travellers and patients. Avoid when: A website: guess from the browser, start at once, and offer a change at the top.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/language-first-screen.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/language-first-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/language-first-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/language-first-screen.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/language-first-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/language-first-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/language-first-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/language-first-screen.html)
 
 ### 7. Age check by face, ID or wallet (`age-by-face-or-id`)
 
 Prove your age with a look at the camera, a photo of your ID or an ID app. Best for: Content, chats and goods for adults where the law asks for real checks. Avoid when: A declared age is enough. This costs time, money and trust.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/age-by-face-or-id.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/age-by-face-or-id.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/age-by-face-or-id-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/age-by-face-or-id.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/age-by-face-or-id.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/age-by-face-or-id.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/age-by-face-or-id-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/age-by-face-or-id.html)
 
 ## Pitfalls
 
@@ -84,6 +84,6 @@ Prove your age with a look at the camera, a photo of your ID or an ID app. Best 
 
 ## Often used with it
 
-[Navbars](https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md), [Sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md), [Landing pages](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md), [ID, tax, PIN and expiry date fields](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields.md)
+[Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [ID, tax, PIN and expiry date fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=entry-gates. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=entry-gates. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.json

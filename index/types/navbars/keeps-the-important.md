@@ -3,7 +3,7 @@
 
 Links that do not fit move into a More menu, least used first.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Five to twelve links on widths you cannot predict: side-by-side windows, zoom, long translations.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every width shows as many links as it can hold; The most used links never disappear, on a phone either; No separate breakpoint for every language
 - Costs: Links are not always in the same place. On a phone Products leaves the bar as soon as another page takes its room; Whatever sits under More is hardly seen; Needs measuring in code
 - Seen in: GitHub (repository pages fold into More)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/keeps-the-important.html (add `?state=tight`, `?state=wide`, `?state=open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/keeps-the-important.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/keeps-the-important-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/keeps-the-important.html (add `?state=tight`, `?state=wide`, `?state=open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/keeps-the-important.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/keeps-the-important-phone.jpg)
 
 ## Anatomy
 
@@ -72,17 +72,17 @@ The same bar: logo, two or three links, More and the account. The list under Mor
 
 ## The same job elsewhere
 
-- phone: Four pages in the bar at the bottom and the rest in a sheet. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
+- phone: Four pages in the bar at the bottom and the rest in a sheet. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
 - tablet: The same bar. Side-by-side windows make it narrower and wider all day, which is what it is made for.
-- desktop: The same idea for buttons in a toolbar. See [Overflow toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
+- desktop: The same idea for buttons in a toolbar. See [Overflow toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
 
 ## Also consider
 
-- [Simple navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
-- [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/dropdown-menus.md): A few links on top. Those with an arrow open a short menu right under them.
-- [Tabs with a More menu](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
-- [Overflow toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
-- Alternative to [Sticky header that shrinks](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
+- [Simple navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
+- [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/dropdown-menus.md): A few links on top. Those with an arrow open a short menu right under them.
+- [Tabs with a More menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
+- [Overflow toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
+- Alternative to [Sticky header that shrinks](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 One menu splits the bars by channel, product, country or device; press a part to look inside.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A total that people want explained, with two to ten things to split it by
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The answer appears in the chart itself; Parts and their shares stand beside it; Leads from one split to the next without a new report
 - Costs: Four named parts at most, the rest is Other; Middle parts of a stack are hard to compare
 - Seen in: PostHog, Mixpanel, Metabase
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/break-down-by.html (add `?state=not-broken-down`, `?state=many-values`, `?state=one-value-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/break-down-by.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/break-down-by-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/break-down-by.html (add `?state=not-broken-down`, `?state=many-values`, `?state=one-value-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/break-down-by.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/break-down-by-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The list stands under the chart, each part 44 px high. The menu comes up from be
 
 ## Also consider
 
-- [Breakdown table with bars](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/breakdown-table.md): A table under the chart lists every part with a bar; unfold it further and tick rows to draw them.
-- [Drill-through menu](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/drill-through-menu.md): Press a bar for a menu: see its records, zoom in to days, or break it down.
-- [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
+- [Breakdown table with bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/breakdown-table.md): A table under the chart lists every part with a bar; unfold it further and tick rows to draw them.
+- [Drill-through menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/drill-through-menu.md): Press a bar for a menu: see its records, zoom in to days, or break it down.
+- [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.

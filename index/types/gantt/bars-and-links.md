@@ -3,7 +3,7 @@
 
 Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One project with a fixed end, where tasks wait for each other and a delay in one place moves others: building, events, launches, moving house or office.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what a delay does before you save it; Shows which tasks have no room at all; Dates, order and progress in one picture
 - Costs: Somebody has to keep every date true; Needs about 1,000 px; a phone gets a list; The most work to build of all these
 - Seen in: Microsoft Planner, Jira advanced roadmaps, Notion, Airtable
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/bars-and-links.html (add `?state=moved`, `?state=late`, `?state=no-dates`, `?state=table`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/bars-and-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/bars-and-links-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/bars-and-links.html (add `?state=moved`, `?state=late`, `?state=no-dates`, `?state=table`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/bars-and-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/bars-and-links-phone.jpg)
 
 ## Anatomy
 
@@ -90,16 +90,16 @@ A list by phase, no chart. Each task shows its name, dates, person and a thin st
 - phone: A list by phase with a small strip per task; dates are typed in a sheet, no chart to pan.
 - tablet: The same chart with 44 px rows; hold a bar to lift it, or move it with the pencil.
 - tv: The wall screen in the project room: this week and next, today's line, late tasks in words, nothing to press.
-- tv: When the daily round needs what is in hand rather than dates. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
+- tv: When the daily round needs what is in hand rather than dates. See [Board on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/)
 - watch: Only the next date of yours and whether it still holds.
 
 ## Also consider
 
-- [Project timeline by team](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/bars-by-team.md): One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
-- [Project timeline with dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
-- [Task dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
-- [Weekly date check-in](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/weekly-date-check.md): Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
-- Alternative to [Room and resource timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
-- Alternative to [Timeline of departures](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/timeline-of-departures.md) in Travel and availability results pages: Each journey is a bar on the hours of the day; a line marks when you must be there.
+- [Project timeline by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/bars-by-team.md): One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
+- [Project timeline with dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
+- [Task dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- [Weekly date check-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/weekly-date-check.md): Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
+- Alternative to [Room and resource timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
+- Alternative to [Timeline of departures](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/timeline-of-departures.md) in Travel and availability results pages: Each journey is a bar on the hours of the day; a line marks when you must be there.

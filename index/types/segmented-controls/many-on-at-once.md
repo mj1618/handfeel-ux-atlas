@@ -3,7 +3,7 @@
 
 Each button turns on or off by itself, so several can be on together.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to seven things people combine: lines on a chart, weekdays, text styles, columns, quick filters.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Any combination in a few clicks; What is on and what is off are both visible; Can double as the legend of a chart
 - Costs: Wider than a segmented control, because each button needs a tick box; Everything can be off, which needs its own message; Swapping one thing for another takes two clicks, and seeing one alone means turning the others off
 - Seen in: Visual Studio Code, Apple Keynote, Bootstrap, Adobe React Aria
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/many-on-at-once.html (add `?state=all`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/previews/many-on-at-once-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/segmented-controls/many-on-at-once.html (add `?state=all`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/segmented-controls/previews/many-on-at-once-phone.jpg)
 
 ## Anatomy
 
@@ -80,12 +80,12 @@ Four toggles with words become two columns, 44 px high. Seven weekday letters fi
 
 ## Also consider
 
-- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
-- [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
-- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
-- Alternative to [Toggle switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
-- Alternative to [Button group](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/button-group.md) in Buttons: Related buttons in one joined strip or one row. What does not fit goes behind More.
-- Alternative to [Category tabs over cards](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/category-tabs-over-cards.md) in Card grids: Tabs with a number each stand over the cards. Press one, and only its cards stay.
+- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
+- [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
+- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+- Alternative to [Toggle switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
+- Alternative to [Button group](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/button-group.md) in Buttons: Related buttons in one joined strip or one row. What does not fit goes behind More.
+- Alternative to [Category tabs over cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/category-tabs-over-cards.md) in Card grids: Tabs with a number each stand over the cards. Press one, and only its cards stay.
 
 ## Tested by agents, not by people
 

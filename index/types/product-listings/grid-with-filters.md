@@ -3,7 +3,7 @@
 
 Pictures in a grid. Tick filters at the side and the grid narrows at once.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Most shops: anything that is chosen by eye, from 20 products to thousands.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody already knows how it works; Pictures decide quickly what is not wanted; Copes with any number of products
 - Costs: Figures cannot be compared across cards; Needs clean attributes on every product; Several visits to product pages and back
 - Seen in: WooCommerce shops, Most sites in Baymard’s product list benchmark
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/grid-with-filters.html (add `?state=filtered`, `?state=none`, `?state=few`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/grid-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/grid-with-filters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/grid-with-filters.html (add `?state=filtered`, `?state=none`, `?state=few`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/grid-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/grid-with-filters-phone.jpg)
 
 ## Anatomy
 
@@ -77,19 +77,19 @@ Two columns. Filters and Sort are two equal buttons in a bar that stays at the t
 
 - phone: The same grid with two columns, and filters in a full sheet with a live count on its button.
 - tablet: Three columns; the filter column folds away to a button in portrait.
-- tv: Rows of large pictures moved through with the remote; two or three filters at most. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: Rows of large pictures moved through with the remote; two or three filters at most. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - kiosk: Large cards, six on a screen, categories in place of filters.
-- Equivalent to [Storefront with product grid](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md) in Seller pages in a marketplace: A slim header with the seller, then all their products with kinds beside them.
+- Equivalent to [Storefront with product grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-storefront-with-product-grid.md) in Seller pages in a marketplace: A slim header with the seller, then all their products with kinds beside them.
 
 ## Also consider
 
-- [Product list with specs](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/rows-with-facts.md): One product per row, the same facts in columns. Tick a few to compare them.
-- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md): Choose version, pack and quantity on the card. The basket stays open beside it.
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
-- Alternative to [Search results page](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
-- Alternative to [Mega menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+- [Product list with specs](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/rows-with-facts.md): One product per row, the same facts in columns. Tick a few to compare them.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md): Choose version, pack and quantity on the card. The basket stays open beside it.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
+- Alternative to [Search results page](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
+- Alternative to [Mega menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
 
 ## Tested by agents, not by people
 

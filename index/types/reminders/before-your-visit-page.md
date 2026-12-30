@@ -3,7 +3,7 @@
 
 The link in a reminder opens one page: confirm, move or cancel, what to bring, how to get there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/reminders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First visits, clinics, inspections, courses and home services: people have to prepare or find the place.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No sign-in: the link is enough; Shows free times instead of a list of three; Holds the map, what to bring and the number to call; Can be opened again on the way
 - Costs: One more step than answering a text; Anybody with the link can open it, so it must say little
 - Seen in: Square Appointments and Calendly, whose messages lead to pages for changes, GOV.UK guidance on what an appointment message should hold
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/before-your-visit-page.html (add `?state=coming`, `?state=moving`, `?state=cancelled`, `?state=too-late`, `?state=over`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/previews/before-your-visit-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/previews/before-your-visit-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/before-your-visit-page.html (add `?state=coming`, `?state=moving`, `?state=cancelled`, `?state=too-late`, `?state=over`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/before-your-visit-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/before-your-visit-page-phone.jpg)
 
 ## Anatomy
 
@@ -84,6 +84,6 @@ Made for it: one column with the answer first, buttons across the width, everyth
 
 ## Also consider
 
-- [Appointment reminder text](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/appointment-reminder-with-reply.md): A text with day, time and place; answer yes, move or cancel, and the calendar follows.
-- [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
-- [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
+- [Appointment reminder text](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/appointment-reminder-with-reply.md): A text with day, time and place; answer yes, move or cancel, and the calendar follows.
+- [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.

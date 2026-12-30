@@ -3,7 +3,7 @@
 
 Several feeds side by side, each scrolling on its own; you choose the columns.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Community managers, support and press teams that watch several groups or topics all day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Several groups in view without switching; Every column keeps its own place and its own new posts; People build the view their work needs
 - Costs: Too much at once for most people; Somebody has to set it up; The same post can stand in two columns
 - Seen in: Mastodon (advanced web interface), deck.blue (for Bluesky)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/multi-column-deck.html (add `?state=new-waiting`, `?state=adding`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/multi-column-deck.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/multi-column-deck-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/multi-column-deck.html (add `?state=new-waiting`, `?state=adding`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/multi-column-deck.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/multi-column-deck-phone.jpg)
 
 ## Anatomy
 
@@ -69,15 +69,15 @@ One column at a time, as wide as the screen. A row of names with icons on top sc
 
 ## The same job elsewhere
 
-- phone: One column at a time with a row of names on top. See [Scrollable tabs at the top](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/scrolling-row.md) in Phone navigation: All places in one row at the top. Scroll the row or swipe the page to the next.
+- phone: One column at a time with a row of names on top. See [Scrollable tabs at the top](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/scrolling-row.md) in Phone navigation: All places in one row at the top. Scroll the row or swipe the page to the next.
 - tablet: Two or three columns lying down, one upright.
 - desktop: On a second screen: the same page, wide, left open all day.
 
 ## Also consider
 
-- [Three-column social layout](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/three-column-social-layout.md): Groups at the left, the feed in the middle, events and people at the right.
-- [Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
-- [Compact headline feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
+- [Three-column social layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/three-column-social-layout.md): Groups at the left, the feed in the middle, events and people at the right.
+- [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- [Compact headline feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
 
 ## Tested by agents, not by people
 

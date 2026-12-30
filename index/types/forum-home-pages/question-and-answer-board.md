@@ -3,7 +3,7 @@
 
 Only questions, each with its number of answers, Solved, and the answer in the list.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers or staff who help each other with a product, where most questions have one right answer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Solved questions show their answer without being opened; "No answer yet" gives helpers a list to work through; Questions that were asked before are caught before the form
 - Costs: Strict: ideas, talk and events need a corner of their own; Catching up is weak: no list of what is new, and new answers do not move a question up; About six questions fit on a screen; Asking takes two steps instead of one
 - Seen in: Stack Overflow and Stack Internal, GitHub Discussions (Q&A category)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/question-and-answer-board.html (add `?state=no-answer-yet`, `?state=solved`, `?state=asked-before`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/previews/question-and-answer-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/previews/question-and-answer-board-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/forum-home-pages/question-and-answer-board.html (add `?state=no-answer-yet`, `?state=solved`, `?state=asked-before`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/forum-home-pages/previews/question-and-answer-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/forum-home-pages/previews/question-and-answer-board-phone.jpg)
 
 ## Anatomy
 
@@ -82,13 +82,13 @@ The right column becomes a "Subject" select under the tabs. The box shrinks to 5
 
 - phone: Same list; asking starts with the search and can be spoken.
 - voice: Say the question, hear the marked answer and who gave it.
-- web: When the company answers and the questions are few and known. See [FAQ pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+- web: When the company answers and the questions are few and known. See [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
 
 ## Also consider
 
-- [Search-first community home](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/search-first-community-home.md): One large search field on top; results show the answer, and asking comes last.
-- [FAQ pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
-- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- [Search-first community home](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/search-first-community-home.md): One large search field on top; results show the answer, and asking comes last.
+- [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
 
 ## Tested by agents, not by people
 

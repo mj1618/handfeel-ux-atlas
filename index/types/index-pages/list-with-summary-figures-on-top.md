@@ -3,7 +3,7 @@
 
 Totals over the list. Click one to see the rows behind it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/index-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists of money or stock where the total is the reason to look
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: "How much is unpaid" is answered before anything is pressed, and "which ones" with one press; Sums follow the search, the filter and the ticks: the total to read out on the phone is there; Total and owing stand side by side, summed at the foot
 - Costs: 92 px on top of every visit, for figures people stop reading if they never act on them; Five at most, chosen by you, not by the team; On very long lists the server has to keep the sums ready; Without the right to see money most of it is gone
 - Seen in: HubSpot index pages (up to six metrics over the records)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/list-with-summary-figures-on-top.html (add `?state=figure-pressed`, `?state=filtered`, `?state=no-prices`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/previews/list-with-summary-figures-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/previews/list-with-summary-figures-on-top-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/index-pages/list-with-summary-figures-on-top.html (add `?state=figure-pressed`, `?state=filtered`, `?state=no-prices`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/index-pages/previews/list-with-summary-figures-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/index-pages/previews/list-with-summary-figures-on-top-phone.jpg)
 
 ## Anatomy
 
@@ -99,16 +99,16 @@ The strip scrolls sideways, two and a half figures wide and about 90 px high; th
 - phone: The strip scrolls. If one figure matters most, show that one large and put the others in a sheet behind it.
 - tablet: Three figures fit upright, five across.
 - watch: One figure on the watch face, "Not paid $9,320", and a press lists the five largest.
-- desktop: The strip alone, for use over charts and other lists. See [Stat tiles as filters](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+- desktop: The strip alone, for use over charts and other lists. See [Stat tiles as filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
 
 ## Also consider
 
-- [Stat tiles as filters](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
-- [Table with saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-saved-view-tabs.md): Tabs over the table hold the filters people use every day, each with its count.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- Alternative to [Invoice list with detail](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/invoice-list-with-detail.md) in Accounting screens: Invoices on the left; the chosen one beside it, with what is owed and what happened.
-- Alternative to [Report table with owners](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.
+- [Stat tiles as filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+- [Table with saved view tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/table-with-saved-view-tabs.md): Tabs over the table hold the filters people use every day, each with its count.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- Alternative to [Invoice list with detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/invoice-list-with-detail.md) in Accounting screens: Invoices on the left; the chosen one beside it, with what is owed and what happened.
+- Alternative to [Report table with owners](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.
 
 ## Tested by agents, not by people
 

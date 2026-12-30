@@ -3,7 +3,7 @@
 
 Figures change by themselves and are marked; rows only move when you press Sort again.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Sales today, support queues, deliveries, prices: figures that change every few seconds
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Always current, without losing the row you are reading; Changes can be seen after they happened, with their size; It says plainly when it is not live
 - Costs: The order can be out of date until you press the button; Movement tires people who are trying to read; Needs a live feed, and catching up after a gap. It does not replace the full list
 - Seen in: AG Grid
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/live-rows.html (add `?state=steady`, `?state=paused`, `?state=no-connection`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/live-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/live-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/live-rows.html (add `?state=steady`, `?state=paused`, `?state=no-connection`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/live-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/live-rows-phone.jpg)
 
 ## Anatomy
 
@@ -78,15 +78,15 @@ Strip with Pause, 'Live', '3 out of order' and 'Sort again'. While paused it say
 - phone: Today's best sellers as list rows, and a notification when something sells out.
 - watch: One number: sales today, with the change since the last look.
 - tv: On a wall, sort again by itself every 30 s: nobody is pressing anything there.
-- terminal: A list of running processes that refreshes by itself and can be frozen. See [Process Tree with Signal Menu](https://mj1618.github.io/handfeel-ux-library/components/terminal/process-tree-signal-menu/component.json): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/process-tree-signal-menu/)
+- terminal: A list of running processes that refreshes by itself and can be frozen. See [Process Tree with Signal Menu](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/process-tree-signal-menu/component.json): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/process-tree-signal-menu/)
 
 ## Also consider
 
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
-- [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch.md): Hear about real problems early, and about nothing else.
-- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- Alternative to [Updated 4 minutes ago, with refresh](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/updated-ago-with-refresh.md) in Last updated and content freshness: The age of the figures counts up beside a Refresh button.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
+- [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md): Hear about real problems early, and about nothing else.
+- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- Alternative to [Updated 4 minutes ago, with refresh](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/updated-ago-with-refresh.md) in Last updated and content freshness: The age of the figures counts up beside a Refresh button.
 
 ## Tested by agents, not by people
 

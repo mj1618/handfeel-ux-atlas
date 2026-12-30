@@ -3,7 +3,7 @@
 
 New answers wait in a list until somebody takes them, replies and marks them as done.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-responses.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contact, feedback, quote and sign-up forms where people expect an answer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is forgotten and nobody replies twice; Reply without leaving the answer; Shows who works on what
 - Costs: Needs people who keep it empty; Says nothing about the overall result
 - Seen in: Suggestion Ox, status and assignee on submissions, Jotform Inbox, states of submissions
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/response-inbox.html (add `?state=in-progress`, `?state=writing`, `?state=replied`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/response-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/response-inbox-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/response-inbox.html (add `?state=in-progress`, `?state=writing`, `?state=replied`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/response-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/response-inbox-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The list first. An answer fills the screen with a back arrow, and the reply stay
 
 ## Also consider
 
-- [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Single response with next and previous](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/single-response.md): One person’s whole form, as they filled it in, with arrows to the next person.
+- [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Single response with next and previous](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/single-response.md): One person’s whole form, as they filled it in, with arrows to the next person.

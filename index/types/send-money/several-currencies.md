@@ -3,7 +3,7 @@
 
 A list of currencies. Type an amount in any row and all others follow.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/send-money.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Travel, prices in shops, comparing offers from several countries
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One amount in up to ten currencies; Works offline with the last rates and says how old they are; No choosing of from and to
 - Costs: No fee, so it is not what a bank would give; A long list pushes the row you need down; Rows look like a form that wants to be filled
 - Seen in: Xe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/several-currencies.html (add `?state=typed-in-yen`, `?state=ten-currencies`, `?state=empty`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/several-currencies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/several-currencies-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/several-currencies.html (add `?state=typed-in-yen`, `?state=ten-currencies`, `?state=empty`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/several-currencies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/several-currencies-phone.jpg)
 
 ## Anatomy
 
@@ -73,5 +73,5 @@ The same rows, full width. The name wraps under the code. With the number keys o
 
 ## Also consider
 
-- [Currency converter: send, fee, rate, they get](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/currency-converter.md): Two linked amounts. Type in either; fee and rate stand between them.
-- [Number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/number-input.md) in Number, money and slider fields: A plain box for typing a number, with a unit or prefix and a short hint.
+- [Currency converter: send, fee, rate, they get](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/currency-converter.md): Two linked amounts. Type in either; fee and rate stand between them.
+- [Number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/number-input.md) in Number, money and slider fields: A plain box for typing a number, with a unit or prefix and a short hint.

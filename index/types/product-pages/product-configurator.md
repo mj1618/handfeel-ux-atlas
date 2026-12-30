@@ -3,7 +3,7 @@
 
 Build it from parts. The picture and price change with every choice.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Made to order goods: furniture, bikes, kitchens, computers, signs, engraved gifts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People see what they will get before paying; Impossible orders cannot be placed, and the reason is clear; A saved design can be sent to whoever decides
 - Costs: A picture or drawing for every part, in every colour; The rules between parts have to be written and kept; Choosing takes minutes, and some give up; A second one that differs a little means changing the parts and adding again
 - Seen in: Oakywood, Mini USA
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/product-configurator.html (add `?state=does-not-go-together`, `?state=saved`, `?state=price-in-detail`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/product-configurator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/product-configurator-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/product-configurator.html (add `?state=does-not-go-together`, `?state=saved`, `?state=price-in-detail`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/product-configurator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/product-configurator-phone.jpg)
 
 ## Anatomy
 
@@ -79,21 +79,21 @@ The picture stays at the top, about a third of the screen, and the choices scrol
 
 ## The same job elsewhere
 
-- phone: Parts placed straight on a picture of the product. See [Half-and-Half Pizza Builder](https://mj1618.github.io/handfeel-ux-library/components/phone/half-and-half-pizza-builder/component.json): Build a pizza by putting each topping on the left half, the whole or the right half, and watch it land there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/half-and-half-pizza-builder/)
+- phone: Parts placed straight on a picture of the product. See [Half-and-Half Pizza Builder](https://mj1618.github.io/handfeel-ux-atlas/components/phone/half-and-half-pizza-builder/component.json): Build a pizza by putting each topping on the left half, the whole or the right half, and watch it land there. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/half-and-half-pizza-builder/)
 - tablet: In the showroom: seller and customer side by side, with the design sent to the customer at the end.
-- kiosk: One question per screen with large pictures, and a code to take the design home. See [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
+- kiosk: One question per screen with large pictures, and a code to take the design home. See [Auto-advance choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
 - spatial: The product at real size in your own room, with the choices on a small panel beside it.
 - print: A sheet with picture, parts, price and the code that opens it again.
 
 ## Also consider
 
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md): Pictures at the left. Price, choices and button stay in view at the right.
-- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/sections-and-extras.md) in Repeating rows and line items: Lines are grouped under headings with subtotals; some can be optional extras.
-- Alternative to [From price](https://mj1618.github.io/handfeel-ux-library/index/types/price-displays/from-price.md) in Prices and sale badges: Shows the lowest price until you have chosen, then the exact one.
-- Alternative to [Required accessory check](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/required-accessory-check.md) in Related products and add-ons: Lists what the product cannot run without; for each, add one that fits or say you have it.
-- Alternative to [Build your own box](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/build-your-own-box.md) in Storefront: finding and buying: Choose a box size and fill its places. The price is fixed from the start.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md): Pictures at the left. Price, choices and button stay in view at the right.
+- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/sections-and-extras.md) in Repeating rows and line items: Lines are grouped under headings with subtotals; some can be optional extras.
+- Alternative to [From price](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/from-price.md) in Prices and sale badges: Shows the lowest price until you have chosen, then the exact one.
+- Alternative to [Required accessory check](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/required-accessory-check.md) in Related products and add-ons: Lists what the product cannot run without; for each, add one that fits or say you have it.
+- Alternative to [Build your own box](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/build-your-own-box.md) in Storefront: finding and buying: Choose a box size and fill its places. The price is fixed from the start.
 
 ## Tested by agents, not by people
 

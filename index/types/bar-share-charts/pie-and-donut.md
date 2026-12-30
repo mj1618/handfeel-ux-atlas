@@ -3,7 +3,7 @@
 
 A circle cut into slices: each has its name and share beside it, the total is in the middle.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to five clearly different parts of one whole: channels, plans, new and returning customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows it: a circle means the whole; A half, a third or a quarter is seen at once; The middle of the ring has room for the total
 - Costs: Close shares cannot be ranked by eye, only by their figures; Needs a lot of space for few numbers; Names do not fit beside the slices on a phone and move into a list; Shows one total, so no comparison with last year
 - Seen in: PostHog (pie and donut), Pipedrive (pie chart in reports), Datawrapper (pie and donut)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/pie-and-donut.html (add `?state=pie`, `?state=slice-pressed`, `?state=everything-else`, `?state=nearly-equal`, `?state=as-bars`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/pie-and-donut.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/pie-and-donut-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/pie-and-donut.html (add `?state=pie`, `?state=slice-pressed`, `?state=everything-else`, `?state=nearly-equal`, `?state=as-bars`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/pie-and-donut.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/pie-and-donut-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ The circle is 236 px wide in the middle. The names become a list below it, 48 px
 
 ## Also consider
 
-- [Stacked share bar](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- Alternative to [Top N with others](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/top-few-and-the-rest.md): The largest few have a bar each; everything else is summed in one grey bar you can open.
+- [Stacked share bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- Alternative to [Top N with others](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/top-few-and-the-rest.md): The largest few have a bar each; everything else is summed in one grey bar you can open.

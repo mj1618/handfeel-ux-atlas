@@ -3,7 +3,7 @@
 
 An overview lists what is waiting. Each kind of thing has its own tab with a count.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long relations with many kinds of things: property managers, clinics, agencies on retainer, support customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known pattern, nothing to learn; Every kind of thing has one fixed place and address; Grows by one more tab
 - Costs: Requests are a list to open, not a form to fill in; On a phone two or three tabs are out of sight; Small jobs leave tabs empty
 - Seen in: HoneyBook, Jobber, Smokeball
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/portal-with-tabs.html (add `?state=new-project`, `?state=no-visits`, `?state=finished`, `?state=staff-view`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/previews/portal-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/previews/portal-with-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/portal-with-tabs.html (add `?state=new-project`, `?state=no-visits`, `?state=finished`, `?state=staff-view`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/previews/portal-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/previews/portal-with-tabs-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ The tabs become a strip that scrolls sideways and is cut in the middle of a word
 
 ## The same job elsewhere
 
-- phone: Up to five tabs move to a bar at the bottom, the rest goes under More. See [Phone navigation](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
+- phone: Up to five tabs move to a bar at the bottom, the rest goes under More. See [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
 - tablet: The same page. In portrait the overview has one column.
 - email: A weekly summary with the same blocks, sent only when something changed.
 - tv: No use: private papers and payments do not belong on a shared screen.
 
 ## Also consider
 
-- [Next step first](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
-- [Account overview with sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/account-overview-with-side-menu.md) in My account pages: A sidebar lists the sections. The overview shows the current order and subscription.
-- [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
-- Alternative to [Project timeline](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/project-timeline-portal.md): All steps from start to finish, with dates, photos, today, and what each step needs.
+- [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
+- [Account overview with sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/account-overview-with-side-menu.md) in My account pages: A sidebar lists the sections. The overview shows the current order and subscription.
+- [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- Alternative to [Project timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/project-timeline-portal.md): All steps from start to finish, with dates, photos, today, and what each step needs.
 
 ## Tested by agents, not by people
 

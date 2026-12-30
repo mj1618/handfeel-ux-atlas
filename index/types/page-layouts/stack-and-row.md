@@ -3,7 +3,7 @@
 
 Parts go down or across with one even gap that the parent sets.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The inside of every card, form, toolbar, list row and dialog
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No margins to add up or to undo; Any part can be added, hidden or moved and the space stays right; Seven patterns cover nearly everything
 - Costs: Columns do not line up from one row to the next; Too many stacks in stacks are hard to follow
 - Seen in: GitHub Primer Stack, Shopify Polaris has stacks and inline rows, Every Layout describes stack, cluster and sidebar
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/stack-and-row.html (add `?state=space-shown`, `?state=long-names`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/stack-and-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/stack-and-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/stack-and-row.html (add `?state=space-shown`, `?state=long-names`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/stack-and-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/stack-and-row-phone.jpg)
 
 ## Anatomy
 
@@ -67,14 +67,14 @@ Rows of fields and of facts become stacks. Rows of an icon, a name and a button 
 ## The same job elsewhere
 
 - phone: The same, with 16 px at the edge and 44 px high parts.
-- watch: Stacks only, 4 to 8 px apart, at most two things in a row. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- watch: Stacks only, 4 to 8 px apart, at most two things in a row. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - tv: Gaps two to three times as large, so that the focused part can grow.
 - desktop: Native stack views with a spacing value do the same job.
 - terminal: One empty line between groups, two spaces between columns.
 
 ## Also consider
 
-- [12-column grid and equal columns](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/column-grid.md): Parts line up on shared column lines, three, four or six in a row.
-- [Space only](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/space-only.md) in Dividers and grouping: Groups are far apart, things in a group are close. No line at all.
-- [Heading and space, no card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/no-card.md) in Cards and containers: No box at all: a heading, and more space above it than below it.
-- [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- [12-column grid and equal columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/column-grid.md): Parts line up on shared column lines, three, four or six in a row.
+- [Space only](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers/space-only.md) in Dividers and grouping: Groups are far apart, things in a group are close. No line at all.
+- [Heading and space, no card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/no-card.md) in Cards and containers: No box at all: a heading, and more space above it than below it.
+- [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.

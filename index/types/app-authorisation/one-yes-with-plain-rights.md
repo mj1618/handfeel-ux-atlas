@@ -3,7 +3,7 @@
 
 One page says who asks, what it can and cannot do, then Allow or Cancel.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps that need two to five rights that belong together
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read in ten seconds, answered with one press; The app gets everything or nothing, which is simple to build; "It cannot" settles most worries
 - Costs: One right too many costs the whole yes; People press Allow without reading; Says nothing about which projects are touched
 - Seen in: GitHub (OAuth apps), Google Account (apps that ask for one right)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/one-yes-with-plain-rights.html (add `?state=allowed`, `?state=cancelled`, `?state=app-not-checked`, `?state=allowed-before`, `?state=bad-link`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/one-yes-with-plain-rights.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/one-yes-with-plain-rights-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/one-yes-with-plain-rights.html (add `?state=allowed`, `?state=cancelled`, `?state=app-not-checked`, `?state=allowed-before`, `?state=bad-link`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/one-yes-with-plain-rights.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/one-yes-with-plain-rights-phone.jpg)
 
 ## Anatomy
 
@@ -80,13 +80,13 @@ One column. Cancel and Allow stay side by side under the lists. The account menu
 
 - phone: The same page in the system's sign-in window, so that the address and the saved password are there.
 - desktop: A desktop app opens the browser for this and waits: "Finish in your browser".
-- tv: A code to use on the phone. See [Device code: type a code from a TV or terminal](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/code-from-another-device.md): The TV shows a short code; type it here, compare, then allow.
+- tv: A code to use on the phone. See [Device code: type a code from a TV or terminal](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/code-from-another-device.md): The TV shows a short code; type it here, compare, then allow.
 - voice: A card in the phone app. Never a yes by voice.
 
 ## Also consider
 
-- [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/choose-the-rights.md): Needed rights are fixed; each extra is a switch that says what stops without it.
-- [Consent with a preview of your data](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/see-what-it-sees.md): Beside each right you see your real projects and names that the app would get.
-- [OAuth connection](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
-- Alternative to [Connected apps list](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/connected-apps-list.md) in Apps and people with access: Every app that can use my account: what it sees and changes, its last use, and Remove access.
-- Alternative to [Admin approval: ask an administrator](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/admin-must-agree.md): A member sends a request with a reason; an administrator allows or declines it.
+- [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/choose-the-rights.md): Needed rights are fixed; each extra is a switch that says what stops without it.
+- [Consent with a preview of your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/see-what-it-sees.md): Beside each right you see your real projects and names that the app would get.
+- [OAuth connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
+- Alternative to [Connected apps list](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/connected-apps-list.md) in Apps and people with access: Every app that can use my account: what it sees and changes, its last use, and Remove access.
+- Alternative to [Admin approval: ask an administrator](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/admin-must-agree.md): A member sends a request with a reason; an administrator allows or declines it.

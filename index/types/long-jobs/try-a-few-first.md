@@ -3,7 +3,7 @@
 
 Run 10 first, look at the results, then run the other 1,240 or change something.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: Jobs that cannot be taken back or cost money per item: emails, letters, payments, AI columns.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A mistake reaches 10 people, not 1,250; Real results, not a preview; The big button feels safe
 - Costs: One more step each time; Somebody has to look closely; The test ones have really gone out and stay wrong
 - Seen in: Sigma AI columns (preview on the first rows)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/try-a-few-first.html (add `?state=start`, `?state=second-test`, `?state=sending`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/try-a-few-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/try-a-few-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/try-a-few-first.html (add `?state=start`, `?state=second-test`, `?state=sending`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/try-a-few-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/try-a-few-first-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ The list alone, with the two buttons at the bottom edge. Pressing a row opens th
 ## The same job elsewhere
 
 - phone: Results as cards to swipe through, then one button for the rest.
-- desktop: Check random samples until the software is sure enough about the whole batch. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
-- terminal: Runs on the first ones, prints what changed, and asks before it goes on. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- desktop: Check random samples until the software is sure enough about the whole batch. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/)
+- terminal: Runs on the first ones, prints what changed, and asks before it goes on. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 
 ## Also consider
 
-- [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Import preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
-- Alternative to [Automation test run](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
-- Alternative to [Approve and send](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
-- Alternative to [Fix and replay failed runs](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/fix-and-replay.md) in Automation overviews and runs: Repair the shared cause once, then all runs it stopped go on from the step they had reached.
+- [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- Alternative to [Automation test run](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
+- Alternative to [Approve and send](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
+- Alternative to [Fix and replay failed runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/fix-and-replay.md) in Automation overviews and runs: Repair the shared cause once, then all runs it stopped go on from the step they had reached.
 
 ## Tested by agents, not by people
 

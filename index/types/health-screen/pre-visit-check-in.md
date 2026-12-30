@@ -3,7 +3,7 @@
 
 Before the visit, patients confirm or correct what the clinic knows, one part at a time.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/health-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any clinic with returning patients, filled in at home or in the waiting room, mostly on a phone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is typed twice; Shows what people really take, before the doctor writes; No queue at the desk: “I’m here”
 - Costs: Only as good as what is on file; Many patients skip it unless a text reminds them; Somebody has to read the answers before the visit
 - Seen in: MyChart, OurNotes
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/pre-visit-check-in.html (add `?state=start`, `?state=medicine-changed`, `?state=ready-to-send`, `?state=sent`, `?state=arrived`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/previews/pre-visit-check-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/previews/pre-visit-check-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/pre-visit-check-in.html (add `?state=start`, `?state=medicine-changed`, `?state=ready-to-send`, `?state=sent`, `?state=arrived`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/pre-visit-check-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/pre-visit-check-in-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ The same column. The three answers fill the width under each medicine, “Save a
 
 ## The same job elsewhere
 
-- kiosk: At the entrance: birthday and name, the same questions with large buttons, then a number for the waiting room. Ends by itself after 60 seconds. See [Record page on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/record-pages-on-kiosk/component.json): Find your booking, see what is in it, add breakfast in the row, pay the rest and take the key. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/record-pages-on-kiosk/)
+- kiosk: At the entrance: birthday and name, the same questions with large buttons, then a number for the waiting room. Ends by itself after 60 seconds. See [Record page on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/record-pages-on-kiosk/component.json): Find your booking, see what is in it, add breakfast in the row, pay the rest and take the key. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/record-pages-on-kiosk/)
 - tablet: Handed out at the desk, locked to this form, and cleared when it is given back.
 - voice: A call the day before asks the same five questions and reads the answers back.
 - print: One sheet with what is on file and room to correct it.
-- watch: Only “I’m here”, when the watch reaches the practice. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- watch: Only “I’m here”, when the watch reaches the practice. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 
 ## Also consider
 
-- [Prefilled form to check](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
-- [Accordion form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Front desk check-in list](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/front-desk.md) in Appointment booking pages: A large list of who comes next, with Here, Form and Paid as buttons in each row.
-- [Last confirmed dates](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/last-confirmed.md) in Details and inline editing: Details show when they were last confirmed. Use an old one and it asks if it is still right.
-- Alternative to [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/registration-by-link.md) in Patient registration and requests: One topic per page on your own phone, saved as you go, checked at the end.
-- Alternative to [Patient portal home](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/patient-portal-home.md): The patient’s start page: new result in the doctor’s words, what to do, next visit, ask a question.
+- [Prefilled form to check](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+- [Accordion form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Front desk check-in list](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/front-desk.md) in Appointment booking pages: A large list of who comes next, with Here, Form and Paid as buttons in each row.
+- [Last confirmed dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/last-confirmed.md) in Details and inline editing: Details show when they were last confirmed. Use an old one and it asks if it is still right.
+- Alternative to [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/registration-by-link.md) in Patient registration and requests: One topic per page on your own phone, saved as you go, checked at the end.
+- Alternative to [Patient portal home](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/patient-portal-home.md): The patient’s start page: new result in the doctor’s words, what to do, next visit, ask a question.

@@ -3,7 +3,7 @@
 
 All steps in one card on the home page, with the next one open.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md
 Rebuild it with the product's own components. 
 
 - Best for: New accounts with 4 to 7 short steps and a home page people come back to.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One clear next step with one button; Everything left to do is in sight; Says why a step matters before it is started; Folds to one line and opens again
 - Costs: Pushes the rest of the home page down; Only seen on the home page; A long wait, such as a bank check, leaves it open for days
 - Seen in: Shopify, Salesforce Lightning
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/card-with-one-open.html (add `?state=half`, `?state=waiting`, `?state=problem`, `?state=hidden`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/previews/card-with-one-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/previews/card-with-one-open-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/card-with-one-open.html (add `?state=half`, `?state=waiting`, `?state=problem`, `?state=hidden`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/previews/card-with-one-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/previews/card-with-one-open-phone.jpg)
 
 ## Anatomy
 
@@ -90,14 +90,14 @@ Same card, 12 px from the edge. The time moves under the name, the picture goes,
 
 ## Also consider
 
-- [Floating checklist widget](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/follows-you-around.md): A small guide in the corner of every page that leads you to each step.
-- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, with the optional ones kept quiet below.
-- [Set-up guide as home](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/set-up-guide-as-home.md) in App home pages: Shows the set-up steps that are left until the account is ready to use.
-- [First-use empty state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
-- [Interactive walkthrough](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/learn-by-doing.md) in Product tours, hints and what’s new: Each step waits until you do the real thing, and what you make is yours.
-- Alternative to [Action list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/action-list.md) in Lists and feeds: Each row is a job: what it is for, what is left of it, and an arrow to do it.
-- Alternative to [Sample workspace](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
-- Alternative to [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- [Floating checklist widget](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/follows-you-around.md): A small guide in the corner of every page that leads you to each step.
+- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, with the optional ones kept quiet below.
+- [Set-up guide as home](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/set-up-guide-as-home.md) in App home pages: Shows the set-up steps that are left until the account is ready to use.
+- [First-use empty state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+- [Interactive walkthrough](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/learn-by-doing.md) in Product tours, hints and what’s new: Each step waits until you do the real thing, and what you make is yours.
+- Alternative to [Action list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/action-list.md) in Lists and feeds: Each row is a job: what it is for, what is left of it, and an arrow to do it.
+- Alternative to [Sample workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
+- Alternative to [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
 
 ## Tested by agents, not by people
 

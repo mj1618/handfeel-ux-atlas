@@ -3,7 +3,7 @@
 
 Type what something costs; it says yes, no, or the first day you can pay for it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and managers with one question: can we buy this, and when?
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: An answer in words, not a chart to read; Offers ways that were tested, not advice; Says what the answer depends on
 - Costs: A clear yes sounds surer than a forecast is; Useless without bills, wages and invoices in the product; Looks at money, not at whether it is a good idea
 - Seen in: Future Balance, CanIAffordThisNow
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/affordability-check.html (add `?state=yes`, `?state=planned`, `?state=too-much`, `?state=counts-on-less`, `?state=nothing-typed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/affordability-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/affordability-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/affordability-check.html (add `?state=yes`, `?state=planned`, `?state=too-much`, `?state=counts-on-less`, `?state=nothing-typed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/affordability-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/affordability-check-phone.jpg)
 
 ## Anatomy
 
@@ -85,8 +85,8 @@ Only name and cost are open; when, how and the amount to keep are behind one but
 
 ## Also consider
 
-- [Cash flow forecast](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/cash-flow-forecast.md): The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
-- [Cash flow planner](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
-- [Budget cards with spending limits](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/spending-limits.md): One card per budget: who looks after it, what is left, and a button to ask for more.
-- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
-- Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/reverse-calculator.md) in Checkers and calculators: Type the result you can live with and see which inputs would get you there.
+- [Cash flow forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/cash-flow-forecast.md): The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- [Cash flow planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
+- [Budget cards with spending limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/spending-limits.md): One card per budget: who looks after it, what is left, and a button to ask for more.
+- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/reverse-calculator.md) in Checkers and calculators: Type the result you can live with and see which inputs would get you there.

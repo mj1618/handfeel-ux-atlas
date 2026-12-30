@@ -3,7 +3,7 @@
 
 A table where the AI fills a whole column, one answer for each row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: The same small task for dozens to thousands of items: products, tickets, reviews, addresses
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Hundreds of answers in the time of one chat; Doubtful ones are found for you, and most are put right in one press; The result is already a table to export
 - Costs: A bad question makes hundreds of bad answers: the trial on three rows is not optional; No room for back and forth; A mistake nobody flagged is easy to miss among correct ones
 - Seen in: Airtable (AI fields)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/batch-prompt-table.html (add `?state=empty`, `?state=running`, `?state=checked`, `?state=limit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/previews/batch-prompt-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/previews/batch-prompt-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/batch-prompt-table.html (add `?state=empty`, `?state=running`, `?state=checked`, `?state=limit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/batch-prompt-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/batch-prompt-table-phone.jpg)
 
 ## Anatomy
 
@@ -87,19 +87,19 @@ One column at a time with a switch, each row a small block, source above and ans
 
 ## The same job elsewhere
 
-- phone: A stack of doubtful answers, one card at a time, approved or repaired between other things. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
-- desktop: When there are too many to read: check a sample, and see how many of the rest may be wrong. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
+- phone: A stack of doubtful answers, one card at a time, approved or repaired between other things. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/)
+- desktop: When there are too many to read: check a sample, and see how many of the rest may be wrong. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/)
 - email: One mail when a long run is done: how many are filled, how many to check, a link straight to those.
 
 ## Also consider
 
-- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- [Agents at work](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work.md): See what an AI agent is doing, answer its questions, and check that the work is right.
-- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
-- Alternative to [Interactive answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/interactive-answer.md) in AI answers and sources: The answer is one sentence and a live table you can filter, sort and act on.
-- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/estimate-before-run.md) in Usage and limits: Beside the button stands what this run will cost, and it changes with every setting.
-- Alternative to [Regenerate and compare answers](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/try-again-and-compare.md) in AI answers and sources: Try again keeps every answer. See two side by side, with the differences marked, and go on from one.
+- [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md): See what an AI agent is doing, answer its questions, and check that the work is right.
+- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
+- Alternative to [Interactive answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/interactive-answer.md) in AI answers and sources: The answer is one sentence and a live table you can filter, sort and act on.
+- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/estimate-before-run.md) in Usage and limits: Beside the button stands what this run will cost, and it changes with every setting.
+- Alternative to [Regenerate and compare answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/try-again-and-compare.md) in AI answers and sources: Try again keeps every answer. See two side by side, with the differences marked, and go on from one.
 
 ## Tested by agents, not by people
 

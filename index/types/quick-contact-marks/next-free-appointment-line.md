@@ -3,7 +3,7 @@
 
 Under the title stands the next free time with a button that books it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, salons, garages and advisers whose pages are read by people who would come today
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A real time says more than “Book now”; Two presses and two fields to a booking, without a calendar; Per person it shows who is free sooner
 - Costs: Needs live free times; Shows how empty, or how full, you are; Only suits people who can take the first time
 - Seen in: Doctor and salon booking sites that list the next times per person
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/next-free-appointment-line.html (add `?state=just-gone`, `?state=none-this-week`, `?state=booking`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/next-free-appointment-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/next-free-appointment-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/next-free-appointment-line.html (add `?state=just-gone`, `?state=none-this-week`, `?state=booking`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/next-free-appointment-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/next-free-appointment-line-phone.jpg)
 
 ## Anatomy
 
@@ -70,13 +70,13 @@ The button is full width under the line. The dialog is a sheet from the bottom. 
 
 ## The same job elsewhere
 
-- phone: Line and full-width button; the booking is a sheet. See [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- phone: Line and full-width button; the booking is a sheet. See [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - watch: Next free time with one Book button for known customers.
 - voice: “The next time is today at 2:40. Shall I book it?”.
 
 ## Also consider
 
-- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
-- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
-- [Book a call](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
-- Alternative to [Profile with next free times](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/profile-with-free-times.md) in Staff profile pages: Who she is on the left, her next free times on the right; book without leaving the page.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
+- [Book a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
+- Alternative to [Profile with next free times](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/profile-with-free-times.md) in Staff profile pages: Who she is on the left, her next free times on the right; book without leaving the page.

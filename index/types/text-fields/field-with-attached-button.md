@@ -3,7 +3,7 @@
 
 A button or a small menu is joined to the box, so both look and work as one thing.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Discount codes, invitations, links to copy, amounts with a currency, weights with a unit, searches in one area.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: It is clear what the button acts on, without more words; Unit and number are read and set in one place; Enter does the small job without sending the form
 - Costs: The box gets narrower: in a 240 px column about 160 px are left; Two controls, so two stops with Tab; Needs a rule for text that was typed but not applied
 - Seen in: Bootstrap (input group with buttons, menus and several inputs), PatternFly (input group for directly connected parts), Shopify Polaris (connected fields for a weight and its unit)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/field-with-attached-button.html (add `?state=in-a-form`, `?state=applied`, `?state=refused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/field-with-attached-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/field-with-attached-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/field-with-attached-button.html (add `?state=in-a-form`, `?state=applied`, `?state=refused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/field-with-attached-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/field-with-attached-button-phone.jpg)
 
 ## Anatomy
 
@@ -88,9 +88,9 @@ Still one row at 360 px, 44 px high, with 16 px text. The box shrinks, the butto
 
 ## Also consider
 
-- [Text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
-- [Phone field with country code](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/phone-with-country-code.md): A country menu with its dial code sits in front of the number. Typing + changes it.
-- [Input with a clear button](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/clear-button.md): A cross at the end of the box, only while there is text. Press it, or Escape, to empty the box.
-- [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
-- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
-- Alternative to [Field in several languages](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/one-text-per-language.md): One field keeps a text for each language, and marks what is missing or out of date.
+- [Text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- [Phone field with country code](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/phone-with-country-code.md): A country menu with its dial code sits in front of the number. Typing + changes it.
+- [Input with a clear button](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/clear-button.md): A cross at the end of the box, only while there is text. Press it, or Escape, to empty the box.
+- [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
+- [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- Alternative to [Field in several languages](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/one-text-per-language.md): One field keeps a text for each language, and marks what is missing or out of date.

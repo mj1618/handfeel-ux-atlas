@@ -3,7 +3,7 @@
 
 Pause typing and the field says "free" or "taken", and offers free ones.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Answers that must be free or must exist: usernames, web addresses, workspace names, coupon codes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No round trip through Save to learn that a name is gone; Free suggestions turn a dead end into one press; The rest of the form stays usable during the check
 - Costs: Needs a fast, rate-limited endpoint, and still a second check on save; Anyone can use it to find out which names exist; Five states to design, two of which are about a bad connection; Swapping the answer on every key can cut browser undo into single letters, so only draw it when it changes
 - Seen in: GitHub (its public auto-check element validates an input against a server)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/checks-while-you-type.html (add `?state=try-it`, `?state=taken-on-save`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/checks-while-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/checks-while-you-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/checks-while-you-type.html (add `?state=try-it`, `?state=taken-on-save`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/checks-while-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/checks-while-you-type-phone.jpg)
 
 ## Anatomy
 
@@ -80,12 +80,12 @@ The same at full width. Free names wrap, each 36 px high with a 44 px target. No
 
 ## Also consider
 
-- [Text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
-- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
-- [Search and pick fields](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
-- Alternative to [Username field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/username-field.md) in Name, title, email, username and web address fields: It suggests a username from your name, checks it and offers free ones.
-- Alternative to [Copies another field until you edit it](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/copies-until-changed.md) in Fields that depend on other fields: Writes itself from another field as you type there, and stops as soon as you edit it.
-- Alternative to [Short address made from the title](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/short-address-field.md) in Name, title, email, username and web address fields: The address writes itself from the title until you change it (also called a slug).
+- [Text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+- [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- Alternative to [Username field](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/username-field.md) in Name, title, email, username and web address fields: It suggests a username from your name, checks it and offers free ones.
+- Alternative to [Copies another field until you edit it](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/copies-until-changed.md) in Fields that depend on other fields: Writes itself from another field as you type there, and stops as soon as you edit it.
+- Alternative to [Short address made from the title](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/short-address-field.md) in Name, title, email, username and web address fields: The address writes itself from the title until you change it (also called a slug).
 
 ## Tested by agents, not by people
 

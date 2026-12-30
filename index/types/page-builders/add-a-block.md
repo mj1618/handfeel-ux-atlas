@@ -3,7 +3,7 @@
 
 Press the plus between two parts and pick a block by its picture. It lands right there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors with ten or more small parts: text, picture, button, columns, product. It goes into any page or article editor.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The place is chosen first, so nothing lands at the end by surprise; Pictures explain blocks that names do not; Search finds a block by other words: photo finds Picture
 - Costs: The plus shows only near the mouse or beside the chosen block, so newcomers need the button at the end too; The panel covers a part of the page while it is open; Large ready sections do not fit in tiles this small
 - Seen in: WordPress block editor: a plus between blocks, search, most used first, a preview on hover, Squarespace: Add Block in a section, Notion: a plus in the margin of every line
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/add-a-block.html (add `?state=rest`, `?state=search`, `?state=no-match`, `?state=in-a-column`, `?state=added`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/add-a-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/add-a-block-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/add-a-block.html (add `?state=rest`, `?state=search`, `?state=no-match`, `?state=in-a-column`, `?state=added`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/add-a-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/add-a-block-phone.jpg)
 
 ## Anatomy
 
@@ -86,7 +86,7 @@ No hover: press a block and a 44 px plus appears above and below it. The panel i
 
 ## Also consider
 
-- [Block editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.
-- [Section-based page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
-- [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/drag-and-drop-grid.md): Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
-- [Launchers and command menus](https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
+- [Block editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.
+- [Section-based page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
+- [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/drag-and-drop-grid.md): Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
+- [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.

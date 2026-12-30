@@ -3,7 +3,7 @@
 
 Each version is a column and each field a row, so differences show along the row.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Quotes, contracts, price lists and set-ups with a handful of versions that people argue about.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Three or more dates at one look; No old and new in one cell to untangle; Prints well and can be sent as a link
 - Costs: Four or five versions are the limit; Only two fit on a phone; Gives no reason for a change, and puts nothing back
 - Seen in: QuickBooks Online, Compare in the audit history, Contentful, compare with current version
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/compare-versions.html (add `?state=two-versions`, `?state=whole-record`, `?state=no-difference`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/compare-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/compare-versions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/compare-versions.html (add `?state=two-versions`, `?state=whole-record`, `?state=no-difference`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/compare-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/compare-versions-phone.jpg)
 
 ## Anatomy
 
@@ -73,16 +73,16 @@ Two versions, with their menus fixed at the top. The field name stands above eac
 
 - phone: Two versions only, with each pair of values under the field name.
 - tablet: Three columns in landscape, two in portrait.
-- tablet: For long documents: both texts beside each other, with the unchanged parts folded away. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/)
+- tablet: For long documents: both texts beside each other, with the unchanged parts folded away. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/)
 
 ## Also consider
 
-- [Restore previous version](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/restore-previous-version.md): Pick a version from a list, see the record as it was, and restore all or some fields.
-- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
-- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
-- Alternative to [Version history](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
-- Alternative to [Before and after for each comment](https://mj1618.github.io/handfeel-ux-library/index/types/comments/before-and-after-check.md) in Comments and mentions: A new version comes back: each comment shows its spot before and after. Say right or not yet.
-- Alternative to [Code diff](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/code-diff.md) in Code blocks and snippets: Removed lines in red, added lines in green, in one column or side by side.
+- [Restore previous version](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/restore-previous-version.md): Pick a version from a list, see the record as it was, and restore all or some fields.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- Alternative to [Version history](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
+- Alternative to [Before and after for each comment](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/before-and-after-check.md) in Comments and mentions: A new version comes back: each comment shows its spot before and after. Say right or not yet.
+- Alternative to [Code diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/code-diff.md) in Code blocks and snippets: Removed lines in red, added lines in green, in one column or side by side.
 
 ## Tested by agents, not by people
 

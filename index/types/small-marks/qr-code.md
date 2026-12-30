@@ -3,7 +3,7 @@
 
 A square code a phone camera opens, with the same link written below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/small-marks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Invoices, posters, packaging, shop windows, moving from computer to phone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No typing; Works on paper; Free, no app needed
 - Costs: Useless without a camera; Nobody sees where it leads before the scan
 - Seen in: Stripe: QR picture for a payment link, Ant Design and Untitled UI: with logo, sizes and download
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/qr-code.html (add `?state=with-logo`, `?state=long-link`, `?state=too-long`, `?state=empty`, `?state=large`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/qr-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/small-marks/qr-code.html (add `?state=with-logo`, `?state=long-link`, `?state=too-long`, `?state=empty`, `?state=large`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/small-marks/previews/qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/small-marks/previews/qr-code-phone.jpg)
 
 ## Anatomy
 
@@ -70,15 +70,15 @@ The person holding the phone cannot scan its own screen: the link below is the w
 ## The same job elsewhere
 
 - phone: A share button, and the code large for somebody else to scan.
-- tv: The best use of all: the code on the TV, the work on the phone. At least a fifth of the screen height. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
+- tv: The best use of all: the code on the TV, the work on the phone. At least a fifth of the screen height. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
 - watch: One code, full screen, white.
 - panel: Code beside an error, opens the page that explains it.
-- Equivalent to [Digital business card with QR code](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/business-card-with-qr-code.md) in Staff profile pages: Turn the card over and hold out the code; their camera opens your contact.
+- Equivalent to [Digital business card with QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/business-card-with-qr-code.md) in Staff profile pages: Turn the card over and hold out the code; their camera opens your contact.
 
 ## Also consider
 
-- [Expiring QR code](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/expiring-qr-code.md): A code that works for 30 seconds, renews itself, then asks for a new one.
-- [Ticket or pass QR code](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/ticket-qr-code.md): A code to show at the door: press it and it fills the screen in white.
-- [Share menu](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
-- [Label sheet](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/label-sheet.md) in Printed documents and PDFs: Set how many of each, press the first free label on the sheet, and see where every label lands.
-- Alternative to [Barcode](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/barcode.md): Bars for a hand scanner, with the number below to type.
+- [Expiring QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/expiring-qr-code.md): A code that works for 30 seconds, renews itself, then asks for a new one.
+- [Ticket or pass QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/ticket-qr-code.md): A code to show at the door: press it and it fills the screen in white.
+- [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- [Label sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/label-sheet.md) in Printed documents and PDFs: Set how many of each, press the first free label on the sheet, and see where every label lands.
+- Alternative to [Barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/barcode.md): Bars for a hand scanner, with the number below to type.

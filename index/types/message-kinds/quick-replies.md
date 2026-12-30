@@ -3,7 +3,7 @@
 
 Ready answers as buttons under the last message; tap one instead of typing.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bots, order questions, bookings, and people who answer from a phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One tap instead of typing; Shows what can be asked; The answer is always understood
 - Costs: Leads people down a fixed path; Useless when no answer fits
 - Seen in: Messenger, LINE
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/quick-replies.html (add `?state=answered`, `?state=not-understood`, `?state=with-a-person`, `?state=suggestion-taken`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/quick-replies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/quick-replies-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/quick-replies.html (add `?state=answered`, `?state=not-understood`, `?state=with-a-person`, `?state=suggestion-taken`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/quick-replies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/quick-replies-phone.jpg)
 
 ## Anatomy
 
@@ -69,14 +69,14 @@ Made for it: buttons are 44 px high and wrap to new lines. They do not scroll si
 
 ## The same job elsewhere
 
-- phone: The same buttons above the keyboard. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
-- watch: Ready answers are the main way to reply. See [Chat on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/)
+- phone: The same buttons above the keyboard. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/)
+- watch: Ready answers are the main way to reply. See [Chat on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/message-threads-on-watch/)
 - car: Spoken: two answers read aloud.
 - voice: The assistant names the choices, at most three.
-- kiosk: Large buttons, no typing. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/message-threads-on-kiosk/)
+- kiosk: Large buttons, no typing. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/message-threads-on-kiosk/)
 
 ## Also consider
 
-- [Card with facts and buttons](https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds/card-with-buttons.md): A message with a question, the facts and buttons; the answer stays in the card.
-- [Saved replies](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
-- [AI assistant pages](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
+- [Card with facts and buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/card-with-buttons.md): A message with a question, the facts and buttons; the answer stays in the card.
+- [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
+- [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.

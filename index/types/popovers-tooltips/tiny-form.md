@@ -3,7 +3,7 @@
 
 Press a button and one or two fields open right beside it. Save, and you carry on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md
 Rebuild it with the product's own components. 
 
 - Best for: Recording a payment, changing a due date, adding a note or renaming, straight from a list.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The row stays in view, so mistakes are noticed; Few presses for a frequent small change; The next row can be done right away
 - Costs: Room for three fields at most; A press outside closes it, so typed values must be kept; Has to become a sheet on a phone
 - Seen in: Google Calendar, for a new event
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/tiny-form.html (add `?state=closed`, `?state=error`, `?state=save-failed`, `?state=saved`, `?state=full-form`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/previews/tiny-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/previews/tiny-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/tiny-form.html (add `?state=closed`, `?state=error`, `?state=save-failed`, `?state=saved`, `?state=full-form`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/previews/tiny-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/previews/tiny-form-phone.jpg)
 
 ## Anatomy
 
@@ -82,18 +82,18 @@ A bottom sheet as wide as the screen, over a dimmed page. Fields and buttons are
 
 ## The same job elsewhere
 
-- phone: The same fields in a sheet from the bottom. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- phone: The same fields in a sheet from the bottom. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - tablet: The same popover, moved up so that the on-screen keyboard does not cover it.
 - watch: One value at a time, turned with the crown, then a tick.
 - tv: A panel at the right side with one value. Longer input moves to the phone.
 
 ## Also consider
 
-- [Small form dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
-- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
-- [Popover confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/ask-beside-the-button.md) in Confirmations and undo: A small question opens right at the delete button.
-- [Row edit mode](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
-- Alternative to [Quick event popover](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
+- [Small form dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
+- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
+- [Popover confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/ask-beside-the-button.md) in Confirmations and undo: A small question opens right at the delete button.
+- [Row edit mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
+- Alternative to [Quick event popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
 
 ## Tested by agents, not by people
 

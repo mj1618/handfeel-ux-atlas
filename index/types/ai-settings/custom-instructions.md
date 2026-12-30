@@ -3,7 +3,7 @@
 
 Two text fields, about you and how to answer, with an example that shows the difference.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants used by one person for many things.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Free text, so nothing to learn; The example shows at once whether a wish has an effect; Off with one switch, text kept
 - Costs: Long texts are followed only in part; Nobody can tell which sentence caused an answer; Easily forgotten, then blamed on the AI
 - Seen in: ChatGPT
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/custom-instructions.html (add `?state=changed`, `?state=empty`, `?state=too-long`, `?state=off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/custom-instructions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/custom-instructions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/custom-instructions.html (add `?state=changed`, `?state=empty`, `?state=too-long`, `?state=off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/custom-instructions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/custom-instructions-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ Fields first, then the example below them. The save bar stays at the bottom of t
 
 ## Also consider
 
-- [AI rules list](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-rules-list.md): Standing wishes as single rules, each with a switch and the task it is for.
-- [AI memory manager](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-memory-manager.md): A list of all it remembers: find, correct or forget one, and a notice in the chat when it learns.
-- [Settings with a test chat](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
-- [AI project workspace](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
+- [AI rules list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-rules-list.md): Standing wishes as single rules, each with a switch and the task it is for.
+- [AI memory manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-memory-manager.md): A list of all it remembers: find, correct or forget one, and a notice in the chat when it learns.
+- [Settings with a test chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
+- [AI project workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.

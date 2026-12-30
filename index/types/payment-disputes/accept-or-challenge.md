@@ -3,7 +3,7 @@
 
 What the customer says beside what your order shows, then two choices with what each costs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who get few disputes and do not know if it is worth fighting this one.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The decision comes before the work; Money, fee, time and chance are side by side; Weak cases are dropped early
 - Costs: One more page before the proof; The facts must come from the order by themselves; A guess about the chance can mislead
 - Seen in: Stripe, Square, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/accept-or-challenge.html (add `?state=weak-proof`, `?state=only-a-question`, `?state=accepted`, `?state=too-late`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/previews/accept-or-challenge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/previews/accept-or-challenge-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/payment-disputes/accept-or-challenge.html (add `?state=weak-proof`, `?state=only-a-question`, `?state=accepted`, `?state=too-late`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/payment-disputes/previews/accept-or-challenge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/payment-disputes/previews/accept-or-challenge-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ One column: words, facts, challenge, accept. The button stays at the bottom of t
 
 ## Also consider
 
-- [Evidence checklist by reason](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/evidence-checklist-by-reason.md): A list of the proof this reason needs, most important first, filled in from the order.
-- [Message the customer](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/message-the-customer.md): A chat with the customer beside the bank deadline, ending in a letter that withdraws the dispute.
-- [Dispute list by deadline](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/dispute-list-by-deadline.md): All disputes in one list, the soonest answer date on top, then with the bank, then decided.
+- [Evidence checklist by reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/evidence-checklist-by-reason.md): A list of the proof this reason needs, most important first, filled in from the order.
+- [Message the customer](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/message-the-customer.md): A chat with the customer beside the bank deadline, ending in a letter that withdraws the dispute.
+- [Dispute list by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/dispute-list-by-deadline.md): All disputes in one list, the soonest answer date on top, then with the bank, then decided.

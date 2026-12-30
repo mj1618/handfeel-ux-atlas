@@ -3,7 +3,7 @@
 
 Puts one setting, a section or a form back to its start, with Undo.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings with defaults, filters, calculators, image and theme editors
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People dare to try things; Shows what is different from normal; One field, not everything
 - Costs: A press by mistake costs work: Undo is a must; You have to know and show the default
 - Seen in: Settings pages with a small arrow beside changed values, Filter bars with Clear all
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/reset-button.html (add `?state=nothing-changed`, `?state=after-reset`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/reset-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/reset-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/single-job-buttons/reset-button.html (add `?state=nothing-changed`, `?state=after-reset`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/single-job-buttons/previews/reset-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/single-job-buttons/previews/reset-button-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ Same. The foot wraps: reset stays on its own line above, away from the send butt
 
 ## Also consider
 
-- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
-- [Saving changes](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
-- [Two-press confirm button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/press-again-to-confirm.md) in Buttons: The first press turns it red and asks. The second press does it.
-- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
+- [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- [Two-press confirm button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/press-again-to-confirm.md) in Buttons: The first press turns it red and asks. The second press does it.
+- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.

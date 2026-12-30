@@ -3,7 +3,7 @@
 
 The output of one run, folded into its steps. The step that failed is already open.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: Imports, exports, nightly jobs, builds and releases: anything that runs through and ends.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The place where it stopped is on the first screen; Hundreds of lines that worked stay out of the way; Runs can be compared with the last good one; Easy to build from plain text
 - Costs: Only as good as the steps the job reports; One run at a time: no picture of how often it fails; Raw text still needs somebody who can read it
 - Seen in: GitHub Actions
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/step-log.html (add `?state=running`, `?state=all-worked`, `?state=searching`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/step-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/step-log-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/step-log.html (add `?state=running`, `?state=all-worked`, `?state=searching`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/step-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/step-log-phone.jpg)
 
 ## Anatomy
 
@@ -77,14 +77,14 @@ The runs move into a button "Run 1284" with a sheet. Search takes a full row. Li
 
 - phone: The same steps in one column; a message says when a run failed and opens the failed step.
 - terminal: The same output as plain text, with the summary as its last line.
-- watch: Only the end: worked or stopped at step 4, with Run again. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- watch: Only the end: worked or stopped at step 4, with Run again. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
 
 ## Also consider
 
-- [Run detail by step](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/run-detail.md) in Automation overviews and runs: One run from top to bottom, opened at the step that failed, with the field to repair it.
-- [Staged progress steps](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
-- [Trace waterfall](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/trace-waterfall.md): Every step of one request as a bar, placed by when it started and how long it took.
-- Alternative to [Live log stream](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/live-log-stream.md): New lines arrive at the bottom while you watch. Scroll up and it pauses.
+- [Run detail by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-detail.md) in Automation overviews and runs: One run from top to bottom, opened at the step that failed, with the field to repair it.
+- [Staged progress steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
+- [Trace waterfall](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/trace-waterfall.md): Every step of one request as a bar, placed by when it started and how long it took.
+- Alternative to [Live log stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/live-log-stream.md): New lines arrive at the bottom while you watch. Scroll up and it pauses.
 
 ## Tested by agents, not by people
 

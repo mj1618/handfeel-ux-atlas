@@ -3,7 +3,7 @@
 
 One bar per thing, longest first, with its name and figure on the same row.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Comparing up to about 15 things by one number: products, categories, sales people, pages, reasons.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Read in seconds, with nothing to learn; Long names and exact figures fit; It is a table, so screen readers and copying work
 - Costs: Shows one number per thing; Long lists need a limit and a rest line; A share of the whole is written, not seen; Shows what fell, but not the products inside it
 - Seen in: Datawrapper (bar chart), Tremor (bar lists), Pipedrive (bar and column charts), PostHog (total value bars)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/ranked-bars.html (add `?state=compared`, `?state=many`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/ranked-bars.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/ranked-bars-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/ranked-bars.html (add `?state=compared`, `?state=many`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/ranked-bars.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/ranked-bars-phone.jpg)
 
 ## Anatomy
 
@@ -80,20 +80,20 @@ Each row has two lines: name, figure and share (or change) on the first, a 12 px
 
 - phone: The same rows with the name above the bar; more than ten open in a page of their own.
 - tablet: The bars beside the list of orders behind the chosen row.
-- watch: The top three as name and figure, turned through with the crown. No bars. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
-- tv: The top five in large type, readable from across the room, updated every minute. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
+- watch: The top three as name and figure, turned through with the crown. No bars. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
+- tv: The top five in large type, readable from across the room, updated every minute. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
 - voice: Says the first three with their figures, then offers the rest.
 - paper: The same table with bars in one dark ink and the figures printed.
 
 ## Also consider
 
-- [Bar chart with targets](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/against-the-plan.md): Every bar has a mark for its own plan; what is missing or over is written out.
-- [Bars with one-off orders marked](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/one-off-orders-apart.md): Striped parts are single large orders. Switch them off and the ranking changes.
-- [Stacked share bar](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
-- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
-- Alternative to [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/parts-of-several-totals.md): One column per total, split into the same few parts, stacked or side by side.
-- Alternative to [Pie and donut chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/pie-and-donut.md): A circle cut into slices: each has its name and share beside it, the total is in the middle.
-- Alternative to [Value labels on the bars](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/value-labels.md) in Chart legends, tooltips and goal lines: The number stands on each bar, so nobody has to point or read a scale.
+- [Bar chart with targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/against-the-plan.md): Every bar has a mark for its own plan; what is missing or over is written out.
+- [Bars with one-off orders marked](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/one-off-orders-apart.md): Striped parts are single large orders. Switch them off and the ranking changes.
+- [Stacked share bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
+- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
+- Alternative to [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/parts-of-several-totals.md): One column per total, split into the same few parts, stacked or side by side.
+- Alternative to [Pie and donut chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/pie-and-donut.md): A circle cut into slices: each has its name and share beside it, the total is in the middle.
+- Alternative to [Value labels on the bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/value-labels.md) in Chart legends, tooltips and goal lines: The number stands on each bar, so nobody has to point or read a scale.
 
 ## Tested by agents, not by people
 

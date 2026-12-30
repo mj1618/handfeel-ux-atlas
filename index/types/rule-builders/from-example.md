@@ -3,7 +3,7 @@
 
 Start from one record and tick which of its facts make the rule.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Bank rules, mail filters, ticket routing and order checks: whenever one case shows what is wanted.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Hardly any typing and no field names to look up; Starts where the need comes up; How common each fact is guides the choice
 - Costs: Too many ticks catch only that one record; Facts the record does not have cannot be used, only left out; Needs sensible steps for amounts and text
 - Seen in: Gmail, QuickBooks Online
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/from-example.html (add `?state=nothing-ticked`, `?state=only-this-one`, `?state=on`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/from-example.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/from-example-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/from-example.html (add `?state=nothing-ticked`, `?state=only-this-one`, `?state=on`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/from-example.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/from-example-phone.jpg)
 
 ## Anatomy
 
@@ -83,10 +83,10 @@ The title has its own line, and Use another order and Turn on rule stand side by
 
 ## Also consider
 
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
-- [AI rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/describe-in-words.md): Type the rule in your own words and check how each phrase was understood.
-- [Bank reconciliation](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
-- Alternative to [Automation suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/work-still-by-hand.md) in To-do cards and insights: Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
+- [AI rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/describe-in-words.md): Type the rule in your own words and check how each phrase was understood.
+- [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
+- Alternative to [Automation suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/work-still-by-hand.md) in To-do cards and insights: Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
 
 ## Tested by agents, not by people
 

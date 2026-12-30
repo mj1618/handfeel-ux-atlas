@@ -3,7 +3,7 @@
 
 Switched on before you start: the page looks different, and the chat is not saved or remembered.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: General assistants, shared accounts, personal questions at work.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Clear before the first word; Visible all the time, so nobody mixes the two up; Can still be kept if it turns out useful
 - Costs: Nothing to find again; The assistant knows nothing about the person; The promise must hold for logs and copies too
 - Seen in: ChatGPT (temporary chat), Claude (incognito chat)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/private-ai-chat.html (add `?state=normal-chat`, `?state=talking`, `?state=leaving`, `?state=kept`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/private-ai-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/private-ai-chat-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/private-ai-chat.html (add `?state=normal-chat`, `?state=talking`, `?state=leaving`, `?state=kept`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/private-ai-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/private-ai-chat-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ No list at the side. The dark bar and the dashed box remain, so the difference i
 
 ## Also consider
 
-- [AI training consent](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-training-consent.md) in AI settings: Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
-- [AI memory manager](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-memory-manager.md) in AI settings: A list of all it remembers: find, correct or forget one, and a notice in the chat when it learns.
-- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md) in AI assistant pages: One conversation fills the page. All earlier ones are in a list at the side.
+- [AI training consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-training-consent.md) in AI settings: Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
+- [AI memory manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-memory-manager.md) in AI settings: A list of all it remembers: find, correct or forget one, and a notice in the chat when it learns.
+- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-history-sidebar.md) in AI assistant pages: One conversation fills the page. All earlier ones are in a list at the side.

@@ -3,7 +3,7 @@
 
 Type the size of your room. The page says how many boxes you need and what they cost.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Goods sold in packs and used by area, length or volume: tiles, flooring, paint, wallpaper, fabric, turf, soil.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No sum on paper: measurements in, boxes and price out; The extra for cuts is a choice with a reason, not a surprise; The measurements stay with the order, so staff can check them
 - Costs: Somebody has to measure before the page is of use; A wrong coverage figure gives a confident wrong answer; Two colours for two rooms take a round each
 - Seen in: Coverage Calc for Shopify, WooCommerce Measurement Price Calculator, Factory Direct Flooring, Toolstation
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/quantity-calculator.html (add `?state=empty`, `?state=several-rooms`, `?state=too-few`, `?state=more-than-in-stock`, `?state=in-basket`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/quantity-calculator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/quantity-calculator-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/quantity-calculator.html (add `?state=empty`, `?state=several-rooms`, `?state=too-few`, `?state=more-than-in-stock`, `?state=in-basket`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/quantity-calculator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/quantity-calculator-phone.jpg)
 
 ## Anatomy
 
@@ -103,11 +103,11 @@ One column: picture, name and price, size, colour, calculator, answer, number an
 
 ## Also consider
 
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md): Pictures at the left. Price, choices and button stay in view at the right.
-- [Specification-first product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/specification-first-product-page.md): Measurements, a fit check and documents come first. The picture is small.
-- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
-- [Number stepper](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
-- Alternative to [Price per unit](https://mj1618.github.io/handfeel-ux-library/index/types/price-displays/price-per-unit.md) in Prices and sale badges: The total is large; the price per kilo, metre or sheet stands under it.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md): Pictures at the left. Price, choices and button stay in view at the right.
+- [Specification-first product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/specification-first-product-page.md): Measurements, a fit check and documents come first. The picture is small.
+- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
+- [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
+- Alternative to [Price per unit](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/price-per-unit.md) in Prices and sale badges: The total is large; the price per kilo, metre or sheet stands under it.
 
 ## Tested by agents, not by people
 

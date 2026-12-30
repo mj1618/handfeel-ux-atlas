@@ -3,7 +3,7 @@
 
 Type a task with its date in one line, press Enter, tick it when done.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: One person's tasks or a short list inside a customer, order or project.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Adding takes one line and one key; Nothing to explain; Fits in a side panel or on a phone
 - Costs: No status beyond open and done; Recognised words can be wrong and must be visible; Hard to survey beyond about 30 tasks
 - Seen in: Todoist, Attio, Apple Reminders
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/type-and-tick.html (add `?state=typing`, `?state=just-ticked`, `?state=empty`, `?state=all-done`, `?state=long-list`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/type-and-tick.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/type-and-tick-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/type-and-tick.html (add `?state=typing`, `?state=just-ticked`, `?state=empty`, `?state=all-done`, `?state=long-list`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/type-and-tick.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/type-and-tick-phone.jpg)
 
 ## Anatomy
 
@@ -75,19 +75,19 @@ Rows are at least 48 px high with the date under the title. The Add button stays
 
 ## The same job elsewhere
 
-- phone: Drag the plus into the list to place the new task exactly there. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/)
-- home: Say the task and the day; the device repeats both before saving. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/)
-- watch: Today's tasks, tap to tick; the main action appears at the end of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- phone: Drag the plus into the list to place the new task exactly there. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-atlas/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/drag-to-place-add-button/)
+- home: Say the task and the day; the device repeats both before saving. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/)
+- watch: Today's tasks, tap to tick; the main action appears at the end of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/)
 
 ## Also consider
 
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md): My tasks under Overdue, Today, This week and Later, moved with one key.
-- [Grouped issue list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
-- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
-- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- Alternative to [Add row in the list](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/inline-add-row.md) in New button and create menu: “+ Add task” is the last line of the list. Type there, press Enter, type the next.
-- Alternative to [Create task dialog](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation/create-task-dialog.md) in Create task and create project forms: A small dialog with a title and a description; person, date and priority are chips below.
-- Alternative to [Tick off a task](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/tick-off-a-task.md) in Task cards, due dates and priority: Press the circle: the line is crossed out, waits a moment with Undo, then joins the finished ones.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md): My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Grouped issue list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
+- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Add row in the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/inline-add-row.md) in New button and create menu: “+ Add task” is the last line of the list. Type there, press Enter, type the next.
+- Alternative to [Create task dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/create-task-dialog.md) in Create task and create project forms: A small dialog with a title and a description; person, date and priority are chips below.
+- Alternative to [Tick off a task](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/tick-off-a-task.md) in Task cards, due dates and priority: Press the circle: the line is crossed out, waits a moment with Undo, then joins the finished ones.
 
 ## Tested by agents, not by people
 

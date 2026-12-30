@@ -3,7 +3,7 @@
 
 One press answers: a thumb under a comment, or a vote in a small poll.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Thanks, "seen", "I agree", and small choices in a team.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Quickest answer there is; Ten people agree without ten messages; A poll shows who has not voted yet
 - Costs: A sign can be read in two ways, so each needs a name; Nothing can be resolved or looked up later, so it needs a comment thread around it; People who are away miss a poll that closes today
 - Seen in: Attio (reactions on comments), Google Docs (emoji reactions), Slack (reactions), Microsoft Teams (polls in a chat)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/quick-voices.html (add `?state=voted`, `?state=closed`, `?state=tie`, `?state=new-poll`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/quick-voices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/quick-voices-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/quick-voices.html (add `?state=voted`, `?state=closed`, `?state=tie`, `?state=new-poll`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/quick-voices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/quick-voices-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ Pills are 40 px high. The palette comes up from the bottom, three signs in a row
 
 ## Also consider
 
-- [Comment thread](https://mj1618.github.io/handfeel-ux-library/index/types/comments/under-the-record.md): A list of comments under the page, oldest first, with one level of replies.
-- [Channel message list](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
-- [Was this helpful](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
-- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
-- Alternative to [Like button with a count](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/like-button.md) in Social posts and likes: One press to like, one to take it back. The number changes at once.
-- Alternative to [Quick reaction bar](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/quick-reactions.md) in Emoji and icon pickers: Five common emoji appear on the message. One press reacts, the plus opens all.
-- Alternative to [Feature request board with votes](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/feature-request-board.md) in Feedback widgets and forms: Type what you miss and see who asked before. Vote for it, or post it as a new idea.
+- [Comment thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/under-the-record.md): A list of comments under the page, oldest first, with one level of replies.
+- [Channel message list](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
+- [Was this helpful](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- Alternative to [Like button with a count](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/like-button.md) in Social posts and likes: One press to like, one to take it back. The number changes at once.
+- Alternative to [Quick reaction bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/quick-reactions.md) in Emoji and icon pickers: Five common emoji appear on the message. One press reacts, the plus opens all.
+- Alternative to [Feature request board with votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/feature-request-board.md) in Feedback widgets and forms: Type what you miss and see who asked before. Vote for it, or post it as a new idea.
 
 ## Tested by agents, not by people
 

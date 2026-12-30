@@ -3,7 +3,7 @@
 
 The next booking fills the top with time, place and buttons. Later ones are short rows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Clinics, salons, lessons, home services and trips: people open the page to check one time or address
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: When, where, and what to bring are readable without a press; The cost of changing and cancelling is on the page before anybody presses; On the day it turns into a countdown with the ticket beside it; Works the same with one booking or nine
 - Costs: Later bookings start below the first screen, and more than four need "Show all"; No tabs or search: old bookings are a list to open; With two things on one day only the first is large
 - Seen in: Amtrak app (the trip with its barcode on the home screen), Google Wallet (upcoming event passes on the home screen)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/next-booking-first.html (add `?state=today`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/previews/next-booking-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/previews/next-booking-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/my-bookings-pages/next-booking-first.html (add `?state=today`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/my-bookings-pages/previews/next-booking-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/my-bookings-pages/previews/next-booking-first-phone.jpg)
 
 ## Anatomy
 
@@ -82,20 +82,20 @@ Large line in 26 px, facts, then the filled button in full width. Under it, two 
 
 ## The same job elsewhere
 
-- phone: On the day the card moves to the lock screen: hour, platform, minutes left. A tap opens the tickets. See [Live delivery map](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
-- watch: The next one as a single line with the hour and place. Turning on shows the ones after it. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
+- phone: On the day the card moves to the lock screen: hour, platform, minutes left. A tap opens the tickets. See [Live delivery map](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- watch: The next one as a single line with the hour and place. Turning on shows the ones after it. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/)
 - car: Address and arrival time of the next booking, with one large button: Navigate.
 - voice: "Your train leaves tomorrow at 8:05 from platform 2. Be there by 7:45.".
 
 ## Also consider
 
-- [Upcoming and past list](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/upcoming-and-past-list.md): Tabs for coming up, past and cancelled. One row per booking, grouped by date.
-- [Ticket wallet](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/ticket-wallet.md): Each booking is a ticket with a large code, one per person, ready to scan.
-- [Latest order first](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
-- [Next step first](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
-- Alternative to [Find one booking by its number](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/find-by-reference.md): No account: type the booking number and last name, and that one booking opens.
-- Alternative to [Subscription management page](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
-- Alternative to [Appointment page before a visit](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/before-your-visit-page.md) in Reminders and appointment reminders: The link in a reminder opens one page: confirm, move or cancel, what to bring, how to get there.
+- [Upcoming and past list](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/upcoming-and-past-list.md): Tabs for coming up, past and cancelled. One row per booking, grouped by date.
+- [Ticket wallet](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/ticket-wallet.md): Each booking is a ticket with a large code, one per person, ready to scan.
+- [Latest order first](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
+- [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
+- Alternative to [Find one booking by its number](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/find-by-reference.md): No account: type the booking number and last name, and that one booking opens.
+- Alternative to [Subscription management page](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
+- Alternative to [Appointment page before a visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/before-your-visit-page.md) in Reminders and appointment reminders: The link in a reminder opens one page: confirm, move or cancel, what to bring, how to get there.
 
 ## Tested by agents, not by people
 

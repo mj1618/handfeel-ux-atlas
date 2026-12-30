@@ -3,7 +3,7 @@
 
 When the row gets narrow, the least used tools move into a More menu.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/toolbars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Ten to thirty tools in a place whose width changes: split panes, side panels, zoom, long translations.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Never wraps and never cuts a tool off; The most important tools stay longest; One set of tools for every width
 - Costs: Folded tools take two presses; A tool can be in the row today and in More tomorrow; Somebody has to decide what matters most
 - Seen in: Microsoft Fluent 2, SAP UI5
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/folds-into-more.html (add `?state=wide`, `?state=narrow`, `?state=open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/previews/folds-into-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/previews/folds-into-more-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/folds-into-more.html (add `?state=wide`, `?state=narrow`, `?state=open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/folds-into-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/folds-into-more-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ The row holds four or five tools of 40 px and More. The menu comes up from the b
 
 ## The same job elsewhere
 
-- phone: Four or five tools in the row and the rest in a sheet from the bottom. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- phone: Four or five tools in the row and the rest in a sheet from the bottom. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - tablet: The same, measured again when the screen is split or turned.
 - foldable: Folded: five tools and More. Open: the full row.
 
 ## Also consider
 
-- [Basic toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/basic-toolbar.md): One row of grouped tools above the content. All of them are always in sight.
-- [Priority-plus navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
-- [Tabs with a More menu](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
-- [Ribbon (tabbed toolbar)](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/ribbon.md): Tabs such as Home and Insert, each showing large named tools in labelled groups.
-- Alternative to [Contextual toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
-- Alternative to [Menu bar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/everything-by-name.md): A row of words such as File, Edit and View, each opening a menu of commands.
+- [Basic toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/basic-toolbar.md): One row of grouped tools above the content. All of them are always in sight.
+- [Priority-plus navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
+- [Tabs with a More menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
+- [Ribbon (tabbed toolbar)](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/ribbon.md): Tabs such as Home and Insert, each showing large named tools in labelled groups.
+- Alternative to [Contextual toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
+- Alternative to [Menu bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/everything-by-name.md): A row of words such as File, Edit and View, each opening a menu of commands.
 
 ## Tested by agents, not by people
 

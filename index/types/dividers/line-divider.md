@@ -3,7 +3,7 @@
 
 A thin line between two groups, across or upright.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dividers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rows in a list, two groups in a card, groups of buttons in a toolbar
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood by everybody; Needs almost no room; Works in dense lists and toolbars
 - Costs: Every line is one more thing to look at; Says that something ends, not what begins
 - Seen in: Shopify and MUI offer horizontal and vertical dividers, Ant Design uses short upright lines between actions in a table row
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/line-divider.html (add `?state=too-many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/line-divider.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/line-divider-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/dividers/line-divider.html (add `?state=too-many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/dividers/previews/line-divider.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/dividers/previews/line-divider-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ Rows keep their inset line. Between large parts use the 8 px band. Upright lines
 
 ## Also consider
 
-- [Space only](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/space-only.md): Groups are far apart, things in a group are close. No line at all.
-- [One card with rows](https://mj1618.github.io/handfeel-ux-library/index/types/cards/list-in-one-card.md) in Cards and containers: Many items share one card, with a thin line between the rows.
-- [Card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card.md) in Cards and containers: A box with a border and padding around a few facts that belong together.
-- Alternative to [Divider with label](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/divider-with-label.md): A line with a word on it, such as "or", or the name of the next group.
+- [Space only](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers/space-only.md): Groups are far apart, things in a group are close. No line at all.
+- [One card with rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/list-in-one-card.md) in Cards and containers: Many items share one card, with a thin line between the rows.
+- [Card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/card.md) in Cards and containers: A box with a border and padding around a few facts that belong together.
+- Alternative to [Divider with label](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers/divider-with-label.md): A line with a word on it, such as "or", or the name of the next group.

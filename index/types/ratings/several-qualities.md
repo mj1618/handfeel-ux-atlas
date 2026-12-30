@@ -3,7 +3,7 @@
 
 A short table: rate each named quality from 1 to 5, or say you are not sure.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ratings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: Suppliers, courses, interviews, rooms and tools, where the weak side matters
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what is weak, not only that something is; Makes several people judge the same points; Not sure keeps guesses out of the average
 - Costs: Every row must be answered, also by those who only want to give an overall score; Tired people press the same number in every row; Somebody has to choose and keep the qualities
 - Seen in: Greenhouse scorecards, Airbnb, Course and supplier evaluations
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/several-qualities.html (add `?state=partial`, `?state=missing`, `?state=compare`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/several-qualities.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/several-qualities-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/several-qualities.html (add `?state=partial`, `?state=missing`, `?state=compare`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/several-qualities.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/several-qualities-phone.jpg)
 
 ## Anatomy
 
@@ -80,13 +80,13 @@ Each quality is a block: the name at the left, the chosen word at the right, and
 
 ## Also consider
 
-- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
-- [Star rating](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
-- [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
-- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- Alternative to [Question grid (matrix)](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/question-grid.md) in Radio groups and choice cards: Questions down the side, the same answers across the top, one mark per row.
-- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/agree-or-disagree-scale.md) in Radio groups and choice cards: One statement and a row of points from Strongly disagree to Strongly agree. Press one.
-- Alternative to [Blind interview scorecards](https://mj1618.github.io/handfeel-ux-library/index/types/hiring/blind-interview-scorecards.md) in Hiring and performance reviews: Each interviewer scores alone; the others’ scores show only after yours is in.
+- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
+- [Star rating](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
+- [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Question grid (matrix)](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/question-grid.md) in Radio groups and choice cards: Questions down the side, the same answers across the top, one mark per row.
+- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/agree-or-disagree-scale.md) in Radio groups and choice cards: One statement and a row of points from Strongly disagree to Strongly agree. Press one.
+- Alternative to [Blind interview scorecards](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/blind-interview-scorecards.md) in Hiring and performance reviews: Each interviewer scores alone; the others’ scores show only after yours is in.
 
 ## Tested by agents, not by people
 

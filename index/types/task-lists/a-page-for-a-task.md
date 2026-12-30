@@ -3,7 +3,7 @@
 
 One page for one task: description, subtasks, files, comments and history.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Tasks that take days, involve several people or need approval.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything about the task in one place, with a link; Discussion and decisions stay with the work; Shows what it waits for and who must approve
 - Costs: Leaves the list, so the overview and the next task are gone; Many fields invite filling in for its own sake; The most work to build
 - Seen in: Asana, Linear, GitHub
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/a-page-for-a-task.html (add `?state=waiting`, `?state=given-back`, `?state=review`, `?state=read-only`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/a-page-for-a-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/a-page-for-a-task-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/a-page-for-a-task.html (add `?state=waiting`, `?state=given-back`, `?state=review`, `?state=read-only`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/a-page-for-a-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/a-page-for-a-task-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ One column. Side fields become buttons under the title, or plain text for people
 
 ## The same job elsewhere
 
-- tablet: List at the left, the task at the right. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- phone: The task as a sheet over the list, half or full height. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
-- Equivalent to [Task assigned email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/task-assigned-email.md) in Transactional emails: Says who gave you which task and until when, shows its text, and has one button to open it.
+- tablet: List at the left, the task at the right. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: The task as a sheet over the list, half or full height. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
+- Equivalent to [Task assigned email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/task-assigned-email.md) in Transactional emails: Says who gave you which task and until when, shows its text, and has one button to open it.
 
 ## Also consider
 
-- [Grouped issue list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
-- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
-- [Comment thread](https://mj1618.github.io/handfeel-ux-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
-- [Task list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
-- Alternative to [Log time on a task](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/log-time-on-a-task.md) in Time tracking and timesheets: Type "1h 30m" on the task itself and see what is left of the estimate.
-- Alternative to [Nested tasks (outline)](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/nested-subtasks.md): Tasks inside tasks: Tab moves one level in, Enter starts the next.
+- [Grouped issue list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+- [Comment thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- [Task list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
+- Alternative to [Log time on a task](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/log-time-on-a-task.md) in Time tracking and timesheets: Type "1h 30m" on the task itself and see what is left of the estimate.
+- Alternative to [Nested tasks (outline)](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/nested-subtasks.md): Tasks inside tasks: Tab moves one level in, Enter starts the next.
 
 ## Tested by agents, not by people
 

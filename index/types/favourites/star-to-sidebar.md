@@ -3,7 +3,7 @@
 
 Press the star beside a title, and the page stands under Favourites in the sidebar.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/favourites.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps with a sidebar, where each person works on a handful of customers, projects or reports.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press to mark, one press to open; In sight on every page; People know the star from elsewhere
 - Costs: Takes room in the sidebar; Grows until somebody clears it out
 - Seen in: Linear, Notion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/star-to-sidebar.html (add `?state=empty`, `?state=many`, `?state=deleted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/star-to-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/star-to-sidebar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/favourites/star-to-sidebar.html (add `?state=empty`, `?state=many`, `?state=deleted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/favourites/previews/star-to-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/favourites/previews/star-to-sidebar-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ The star stays beside the title. The favourites are the first thing in the Menu 
 
 ## Also consider
 
-- [Favourites menu with folders](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/favourite-folders.md): The star saves the page in a folder you choose. A menu shows your folders.
-- [Shortcut bar](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/shortcut-bar.md): Your own links in a row under the top bar, with short names you choose.
-- [Customizable sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
-- Alternative to [Recent list with pins](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/recent-with-pins.md): A list of what you opened last. Press the pin and it stays on top.
+- [Favourites menu with folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites/favourite-folders.md): The star saves the page in a folder you choose. A menu shows your folders.
+- [Shortcut bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites/shortcut-bar.md): Your own links in a row under the top bar, with short names you choose.
+- [Customizable sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
+- Alternative to [Recent list with pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites/recent-with-pins.md): A list of what you opened last. Press the pin and it stays on top.

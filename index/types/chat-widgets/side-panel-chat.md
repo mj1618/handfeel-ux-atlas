@@ -3,7 +3,7 @@
 
 Support opens as a column beside the page, so you follow steps while reading.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md
 Rebuild it with the product's own components. 
 
 - Best for: Complex products where help means doing something on the page: accounting, admin, set-up.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Covers nothing: page and help can be read together; Steps tick themselves off as they are done; Room for long answers
 - Costs: Every page has to work 380 px narrower; Needs a place in the header, a corner button does not fit it; Steps have to be tied to parts of the page and kept up to date; The visitor does the work: five presses here, where a person could have done it
 - Seen in: Shopify Sidekick
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/side-panel-chat.html (add `?state=start`, `?state=small`, `?state=done`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/previews/side-panel-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/previews/side-panel-chat-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/side-panel-chat.html (add `?state=start`, `?state=small`, `?state=done`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/side-panel-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/side-panel-chat-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ A sheet over the lower half, and the page above it can still be scrolled and use
 
 ## The same job elsewhere
 
-- tablet: The same column in landscape, a half sheet in portrait. See [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- phone: A half sheet that folds to a line with the current step. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
-- desktop: The same place, when a machine helps and can change the record. See [Assistant side panel](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
+- tablet: The same column in landscape, a half sheet in portrait. See [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- phone: A half sheet that folds to a line with the current step. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- desktop: The same place, when a machine helps and can change the record. See [Assistant side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
 
 ## Also consider
 
-- [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
-- [Assistant side panel](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
-- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- Alternative to [Help card at the side](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-card-at-the-side.md) in Need help blocks and help menus: A card beside the form with the ways to ask and how long each takes.
+- [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
+- [Assistant side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- Alternative to [Help card at the side](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-card-at-the-side.md) in Need help blocks and help menus: A card beside the form with the ways to ask and how long each takes.
 
 ## Tested by agents, not by people
 

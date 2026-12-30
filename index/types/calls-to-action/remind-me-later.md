@@ -3,7 +3,7 @@
 
 Beside the main button, "Not today?" sends one reminder on the day you pick, then forgets you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md
 Rebuild it with the product's own components. 
 
 - Best for: Things people buy at a certain time: tax software, insurance, courses, tickets, a move, a yearly contract
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Catches people who want it, but not now; Needs no address at all with the calendar file; One message on their own day is welcome, a newsletter often is not
 - Costs: A second offer beside the button may make waiting too easy; The offer has to be the same on that day; Nothing else may ever be sent to these addresses
 - Seen in: Kickstarter (Remind me, before a project ends)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/remind-me-later.html (add `?state=another-day`, `?state=invalid`, `?state=set`, `?state=came-back`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/remind-me-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/remind-me-later-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/calls-to-action/remind-me-later.html (add `?state=another-day`, `?state=invalid`, `?state=set`, `?state=came-back`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/calls-to-action/previews/remind-me-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/calls-to-action/previews/remind-me-later-phone.jpg)
 
 ## Anatomy
 
@@ -83,11 +83,11 @@ One column: main call to action first, the panel below. Days wrap two in a row. 
 
 ## Also consider
 
-- [CTA banner](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/closing-band.md): A band at the end of the page with one sentence, one line and one button.
-- [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/mail-field.md): One email field that says what comes and how often, and confirms in the same place.
-- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
-- [Lead capture page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
-- Alternative to [Abandoned cart email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/left-cart-reminder.md) in Newsletters and promotion emails: Shows the things left in the cart with the total, and one button back to it.
+- [CTA banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/closing-band.md): A band at the end of the page with one sentence, one line and one button.
+- [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/mail-field.md): One email field that says what comes and how often, and confirms in the same place.
+- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
+- [Lead capture page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- Alternative to [Abandoned cart email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/left-cart-reminder.md) in Newsletters and promotion emails: Shows the things left in the cart with the total, and one button back to it.
 
 ## Tested by agents, not by people
 

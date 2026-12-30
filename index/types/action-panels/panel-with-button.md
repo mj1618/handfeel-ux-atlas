@@ -3,7 +3,7 @@
 
 A title, one line on what will happen, and the button that does it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/action-panels.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Exports, imports, syncs, invitations, sending a test: things done now and then.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to learn: read, press, done; The reason and the result are in the same place as the button; Room for a longer explanation
 - Costs: Does not show what is set now; Takes more room than a menu item
 - Seen in: Windows settings cards
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/panel-with-button.html (add `?state=working`, `?state=done`, `?state=error`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/previews/panel-with-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/previews/panel-with-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/action-panels/panel-with-button.html (add `?state=working`, `?state=done`, `?state=error`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/action-panels/previews/panel-with-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/action-panels/previews/panel-with-button-phone.jpg)
 
 ## Anatomy
 
@@ -69,11 +69,11 @@ In a narrow box the button goes under the text and takes the full width. Short o
 
 ## The same job elsewhere
 
-- phone: A row with a text button at the end of its group, and the explanation in small print below. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
-- watch: Title and one full-width button. The explanation is left out. See [Settings on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/)
+- phone: A row with a text button at the end of its group, and the explanation in small print below. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
+- watch: Title and one full-width button. The explanation is left out. See [Settings on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/settings-pages-on-watch/)
 - voice: Say: export my data. The answer says when the email comes.
 
 ## Also consider
 
-- [Panel with the current value and Change](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/panel-with-current-value.md): The setting as it is now in large text, with Change to edit it in place.
-- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- [Panel with the current value and Change](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels/panel-with-current-value.md): The setting as it is now in large text, with Change to edit it in place.
+- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.

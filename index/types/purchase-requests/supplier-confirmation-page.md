@@ -3,7 +3,7 @@
 
 The supplier opens a link and confirms the day, gives another one, or says no.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses with many small suppliers who answer by phone and email today.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Dates come from the supplier and need no retyping; No account and no password; Late orders and invoices are in the same place
 - Costs: Whoever has the link can answer; Some suppliers will still call
 - Seen in: Dynamics 365 Supply Chain Management
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/supplier-confirmation-page.html (add `?state=another-date`, `?state=all-answered`, `?state=link-ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/supplier-confirmation-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/supplier-confirmation-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/supplier-confirmation-page.html (add `?state=another-date`, `?state=all-answered`, `?state=link-ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/supplier-confirmation-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/supplier-confirmation-page-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ Cards across the width with full-width buttons. Made to be answered from a van.
 
 ## Also consider
 
-- [Client portal pages](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
-- [Supplier reminder log](https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests/reminder-log.md): Each late order shows the reminders sent, the answers, and what happens next.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- Alternative to [Late orders by supplier](https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests/late-orders-by-supplier.md): Late orders grouped by supplier, with one ready message about all of them.
+- [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
+- [Supplier reminder log](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/reminder-log.md): Each late order shows the reminders sent, the answers, and what happens next.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- Alternative to [Late orders by supplier](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/late-orders-by-supplier.md): Late orders grouped by supplier, with one ready message about all of them.

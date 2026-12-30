@@ -3,7 +3,7 @@
 
 A box with a border and padding around a few facts that belong together.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to six groups side by side on a record or an overview
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody sees where a group begins and ends; Groups of different kinds fit beside each other; One can load, fail or be empty while the rest stands
 - Costs: Border and padding cost about 40 px in each direction; Loses its meaning when everything is a card
 - Seen in: Shopify Polaris groups similar content and tasks in cards with 16 px of padding, IBM Carbon has a base tile that takes no press and no focus
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/card.html (add `?state=on-a-page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/card.html (add `?state=on-a-page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/card-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ One column, 16 px page edge, 16 px padding, 16 px between cards. The most import
 
 ## The same job elsewhere
 
-- phone: One column of cards, or edge to edge under 480 px. See [Edge-to-edge card on a phone](https://mj1618.github.io/handfeel-ux-library/index/types/cards/edge-to-edge-on-phone.md): On a wide screen a card; on a phone it fills the width and loses its sides.
+- phone: One column of cards, or edge to edge under 480 px. See [Edge-to-edge card on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/edge-to-edge-on-phone.md): On a wide screen a card; on a phone it fills the width and loses its sides.
 - tablet: Two columns; the first column holds what people came for.
 - watch: No box: one group per screen, turn or swipe to the next.
 - tv: Large tiles with one focused at a time, grown and outlined.
@@ -79,10 +79,10 @@ One column, 16 px page edge, 16 px padding, 16 px between cards. The most import
 
 ## Also consider
 
-- [Heading and space, no card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/no-card.md): No box at all: a heading, and more space above it than below it.
-- [One card with rows](https://mj1618.github.io/handfeel-ux-library/index/types/cards/list-in-one-card.md): Many items share one card, with a thin line between the rows.
-- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- Alternative to [Card with header and footer](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card-with-header-and-footer.md): A title bar with an action on top, and a foot for Save, a total or the main button.
-- Alternative to [Clickable card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/clickable-card.md): The whole card is one link; buttons and menus on it still work by themselves.
-- Alternative to [Status card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/status-card.md): The state is the largest text, then what it means, then the one thing to do.
+- [Heading and space, no card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/no-card.md): No box at all: a heading, and more space above it than below it.
+- [One card with rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/list-in-one-card.md): Many items share one card, with a thin line between the rows.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- Alternative to [Card with header and footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/card-with-header-and-footer.md): A title bar with an action on top, and a foot for Save, a total or the main button.
+- Alternative to [Clickable card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/clickable-card.md): The whole card is one link; buttons and menus on it still work by themselves.
+- Alternative to [Status card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/status-card.md): The state is the largest text, then what it means, then the one thing to do.

@@ -3,7 +3,7 @@
 
 Tick pages to add them. Drag links up or down, and to the right to put one under another.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/site-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Main menus with two or three levels, footers, shops with many collections
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: All levels in view at once; Moves a group with everything under it; Adds several pages in one go
 - Costs: Dragging sideways has to be explained; Looks different from the menu itself, so it needs a preview; The most work to build well
 - Seen in: WordPress menus, Shopify menus, HubSpot navigation menus
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/drag-and-nest-menu-editor.html (add `?state=editing`, `?state=too-many`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/drag-and-nest-menu-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/drag-and-nest-menu-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/drag-and-nest-menu-editor.html (add `?state=editing`, `?state=too-many`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/drag-and-nest-menu-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/drag-and-nest-menu-editor-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ Add links is folded above the list. Levels are 22 px apart. The handle is 44 px 
 
 ## Also consider
 
-- [Edit the menu on the website](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/edit-menu-in-place.md): Press a link in the real header to change its words, target or place. A plus adds one.
-- [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
-- [Page tree with publish state](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
+- [Edit the menu on the website](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/edit-menu-in-place.md): Press a link in the real header to change its words, target or place. A plus adds one.
+- [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
+- [Page tree with publish state](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.

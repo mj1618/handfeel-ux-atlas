@@ -3,7 +3,7 @@
 
 Buy and print all labels at once; only orders with a problem ask you something.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-handling.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops that send 20 or more parcels a day with the same courier and mostly the same boxes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Sixty labels take one press and a few answers; Good orders do not wait for the bad ones; The price is known before anything is bought
 - Costs: Relies on correct product weights; Works with whole orders: it cannot send a part; Labels and boxes must be matched by hand afterwards; A wrong setting is wrong for all of them
 - Seen in: Shopify, Starshipit, ReadyToShip
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/bulk-labels.html (add `?state=all-ready`, `?state=bought`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/previews/bulk-labels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/previews/bulk-labels-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/bulk-labels.html (add `?state=all-ready`, `?state=bought`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/bulk-labels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/bulk-labels-phone.jpg)
 
 ## Anatomy
 
@@ -73,17 +73,17 @@ Settings in two columns, questions as blocks with full-width fields. Ready order
 
 ## The same job elsewhere
 
-- phone: The same split of ready and not ready, as a sheet. See [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- terminal: The batch as a list with one key to buy it. See [List in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/)
-- Equivalent to [Label sheet](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/label-sheet.md) in Printed documents and PDFs: Set how many of each, press the first free label on the sheet, and see where every label lands.
+- phone: The same split of ready and not ready, as a sheet. See [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- terminal: The batch as a list with one key to buy it. See [List in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/stacked-lists-on-terminal/)
+- Equivalent to [Label sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/label-sheet.md) in Printed documents and PDFs: Set how many of each, press the first free label on the sheet, and see where every label lands.
 
 ## Also consider
 
-- [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/scan-to-pack.md): Scan each item as it goes in the box; a wrong or extra item is caught at once.
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- Alternative to [Order table with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/order-table-with-detail-panel.md) in Shop admin order pages: A table of orders by step, with the chosen order open beside it.
-- Alternative to [Batch print](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/batch-print.md) in Printed documents and PDFs: Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
+- [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md): Scan each item as it goes in the box; a wrong or extra item is caught at once.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- Alternative to [Order table with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/order-table-with-detail-panel.md) in Shop admin order pages: A table of orders by step, with the chosen order open beside it.
+- Alternative to [Batch print](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/batch-print.md) in Printed documents and PDFs: Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
 
 ## Tested by agents, not by people
 

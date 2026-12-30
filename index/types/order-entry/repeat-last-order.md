@@ -3,7 +3,7 @@
 
 Start from an earlier order; it is filled in, and what changed since is marked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-entry.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Regular customers who order nearly the same each week or month.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most orders take two presses; Price rises and missing stock show before the customer finds out; Reminds of what they usually take
 - Costs: Repeats old mistakes just as easily; Useless for a first order
 - Seen in: Dynamics 365 Commerce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/repeat-last-order.html (add `?state=unchanged`, `?state=no-orders`, `?state=placed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/repeat-last-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/repeat-last-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/repeat-last-order.html (add `?state=unchanged`, `?state=no-orders`, `?state=placed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/repeat-last-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/repeat-last-order-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Earlier orders on top, the new order below. "Was 6" stands beside the amount. Th
 
 ## Also consider
 
-- [Order history pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
-- [New order form](https://mj1618.github.io/handfeel-ux-library/index/types/order-entry/new-order-form.md): Choose the customer, add products line by line, then choose how it is paid.
-- [Order sheet](https://mj1618.github.io/handfeel-ux-library/index/types/order-entry/order-sheet.md): All products in one list with an amount box beside each; fill in what you need.
+- [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
+- [New order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/new-order-form.md): Choose the customer, add products line by line, then choose how it is paid.
+- [Order sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/order-sheet.md): All products in one list with an amount box beside each; fill in what you need.

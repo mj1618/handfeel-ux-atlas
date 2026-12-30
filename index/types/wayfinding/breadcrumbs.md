@@ -3,7 +3,7 @@
 
 One line of links from the top level down to this page.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with three or more levels, where people arrive deep from search, email or a shared link.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows at once what this page belongs to; Any level above is one press away; Everybody knows it; Takes one quiet line
 - Costs: Only goes up, not sideways or down; Forgets the filter or search you came from; On a phone most of the path is hidden
 - Seen in: IBM Carbon, Atlassian Design System, GOV.UK Design System, Ant Design
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/breadcrumbs.html (add `?state=open-menu`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/breadcrumbs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/breadcrumbs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/breadcrumbs.html (add `?state=open-menu`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/breadcrumbs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/breadcrumbs-phone.jpg)
 
 ## Anatomy
 
@@ -77,17 +77,17 @@ Under 340 px of room the line becomes a link to the parent, with a chevron, 44 p
 ## The same job elsewhere
 
 - phone: Back link with the parent's name, full path in a bottom sheet.
-- phone: The system's back gesture covers going back to where you were; the trail is still needed for going up. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/)
+- phone: The system's back gesture covers going back to where you were; the trail is still needed for going up. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-atlas/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/predictive-back-peek/)
 - tablet: The full line in the wide pane; the phone form in a narrow pane or split screen, because it goes by its own width.
 - tv: No trail. The Back key goes up one level, and the name of the level stands above the row.
 - voice: "Where am I?" answers with the page, its parent and the top level, not with all eight.
 
 ## Also consider
 
-- [Breadcrumbs with dropdowns](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/breadcrumb-dropdowns.md): Each level has a menu, so you can switch customer and stay on the same page.
-- [Back link](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/back-link.md): One link that returns to the list you came from, with its filter and scroll place.
-- [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
-- [Trees and reordering](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- [Breadcrumbs with dropdowns](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/breadcrumb-dropdowns.md): Each level has a menu, so you can switch customer and stay on the same page.
+- [Back link](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/back-link.md): One link that returns to the list you came from, with its filter and scroll place.
+- [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+- [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
 
 ## Tested by agents, not by people
 

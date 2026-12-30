@@ -3,7 +3,7 @@
 
 One flat list with code, type, tax and balance; tabs show one type at a time.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small businesses with up to about 100 accounts, where owners and bookkeepers look one up or add one
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody understands a list; Fast to search, sort and change many at once; Adding warns about similar names and taken codes
 - Costs: No totals per group; Long lists depend on good codes; Does not show where an account lands in the reports
 - Seen in: Xero, QuickBooks Online
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/accounts-list-with-type-tabs.html (add `?state=costs-only`, `?state=archived`, `?state=no-match`, `?state=adding`, `?state=code-taken`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/previews/accounts-list-with-type-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/previews/accounts-list-with-type-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/accounts-list-with-type-tabs.html (add `?state=costs-only`, `?state=archived`, `?state=no-match`, `?state=adding`, `?state=code-taken`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/accounts-list-with-type-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/accounts-list-with-type-tabs-phone.jpg)
 
 ## Anatomy
 
@@ -85,6 +85,6 @@ Each row is a card: name and balance on the first line; code, type and tax below
 
 ## Also consider
 
-- [Chart of accounts tree](https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts/account-tree-with-balances.md): Numbered groups open to show their accounts; a closed group shows the total inside.
-- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
-- Alternative to [Clean up: merge and archive accounts](https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts/clean-up-accounts.md): Pairs that look the same, side by side to merge, and unused accounts to archive at once.
+- [Chart of accounts tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/account-tree-with-balances.md): Numbered groups open to show their accounts; a closed group shows the total inside.
+- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- Alternative to [Clean up: merge and archive accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/clean-up-accounts.md): Pairs that look the same, side by side to merge, and unused accounts to archive at once.

@@ -3,7 +3,7 @@
 
 Logos of other firms in equal boxes, with two letters when there is none.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers and suppliers in lists, integrations, partner pages
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known firms are found faster than by reading; The list stays even whatever comes in
 - Costs: Logos have to be fetched, checked and kept; Very wide logos are hard to read when small
 - Seen in: Logo.dev returns letters when it has no logo, Radix shows a fallback when the picture does not load
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/partner-logo-with-fallback.html (add `?state=loading`, `?state=missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/previews/partner-logo-with-fallback.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/previews/partner-logo-with-fallback-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/partner-logo-with-fallback.html (add `?state=loading`, `?state=missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/partner-logo-with-fallback.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/partner-logo-with-fallback-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ Lists as before with 40 px boxes. Tiles in two columns.
 
 ## The same job elsewhere
 
-- phone: A list row with a 40 px box. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- phone: A list row with a 40 px box. See [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - watch: Letters in a circle: logos are too fine.
 - tv: Tiles of 16:9 with the logo in the middle.
 - email: The name as text, because pictures may be blocked.
@@ -79,6 +79,6 @@ Lists as before with 40 px boxes. Tiles in two columns.
 
 ## Also consider
 
-- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
-- [Customer logo strip](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
-- [Logo: full and short version](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/logo-long-and-short.md): Mark and name where there is room, the mark alone where there is not.
+- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
+- [Customer logo strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
+- [Logo: full and short version](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/logo-long-and-short.md): Mark and name where there is room, the mark alone where there is not.

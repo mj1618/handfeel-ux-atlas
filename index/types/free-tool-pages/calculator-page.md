@@ -3,7 +3,7 @@
 
 The answer changes as you type; below it stands how it was worked out, with your numbers.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prices, margins, tax, loans, savings, sizes: anything with a formula people search for
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The answer is there before anybody presses anything; The explanation uses the visitor’s own numbers, so it teaches; Text below the tool is what search engines find
 - Costs: Needs somebody who owns the formula and keeps it right; Two or three fields too many and it becomes a form
 - Seen in: Shopify profit margin calculator, Omni Calculator
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/calculator-page.html (add `?state=loss`, `?state=empty`, `?state=error`, `?state=target`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/calculator-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/calculator-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/calculator-page.html (add `?state=loss`, `?state=empty`, `?state=error`, `?state=target`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/calculator-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/calculator-page-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ One column: fields, then the answer directly below on its quiet ground, so both 
 
 ## Also consider
 
-- [Calculator with live result](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
-- [Calculation with working](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/calculation-with-working.md) in Checkers and calculators: The answer is a sum you can read; press a line to see its source or change it.
-- [Result page to share](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/shareable-result.md): Answer a few questions and get a big result with its own link and picture to send on.
+- [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
+- [Calculation with working](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculation-with-working.md) in Checkers and calculators: The answer is a sum you can read; press a line to see its source or change it.
+- [Result page to share](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/shareable-result.md): Answer a few questions and get a big result with its own link and picture to send on.

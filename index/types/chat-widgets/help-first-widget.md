@@ -3,7 +3,7 @@
 
 Opens on a search and articles for this page. A person is one press below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md
 Rebuild it with the product's own components. 
 
 - Best for: Products and shops with thirty or more good articles and many repeated questions.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: An answer in seconds, at any hour; Fewer easy questions for the team; The person sees what was already searched and read
 - Costs: Articles have to be written and kept right; Can feel like a wall when somebody already knows they need a person; Search must understand ordinary words
 - Seen in: Intercom, Help Scout Beacon
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/help-first-widget.html (add `?state=results`, `?state=article`, `?state=none`, `?state=person`, `?state=product`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/previews/help-first-widget.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/previews/help-first-widget-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/help-first-widget.html (add `?state=results`, `?state=article`, `?state=none`, `?state=person`, `?state=product`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/help-first-widget.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/help-first-widget-phone.jpg)
 
 ## Anatomy
 
@@ -77,20 +77,20 @@ Almost full screen, like the chat window. The field is 16 px text so the page do
 
 ## The same job elsewhere
 
-- phone: A help page with the same search, opened from the account, reads better than a window inside an app. See [Searchable FAQ](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
-- tablet: The same help in a column beside the page. See [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- phone: A help page with the same search, opened from the account, reads better than a window inside an app. See [Searchable FAQ](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
+- tablet: The same help in a column beside the page. See [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - voice: Ask the question, hear the first sentence of the article, then "Shall I connect you?".
 - kiosk: A Help button on every screen, three likely answers in large type and a button that calls staff.
 
 ## Also consider
 
-- [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
-- [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
-- [Searchable FAQ](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
-- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
-- [Help widget](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
-- Alternative to [Help menu](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-menu.md) in Need help blocks and help menus: A question mark in the bar opens guides, shortcuts, what is new and contact.
-- Alternative to [Contextual help on an order](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/contextual-help.md): Press Get help on the order itself, pick the problem and choose a solution there.
+- [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
+- [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
+- [Searchable FAQ](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
+- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
+- [Help widget](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
+- Alternative to [Help menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-menu.md) in Need help blocks and help menus: A question mark in the bar opens guides, shortcuts, what is new and contact.
+- Alternative to [Contextual help on an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/contextual-help.md): Press Get help on the order itself, pick the problem and choose a solution there.
 
 ## Tested by agents, not by people
 

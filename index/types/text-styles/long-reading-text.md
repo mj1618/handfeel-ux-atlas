@@ -3,7 +3,7 @@
 
 Larger text, more space between lines and a narrow column for reading.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-styles.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, guides, help pages, reports and terms
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The eye finds the next line easily; Long text looks shorter in calm parts; The lead tells whether it is worth reading
 - Costs: Half of a wide screen stays empty; Twice as long to scroll as interface text
 - Seen in: USWDS aims at 66 characters in a line, GOV.UK has a lead paragraph, once per page
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/long-reading-text.html (add `?state=as-interface-text`, `?state=text-at-200-percent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/long-reading-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/long-reading-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/long-reading-text.html (add `?state=as-interface-text`, `?state=text-at-200-percent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/long-reading-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/long-reading-text-phone.jpg)
 
 ## Anatomy
 
@@ -79,8 +79,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Also consider
 
-- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
-- [Single column of text](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/single-column-text.md) in Text and content sections on marketing pages: One readable column down the middle of the page, with headings and a picture where it helps.
-- [Rich text styles for editor content](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/styled-editor-content.md): One container that makes plain HTML from an editor look right, without classes.
-- [Interface text styles](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/interface-text.md): Seven sizes and weights for a whole product, each with one job.
-- Alternative to [Eyebrow and lead paragraph](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/eyebrow-and-lead-paragraph.md) in Names, IDs and terms in text: A few words above the title say what it is; a larger first paragraph gives the answer.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- [Single column of text](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/single-column-text.md) in Text and content sections on marketing pages: One readable column down the middle of the page, with headings and a picture where it helps.
+- [Rich text styles for editor content](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/styled-editor-content.md): One container that makes plain HTML from an editor look right, without classes.
+- [Interface text styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/interface-text.md): Seven sizes and weights for a whole product, each with one job.
+- Alternative to [Eyebrow and lead paragraph](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/eyebrow-and-lead-paragraph.md) in Names, IDs and terms in text: A few words above the title say what it is; a larger first paragraph gives the answer.

@@ -3,7 +3,7 @@
 
 Pictures of your tabs, windows and screens; pick one, or draw an area.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calls, support, lessons and screen recording.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You see what others will see before they do; A tab or an area keeps the rest private; Says plainly when sound is possible
 - Costs: On the web the browser shows its own picker; only an installed app can show this one; Many windows make many pictures
 - Seen in: Google Meet, Browser pickers
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/screen-share-picker.html (add `?state=window-list`, `?state=entire-screen`, `?state=area`, `?state=sharing`, `?state=only-one-tab`, `?state=not-allowed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/screen-share-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/screen-share-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/screen-share-picker.html (add `?state=window-list`, `?state=entire-screen`, `?state=area`, `?state=sharing`, `?state=only-one-tab`, `?state=not-allowed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/screen-share-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/screen-share-picker-phone.jpg)
 
 ## Anatomy
 
@@ -81,5 +81,5 @@ Two pictures side by side, foot stuck to the bottom. The system of a phone offer
 
 ## Also consider
 
-- [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
-- [Video call with control bar](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/video-call-with-control-bar.md) in Voice and video calls: Faces above, and one row of labelled buttons at the foot that never moves.
+- [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- [Video call with control bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/video-call-with-control-bar.md) in Voice and video calls: Faces above, and one row of labelled buttons at the foot that never moves.

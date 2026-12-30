@@ -3,7 +3,7 @@
 
 When these conditions are true, do this: with a list of rules and a test on your own mail.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mail products and shared mailboxes where people sort a lot and want exact control.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Can say almost everything: all or any, does not contain, several actions; Shows what a rule would have caught before it runs; Order and overlap of rules can be seen and changed
 - Costs: A page few people find or like to open; People have to know which words a sender uses; Five or more rules get hard to keep in your head
 - Seen in: Outlook, Gmail, Fastmail
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/email-rules-editor.html (add `?state=new`, `?state=empty`, `?state=too-wide`, `?state=forward`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/email-rules-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/email-rules-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/email-rules-editor.html (add `?state=new`, `?state=empty`, `?state=too-wide`, `?state=forward`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/email-rules-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/email-rules-editor-phone.jpg)
 
 ## Anatomy
 
@@ -86,11 +86,11 @@ The list fills the screen. A rule opens as its own view with All rules at the to
 - phone: The same list and editor in two views; most people make the rule from a message instead.
 - desktop: The same two columns in the settings window of a mail app.
 - terminal: A text file with one rule per block, and a command that tests it on a mailbox.
-- voice: Say the rule as a sentence and hear how many messages it fits. See [Rule written in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/rule-in-plain-words.md): Write what should happen in one sentence, then press the messages it got wrong.
+- voice: Say the rule as a sentence and hear how many messages it fits. See [Rule written in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/rule-in-plain-words.md): Write what should happen in one sentence, then press the messages it got wrong.
 
 ## Also consider
 
-- [Rule from a message](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/rule-from-a-message.md): Open a mail, press Make a rule, and pick which others like it should go the same way.
-- [Rule written in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/rule-in-plain-words.md): Write what should happen in one sentence, then press the messages it got wrong.
-- [Rule and condition builders](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
-- [Vertical step builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- [Rule from a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/rule-from-a-message.md): Open a mail, press Make a rule, and pick which others like it should go the same way.
+- [Rule written in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/rule-in-plain-words.md): Write what should happen in one sentence, then press the messages it got wrong.
+- [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.

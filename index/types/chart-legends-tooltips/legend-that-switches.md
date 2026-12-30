@@ -3,7 +3,7 @@
 
 Press a name in the legend to hide or show its line, or press Only to see it alone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Four to twelve lines, or one large line that presses the others flat
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A crowded chart becomes readable; Small lines get the whole height; The legend shows the latest values too
 - Costs: Takes 264 px beside the chart or a list below it; Somebody may miss a line that was left off; The scale changes, so heights cannot be compared before and after
 - Seen in: Grafana, IBM Carbon charts
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/legend-that-switches.html (add `?state=all-shown`, `?state=one-alone`, `?state=all-hidden`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/legend-that-switches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/legend-that-switches-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/legend-that-switches.html (add `?state=all-shown`, `?state=one-alone`, `?state=all-hidden`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/legend-that-switches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/legend-that-switches-phone.jpg)
 
 ## Anatomy
 
@@ -73,11 +73,11 @@ The list stands below the chart, 44 px per row, with Only always visible. No hov
 
 - phone: The list below the chart, or chips in a row that scrolls.
 - tv: Lines one after another, moved with the remote.
-- desktop: Selections in one chart narrow the others. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/)
+- desktop: Selections in one chart narrow the others. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/linked-brush-histograms/)
 
 ## Also consider
 
-- [Direct labels on the lines](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/names-on-the-lines.md): Each line has its name and latest value at its end, so there is no legend.
-- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
-- [Small multiples](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
-- Alternative to [Selectable data tiles](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/data-tiles-as-legend.md) in Chart controls: type, time step, breakdown and records: Each total is a tile in the colour of its line; press it to add the line or take it away.
+- [Direct labels on the lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/names-on-the-lines.md): Each line has its name and latest value at its end, so there is no legend.
+- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
+- [Small multiples](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
+- Alternative to [Selectable data tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/data-tiles-as-legend.md) in Chart controls: type, time step, breakdown and records: Each total is a tile in the colour of its line; press it to add the line or take it away.

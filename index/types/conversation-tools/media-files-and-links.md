@@ -3,7 +3,7 @@
 
 All pictures, documents and links sent in one chat, in tabs, month by month.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects, customer chats and families: wherever things are sent and looked for later.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fills itself; Found by month, name or person; Leads back to the message with the reason
 - Costs: No order except time; Old versions stand beside the new
 - Seen in: Telegram
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/media-files-and-links.html (add `?state=files`, `?state=links`, `?state=viewer`, `?state=empty`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/media-files-and-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/media-files-and-links-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/conversation-tools/media-files-and-links.html (add `?state=files`, `?state=links`, `?state=viewer`, `?state=empty`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/conversation-tools/previews/media-files-and-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/conversation-tools/previews/media-files-and-links-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ Full screen instead of the panel. The viewer fills the screen. "Show in conversa
 
 ## Also consider
 
-- [File managers](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
-- [Media library pages](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages.md): Find the right picture, see if it may be used, and put it to work.
-- [Pinned messages panel](https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools/pinned-messages-panel.md): A panel beside the chat holds the useful links and the pinned messages, in your order.
+- [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
+- [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md): Find the right picture, see if it may be used, and put it to work.
+- [Pinned messages panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/pinned-messages-panel.md): A panel beside the chat holds the useful links and the pinned messages, in your order.

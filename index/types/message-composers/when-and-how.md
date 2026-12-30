@@ -3,7 +3,7 @@
 
 An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 - Best for: Email-like messages to customers in other time zones or outside working hours
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Writes now, arrives at a good hour, in the time of the person who gets it; Ten seconds catch the mistake you see right after pressing Send; Close or be reminded in the same press
 - Costs: The message really leaves 10 seconds late; A scheduled message can be out of date when it goes; Needs a queue on the server that can hold, change and stop messages
 - Seen in: Gmail (arrow beside Send, folder for scheduled mail), Front (send later, send and archive, remind if no answer), Fastmail (undo send, held back on the server), Slack (schedule next to Send)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/when-and-how.html (add `?state=later`, `?state=take-back`, `?state=late-evening`, `?state=held`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/when-and-how.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/when-and-how-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/when-and-how.html (add `?state=later`, `?state=take-back`, `?state=late-evening`, `?state=held`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/when-and-how.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/when-and-how-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ The menu and the dialog come up as sheets. The line under a message wraps, with 
 ## The same job elsewhere
 
 - phone: Hold the Send button for the same menu as a sheet, with a visible arrow as well.
-- car: The spoken reply is read back and can be stopped for five seconds. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/)
-- eink: Everything waits on the device and goes out together, after a list of what will be sent. See [Inbox on an e-ink tablet](https://mj1618.github.io/handfeel-ux-library/components/eink/mail-inbox-on-eink/component.json): Mail as paper: tick to archive, write the reply by hand under the letter, and send it all when you connect. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/mail-inbox-on-eink/)
+- car: The spoken reply is read back and can be stopped for five seconds. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/mail-inbox-on-car/)
+- eink: Everything waits on the device and goes out together, after a list of what will be sent. See [Inbox on an e-ink tablet](https://mj1618.github.io/handfeel-ux-atlas/components/eink/mail-inbox-on-eink/component.json): Mail as paper: tick to archive, write the reply by hand under the letter, and send it all when you connect. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/mail-inbox-on-eink/)
 - watch: Undo only: a full-screen button for five seconds.
 
 ## Also consider
 
-- [Toast with undo](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
-- [Quick date menu](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/quick-days.md) in Date and time fields: A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
-- [Email compose window](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
-- [Reply and internal note composer](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/reply-or-note.md): One box, two sides: a reply the customer gets, or a tinted note only the team sees.
-- Alternative to [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
-- Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
-- Alternative to [Approve and send](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
+- [Toast with undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
+- [Quick date menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/quick-days.md) in Date and time fields: A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
+- [Email compose window](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
+- [Reply and internal note composer](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/reply-or-note.md): One box, two sides: a reply the customer gets, or a tinted note only the team sees.
+- Alternative to [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
+- Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
+- Alternative to [Approve and send](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Copy the records to your domain host, and each is checked and compared on its own.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sending email or serving a website from a customer’s own domain, whoever hosts it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works with every domain host; Shows exactly which part is wrong; People can leave and are told when it is done
 - Costs: Needs a login most office staff do not have; Can take up to 48 hours; Technical words that cannot be avoided entirely
 - Seen in: Vercel, Resend, SendGrid, Google Search Console
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/copy-and-check.html (add `?state=nothing-added`, `?state=record-to-extend`, `?state=verified`, `?state=record-removed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/copy-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/copy-and-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/copy-and-check.html (add `?state=nothing-added`, `?state=record-to-extend`, `?state=verified`, `?state=record-removed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/copy-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/copy-and-check-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ Status moves to the right of each title. Type and name share a row, the value ta
 
 ## Also consider
 
-- [Automatic DNS setup](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/automatic-dns.md): We find your domain host. You approve the changes there once, and nothing is copied.
-- [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/send-to-helper.md): Send a link that shows only these steps. You both see which ones are done.
-- [Email code verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/email-code.md): We email a 6-digit code to the address, and you type it here.
-- [Setup page grouped by area](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/setup-page-by-area.md) in Setup checklists: Areas on the left with their progress, the tasks of one area on the right.
-- Alternative to [Calendar sync and feed address](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/subscribe-to-a-calendar.md) in Calendar toolbar, mini calendar and events: Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
-- Alternative to [Site settings page](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/site-settings-page.md) in Website settings and menus: A list of sections at the left that shows each present value, the fields at the right.
-- Alternative to [Single sign-on setup](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/single-sign-on-setup.md): Swap values with your sign-in provider, test with your own account, then switch it on.
+- [Automatic DNS setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/automatic-dns.md): We find your domain host. You approve the changes there once, and nothing is copied.
+- [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/send-to-helper.md): Send a link that shows only these steps. You both see which ones are done.
+- [Email code verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/email-code.md): We email a 6-digit code to the address, and you type it here.
+- [Setup page grouped by area](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/setup-page-by-area.md) in Setup checklists: Areas on the left with their progress, the tasks of one area on the right.
+- Alternative to [Calendar sync and feed address](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/subscribe-to-a-calendar.md) in Calendar toolbar, mini calendar and events: Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
+- Alternative to [Site settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/site-settings-page.md) in Website settings and menus: A list of sections at the left that shows each present value, the fields at the right.
+- Alternative to [Single sign-on setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/single-sign-on-setup.md): Swap values with your sign-in provider, test with your own account, then switch it on.

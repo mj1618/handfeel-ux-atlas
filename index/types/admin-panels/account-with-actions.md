@@ -3,7 +3,7 @@
 
 Everything about one firm, with Give credit, Change plan and Suspend at the side.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support and success teams that do the same ten things for customers every day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Facts and actions on one page; Every action shows its effect before it runs; What colleagues did is on the same page
 - Costs: Each action is built and tested on its own; The page grows with every team that wants a part; Roles must be settled first
 - Seen in: Microsoft 365 Lighthouse, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/account-with-actions.html (add `?state=trial`, `?state=suspended`, `?state=give-credit`, `?state=look-only`, `?state=errors-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/previews/account-with-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/previews/account-with-actions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/account-with-actions.html (add `?state=trial`, `?state=suspended`, `?state=give-credit`, `?state=look-only`, `?state=errors-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/account-with-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/account-with-actions-phone.jpg)
 
 ## Anatomy
 
@@ -79,14 +79,14 @@ One column. A button Actions stays at the bottom and opens the same three groups
 
 ## The same job elsewhere
 
-- phone: Facts first, one likely action at the thumb, the rest in a sheet. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/)
-- tablet: Facts at the left, actions stay at the right. See [Record page on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/record-pages-on-tablet/component.json): Mark the fault on the photo with the pencil, then hand the tablet over: the customer sees the price and signs. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/record-pages-on-tablet/)
+- phone: Facts first, one likely action at the thumb, the rest in a sheet. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/)
+- tablet: Facts at the left, actions stay at the right. See [Record page on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/record-pages-on-tablet/component.json): Mark the fault on the photo with the pencil, then hand the tablet over: the customer sees the price and signs. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/record-pages-on-tablet/)
 - voice: “Why can’t Calder and Voss send invoices?” is answered with the state and the next date. No actions by voice.
 
 ## Also consider
 
-- [Company page with contacts by role](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/company-page-with-contacts.md) in Customer profiles and duplicates: One page per company: who to contact for what, filtered by location.
-- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
-- [Action panels (single settings)](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels.md): Explain one setting or task and let somebody do it right there.
-- [Admin panel with a table per record type](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/tables-per-kind-of-record.md): Pick Accounts, Users or Payments in the menu; each has a table, a form and a history.
-- Alternative to [Log in as a user (impersonation)](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/log-in-as-user.md): See the product as that customer sees it, under a bar with a timer and a Stop button.
+- [Company page with contacts by role](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/company-page-with-contacts.md) in Customer profiles and duplicates: One page per company: who to contact for what, filtered by location.
+- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+- [Action panels (single settings)](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md): Explain one setting or task and let somebody do it right there.
+- [Admin panel with a table per record type](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/tables-per-kind-of-record.md): Pick Accounts, Users or Payments in the menu; each has a table, a form and a history.
+- Alternative to [Log in as a user (impersonation)](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/log-in-as-user.md): See the product as that customer sees it, under a bar with a timer and a Stop button.

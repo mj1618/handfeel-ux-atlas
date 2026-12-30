@@ -3,7 +3,7 @@
 
 A table of steps with who waits, who went on and who left; open a step to see the people.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Journeys that are on: checking them each week, and answering “why did she get no email?”
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows the step where people leave; One person’s path answers a question in seconds; Lets you help one person without changing the journey
 - Costs: Needs a record of every person at every step; Small numbers look like trends; Personal data: not everybody may open it
 - Seen in: Klaviyo, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/journey-people-report.html (add `?state=step-open`, `?state=person`, `?state=failed`, `?state=paused`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/previews/journey-people-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/previews/journey-people-report-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/journey-people-report.html (add `?state=step-open`, `?state=person`, `?state=failed`, `?state=paused`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/previews/journey-people-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/previews/journey-people-report-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ Steps are rows with one number each. A step opens its people as a page, a person
 
 ## Also consider
 
-- [Automation run history](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
-- [Run log with filters](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
-- [Funnel breakdown table](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-breakdown-table.md) in Funnels and retention: One row per group, one column per step; cells far below the others are red.
-- [Journey builder canvas](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/journey-canvas.md): Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.
+- [Automation run history](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
+- [Run log with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
+- [Funnel breakdown table](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-breakdown-table.md) in Funnels and retention: One row per group, one column per step; cells far below the others are red.
+- [Journey builder canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/journey-canvas.md): Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.

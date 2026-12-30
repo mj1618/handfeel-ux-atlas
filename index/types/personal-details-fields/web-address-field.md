@@ -3,7 +3,7 @@
 
 Type or paste a link in any form. It adds https:// and shows the page it found.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Company website, portfolio, social profile, a source, a button link, a webhook.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: bellbird.example, www. and https:// all work; The title of the page shows a wrong address at once; A name and logo can be taken over from the page
 - Costs: Your server has to open pages that others chose: limit time, size and private networks; Some sites refuse, so no answer cannot be an error; The look-up takes a second or more
 - Seen in: Notion and Slack (preview of a pasted link), CRM records with a website field, Bookmark and link-page tools
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/web-address-field.html (add `?state=try-it`, `?state=no-answer`, `?state=not-an-address`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/web-address-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/web-address-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/personal-details-fields/web-address-field.html (add `?state=try-it`, `?state=no-answer`, `?state=not-an-address`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/personal-details-fields/previews/web-address-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/personal-details-fields/previews/web-address-field-phone.jpg)
 
 ## Anatomy
 
@@ -78,8 +78,8 @@ The same at full width. The keyboard has a slash and a dot. The page it found ha
 
 ## Also consider
 
-- [Short address made from the title](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/short-address-field.md): The address writes itself from the title until you change it (also called a slug).
-- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
-- Alternative to [Pages list with addresses](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/pages-list.md) in Website settings and menus: All pages with address and state. A panel changes the address and keeps old links working.
-- Alternative to [Change the workspace address](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/change-the-address.md) in Organisation and branch settings: Type a new web address, see if it is free, what follows by itself and what you must change.
+- [Short address made from the title](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/short-address-field.md): The address writes itself from the title until you change it (also called a slug).
+- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- Alternative to [Pages list with addresses](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/pages-list.md) in Website settings and menus: All pages with address and state. A panel changes the address and keeps old links working.
+- Alternative to [Change the workspace address](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/change-the-address.md) in Organisation and branch settings: Type a new web address, see if it is free, what follows by itself and what you must change.

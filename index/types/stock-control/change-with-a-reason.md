@@ -3,7 +3,7 @@
 
 Remove, add or set the count, say why, and see the new number before you save.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-control.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Everyday corrections of one product: broken, lost, found, returned, counted.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Done in seconds, with the result visible first; Every change has a reason, a name and a time; The same form works as page, drawer or sheet
 - Costs: One product at one place at a time; A lazy reason such as Something else is still possible; Reasons need an owner who keeps the list short
 - Seen in: Square for Retail, Shopify, Cliniko
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/change-with-a-reason.html (add `?state=add`, `?state=set-the-count`, `?state=changed-meanwhile`, `?state=too-many`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/change-with-a-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/change-with-a-reason-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/change-with-a-reason.html (add `?state=add`, `?state=set-the-count`, `?state=changed-meanwhile`, `?state=too-many`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/change-with-a-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/change-with-a-reason-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ One column in the same order, reasons as large buttons that wrap, Last changes a
 
 ## Also consider
 
-- [Barcode stocktake](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/count-with-a-scanner.md): Scan item after item along the shelf; only at the end you see which counts differ.
-- [Stock by location](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
-- [Number stepper](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
-- Alternative to [Receive purchase order](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/what-arrived.md): The order is the checklist: press All here, and type only what is missing or damaged.
+- [Barcode stocktake](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-with-a-scanner.md): Scan item after item along the shelf; only at the end you see which counts differ.
+- [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
+- [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
+- Alternative to [Receive purchase order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/what-arrived.md): The order is the checklist: press All here, and type only what is missing or damaged.
 
 ## Tested by agents, not by people
 

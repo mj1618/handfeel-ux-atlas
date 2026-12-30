@@ -3,7 +3,7 @@
 
 Pick a topic above the message: it shows a quick answer, the right field and who will reply.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md
 Rebuild it with the product's own components. 
 
 - Best for: A contact section at the end of a page when two to six teams or people answer different things
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The person sees who gets it and by when before sending; Common questions are answered without a message; Never blocks: the message field is there from the start, and a topic is optional
 - Costs: Somebody has to keep the topics, names and times true; People choose the wrong topic, so forwarding is still needed; Taller than a plain form when an answer opens
 - Seen in: Document360 (questions, then a suggestion, then the form), HelpDocs (articles under the form while typing), HyperUI (form with a subject choice)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/contact-that-sorts.html (add `?state=answer-found`, `?state=extra-field`, `?state=invalid`, `?state=not-sent`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/contact-that-sorts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/contact-that-sorts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/calls-to-action/contact-that-sorts.html (add `?state=answer-found`, `?state=extra-field`, `?state=invalid`, `?state=not-sent`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/calls-to-action/previews/contact-that-sorts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/calls-to-action/previews/contact-that-sorts-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ One column. Topics wrap over two rows, each 44 px high. The phone number stands 
 ## The same job elsewhere
 
 - phone: Same form in one column. In an app the account is known, so the email field goes away.
-- chat: The same topics as the first buttons in a chat, then a person. See [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/bot-to-human.md) in Chat widgets and live chat: A bot asks short questions, looks things up, then passes it all to a person.
+- chat: The same topics as the first buttons in a chat, then a person. See [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/bot-to-human.md) in Chat widgets and live chat: A bot asks short questions, looks things up, then passes it all to a person.
 - voice: A phone menu with at most four choices in the same words, and "stay on the line for a person".
 - email: One address for each topic, and an automatic reply with the name and the time.
 - kiosk: At a front desk: the topics as large buttons, then a name badge or a queue number instead of a message.
 
 ## Also consider
 
-- [Contact by topic](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
-- [Contact form with details beside](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
-- [Search-first help centre](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
-- [Book a call](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/talk-to-someone.md): The next free times with a named person as buttons: press one, leave a number, done.
-- [Leave a message when closed](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/offline-message.md) in Chat widgets and live chat: Outside hours the chat becomes a short form that says when the answer comes.
-- Alternative to [Enterprise page](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/enterprise-page.md) in Solution pages: What large firms ask, each with its proof, beside a form that names who calls you.
+- [Contact by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- [Contact form with details beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
+- [Search-first help centre](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
+- [Book a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/talk-to-someone.md): The next free times with a named person as buttons: press one, leave a number, done.
+- [Leave a message when closed](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/offline-message.md) in Chat widgets and live chat: Outside hours the chat becomes a short form that says when the answer comes.
+- Alternative to [Enterprise page](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/enterprise-page.md) in Solution pages: What large firms ask, each with its proof, beside a form that names who calls you.
 
 ## Tested by agents, not by people
 

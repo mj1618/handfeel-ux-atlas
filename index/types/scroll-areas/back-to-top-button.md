@@ -3,7 +3,7 @@
 
 After two screens a button appears that jumps to the top, and back again.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists and long pages with search, filters or a menu only at the top
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press in place of a long scroll; The way back means trying it costs nothing; Hides nothing until it is needed
 - Costs: Covers a corner of the content; Many phones already do this with a tap on the top bar; Often a sign that the page should be split up
 - Seen in: Search results and long product lists in shops, Nielsen Norman Group describes nine rules for it
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/back-to-top-button.html (add `?state=after-the-jump`, `?state=end-of-page`, `?state=short-page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/previews/back-to-top-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/previews/back-to-top-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/back-to-top-button.html (add `?state=after-the-jump`, `?state=end-of-page`, `?state=short-page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/back-to-top-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/back-to-top-button-phone.jpg)
 
 ## Anatomy
 
@@ -68,14 +68,14 @@ Rebuild it with the product's own components. Not tested yet.
 ## The same job elsewhere
 
 - phone: A tap on the status bar does this in many apps; also a second tap on the active tab.
-- watch: Turn the crown fast, or tap the title. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- watch: Turn the crown fast, or tap the title. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - tv: The Back button goes to the top of the list first, then leaves.
-- car: Lists end after a few rows, so nobody needs it. See [Task list in a car](https://mj1618.github.io/handfeel-ux-library/components/car/task-lists-on-car/component.json): Say a task and hear it back. The car reminds you of the ones that belong to a place when you get there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/task-lists-on-car/)
+- car: Lists end after a few rows, so nobody needs it. See [Task list in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/task-lists-on-car/component.json): Say a task and hear it back. The car reminds you of the ones that belong to a place when you get there. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/task-lists-on-car/)
 
 ## Also consider
 
-- [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/sticky-side-part.md): The summary, bar or heading stays in place while the rest scrolls past.
-- [Pagination and loading more](https://mj1618.github.io/handfeel-ux-library/index/types/pagination.md): Let someone move through a long list and find their place again.
-- [Infinite scroll with position](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/infinite-scroll.md) in Pagination and loading more: Scrolling loads more by itself, and a rail shows the month you are at and lets you jump.
-- [Sticky section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
-- Alternative to [Reading progress bar](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/reading-progress-line.md): A thin line on top fills up as you read, with the minutes that are left.
+- [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/sticky-side-part.md): The summary, bar or heading stays in place while the rest scrolls past.
+- [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md): Let someone move through a long list and find their place again.
+- [Infinite scroll with position](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/infinite-scroll.md) in Pagination and loading more: Scrolling loads more by itself, and a rail shows the month you are at and lets you jump.
+- [Sticky section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
+- Alternative to [Reading progress bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/reading-progress-line.md): A thin line on top fills up as you read, with the minutes that are left.

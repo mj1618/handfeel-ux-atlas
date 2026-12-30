@@ -3,7 +3,7 @@
 
 One big offer on top, then rows of products you can add straight away.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with seasons, launches and sales, where many visitors arrive without a plan
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Says what is new or on offer in two seconds; Real goods and prices start right under the banner, and a row can put the thing one press away; Easy to rearrange: shelves swap places as the season turns
 - Costs: The banner takes most of the first screen and serves one part of the visitors; Needs a new picture and a new line every few weeks; On a phone the list of all categories comes after two screens
 - Seen in: IKEA (UK): a sale offer first, then deals, new lower prices and what is trending, Allbirds (UK): a seasonal sale first, with links for men and women
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/campaign-hero-with-product-shelves.html (add `?state=sale-ends`, `?state=sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/previews/campaign-hero-with-product-shelves.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/previews/campaign-hero-with-product-shelves-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/campaign-hero-with-product-shelves.html (add `?state=sale-ends`, `?state=sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/campaign-hero-with-product-shelves.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/campaign-hero-with-product-shelves-phone.jpg)
 
 ## Anatomy
 
@@ -84,19 +84,19 @@ Picture on top at 230 px, words and a full-width button under it, all in the fir
 ## The same job elsewhere
 
 - phone: Same order. Picture and words are stacked, and shelves are swiped instead of moved with arrows.
-- tv: The hero becomes the item you are resting on, and the shelves become rows you walk along with the arrow keys. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: The hero becomes the item you are resting on, and the shelves become rows you walk along with the arrow keys. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - email: The campaign mail: the same picture, line and button, then four products with prices.
 
 ## Also consider
 
-- [Shop by category tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/category-tiles-first.md): A picture tile for each category, with links to its subcategories.
-- [All products grid](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
-- [Single-product home page](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/few-products-brand-story.md): One product you can buy at the top, then the reasons to buy it below.
-- [Personalised home with Buy again](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/personal-home-for-returning-customers.md): Signed-in customers see what is running low, their order and past buys.
-- [Hero sections](https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
-- Alternative to [Sale banner](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/sale-banner.md) in Promotion and sale sections: One wide band says the offer in a sentence, with a picture and one button.
-- Alternative to [Category page with a product row per subcategory](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/shelves-per-subcategory.md) in Shop categories: menu and pages: One row of products for each subcategory, each with See all, and a bar that jumps to a row.
-- Alternative to [Curated collections directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/curated-collections-directory.md) in Directory pages: An editor's themed picks come first, each with a reason. Categories follow.
+- [Shop by category tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/category-tiles-first.md): A picture tile for each category, with links to its subcategories.
+- [All products grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
+- [Single-product home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/few-products-brand-story.md): One product you can buy at the top, then the reasons to buy it below.
+- [Personalised home with Buy again](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/personal-home-for-returning-customers.md): Signed-in customers see what is running low, their order and past buys.
+- [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
+- Alternative to [Sale banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/sale-banner.md) in Promotion and sale sections: One wide band says the offer in a sentence, with a picture and one button.
+- Alternative to [Category page with a product row per subcategory](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/shelves-per-subcategory.md) in Shop categories: menu and pages: One row of products for each subcategory, each with See all, and a bar that jumps to a row.
+- Alternative to [Curated collections directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/curated-collections-directory.md) in Directory pages: An editor's themed picks come first, each with a reason. Categories follow.
 
 ## Tested by agents, not by people
 

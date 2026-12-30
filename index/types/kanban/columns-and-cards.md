@@ -3,7 +3,7 @@
 
 One column per status, one card per task. Drag a card to move it on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md
 Rebuild it with the product's own components. 
 
 - Best for: Work that passes through three to six clear steps, where people ask what is in hand and what is stuck.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the state of everything at once; Moving a card is the update: no form; Known to almost everybody
 - Costs: Shows due dates, not how long a card has sat still; Long columns hide most of their cards; Four columns need about 1,100 px
 - Seen in: GitHub Projects, Linear, Trello, Jira
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/columns-and-cards.html (add `?state=many`, `?state=filtered`, `?state=empty-column`, `?state=add-card`, `?state=empty-board`, `?state=view-only`, `?state=moved-by-someone`, `?state=move-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/previews/columns-and-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/previews/columns-and-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/columns-and-cards.html (add `?state=many`, `?state=filtered`, `?state=empty-column`, `?state=add-card`, `?state=empty-board`, `?state=view-only`, `?state=moved-by-someone`, `?state=move-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/previews/columns-and-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/previews/columns-and-cards-phone.jpg)
 
 ## Anatomy
 
@@ -93,27 +93,27 @@ Columns are 84% of the width and snap, so the edge of the next one shows. A swip
 
 ## The same job elsewhere
 
-- phone: One column fills the screen and each card has a button that sends it on. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/one-column-at-a-time.md): Tabs pick one column. Each card has a button that sends it to the next.
-- tablet: Two or three columns side by side, dragged with a finger or pencil. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
-- foldable: One column when folded, two facing each other when open. See [Board on a foldable](https://mj1618.github.io/handfeel-ux-library/components/foldable/kanban-on-foldable/component.json): Two columns at a time, one on each side of the crease: a press sends a card across to the other half. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/kanban-on-foldable/)
-- tv: The board on the meeting-room screen for the daily round, moved with the remote. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
-- kiosk: A shared wall screen with large cards that people tap in passing. See [Board on a shared wall screen](https://mj1618.github.io/handfeel-ux-library/components/kiosk/kanban-on-kiosk/component.json): A board nobody signs in to: tap an order, tap your name, and it moves with your name on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/kanban-on-kiosk/)
-- watch: Only your own current tasks, with one button to send each on. See [Board on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/)
-- home: A kitchen display with to do and done, by touch or voice. See [Chore board on a kitchen display](https://mj1618.github.io/handfeel-ux-library/components/home/kanban-on-home/component.json): Today's chores in a column per person, ticked in passing by a tap or by saying who did what. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/kanban-on-home/)
-- spatial: A board on the wall of the room, moved by pinch or by voice. See [Board in a headset](https://mj1618.github.io/handfeel-ux-library/components/spatial/kanban-on-spatial/component.json): The columns stand around you: look at a card, pinch to take it, look at a column and let go. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/kanban-on-spatial/)
+- phone: One column fills the screen and each card has a button that sends it on. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/one-column-at-a-time.md): Tabs pick one column. Each card has a button that sends it to the next.
+- tablet: Two or three columns side by side, dragged with a finger or pencil. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/)
+- foldable: One column when folded, two facing each other when open. See [Board on a foldable](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/kanban-on-foldable/component.json): Two columns at a time, one on each side of the crease: a press sends a card across to the other half. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/kanban-on-foldable/)
+- tv: The board on the meeting-room screen for the daily round, moved with the remote. See [Board on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/)
+- kiosk: A shared wall screen with large cards that people tap in passing. See [Board on a shared wall screen](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/kanban-on-kiosk/component.json): A board nobody signs in to: tap an order, tap your name, and it moves with your name on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/kanban-on-kiosk/)
+- watch: Only your own current tasks, with one button to send each on. See [Board on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/kanban-on-watch/)
+- home: A kitchen display with to do and done, by touch or voice. See [Chore board on a kitchen display](https://mj1618.github.io/handfeel-ux-atlas/components/home/kanban-on-home/component.json): Today's chores in a column per person, ticked in passing by a tap or by saying who did what. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/kanban-on-home/)
+- spatial: A board on the wall of the room, moved by pinch or by voice. See [Board in a headset](https://mj1618.github.io/handfeel-ux-atlas/components/spatial/kanban-on-spatial/component.json): The columns stand around you: look at a card, pinch to take it, look at a column and let go. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/spatial/kanban-on-spatial/)
 
 ## Also consider
 
-- [Swimlane board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/rows-by-person.md): Statuses across, people down. Drop a card in another row to give it to them.
-- [Board with WIP limits](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/with-a-limit.md): Each column shows its limit, turns red when over it, and says what to finish first.
-- [Pipeline board](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
-- [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
-- [Team board with task panel](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
-- Alternative to [Full-width page](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/full-width-work-area.md) in Page layouts, grids and sections: A table or board takes all the room, with title and tools in one slim line.
-- Alternative to [Task card](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/task-card.md) in Task cards, due dates and priority: A small box with title, date, person and priority. Tick it or change date and person right there.
-- Alternative to [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
+- [Swimlane board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/rows-by-person.md): Statuses across, people down. Drop a card in another row to give it to them.
+- [Board with WIP limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/with-a-limit.md): Each column shows its limit, turns red when over it, and says what to finish first.
+- [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
+- [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- [Team board with task panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
+- Alternative to [Full-width page](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/full-width-work-area.md) in Page layouts, grids and sections: A table or board takes all the room, with title and tools in one slim line.
+- Alternative to [Task card](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/task-card.md) in Task cards, due dates and priority: A small box with title, date, person and priority. Tick it or change date and person right there.
+- Alternative to [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
 
 ## Tested by agents, not by people
 

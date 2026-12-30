@@ -3,7 +3,7 @@
 
 A box with code and a Copy button that takes the code only, not the $ or line numbers.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Docs, help pages, AI answers, set-up screens: anywhere code is shown at all.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows it; One press for a clean copy; Works for a single word and for a whole file
 - Costs: Placeholders are pasted unchanged; Shows one language only; Long lines are cut off until you scroll or wrap
 - Seen in: Carbon, Docusaurus, Material for MkDocs, Expressive Code
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/copyable-code-block.html (add `?state=copied`, `?state=blocked`, `?state=wrapped`, `?state=expanded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/copyable-code-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/copyable-code-block-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/copyable-code-block.html (add `?state=copied`, `?state=blocked`, `?state=wrapped`, `?state=expanded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/copyable-code-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/copyable-code-block-phone.jpg)
 
 ## Anatomy
 
@@ -79,8 +79,8 @@ Full width, text stays 13 px and scrolls sideways inside the box. Copy is always
 
 ## Also consider
 
-- [Code with your values filled in](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/fill-in-your-values.md): Type your key and account name once, and every example is ready to run.
-- [Code tabs by language](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/code-language-tabs.md): One tab per language. Choose Python once and every example shows Python.
-- [Copy and reveal fields](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
-- Alternative to [Short ID with copy button](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/short-id-with-copy-button.md) in Names, IDs and terms in text: Shows the start and end of a long ID, all of it on a press, and copies the whole thing.
-- Alternative to [Install command to copy](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/install-command.md) in Download pages: One line for your terminal with a Copy button, for each system and package tool.
+- [Code with your values filled in](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/fill-in-your-values.md): Type your key and account name once, and every example is ready to run.
+- [Code tabs by language](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/code-language-tabs.md): One tab per language. Choose Python once and every example shows Python.
+- [Copy and reveal fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
+- Alternative to [Short ID with copy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/short-id-with-copy-button.md) in Names, IDs and terms in text: Shows the start and end of a long ID, all of it on a press, and copies the whole thing.
+- Alternative to [Install command to copy](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-command.md) in Download pages: One line for your terminal with a Copy button, for each system and package tool.

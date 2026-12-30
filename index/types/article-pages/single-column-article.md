@@ -3,7 +3,7 @@
 
 Title, picture and text in one centred column, with nothing beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: News, opinion, stories and company blogs, up to about 1,500 words
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The least to look past, so people get into the text fastest; Exactly the same order on a phone, and nothing to rebuild for it; Works for 200 words as well as for 1,500; Prints well
 - Costs: No way to jump to a part: the advice in the test was three and a half screens down; Wide windows stay mostly empty; Other pieces are seen only by those who reach the end
 - Seen in: Medium, Substack, Most company blogs
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/single-column-article.html (add `?state=no-picture`, `?state=limited`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/previews/single-column-article.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/previews/single-column-article-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/single-column-article.html (add `?state=no-picture`, `?state=limited`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/single-column-article.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/single-column-article-phone.jpg)
 
 ## Anatomy
 
@@ -83,21 +83,21 @@ Same order at 390 px. Text at 18 px with 16 px at the sides, picture from edge t
 
 ## The same job elsewhere
 
-- phone: The same column. As an extra, pinching folds the article into its summary. See [Pinch to Fold Summary](https://mj1618.github.io/handfeel-ux-library/components/phone/pinch-to-fold-summary/component.json): Pinch an article and it folds up like paper into a short summary; spread to unfold it again. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/pinch-to-fold-summary/)
+- phone: The same column. As an extra, pinching folds the article into its summary. See [Pinch to Fold Summary](https://mj1618.github.io/handfeel-ux-atlas/components/phone/pinch-to-fold-summary/component.json): Pinch an article and it folds up like paper into a short summary; spread to unfold it again. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/pinch-to-fold-summary/)
 - tablet: Same page with the text at 660 px; in landscape two pages side by side if it is an app for reading.
-- eink: Pages to flip and not a scroll, with the real place pinned while skimming. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
+- eink: Pages to flip and not a scroll, with the real place pinned while skimming. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/)
 - watch: Title and standfirst only, turned with the crown, and "Read on phone" at the end.
 - voice: Reads title, author and standfirst, then asks whether to go on. "Next part" jumps to the next heading.
 
 ## Also consider
 
-- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sticky-contents.md): A list of the headings stays beside the text and marks the part you are reading.
-- [Article with sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sidebar.md): A side column shows the series, related articles, a sign-up and the author.
-- [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
-- [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
-- Alternative to [Single centred column](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/one-centred-column.md) in Page layouts, grids and sections: Everything stands in one column in the middle, in order of importance.
-- Alternative to [Related articles at the end](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/related-articles.md) in Article cards, lists and related articles: Three cards after the last line of an article, each with the reason why it is there.
-- Alternative to [Long reading text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/long-reading-text.md) in Text styles and lists: Larger text, more space between lines and a narrow column for reading.
+- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/article-with-sticky-contents.md): A list of the headings stays beside the text and marks the part you are reading.
+- [Article with sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/article-with-sidebar.md): A side column shows the series, related articles, a sign-up and the author.
+- [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
+- Alternative to [Single centred column](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/one-centred-column.md) in Page layouts, grids and sections: Everything stands in one column in the middle, in order of importance.
+- Alternative to [Related articles at the end](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/related-articles.md) in Article cards, lists and related articles: Three cards after the last line of an article, each with the reason why it is there.
+- Alternative to [Long reading text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/long-reading-text.md) in Text styles and lists: Larger text, more space between lines and a narrow column for reading.
 
 ## Tested by agents, not by people
 

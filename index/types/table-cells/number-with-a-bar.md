@@ -3,7 +3,7 @@
 
 A bar behind or beside each number shows its size, so the column reads like a chart.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-cells.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales by customer, budget used, profit by project, stock: finding the big ones and the ones over a limit.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The largest and smallest show without reading digits; Losses stand on the other side of a line; The exact number stays
 - Costs: Bars in several columns compete with each other; One very large value makes all others tiny; Takes a wider column
 - Seen in: Power BI and spreadsheets call it data bars
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/number-with-a-bar.html (add `?state=beside`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/previews/number-with-a-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/previews/number-with-a-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/number-with-a-bar.html (add `?state=beside`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/previews/number-with-a-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/previews/number-with-a-bar-phone.jpg)
 
 ## Anatomy
 
@@ -64,16 +64,16 @@ Each record is a block with its name, then one bar per row under the same label,
 
 ## The same job elsewhere
 
-- phone: One bar per record under its name, longest first. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- watch: The three largest, with a short bar each. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- phone: One bar per record under its name, longest first. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- watch: The three largest, with a short bar each. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - voice: "Largest: booking system, 58,500 dollars.".
-- desktop: A whole table drawn as thin lines that open where you look. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/)
+- desktop: A whole table drawn as thin lines that open where you look. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/table-lens-grid/)
 
 ## Also consider
 
-- [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
-- [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- Alternative to [Full numbers, lined up](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/full-and-lined-up.md) in Numbers, money and changes as text: Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
-- Alternative to [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/bar-with-limit.md) in Meters and gauges: A bar fills towards a limit, words say how much is left, and it changes before it is full.
-- Alternative to [Cells coloured by value (conditional formatting)](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/shaded-by-value.md) in Data tables: Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row.
+- [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
+- [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- Alternative to [Full numbers, lined up](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/full-and-lined-up.md) in Numbers, money and changes as text: Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
+- Alternative to [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/bar-with-limit.md) in Meters and gauges: A bar fills towards a limit, words say how much is left, and it changes before it is full.
+- Alternative to [Cells coloured by value (conditional formatting)](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/shaded-by-value.md) in Data tables: Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row.

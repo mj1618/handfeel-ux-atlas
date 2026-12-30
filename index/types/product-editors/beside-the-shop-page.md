@@ -3,7 +3,7 @@
 
 The form on the left, the shop page on the right. It changes while you type.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Small shops and brands where one person writes, crops pictures and cares how the page looks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No round trip to the shop to see a cut title or picture; Shows the list and the search result too, where most people see it first; Pressing a part of the preview goes to its field
 - Costs: Takes half the width, so the form has room for few fields; The preview has to match the real shop, also after a theme change; People may think that what they see is already public
 - Seen in: Salla, HighLevel
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/beside-the-shop-page.html (add `?state=phone-view`, `?state=shop-list`, `?state=search-result`, `?state=compare-with-live`, `?state=no-picture`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/beside-the-shop-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/beside-the-shop-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/beside-the-shop-page.html (add `?state=phone-view`, `?state=shop-list`, `?state=search-result`, `?state=compare-with-live`, `?state=no-picture`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/beside-the-shop-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/beside-the-shop-page-phone.jpg)
 
 ## Anatomy
 
@@ -71,15 +71,15 @@ Two tabs, Edit and Preview, with the same page behind both. Save stays at the bo
 ## The same job elsewhere
 
 - phone: Two tabs: Edit and Preview.
-- desktop: The same idea for an invoice and its paper. See [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
+- desktop: The same idea for an invoice and its paper. See [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
 - tablet: Side by side when it lies flat.
 - email: A link to the draft that somebody else can open and approve.
 
 ## Also consider
 
-- [Two-column product editor](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
-- [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
-- [Choose by placement and size](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/choose-by-placement.md) in Media library pages: First say where the picture will go; then see only those that fit, as they will be cut.
+- [Two-column product editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
+- [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
+- [Choose by placement and size](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/choose-by-placement.md) in Media library pages: First say where the picture will go; then see only those that fit, as they will be cut.
 
 ## Tested by agents, not by people
 

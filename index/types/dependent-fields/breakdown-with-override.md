@@ -3,7 +3,7 @@
 
 Open a figure to see how it was worked out, and change it by hand with a reason.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shipping, tax, commission, pay and quotes: figures that people have to explain or sometimes correct.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers "why this much?" without a call; Exceptions are possible and leave a trace; A change by hand is never lost in silence, and never goes stale in silence
 - Costs: Every step of the formula has to be put in words; Hand-made amounts need rules about who may; More to build and to test than any other option
 - Seen in: Intuit QuickBooks (See the math, Override this amount, with a reason), Tax and payroll products, Shop admins (custom shipping price)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/breakdown-with-override.html (add `?state=closed`, `?state=changing`, `?state=changed-by-hand`, `?state=order-changed-since`, `?state=answer-missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/breakdown-with-override.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/breakdown-with-override-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/breakdown-with-override.html (add `?state=closed`, `?state=changing`, `?state=changed-by-hand`, `?state=order-changed-since`, `?state=answer-missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/previews/breakdown-with-override.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/previews/breakdown-with-override-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ The figure and its button wrap onto two lines, the form has one field per row, a
 
 ## Also consider
 
-- [Calculated field](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/calculated-field.md): The answer stands as text, not in a box, and changes as you type in the fields above.
-- [Two-way linked fields](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/two-way-linked-fields.md): Type in either field and the other one follows: price or margin, end date or length.
-- [Amount or percent field](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/amount-or-percent.md) in Number, money and slider fields: One field with a $ and % switch that always shows the other value.
+- [Calculated field](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/calculated-field.md): The answer stands as text, not in a box, and changes as you type in the fields above.
+- [Two-way linked fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/two-way-linked-fields.md): Type in either field and the other one follows: price or margin, end date or length.
+- [Amount or percent field](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/amount-or-percent.md) in Number, money and slider fields: One field with a $ and % switch that always shows the other value.

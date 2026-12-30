@@ -3,7 +3,7 @@
 
 One page per person; every group of facts says who can see it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/people-directories.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
 Rebuild it with the product's own components. 
 
 - Best for: HR products, and any company tool where the person, the manager and HR open the same record
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody opens the same page and sees only what is theirs to see; A change is planned with its start day, and nothing is overwritten; People correct their own phone and address, so HR does not have to
 - Costs: Access rules for each group must be right from the first day; Many facts: without tabs it becomes a long form; Two kinds of editing, at once and through HR, need explaining; Finds nobody by itself: it needs a directory or a chart in front of it
 - Seen in: Tellent HR, Microsoft Dynamics 365 Human Resources, PeopleSoft, NetSuite
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/everything-about-one.html (add `?state=planned-change`, `?state=own-view`, `?state=manager-view`, `?state=everyone-view`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/previews/everything-about-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/previews/everything-about-one-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/everything-about-one.html (add `?state=planned-change`, `?state=own-view`, `?state=manager-view`, `?state=everyone-view`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/previews/everything-about-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/previews/everything-about-one-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ One column: photo and name, two buttons, the planned change, tabs that scroll si
 
 ## The same job elsewhere
 
-- phone: The same groups in one column, label above value. See [Details and inline editing](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
-- tablet: Header and facts at the left, the open tab at the right. See [Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
-- watch: Only name, job and photo when that person calls. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/)
+- phone: The same groups in one column, label above value. See [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- tablet: Header and facts at the left, the open tab at the right. See [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+- watch: Only name, job and photo when that person calls. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/)
 
 ## Also consider
 
-- [Searchable staff directory](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/search-by-what-they-do.md): One search over all staff by name, job or topic, with who is working today in each row.
-- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
-- [Public profile pages](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages.md): See who somebody is, decide whether to trust them, and follow or contact them.
-- [Member page with access by location](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
+- [Searchable staff directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/search-by-what-they-do.md): One search over all staff by name, job or topic, with who is working today in each row.
+- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
+- [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md): See who somebody is, decide whether to trust them, and follow or contact them.
+- [Member page with access by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
 
 ## Tested by agents, not by people
 

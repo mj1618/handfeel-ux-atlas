@@ -3,7 +3,7 @@
 
 What shoppers see on the left. Status, places to sell and grouping on the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Any shop. The page people come back to for every later change, with 1 to about 100 versions per product.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything about one product on one page, in any order; Whether it is on sale stays beside the text, so nobody publishes by accident; The same page adds and edits, so there is one thing to learn
 - Costs: Long. A new user sees forty fields for a mug; Versions get little room: one price for all twelve colours of a size meant opening each colour; You leave the page to see how it looks in the shop
 - Seen in: Shopify, BigCommerce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/page-with-side-facts.html (add `?state=new`, `?state=price-changed`, `?state=errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/page-with-side-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/page-with-side-facts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/page-with-side-facts.html (add `?state=new`, `?state=price-changed`, `?state=errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/page-with-side-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/page-with-side-facts-phone.jpg)
 
 ## Anatomy
 
@@ -90,14 +90,14 @@ One column. Status comes first, then name, pictures, price and versions. A bar w
 
 ## Also consider
 
-- [Variant matrix editor](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/options-make-a-grid.md): Sizes across, colours down. Type one number in every version you selected.
-- [Product editor with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/beside-the-shop-page.md): The form on the left, the shop page on the right. It changes while you type.
-- [Quick add product](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/quick-add-row.md): A row above the product list. Type a name and a price, press Enter, type the next.
-- [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
-- [Saving changes](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
-- Alternative to [Main column with sidebar (2/3 and 1/3)](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/main-with-side-column.md) in Page layouts, grids and sections: Work in the wide column, facts to look up in the narrow one beside it.
-- Alternative to [Two-column edit page](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
-- Alternative to [Sell an item form](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/sell-an-item-form.md) in Selling something: One page with photos, title, condition, price and delivery, and the buyer's view beside it.
+- [Variant matrix editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/options-make-a-grid.md): Sizes across, colours down. Type one number in every version you selected.
+- [Product editor with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/beside-the-shop-page.md): The form on the left, the shop page on the right. It changes while you type.
+- [Quick add product](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/quick-add-row.md): A row above the product list. Type a name and a price, press Enter, type the next.
+- [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- Alternative to [Main column with sidebar (2/3 and 1/3)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/main-with-side-column.md) in Page layouts, grids and sections: Work in the wide column, facts to look up in the narrow one beside it.
+- Alternative to [Two-column edit page](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
+- Alternative to [Sell an item form](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/sell-an-item-form.md) in Selling something: One page with photos, title, condition, price and delivery, and the buyer's view beside it.
 
 ## Tested by agents, not by people
 

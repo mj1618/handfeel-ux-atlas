@@ -3,7 +3,7 @@
 
 A row of section links stays at the top and marks the section in view.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Long customer, product or property pages with three to seven parts and one main action.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what the page has, without taking a column; The main button is always in reach; Nothing is hidden: people who only scroll miss nothing
 - Costs: Room for about seven short words, no second level; 52 px less height, all the time; Looks like tabs, so some expect the content to swap; No way up or out: add breadcrumbs or a back link in the head
 - Seen in: Preline
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/sticky-section-navigation.html (add `?state=scrolled`, `?state=last`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/sticky-section-navigation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/sticky-section-navigation-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/sticky-section-navigation.html (add `?state=scrolled`, `?state=last`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/sticky-section-navigation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/sticky-section-navigation-phone.jpg)
 
 ## Anatomy
 
@@ -71,19 +71,19 @@ The same bar at the top edge. It scrolls sideways, its edges fade to show there 
 
 - phone: The same row, scrolling sideways, with the main button in a bar at the bottom.
 - tablet: Unchanged.
-- tv: A row of sections under the title; moving down leaves it, and Back returns to it. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: A row of sections under the title; moving down leaves it, and Back returns to it. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - watch: No bar. The sections are a list, and each opens on its own.
 - kiosk: The parts down the side as large buttons, since nobody scrolls by habit at a kiosk.
-- Equivalent to [One-page profile with sections](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/one-page-profile-with-sections.md) in Public profile pages: Everything on one long page: about, work, services and reviews under each other.
+- Equivalent to [One-page profile with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/one-page-profile-with-sections.md) in Public profile pages: Everything on one long page: about, work, services and reviews under each other.
 
 ## Also consider
 
-- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md): The page's headings stay beside the text, and the one you are reading is marked.
-- [Tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md): Switch between sections of the same page or record.
-- [Page headers](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
-- [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
-- Alternative to [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
-- Alternative to [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-table-of-contents.md): The page's headings stay beside the text, and the one you are reading is marked.
+- [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md): Switch between sections of the same page or record.
+- [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
+- [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- Alternative to [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
+- Alternative to [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Answer a few questions and watch a price range get narrower beside them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 - Best for: Websites of trades, movers, cleaners, printers and insurers, before anybody has talked.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A price at any hour, without a call; People who cannot afford it find out early; The seller gets the answers with the request
 - Costs: Not binding: a visit or a check follows; Competitors can read your prices; Ranges have to be kept up to date
 - Seen in: Roofr
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/instant-quote-form.html (add `?state=answered`, `?state=outside`, `?state=visit`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/instant-quote-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/instant-quote-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/instant-quote-form.html (add `?state=answered`, `?state=outside`, `?state=visit`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/instant-quote-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/instant-quote-form-phone.jpg)
 
 ## Anatomy
 
@@ -82,11 +82,11 @@ One column with answers under each other. Range, number of answers and the next 
 
 ## Also consider
 
-- [Good, better, best packages](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Pricing calculator](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
-- Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
-- Alternative to [Estimate while you answer](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
+- [Good, better, best packages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Pricing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
+- Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
+- Alternative to [Estimate while you answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
 
 ## Tested by agents, not by people
 

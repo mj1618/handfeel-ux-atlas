@@ -3,17 +3,17 @@
 
 Paste the table you make by hand; its figures show which live report it is.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Builders ask which measure you mean. People cannot say: is their "sales" before or after refunds, with GST? This finds the definition that gives their figures. Closest: tools that turn a spreadsheet into a dashboard. They show the pasted figures, not where they come from. A search in December 2026 found no product that does this. It fails when the old table has corrections by hand: then nothing agrees, and the page must say so.
+A new idea of this atlas, not seen in a product yet. Builders ask which measure you mean. People cannot say: is their "sales" before or after refunds, with GST? This finds the definition that gives their figures. Closest: tools that turn a spreadsheet into a dashboard. They show the pasted figures, not where they come from. A search in December 2026 found no product that does this. It fails when the old table has corrections by hand: then nothing agrees, and the page must say so.
 
 - Best for: Moving people off monthly spreadsheets, in accounting, shops and operations.
 - Avoid when: There is no old report, or it mixes in figures your product does not have.
 - Gains: Nobody has to know what the measure is called; Differences come to light before people stop trusting it; The next month is there without any work
 - Costs: Needs figures that were right in the first place; Only simple tables: names down, months across; Trying every definition takes computing time
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/rebuild-from-a-spreadsheet.html (add `?state=start`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/rebuild-from-a-spreadsheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/rebuild-from-a-spreadsheet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/rebuild-from-a-spreadsheet.html (add `?state=start`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/rebuild-from-a-spreadsheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/rebuild-from-a-spreadsheet-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ Pasting works, but few people have a table there. The result reads well: verdict
 
 ## Also consider
 
-- [Report templates by question](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/start-from-a-question.md): A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
-- [Natural-language report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/ask-and-check.md): Ask in your own words; next to the answer you see how each word was understood.
-- [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
-- [Column and grouping report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
+- [Report templates by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/start-from-a-question.md): A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
+- [Natural-language report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/ask-and-check.md): Ask in your own words; next to the answer you see how each word was understood.
+- [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
+- [Column and grouping report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
 
 ## Tested by agents, not by people
 

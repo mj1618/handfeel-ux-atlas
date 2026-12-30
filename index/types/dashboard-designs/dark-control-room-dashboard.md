@@ -3,7 +3,7 @@
 
 A lit drawing of the whole system in a dark room, with each figure at the place it is measured.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Screens that stay on all day and night: water, energy, transport, servers, factories, security, dispatch.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows where something is wrong, not only that it is; One alarm colour is seen from across the room; Easy on the eyes in a dim room over a long shift
 - Costs: The drawing has to be made, and redrawn when the system changes; Small grey text on dark is tiring in daylight; More than about eight figures on the drawing turns it into fog
 - Seen in: DSN Now by NASA: black screen, every antenna drawn, light only where a signal is received, Grafana Play: near-black panels with the data as the brightest thing
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/dark-control-room-dashboard.html (add `?state=error`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/previews/dark-control-room-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/previews/dark-control-room-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/dark-control-room-dashboard.html (add `?state=error`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/previews/dark-control-room-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/previews/dark-control-room-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -84,5 +84,5 @@ Under 860 px the sentence comes first, then the drawing without labels, then the
 
 ## Also consider
 
-- [Dense trading-desk look](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/dense-terminal-dashboard.md): A blue text-mode screen: one letter width, thin frames, everything at once, run by keys.
-- [Colour tiles](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/colour-tile-dashboard.md): Flat colour blocks edge to edge, one figure in each, with a picture you can count.
+- [Dense trading-desk look](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/dense-terminal-dashboard.md): A blue text-mode screen: one letter width, thin frames, everything at once, run by keys.
+- [Colour tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/colour-tile-dashboard.md): Flat colour blocks edge to edge, one figure in each, with a picture you can count.

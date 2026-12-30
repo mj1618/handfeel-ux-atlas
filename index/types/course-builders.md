@@ -5,7 +5,7 @@ Put lessons in order, fill them, and open them to learners when they are ready.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 5 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: course builder, course editor, course authoring, curriculum builder, course outline, lesson editor, LMS authoring, modules and lessons, drip content, prerequisites, training builder, syllabus builder, course map.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -30,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Course outline with sections and lessons (`course-outline`)
 
 Sections and lessons in one list. Type to add, drag to move, publish what is ready. Best for: Every course product. The page an author comes back to. Avoid when: Courses with a single lesson.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/course-outline.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/course-outline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/course-outline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/course-outline.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-outline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/course-outline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/course-outline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/course-outline.html)
 
 ### 2. Outline beside the lesson editor (`outline-with-lesson-editor`)
 
 The outline stays at the left. The lesson you pick is edited at the right. Best for: Authors who write texts, questions and pages inside the product. Avoid when: Lessons are mostly one video each. Then the outline alone is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/outline-with-lesson-editor.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/outline-with-lesson-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/outline-with-lesson-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/outline-with-lesson-editor.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/outline-with-lesson-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/outline-with-lesson-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/outline-with-lesson-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/outline-with-lesson-editor.html)
 
 ### 3. Drip schedule and prerequisites (`drip-schedule`)
 
 Each section opens at once, on a date, after some days, or after the one before it. Best for: Cohorts, memberships and staff training over several weeks. Avoid when: People need everything at once, such as reference material.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/drip-schedule.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/drip-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/drip-schedule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/drip-schedule.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/drip-schedule.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/drip-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/drip-schedule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/drip-schedule.html)
 
 ### 4. Bulk upload files into lessons (`bulk-upload-lessons`)
 
 Drop a folder. Each file becomes a draft lesson with a clean name, in the right order. Best for: Moving an existing course over: recorded videos, slides, handbooks. Avoid when: The material has to be rewritten anyway.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/bulk-upload-lessons.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/bulk-upload-lessons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/bulk-upload-lessons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/bulk-upload-lessons.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/bulk-upload-lessons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/bulk-upload-lessons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/bulk-upload-lessons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/bulk-upload-lessons.html)
 
 ### 5. Course map by learning outcomes (`course-map-by-outcomes`)
 
 Start from what people should be able to do. Each needs a lesson and a check. Best for: Schools, compliance and staff training, and courses that lead to a certificate. Avoid when: Short courses for fun, or a single workshop.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/course-map-by-outcomes.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/course-map-by-outcomes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/course-map-by-outcomes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/course-map-by-outcomes.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-map-by-outcomes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/course-map-by-outcomes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/course-map-by-outcomes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/course-map-by-outcomes.html)
 
 ## Pitfalls
 
@@ -67,6 +67,6 @@ Start from what people should be able to do. Each needs a lesson and a check. Be
 
 ## Often used with it
 
-[Course home pages](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md), [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md)
+[Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=course-builders. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/course-builders.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=course-builders. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.json

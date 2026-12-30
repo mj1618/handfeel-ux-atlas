@@ -3,7 +3,7 @@
 
 Three ways in, one below the other: this browser, the app, or a phone call.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with an app of their own, and calls that people join from the road.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No dead end when the app is missing; Works without internet, by phone; The choice can be remembered
 - Costs: One more decision before the call; Phone numbers and PINs cost money and care
 - Seen in: Microsoft Teams, Google Meet
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/app-browser-or-phone.html (add `?state=dial-in`, `?state=app-did-not-open`, `?state=phone-rings`, `?state=enter-a-code`, `?state=wrong-code`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/app-browser-or-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/app-browser-or-phone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/app-browser-or-phone.html (add `?state=dial-in`, `?state=app-did-not-open`, `?state=phone-rings`, `?state=enter-a-code`, `?state=wrong-code`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/app-browser-or-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/app-browser-or-phone-phone.jpg)
 
 ## Anatomy
 
@@ -78,4 +78,4 @@ Same rows at full width. Dial in starts with "Call and enter the PIN".
 
 ## Also consider
 
-- [Join page with name and preview](https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up/join-page-with-preview.md): See yourself, write your name, press Join. No account needed.
+- [Join page with name and preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/join-page-with-preview.md): See yourself, write your name, press Join. No account needed.

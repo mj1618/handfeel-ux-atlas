@@ -3,7 +3,7 @@
 
 Write a query, see the rows under it, and look at any change before it happens.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Admin and analytics products whose people know SQL and want to look things up themselves.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Tables and columns stay in sight, so names need not be remembered; UPDATE and DELETE show each change before they are applied; A customer number in a row is a link to that customer
 - Costs: Only for people who write SQL; Needs limits, read-only accounts and time-outs behind it; Three areas share one screen
 - Seen in: Metabase, Supabase, pgAdmin
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/sql-editor.html (add `?state=error`, `?state=change`, `?state=no-rows`, `?state=new`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/sql-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/sql-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/sql-editor.html (add `?state=error`, `?state=change`, `?state=no-rows`, `?state=new`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/sql-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/sql-editor-phone.jpg)
 
 ## Anatomy
 
@@ -69,10 +69,10 @@ The tables open as a drawer from the bar. Query on top, rows below, with sideway
 
 ## The same job elsewhere
 
-- phone: Fields and an answer instead of query text. See [Saved query with fields](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/saved-query.md): Somebody writes the query once. Everybody else fills in two fields and gets the rows.
+- phone: Fields and an answer instead of query text. See [Saved query with fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/saved-query.md): Somebody writes the query once. Everybody else fills in two fields and gets the rows.
 
 ## Also consider
 
-- [Write SQL from words](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/text-to-sql.md): Ask in a sentence, check how it was read, then run the query it became.
-- [Saved query with fields](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/saved-query.md): Somebody writes the query once. Everybody else fills in two fields and gets the rows.
-- [Step-by-step query builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/step-by-step-query-builder.md) in Report builders: Stack steps such as keep, summarise and sort; each one shows how many rows are left.
+- [Write SQL from words](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/text-to-sql.md): Ask in a sentence, check how it was read, then run the query it became.
+- [Saved query with fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/saved-query.md): Somebody writes the query once. Everybody else fills in two fields and gets the rows.
+- [Step-by-step query builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/step-by-step-query-builder.md) in Report builders: Stack steps such as keep, summarise and sort; each one shows how many rows are left.

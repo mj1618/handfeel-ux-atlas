@@ -3,7 +3,7 @@
 
 One large question fills the screen. Press an answer or its letter and the next one comes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/surveys.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, surveys with follow-up questions, and people who would leave a long page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press per question, no scrolling; Follow-ups fit in without anybody noticing; Quick by keyboard: 4, A, A, Enter
 - Costs: Nobody sees what is coming; Moving on by itself startles people who wanted to think; Going back over several answers is slow without a last check
 - Seen in: SurveyMonkey (One question at a time)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/one-question-at-a-time.html (add `?state=several-answers`, `?state=follow-up`, `?state=own-words`, `?state=check`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/previews/one-question-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/previews/one-question-at-a-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/one-question-at-a-time.html (add `?state=several-answers`, `?state=follow-up`, `?state=own-words`, `?state=check`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/one-question-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/one-question-at-a-time-phone.jpg)
 
 ## Anatomy
 
@@ -78,12 +78,12 @@ The question starts at the top, answers are full-width rows, Back and Skip stay 
 - watch: At most two questions with three answers each.
 - kiosk: Large buttons, no text questions, and back to the start after a minute without a press.
 - home: Asked aloud, one by one, with the number of questions said first.
-- Equivalent to [Sensitive personal questions](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/sensitive-question.md): Gender, background or health, each with its reason, own words and “Prefer not to say”.
+- Equivalent to [Sensitive personal questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/sensitive-question.md): Gender, background or health, each with its reason, own words and “Prefer not to say”.
 
 ## Also consider
 
-- [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- [One page in sections](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/one-page-in-sections.md): All questions on one page in groups, with the time it takes and how many are left.
-- Alternative to [Questionnaire, one question per screen](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/questionnaire-one-by-one.md) in Patient records and visit notes: One question, four large answers, then the score and what it means.
-- Alternative to [Conversational survey (as a chat)](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/survey-as-a-chat.md): Questions come as chat messages with buttons to press. Every answer can be changed.
+- [Auto-advance choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [One page in sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/one-page-in-sections.md): All questions on one page in groups, with the time it takes and how many are left.
+- Alternative to [Questionnaire, one question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/questionnaire-one-by-one.md) in Patient records and visit notes: One question, four large answers, then the score and what it means.
+- Alternative to [Conversational survey (as a chat)](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/survey-as-a-chat.md): Questions come as chat messages with buttons to press. Every answer can be changed.

@@ -3,7 +3,7 @@
 
 Section names in one row; press one to show its content below.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to six parts of one record that people look at one at a time
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: All parts can be seen before choosing; One press to any part, and the eye stays in the same place; The rest of the record stays above, unchanged
 - Costs: Space runs out at about six short names, sooner on a phone; What is not in the chosen tab is easily missed, problems above all; Names must be one or two words
 - Seen in: GitHub, GOV.UK Design System, IBM Carbon, Radix Themes
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/in-one-row.html (add `?state=with-counts`, `?state=error-inside`, `?state=part-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/in-one-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/in-one-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/tabs/in-one-row.html (add `?state=with-counts`, `?state=error-inside`, `?state=part-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/tabs/previews/in-one-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/tabs/previews/in-one-row-phone.jpg)
 
 ## Anatomy
 
@@ -78,24 +78,24 @@ The same row, 44 px high, slides sideways. The edge where more waits fades out a
 
 ## The same job elsewhere
 
-- phone: For more than five parts on a phone, a list of names that each open their own screen. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
-- phone: Stacked headings when people read several parts. See [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/becomes-a-list-on-phone.md): Tabs on a wide screen, an accordion of the same sections on a narrow one.
+- phone: For more than five parts on a phone, a list of names that each open their own screen. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
+- phone: Stacked headings when people read several parts. See [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/becomes-a-list-on-phone.md): Tabs on a wide screen, an accordion of the same sections on a narrow one.
 - tablet: The same row. In an upright tablet all names still fit, so nothing slides.
 - tv: A row across the top. Left and right move and open, down goes into the content, Back returns to the row.
 - watch: Pages one below the other, turned with the crown, each with its name at the top.
 - car: At most four fixed tabs at the edge of the screen, icon and word, none that slide.
 - voice: Name the sections once: Details, orders, invoices, files or activity?.
-- Equivalent to [Profile header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
+- Equivalent to [Profile header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
 
 ## Also consider
 
-- [Tabs with a More menu](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/rest-under-more.md): Tabs that do not fit go into a More menu at the end of the row.
-- [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/becomes-a-list-on-phone.md): Tabs on a wide screen, an accordion of the same sections on a narrow one.
-- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
-- [Page header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
-- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
-- Alternative to [Accordion](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
-- Alternative to [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- [Tabs with a More menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/rest-under-more.md): Tabs that do not fit go into a More menu at the end of the row.
+- [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/becomes-a-list-on-phone.md): Tabs on a wide screen, an accordion of the same sections on a narrow one.
+- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
+- [Page header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
+- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
+- Alternative to [Accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
+- Alternative to [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Type name, date and person in one line. What was understood is marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-create.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who add ten or more small things a day: tasks, appointments, expenses, simple invoices.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: As fast as saying it; Hands stay on the keys; Also works by dictation
 - Costs: People must learn what it reads; It can read a word wrongly, so taking back must be easy; A parser for dates and names in every language you support
 - Seen in: Todoist
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/quick-add-in-plain-words.html (add `?state=empty`, `?state=invoice`, `?state=missing`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/previews/quick-add-in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/previews/quick-add-in-plain-words-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/quick-create/quick-add-in-plain-words.html (add `?state=empty`, `?state=invoice`, `?state=missing`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/quick-create/previews/quick-add-in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/quick-create/previews/quick-add-in-plain-words-phone.jpg)
 
 ## Anatomy
 
@@ -73,15 +73,15 @@ A sheet right above the keyboard. The line wraps, the marks stand below it, and 
 
 ## The same job elsewhere
 
-- voice: Say the sentence; it repeats what it understood and offers undo. See [Task list on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/task-lists-on-home/component.json): Say several things in one breath and see them split into separate tasks. One touch joins a wrong split. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/task-lists-on-home/)
-- watch: Dictate one line, then see the date it read. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
+- voice: Say the sentence; it repeats what it understood and offers undo. See [Task list on a smart display](https://mj1618.github.io/handfeel-ux-atlas/components/home/task-lists-on-home/component.json): Say several things in one breath and see them split into separate tasks. One touch joins a wrong split. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/task-lists-on-home/)
+- watch: Dictate one line, then see the date it read. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/)
 - phone: A line above the keyboard, or a share from another app.
 - car: Say it; it is read back once and kept.
 
 ## Also consider
 
-- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- [Multi-step command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/step-by-step-command.md) in Launchers and command menus: Pick a command, and the same box asks for each detail in turn.
-- [Add row in the list](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/inline-add-row.md): “+ Add task” is the last line of the list. Type there, press Enter, type the next.
-- [Date and time fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
-- Alternative to [Create task dialog](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation/create-task-dialog.md) in Create task and create project forms: A small dialog with a title and a description; person, date and priority are chips below.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [Multi-step command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/step-by-step-command.md) in Launchers and command menus: Pick a command, and the same box asks for each detail in turn.
+- [Add row in the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/inline-add-row.md): “+ Add task” is the last line of the list. Type there, press Enter, type the next.
+- [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- Alternative to [Create task dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/create-task-dialog.md) in Create task and create project forms: A small dialog with a title and a description; person, date and priority are chips below.

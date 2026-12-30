@@ -4,7 +4,7 @@ Hand everything below the line to one sub-agent per batch.
 
 ---
 
-You are building one part of handfeel-ux-library, a UX index. Agents and people come here to see **all the genuinely different ways** to do a page, a layout
+You are building one part of handfeel-ux-atlas, a UX index. Agents and people come here to see **all the genuinely different ways** to do a page, a layout
 or a component, choose one fast, and rebuild its UX themselves. Nobody takes our source. The value is the right set of approaches, an honest comparison,
 a behaviour description precise enough to rebuild from, and a demo that looks and works like the best product in its field.
 
@@ -24,7 +24,7 @@ Then think for yourself: what still goes wrong in all of them? If you have a tru
 Whole pages and layouts should offer about five truly different options: somebody building an inbox page wants to see five layouts and their strengths and weaknesses.
 Name every option with the words a designer or developer would search for ("Three-pane inbox", "Magic link", "Icon rail sidebar"), never a poetic name. The briefs often have poetic names: replace them, and put synonyms in `aka`.
 
-**One thing first.** People look at two or three spots and read a fifth of the words (`skills/handfeel-ux-library/references/people.md`). Before you build, write down what the eye lands on first, second and third in each option; look at it blurred with `node scripts/glance.mjs <type> --out {{SCRATCH}}/glance` when it is built. Then take away whatever nobody would miss. A demo is not better because it shows more.
+**One thing first.** People look at two or three spots and read a fifth of the words (`skills/handfeel-ux-atlas/references/people.md`). Before you build, write down what the eye lands on first, second and third in each option; look at it blurred with `node scripts/glance.mjs <type> --out {{SCRATCH}}/glance` when it is built. Then take away whatever nobody would miss. A demo is not better because it shows more.
 
 **2. Build each demo**, `web/<section>/<type>/<option>.html`. Shared look from `kit/ui.css`; local CSS only for what the kit lacks. Real behaviour, every state in `spec`,
 designed at 1280 and at 390. It must be beautiful in the quiet way of a top product team: alignment, rhythm, type hierarchy, tabular numbers, restraint with colour.

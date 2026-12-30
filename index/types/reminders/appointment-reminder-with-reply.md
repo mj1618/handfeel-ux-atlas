@@ -3,7 +3,7 @@
 
 A text with day, time and place; answer yes, move or cancel, and the calendar follows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/reminders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, salons, garages and home visits, where an empty hour costs money and customers have no app.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works on every phone, without an app or a sign-in; One word is enough; A cancelled hour is free again at once; The front desk sees who has not answered
 - Costs: People answer in their own words, and some need a person; Each text costs money; Not everybody reads or may be sent texts
 - Seen in: GoReminders, Square Appointments
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/appointment-reminder-with-reply.html (add `?state=confirmed`, `?state=other-times`, `?state=moved`, `?state=cancelled`, `?state=question`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/previews/appointment-reminder-with-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/previews/appointment-reminder-with-reply-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/appointment-reminder-with-reply.html (add `?state=confirmed`, `?state=other-times`, `?state=moved`, `?state=cancelled`, `?state=question`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/appointment-reminder-with-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/appointment-reminder-with-reply-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ It is a text message, so the phone does everything. The front desk list goes und
 
 ## Also consider
 
-- [Appointment page before a visit](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/before-your-visit-page.md): The link in a reminder opens one page: confirm, move or cancel, what to bring, how to get there.
-- [Next-day confirmation list](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/next-day-confirmation-list.md) in Appointment booking pages: Tomorrow’s bookings that are not certain yet, with a call card for each person.
-- [Reminder schedule](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/several-before-a-date.md): Set once: a week before by email, a day before by text, an hour before in the app.
+- [Appointment page before a visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/before-your-visit-page.md): The link in a reminder opens one page: confirm, move or cancel, what to bring, how to get there.
+- [Next-day confirmation list](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/next-day-confirmation-list.md) in Appointment booking pages: Tomorrow’s bookings that are not certain yet, with a call card for each person.
+- [Reminder schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/several-before-a-date.md): Set once: a week before by email, a day before by text, an hour before in the app.

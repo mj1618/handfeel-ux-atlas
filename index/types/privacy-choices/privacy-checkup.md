@@ -3,7 +3,7 @@
 
 One question per screen about your settings. Keep each answer or change it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with several privacy settings that people never open. Once a year, after a big change, or for new customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each question gets full attention and an example; All answers kept in five presses, one per question; Forgotten apps and people come up
 - Costs: A second way to the same settings, to keep in step; Slow for somebody who knows what to change; Easily misused to push people towards yes
 - Seen in: Facebook (Privacy Checkup)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/privacy-checkup.html (add `?state=who`, `?state=finished`, `?state=nothing-changed`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/privacy-checkup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/privacy-checkup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/privacy-checkup.html (add `?state=who`, `?state=finished`, `?state=nothing-changed`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/privacy-checkup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/privacy-checkup-phone.jpg)
 
 ## Anatomy
 
@@ -82,12 +82,12 @@ One question fills the screen, with Back and the main button at the bottom edge 
 
 ## Also consider
 
-- [Consent settings page](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/consent-settings-page.md): Each use of your data has a Yes and a No, with what is stored and for how long.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Access review](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
-- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
-- Alternative to [Security score with next step](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/security-score.md) in Company security settings: One figure for how safe the company is, and the most useful fix with its button.
-- Alternative to [Security check-up step by step](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/security-check-up-steps.md) in Company security settings: Four short questions about your account, one per page, with a summary at the end.
+- [Consent settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/consent-settings-page.md): Each use of your data has a Yes and a No, with what is stored and for how long.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Access review](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
+- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+- Alternative to [Security score with next step](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/security-score.md) in Company security settings: One figure for how safe the company is, and the most useful fix with its button.
+- Alternative to [Security check-up step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/security-check-up-steps.md) in Company security settings: Four short questions about your account, one per page, with a summary at the end.
 
 ## Tested by agents, not by people
 

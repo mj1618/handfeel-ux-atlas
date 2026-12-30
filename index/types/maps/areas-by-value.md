@@ -3,7 +3,7 @@
 
 Districts are shaded by a figure, and a ranking beside the map says the same.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/maps.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md
 Rebuild it with the product's own components. 
 
 - Best for: Sales, customers, prices or cases by district, state or country, for 5 to about 60 regions.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Neighbouring regions with the same problem stand out; Known shapes, so little to explain; Ranking and table give the exact figures
 - Costs: Large regions look more important than they are; Shades can only be read in steps; Small regions are hard to press
 - Seen in: ArcGIS Insights, ApexMaps
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/areas-by-value.html (add `?state=totals`, `?state=change`, `?state=area-open`, `?state=one-step`, `?state=no-figure`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/previews/areas-by-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/previews/areas-by-value-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/maps/areas-by-value.html (add `?state=totals`, `?state=change`, `?state=area-open`, `?state=one-step`, `?state=no-figure`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/maps/previews/areas-by-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/maps/previews/areas-by-value-phone.jpg)
 
 ## Anatomy
 
@@ -84,10 +84,10 @@ Map at full width with figures and no names, legend under it, then the ranking w
 
 ## Also consider
 
-- [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
-- [Dashboards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md): See how things are going and where to look next.
-- [Service area editor](https://mj1618.github.io/handfeel-ux-library/index/types/maps/service-area.md): Set where you deliver by distance, by district or by drawing, and test an address.
-- Alternative to [Marker clusters](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/marker-clusters.md) in Markers, pop-ups and map controls: Pins close together become one circle with their number; press it to zoom in.
+- [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
+- [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md): See how things are going and where to look next.
+- [Service area editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/service-area.md): Set where you deliver by distance, by district or by drawing, and test an address.
+- Alternative to [Marker clusters](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/marker-clusters.md) in Markers, pop-ups and map controls: Pins close together become one circle with their number; press it to zoom in.
 
 ## Tested by agents, not by people
 

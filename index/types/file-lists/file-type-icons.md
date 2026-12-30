@@ -3,7 +3,7 @@
 
 One icon per kind of file, as a symbol, as letters or as a small preview.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every list, chip, search result or field that shows a file name
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The kind is seen before the name is read; Twelve icons cover every ending; Unknown types still say something
 - Costs: Icons with letters need 32 px; Colour alone says nothing to some people
 - Seen in: U.S. Web Design System file input shows a small preview, Slack: previews, but none for Office files over 50 MB
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/file-type-icons.html (add `?state=unknown-type`, `?state=no-ending`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/previews/file-type-icons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/previews/file-type-icons-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/file-lists/file-type-icons.html (add `?state=unknown-type`, `?state=no-ending`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/file-lists/previews/file-type-icons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/file-lists/previews/file-type-icons-phone.jpg)
 
 ## Anatomy
 
@@ -71,6 +71,6 @@ The same sizes in pixels. Lists use 36 px, chips 24 px.
 
 ## Also consider
 
-- [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos.md): Use small pictures that people recognise, and that still make sense without the picture.
-- [File list](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-rows.md): One row per file: icon, full name, type and size, date, Download and a menu.
-- [File cards with a preview](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-cards-with-preview.md): A small picture of the first page or photo, with the name below.
+- [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md): Use small pictures that people recognise, and that still make sense without the picture.
+- [File list](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists/file-rows.md): One row per file: icon, full name, type and size, date, Download and a menu.
+- [File cards with a preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists/file-cards-with-preview.md): A small picture of the first page or photo, with the name below.

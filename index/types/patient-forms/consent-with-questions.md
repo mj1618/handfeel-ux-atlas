@@ -3,7 +3,7 @@
 
 One idea per page, then a question. What was not clear goes to the doctor.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Research studies, operations and decisions with serious risks
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what somebody did not understand; Nobody faces a wall of text; “Talk first” is an equal answer
 - Costs: Takes longer; Questions must be written and tested with care
 - Seen in: Teach-back method
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/consent-with-questions.html (add `?state=explain`, `?state=wrong`, `?state=decide`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/consent-with-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/consent-with-questions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/consent-with-questions.html (add `?state=explain`, `?state=wrong`, `?state=decide`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/consent-with-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/consent-with-questions-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ Made for it. Answers fill the width, one page fits the screen without scrolling.
 
 ## Also consider
 
-- [Consent form with signature](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/consent-and-sign.md): Read what is done and what can go wrong, tick what is true, and sign beside it.
-- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Consent form with signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-and-sign.md): Read what is done and what can go wrong, tick what is true, and sign beside it.
+- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.

@@ -3,7 +3,7 @@
 
 Fetch items for 20 orders in one walk; the screen says which box gets how many.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-handling.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 - Best for: Stock rooms with numbered shelves where most orders share a few popular products.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One walk where there were twenty; Each shelf is visited once; Items are already sorted per order at the end
 - Costs: Needs shelf codes kept up to date; An item in the wrong box spoils two orders; A cart with numbered boxes must be set up first
 - Seen in: Starshipit, Odoo, Infor WMS
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/batch-picking.html (add `?state=start`, `?state=short`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/previews/batch-picking.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/previews/batch-picking-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/batch-picking.html (add `?state=start`, `?state=short`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/batch-picking.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/batch-picking-phone.jpg)
 
 ## Anatomy
 
@@ -75,16 +75,16 @@ Made for it. The shelf code, the number and the cart fill one screen without scr
 
 ## The same job elsewhere
 
-- watch: Shelf code and number on the wrist, with both hands free. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
-- Equivalent to [Pick list to tick off](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/pick-list.md) in Printed documents and PDFs: Place first, large quantities, a box to tick and room to write, in the order you walk.
-- Equivalent to [Full-screen packing mode](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
+- watch: Shelf code and number on the wrist, with both hands free. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
+- Equivalent to [Pick list to tick off](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/pick-list.md) in Printed documents and PDFs: Place first, large quantities, a box to tick and room to write, in the order you walk.
+- Equivalent to [Full-screen packing mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
 
 ## Also consider
 
-- [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/scan-to-pack.md): Scan each item as it goes in the box; a wrong or extra item is caught at once.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- Alternative to [Daily dispatch checklist](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/daily-dispatch-checklist.md) in Shop admin order pages: The day in five steps, from stuck orders to counting parcels with the courier.
+- [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md): Scan each item as it goes in the box; a wrong or extra item is caught at once.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- Alternative to [Daily dispatch checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/daily-dispatch-checklist.md) in Shop admin order pages: The day in five steps, from stuck orders to counting parcels with the courier.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners with uneven income: invoices paid late, stock orders, tax days and wages that fall together
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One day and one figure to remember; Every what-if says its effect before you switch it on; Seen weeks before the bank would tell you
 - Costs: Needs bills, wages and invoices with dates; Takings are a guess, and a small change in them moves the line a lot; A line hides which payments are behind it until you press
 - Seen in: Float
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/cash-flow-forecast.html (add `?state=runs-low`, `?state=what-if`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/cash-flow-forecast.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/cash-flow-forecast-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/cash-flow-forecast.html (add `?state=runs-low`, `?state=what-if`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/cash-flow-forecast.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/cash-flow-forecast-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ Order: sentence, chart at 240 px, what-ifs, then payments. Day and amount stand 
 ## The same job elsewhere
 
 - phone: The sentence and the chart, then what-ifs. A message when the lowest day falls below the amount to keep.
-- tablet: Six weeks side by side, with bills dragged to another week. See [Cash flow planner](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
+- tablet: Six weeks side by side, with bills dragged to another week. See [Cash flow planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
 - watch: The lowest day and its figure.
 - voice: "When is money tight?" is answered with day, figure and the two payments behind it.
 - email: Only when the lowest day changes or drops below the amount to keep.
 
 ## Also consider
 
-- [13-week cash flow table](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/thirteen-week-table.md): Weeks across, money in and out down the side; press a figure to see or move its payments.
-- [Affordability check](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/affordability-check.md): Type what something costs; it says yes, no, or the first day you can pay for it.
-- [Cash flow planner](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
-- [Forecast chart with range](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
-- [Cash flow overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
-- Alternative to [Compare two scenarios](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/scenario-comparison.md) in Checkers and calculators: Keep one case, change something in the other, and read the difference between them.
-- Alternative to [Year-by-year projection](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/year-by-year-projection.md) in Checkers and calculators: A chart and a table spread the sum over years; pick a year to read where you stand.
-- Alternative to [Cash flow chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/money-in-and-out.md) in Bar and share charts: Two bars a month, money in and money out, with what is left written under them.
+- [13-week cash flow table](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/thirteen-week-table.md): Weeks across, money in and out down the side; press a figure to see or move its payments.
+- [Affordability check](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/affordability-check.md): Type what something costs; it says yes, no, or the first day you can pay for it.
+- [Cash flow planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
+- [Forecast chart with range](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
+- [Cash flow overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
+- Alternative to [Compare two scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/scenario-comparison.md) in Checkers and calculators: Keep one case, change something in the other, and read the difference between them.
+- Alternative to [Year-by-year projection](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/year-by-year-projection.md) in Checkers and calculators: A chart and a table spread the sum over years; pick a year to read where you stand.
+- Alternative to [Cash flow chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/money-in-and-out.md) in Bar and share charts: Two bars a month, money in and money out, with what is left written under them.

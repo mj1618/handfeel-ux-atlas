@@ -3,7 +3,7 @@
 
 A panel beside the record lists each save: who, when, and every old and new value.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers, staff, products, orders and invoices that several people edit.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Old, new, who and when in one place; The record stays in view beside it; One wrong value can be put back at once
 - Costs: Long histories need a filter by field; Takes a third of the page while it is open; Shows steps, not how the whole record looked on a day
 - Seen in: HubSpot property history, Airtable revision history, QuickBooks Online audit history
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/record-history-panel.html (add `?state=one-field`, `?state=nothing-changed`, `?state=loading-failed`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/record-history-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/record-history-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/record-history-panel.html (add `?state=one-field`, `?state=nothing-changed`, `?state=loading-failed`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/record-history-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/record-history-panel-phone.jpg)
 
 ## Anatomy
 
@@ -75,18 +75,18 @@ History becomes a second tab beside Details, using the full width. The filter sp
 
 - phone: A History tab on the record, full width, with the same entries.
 - tablet: Panel beside the record in landscape, a sheet from the right in portrait.
-- terminal: Old and new lines below each other with minus and plus, per save. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/)
+- terminal: Old and new lines below each other with minus and plus, per save. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/)
 - voice: "Owen changed the hours from 38 to 36 this morning." Only the last change, then "Do you want earlier ones?".
 
 ## Also consider
 
-- [Field history popover](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/field-history-popover.md): A clock button beside a value opens its earlier values, with "Use again".
-- [Searchable audit log](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/log-for-everyone.md): One list of everything everybody did, narrowed by name, kind of change and date.
-- [Timeline with type tabs](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/several-kinds-in-tabs.md) in Activity and timelines: Tabs show only messages, orders, money or files, and keep your place in time.
-- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
-- Alternative to [Last updated date](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/last-updated-date.md) in Last updated and content freshness: A quiet line under the title says when the page was changed and last checked.
-- Alternative to [Admin panel with a table per record type](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/tables-per-kind-of-record.md) in Admin panels and customer accounts: Pick Accounts, Users or Payments in the menu; each has a table, a form and a history.
-- Alternative to [Restore previous version](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/restore-previous-version.md): Pick a version from a list, see the record as it was, and restore all or some fields.
+- [Field history popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/field-history-popover.md): A clock button beside a value opens its earlier values, with "Use again".
+- [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md): One list of everything everybody did, narrowed by name, kind of change and date.
+- [Timeline with type tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/several-kinds-in-tabs.md) in Activity and timelines: Tabs show only messages, orders, money or files, and keep your place in time.
+- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+- Alternative to [Last updated date](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/last-updated-date.md) in Last updated and content freshness: A quiet line under the title says when the page was changed and last checked.
+- Alternative to [Admin panel with a table per record type](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/tables-per-kind-of-record.md) in Admin panels and customer accounts: Pick Accounts, Users or Payments in the menu; each has a table, a form and a history.
+- Alternative to [Restore previous version](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/restore-previous-version.md): Pick a version from a list, see the record as it was, and restore all or some fields.
 
 ## Tested by agents, not by people
 

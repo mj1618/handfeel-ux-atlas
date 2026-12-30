@@ -3,7 +3,7 @@
 
 Areas of the product in the top row, pages of the chosen area below it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Work tools with three to six areas that each have pages of their own.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Both levels are visible, and any page of the area is one click away; Each area opens where you left it; Leaves the full width of the page for tables; Areas, pages and account all stay in reach after scrolling, in one 48 px row
 - Costs: 96 px of height before the page begins; You cannot see the pages of another area without going there; Two rows of links are hard to tell apart unless they look different
 - Seen in: GitHub (product above, repository below), BBC
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/two-rows.html (add `?state=products`, `?state=scrolled`, `?state=phone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/two-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/two-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/two-rows.html (add `?state=products`, `?state=scrolled`, `?state=phone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/two-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/two-rows-phone.jpg)
 
 ## Anatomy
 
@@ -77,20 +77,20 @@ First row: logo, name and account. Second row: the area as a menu button on the 
 
 ## The same job elsewhere
 
-- phone: Areas move to the bar at the bottom, pages stay as a row that scrolls sideways at the top. See [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
-- tablet: Areas in a narrow strip at the side, pages in a second column. See [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
+- phone: Areas move to the bar at the bottom, pages stay as a row that scrolls sideways at the top. See [Bottom tab bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- tablet: Areas in a narrow strip at the side, pages in a second column. See [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
 - desktop: In a native app the areas become a segmented control in the title bar and the pages a source list.
-- Equivalent to [Scrollable tabs at the top](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/scrolling-row.md) in Phone navigation: All places in one row at the top. Scroll the row or swipe the page to the next.
+- Equivalent to [Scrollable tabs at the top](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/scrolling-row.md) in Phone navigation: All places in one row at the top. Scroll the row or swipe the page to the next.
 
 ## Also consider
 
-- [Simple navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
-- [Header and sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
-- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
-- [Page header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
-- [Sticky section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
-- Alternative to [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/dropdown-menus.md): A few links on top. Those with an arrow open a short menu right under them.
-- Alternative to [Utility bar above the menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/utility-bar-on-top.md): A thin row on top holds help, phone, language and account; the main menu sits below it.
+- [Simple navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
+- [Header and sidebar layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
+- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
+- [Page header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
+- [Sticky section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
+- Alternative to [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/dropdown-menus.md): A few links on top. Those with an arrow open a short menu right under them.
+- Alternative to [Utility bar above the menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/utility-bar-on-top.md): A thin row on top holds help, phone, language and account; the main menu sits below it.
 
 ## Tested by agents, not by people
 

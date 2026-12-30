@@ -3,17 +3,17 @@
 
 Shows delivery cost, return time and phone as answers. Press one for the details.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/footers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Everywhere else the footer lists names of pages: somebody who wants to know how long they can return a chair leaves the chair to read a policy. Here the link is the answer, and pressing it adds what it means for the product on the page. Closest things: checkouts that open whole policies in a window from the footer, and accordions with the value in the row. It could fail when the facts and the policy disagree, or when people take the row for advertising and skip it.
+A new idea of this atlas, not seen in a product yet. Everywhere else the footer lists names of pages: somebody who wants to know how long they can return a chair leaves the chair to read a policy. Here the link is the answer, and pressing it adds what it means for the product on the page. Closest things: checkouts that open whole policies in a window from the footer, and accordions with the value in the row. It could fail when the facts and the policy disagree, or when people take the row for advertising and skip it.
 
 - Best for: Shops and services where the same five questions decide whether people buy.
 - Avoid when: Terms differ by customer or change often, or there are no questions that everybody asks.
 - Gains: Most answers are read without any press; The product page stays open; Says what the terms mean for this product
 - Costs: Holds five topics. Anything else is behind the small print or a full page; Facts must come from the shop settings or they go wrong; New to people who expect columns of links; Calling takes two presses, because the cell opens first
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/quick-answers.html (add `?state=closed`, `?state=order-found`, `?state=order-not-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/previews/quick-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/previews/quick-answers-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/footers/quick-answers.html (add `?state=closed`, `?state=order-found`, `?state=order-not-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/footers/previews/quick-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/footers/previews/quick-answers-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ The cells become a list: question left, answer right, 60 px or higher. The panel
 
 ## Also consider
 
-- [Multi-column footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
-- [Accordion](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
-- [FAQ pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
-- Alternative to [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ux-library/index/types/footers/end-that-helps.md): Asks whether the page helped, offers the next page, then a person to ask.
+- [Multi-column footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
+- [Accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
+- [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+- Alternative to [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/end-that-helps.md): Asks whether the page helped, offers the next page, then a person to ask.
 
 ## Tested by agents, not by people
 

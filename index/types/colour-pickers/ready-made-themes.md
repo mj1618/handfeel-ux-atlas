@@ -3,7 +3,7 @@
 
 Choose a finished set of four matching colours, then change one if you like.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, booking pages, invoices and forms made by people without a designer or a brand guide
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A good result in one press; Header, button, background and text always fit together; Still open for your own colours, one by one, also by code
 - Costs: Many customers end up looking alike; You have to design and test every set; Changing one colour can break a good set
 - Seen in: Squarespace (themes that change colours, fonts and buttons), Shopify (palettes and colour schemes for a whole theme)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/ready-made-themes.html (add `?state=one-colour-changed`, `?state=text-too-light`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/previews/ready-made-themes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/previews/ready-made-themes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/ready-made-themes.html (add `?state=one-colour-changed`, `?state=text-too-light`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/ready-made-themes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/ready-made-themes-phone.jpg)
 
 ## Anatomy
 
@@ -81,10 +81,10 @@ The invoice is a low strip that sticks to the top. Cards stand three across, two
 
 ## Also consider
 
-- [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
-- [Colours from your logo](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
-- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
-- Alternative to [Brand colour with contrast check](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/contrast-checked.md): Says where text in or on your colour is hard to read, and fixes it in one press.
+- [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+- [Colours from your logo](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
+- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+- Alternative to [Brand colour with contrast check](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/contrast-checked.md): Says where text in or on your colour is hard to read, and fixes it in one press.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Point at a line and a small box over the point gives the month, name and value.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dashboards and reports where people look up a single value now and then
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows it; The chart stays clean until it is needed; Works on lines, bars, dots and shares
 - Costs: One value at a time; Nothing is visible without pointing; Covers a part of the chart
 - Seen in: Highcharts, Grafana (Single), shadcn/ui
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/tooltip-at-the-point.html (add `?state=nothing-read`, `?state=at-the-edge`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/tooltip-at-the-point.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/tooltip-at-the-point-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/tooltip-at-the-point.html (add `?state=nothing-read`, `?state=at-the-edge`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/tooltip-at-the-point.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/tooltip-at-the-point-phone.jpg)
 
 ## Anatomy
 
@@ -68,13 +68,13 @@ Touch or slide sideways to read, up and down still scrolls the page. The box sta
 
 ## The same job elsewhere
 
-- phone: One finger reads a point, a second one gives the change between two dates. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/)
+- phone: One finger reads a point, a second one gives the change between two dates. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/)
 - watch: The crown moves from point to point, the value stands at the top.
-- tv: Nobody points, so the latest and the highest value are always written. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
-- print: Values written on the bars. See [Value labels on the bars](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/value-labels.md): The number stands on each bar, so nobody has to point or read a scale.
+- tv: Nobody points, so the latest and the highest value are always written. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- print: Values written on the bars. See [Value labels on the bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/value-labels.md): The number stands on each bar, so nobody has to point or read a scale.
 
 ## Also consider
 
-- [Shared tooltip with crosshair](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/one-box-all-series.md): A vertical line follows the pointer and one box lists every value of that month.
-- [Values above the chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/values-in-a-fixed-place.md): The legend above the chart holds the numbers, and they change as you point.
-- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- [Shared tooltip with crosshair](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/one-box-all-series.md): A vertical line follows the pointer and one box lists every value of that month.
+- [Values above the chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/values-in-a-fixed-place.md): The legend above the chart holds the numbers, and they change as you point.
+- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.

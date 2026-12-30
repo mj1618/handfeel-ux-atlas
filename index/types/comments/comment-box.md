@@ -3,7 +3,7 @@
 
 One line that opens into a text box with Comment and Cancel. Guests add their name below it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, shared pages, orders and tasks: every place where somebody may add a remark, also people without an account
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Takes one line of the page until somebody needs it; The person writes first and gives a name after, so nothing stands in the way; The same box serves members, guests and answers
 - Costs: The page moves when the box opens; Guests bring spam: somebody has to check their comments; A guest who clears the browser is a stranger again
 - Seen in: WordPress (name and email for guests, comments wait for approval), Disqus (“I’d rather post as guest”), Ghost (members only)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/comment-box.html (add `?state=under-comments`, `?state=guest`, `?state=guest-errors`, `?state=waiting`, `?state=not-sent`, `?state=too-long`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/comment-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/comment-box-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/comment-box.html (add `?state=under-comments`, `?state=guest`, `?state=guest-errors`, `?state=waiting`, `?state=not-sent`, `?state=too-long`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/comment-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/comment-box-phone.jpg)
 
 ## Anatomy
 
@@ -89,8 +89,8 @@ The same line. Opened, name and email stand below each other, and Cancel and Com
 
 ## Also consider
 
-- [Comment thread](https://mj1618.github.io/handfeel-ux-library/index/types/comments/under-the-record.md): A list of comments under the page, oldest first, with one level of replies.
-- [Auto-growing chat input](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/line-that-grows.md) in Message composers: One line that grows as you type. Enter sends, Shift+Enter starts a new line.
-- [Chronological thread](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
-- [Text fields](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
-- [Reply and internal note composer](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/reply-or-note.md) in Message composers: One box, two sides: a reply the customer gets, or a tinted note only the team sees.
+- [Comment thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/under-the-record.md): A list of comments under the page, oldest first, with one level of replies.
+- [Auto-growing chat input](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/line-that-grows.md) in Message composers: One line that grows as you type. Enter sends, Shift+Enter starts a new line.
+- [Chronological thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
+- [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- [Reply and internal note composer](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/reply-or-note.md) in Message composers: One box, two sides: a reply the customer gets, or a tinted note only the team sees.

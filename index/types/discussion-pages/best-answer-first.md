@@ -3,7 +3,7 @@
 
 The accepted answer comes right under the question, the others follow by votes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Questions with an answer: support, how-to, courses, internal help. Visitors come from a search.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Done in a minute: question, answer, proof that it worked; Side talk stays in closed comments; Weak answers sink by themselves
 - Costs: Early answers collect the votes; a better late one stays low; Somebody has to accept, and many never do; New comments are spread over the page: 3 presses for 9 posts, 4 on a phone; Objections hide in closed comments
 - Seen in: Stack Overflow (votes decide the order), Microsoft Q&A (accepted answer always first), GitHub Discussions
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/best-answer-first.html (add `?state=unsolved`, `?state=outdated`, `?state=closed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/previews/best-answer-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/previews/best-answer-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/discussion-pages/best-answer-first.html (add `?state=unsolved`, `?state=outdated`, `?state=closed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/discussion-pages/previews/best-answer-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/discussion-pages/previews/best-answer-first-phone.jpg)
 
 ## Anatomy
 
@@ -88,11 +88,11 @@ The votes move from the left into the row of buttons under the text. The button 
 
 ## Also consider
 
-- [Grouped by solution](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/grouped-by-solution.md): Each suggestion once, with how many tried it and how many it worked for.
-- [Help article with side navigation](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-article-with-side-navigation.md) in Help centres, articles and portals: The article stands between a list of all articles and the headings of this page.
-- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
-- Alternative to [Up and down votes](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/up-and-down-votes.md) in Social posts and likes: Two arrows and one score. The score decides the order of the answers.
-- Alternative to [Split view](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/split-view-discussion.md): All answers in a list on the left; the one you pick is open on the right.
+- [Grouped by solution](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/grouped-by-solution.md): Each suggestion once, with how many tried it and how many it worked for.
+- [Help article with side navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/help-article-with-side-navigation.md) in Help centres, articles and portals: The article stands between a list of all articles and the headings of this page.
+- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
+- Alternative to [Up and down votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/up-and-down-votes.md) in Social posts and likes: Two arrows and one score. The score decides the order of the answers.
+- Alternative to [Split view](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/split-view-discussion.md): All answers in a list on the left; the one you pick is open on the right.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Ask a question: a short written answer with its sources stands above the list.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Help centres, handbooks and policies, where people ask full questions and the text holds the answer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Many questions end here, with nothing opened; Shows when two documents disagree; The normal results are there from the first moment
 - Costs: It can be wrong and still sound right; Questions about records (which orders are waiting) get no answer, and there is no filter to fall back on; Pushes the first result down by about 270 px; Costs money for each question, and somebody has to check answers
 - Seen in: Google Search
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/answer-above-results.html (add `?state=not-sure`, `?state=no-answer`, `?state=reading`, `?state=not-a-question`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/answer-above-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/answer-above-results-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/answer-above-results.html (add `?state=not-sure`, `?state=no-answer`, `?state=reading`, `?state=not-a-question`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/answer-above-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/answer-above-results-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ The sources go under the answer. The box fills the first screen, so its text is 
 
 - voice: Says the one sentence and its source, then offers to send the link.
 - watch: The large sentence only, and Open on phone for the sources.
-- phone: A question typed in the search bar gets the same short answer. See [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- phone: A question typed in the search bar gets the same short answer. See [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 
 ## Also consider
 
-- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
-- [Simple results list](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
-- Alternative to [Matching passages inside each document](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/matching-passages-inside-documents.md): Each document lists the places where your words stand. Press one to open it there.
-- Alternative to [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
-- Alternative to [Summary on top](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/summarised-discussion.md) in Discussion and question pages: A short summary with links to the posts comes first, the discussion follows.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- [Simple results list](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
+- Alternative to [Matching passages inside each document](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/matching-passages-inside-documents.md): Each document lists the places where your words stand. Press one to open it there.
+- Alternative to [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
+- Alternative to [Summary on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/summarised-discussion.md) in Discussion and question pages: A short summary with links to the posts comes first, the discussion follows.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The promise on the left, a short form on the right. Sending it is the main action.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md
 Rebuild it with the product's own components. 
 
 - Best for: Quotes, demos, tailored offers, trades and services: wherever a person on your side has to answer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The next step is right there, no extra page; You learn what people need, so the answer can be useful; The visitor does no searching
 - Costs: Asks for an address before giving anything; Every request costs somebody's time; On a phone the form pushes the explanation down; People who only want to look need another way out
 - Seen in: HubSpot (demo page with a form), Untitled UI (split form heroes)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/form-in-the-hero.html (add `?state=errors`, `?state=failed`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/form-in-the-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/form-in-the-hero-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/heroes/form-in-the-hero.html (add `?state=errors`, `?state=failed`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/heroes/previews/form-in-the-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/heroes/previews/form-in-the-hero-phone.jpg)
 
 ## Anatomy
 
@@ -74,16 +74,16 @@ Headline, one sentence, then the form directly, one field per row with 44 px fie
 
 - phone: Form directly under one sentence. For trades, a "Call now" button beside it often beats the form.
 - tablet: Two columns stay down to 860 px, the form 380 px wide.
-- kiosk: At a counter: one question per screen with large buttons, and a printed or texted answer instead of email. See [Date of birth at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/date-time-fields-on-kiosk/component.json): Asks for the day, then the month, then the year, one big pad at a time, and reads the date back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/date-time-fields-on-kiosk/)
+- kiosk: At a counter: one question per screen with large buttons, and a printed or texted answer instead of email. See [Date of birth at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/date-time-fields-on-kiosk/component.json): Asks for the day, then the month, then the year, one big pad at a time, and reads the date back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/date-time-fields-on-kiosk/)
 - voice: A phone line that asks the same four questions and says when somebody calls back.
 
 ## Also consider
 
-- [Lead capture page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
-- [Search hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/search-hero.md): A large search bar under the headline; its button says how many results are waiting.
-- [Contact form with details beside](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
-- [Request a quote page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
-- Alternative to [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- [Lead capture page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- [Search hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/search-hero.md): A large search bar under the headline; its button says how many results are waiting.
+- [Contact form with details beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
+- [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+- Alternative to [Big type landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Take a number. A large screen shows which number goes to which desk, and your phone follows.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pharmacies, laboratories, town halls, banks: several desks and kinds of visit in one room.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fair and easy to check for everybody; No names in public; Works with paper as well
 - Costs: Numbers alone do not tell how long; Two orders with letters need a word of explanation
 - Seen in: Qmatic, Qminder
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/queue-number-and-screen.html (add `?state=choose`, `?state=called`, `?state=missed`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/queue-number-and-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/queue-number-and-screen-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/queue-number-and-screen.html (add `?state=choose`, `?state=called`, `?state=missed`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/queue-number-and-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/queue-number-and-screen-phone.jpg)
 
 ## Anatomy
 
@@ -68,12 +68,12 @@ Your number comes first, the screen of the waiting area below it.
 
 ## The same job elsewhere
 
-- tv: The screen on the wall: four rows, newest on top, with sound. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
-- phone: The number as a live page. See [My place in the queue](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.
+- tv: The screen on the wall: four rows, newest on top, with sound. See [List on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/)
+- phone: The number as a live page. See [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.
 - watch: The number and a tap when it is called.
-- kiosk: Gives out the number on paper. See [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/check-in-kiosk.md): Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
+- kiosk: Gives out the number on paper. See [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/check-in-kiosk.md): Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
 
 ## Also consider
 
-- [My place in the queue](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.
-- [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/check-in-kiosk.md): Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
+- [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.
+- [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/check-in-kiosk.md): Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.

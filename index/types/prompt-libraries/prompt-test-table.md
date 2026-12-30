@@ -3,7 +3,7 @@
 
 Rows are cases, columns are versions; every answer passes or fails, and the total is on top.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A prompt that runs hundreds of times a day, and is changed by more than one person.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what a change broke, before customers see it; A number to agree on; Strange cases are kept for the next time
 - Costs: Somebody has to collect the cases and write the checks; Simple checks miss tone; Each run costs cases times versions
 - Seen in: Langfuse
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/prompt-test-table.html (add `?state=running`, `?state=not-run`, `?state=fails-only`, `?state=case-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-test-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-test-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/prompt-test-table.html (add `?state=running`, `?state=not-run`, `?state=fails-only`, `?state=case-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-test-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-test-table-phone.jpg)
 
 ## Anatomy
 
@@ -79,8 +79,8 @@ Each case is a block: what it must do, then both versions with pass or the reaso
 
 ## Also consider
 
-- [Batch test with past questions](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/batch-test.md) in AI assistant setup: Run old customer questions, mark each answer good or poor, change, run again.
-- [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
-- [Side-by-side prompt comparison](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-side-by-side.md): The same input goes to two to four prompts or models; the answers stand beside each other.
-- [Batch prompt table](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
-- Alternative to [Prompt playground](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-playground.md): Write a prompt, fill its blanks, set the model and run it; every run is kept.
+- [Batch test with past questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/batch-test.md) in AI assistant setup: Run old customer questions, mark each answer good or poor, change, run again.
+- [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
+- [Side-by-side prompt comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-side-by-side.md): The same input goes to two to four prompts or models; the answers stand beside each other.
+- [Batch prompt table](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
+- Alternative to [Prompt playground](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-playground.md): Write a prompt, fill its blanks, set the model and run it; every run is kept.

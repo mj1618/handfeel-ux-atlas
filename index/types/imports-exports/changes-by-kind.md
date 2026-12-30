@@ -3,17 +3,17 @@
 
 Changes to records you already have are grouped by kind; tick the kinds to save.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Import previews count the records that change, or list them row by row. None that we found says how they change. This groups by what happened to the value: emptied, moved from Trade to Wholesale, up by $5.00, day and month swapped. Closest are database comparison tools, which group rows only as added, different or removed. It could fail when changes have no pattern, or when a wanted change looks suspicious and is forgotten. So the last page lists again what stayed out.
+A new idea of this atlas, not seen in a product yet. Import previews count the records that change, or list them row by row. None that we found says how they change. This groups by what happened to the value: emptied, moved from Trade to Wholesale, up by $5.00, day and month swapped. Closest are database comparison tools, which group rows only as added, different or removed. It could fail when changes have no pattern, or when a wanted change looks suspicious and is forgotten. So the last page lists again what stayed out.
 
 - Best for: Files that update hundreds or thousands of existing records: customers, prices, stock or staff lists that come back from a spreadsheet.
 - Avoid when: First imports, where nearly everything is new, or files that change only a few dozen records.
 - Gains: A mistake made 200 times is one line, not 200 rows; Lost values and likely mistakes come first and stay out until ticked; 80,000 rows make a list no longer than 640 do; After the import, one kind can be undone and the rest kept
 - Costs: What happens to one customer is spread over several lines; Nothing can be repaired here: columns are matched before, bad rows outside; Says nothing about mistakes in new records; The rules that group and suspect have to be made for each kind of field
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/changes-by-kind.html (add `?state=open-kind`, `?state=only-new`, `?state=same-file`, `?state=choose`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/changes-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/changes-by-kind-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/imports-exports/changes-by-kind.html (add `?state=open-kind`, `?state=only-new`, `?state=same-file`, `?state=choose`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/imports-exports/previews/changes-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/imports-exports/previews/changes-by-kind-phone.jpg)
 
 ## Anatomy
 
@@ -101,17 +101,17 @@ Each kind is a block: what happens, the reason, the number with its status, the 
 - phone: The same list as blocks. Fits well, because nine kinds need no wide table.
 - tablet: The same page. In landscape the opened kind can stand beside the list.
 - desktop: The same list in the import window, with the opened kind in a pane below.
-- terminal: A dry run prints one line per kind with its number; a flag leaves a kind out. Choosing single changes works like staging lines. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/)
-- Equivalent to [Bulk edit branches](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/bulk-edit-branches.md) in Organisation and branch settings: Pick a setting, tick branches, and see now and after before you apply.
+- terminal: A dry run prints one line per kind with its number; a flag leaves a kind out. Choosing single changes works like staging lines. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/)
+- Equivalent to [Bulk edit branches](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/bulk-edit-branches.md) in Organisation and branch settings: Pick a setting, tick branches, and see now and after before you apply.
 
 ## Also consider
 
-- [Import preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/see-the-result-first.md): See the finished list before saving, with new, changed and troubled rows marked.
-- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- [Batch edits with review](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
-- [Undo an import or bulk change](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/undo-bulk-change.md) in Change history and audit logs: Choose a past import, see what each record goes back to, and put hundreds back at once.
-- Alternative to [Sample record mapping](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/sample-record-mapping.md): Check three finished records and fix what is wrong; all rows follow.
+- [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md): See the finished list before saving, with new, changed and troubled rows marked.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- [Batch edits with review](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
+- [Undo an import or bulk change](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/undo-bulk-change.md) in Change history and audit logs: Choose a past import, see what each record goes back to, and put hundreds back at once.
+- Alternative to [Sample record mapping](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/sample-record-mapping.md): Check three finished records and fix what is wrong; all rows follow.
 
 ## Tested by agents, not by people
 

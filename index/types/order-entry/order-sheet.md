@@ -3,7 +3,7 @@
 
 All products in one list with an amount box beside each; fill in what you need.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-entry.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wholesale and internal supplies with up to about 150 products that the same people order often.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A whole order without one search; The list reminds people of what they forgot; Sizes stand next to each other in one row
 - Costs: Long page when there are many products; Easy to type into the wrong row
 - Seen in: Dynamics 365 Commerce, Adobe Commerce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/order-sheet.html (add `?state=empty`, `?state=too-many`, `?state=only-ordered`, `?state=placed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/order-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/order-sheet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/order-sheet.html (add `?state=empty`, `?state=too-many`, `?state=only-ordered`, `?state=placed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/order-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/order-sheet-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ Price moves under the name, Last time and line totals are left out, and sizes go
 
 ## Also consider
 
-- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
-- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- [Repeat the last order](https://mj1618.github.io/handfeel-ux-library/index/types/order-entry/repeat-last-order.md): Start from an earlier order; it is filled in, and what changed since is marked.
-- Alternative to [Approved items catalogue](https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests/approved-items-catalogue.md) in Purchase requests and suppliers: Pick from items with agreed prices; under a monthly limit it is ordered at once.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Repeat the last order](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/repeat-last-order.md): Start from an earlier order; it is filled in, and what changed since is marked.
+- Alternative to [Approved items catalogue](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/approved-items-catalogue.md) in Purchase requests and suppliers: Pick from items with agreed prices; under a monthly limit it is ordered at once.

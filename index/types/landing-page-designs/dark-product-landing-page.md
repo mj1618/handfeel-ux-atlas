@@ -3,7 +3,7 @@
 
 A near-black page where the live product is the only light: fine lines, small type, one big headline.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools for developers and other experts, whose product has a screen worth looking at: monitoring, data, security, infrastructure.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The product gets all the attention, because it is the brightest thing on the page; Real data and code show experts quickly what they would get; One light colour ties the page, the product and the button together
 - Costs: Needs a product picture that is really good; an ordinary table does not glow; Long text is more tiring than on a light page; Common among developer tools, so the light must be your own
 - Seen in: Linear (large dark product screen under a short headline), Axiom (query and results on black with orange light), Better Stack (dark first screen with a glowing arc)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/dark-product-landing-page.html (add `?state=error`, `?state=checked`, `?state=down`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/previews/dark-product-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/previews/dark-product-landing-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-page-designs/dark-product-landing-page.html (add `?state=error`, `?state=checked`, `?state=down`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-page-designs/previews/dark-product-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-page-designs/previews/dark-product-landing-page-phone.jpg)
 
 ## Anatomy
 
@@ -90,13 +90,13 @@ Everything is one column: headline, address check, then the product. The field k
 
 ## Also consider
 
-- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md): The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
-- [Product screenshot landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
-- [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
-- [Hero with product screenshot](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/see-it-at-work.md) in Hero sections: Headline and button on top, a large picture of the product below that plays on request.
-- Alternative to [Product on flat colour hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/product-on-colour-hero.md) in Hero designs: The product stands in a flat room of its own colour; choose a finish and the room follows.
-- Alternative to [Dark technical pricing](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/dark-technical-pricing.md) in Pricing page designs: A near-black page where sliders reshape a 3D week of columns, and their volume is your bill.
-- Alternative to [Soft light and colour hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/gradient-light-hero.md) in Hero designs: The colours are light from one opening in a wall, and the whole page is lit by it.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/big-type-landing-page.md): The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- [Product screenshot landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
+- [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
+- [Hero with product screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/see-it-at-work.md) in Hero sections: Headline and button on top, a large picture of the product below that plays on request.
+- Alternative to [Product on flat colour hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/product-on-colour-hero.md) in Hero designs: The product stands in a flat room of its own colour; choose a finish and the room follows.
+- Alternative to [Dark technical pricing](https://mj1618.github.io/handfeel-ux-atlas/index/types/pricing-page-designs/dark-technical-pricing.md) in Pricing page designs: A near-black page where sliders reshape a 3D week of columns, and their volume is your bill.
+- Alternative to [Soft light and colour hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/gradient-light-hero.md) in Hero designs: The colours are light from one opening in a wall, and the whole page is lit by it.
 
 ## Tested by agents, not by people
 

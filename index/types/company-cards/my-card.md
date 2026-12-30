@@ -3,7 +3,7 @@
 
 Your own card: what is left, a Freeze button, and the receipts you still owe.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-cards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everybody who was given a card by their company, mostly on a phone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers the question at the till: how much is left; Missing receipts are a short list with an end date, not a complaint by mail; A lost card is frozen in one press
 - Costs: Only one card. People with several need a switch above it; The rule that freezes a card must be fair, or it stops people while travelling; Shows no reason for the limit
 - Seen in: Pleo, Ramp
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/my-card.html (add `?state=frozen-for-receipts`, `?state=frozen`, `?state=number-shown`, `?state=limit-asked`, `?state=all-receipts-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/my-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/my-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/my-card.html (add `?state=frozen-for-receipts`, `?state=frozen`, `?state=number-shown`, `?state=limit-asked`, `?state=all-receipts-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/my-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/my-card-phone.jpg)
 
 ## Anatomy
 
@@ -71,14 +71,14 @@ One column: card, what is left, buttons, receipts, purchases. When the card is f
 
 ## The same job elsewhere
 
-- phone: Several cards as a stack; the front one shows what is left. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
-- watch: After paying: "$87.60 left" and one button, Freeze. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- phone: Several cards as a stack; the front one shows what is left. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/)
+- watch: After paying: "$87.60 left" and one button, Freeze. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 - car: Nothing to press while driving. The amount left is read out when asked.
 - voice: "How much is left on my card?" is answered with amount and date.
 
 ## Also consider
 
-- [Company card list](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/company-card-list.md): All cards in one table with spent and limit. Pick one to freeze it or change its limit.
-- [Card controls page](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/card-controls-page.md) in Banking: accounts, payments and cards: One card with a Freeze button, and switches for online, abroad, tapping and cash.
-- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
-- Alternative to [Expense list](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/expense-list.md): Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
+- [Company card list](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/company-card-list.md): All cards in one table with spent and limit. Pick one to freeze it or change its limit.
+- [Card controls page](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/card-controls-page.md) in Banking: accounts, payments and cards: One card with a Freeze button, and switches for online, abroad, tapping and cash.
+- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
+- Alternative to [Expense list](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/expense-list.md): Every cost as a row with kind, receipt and state. Figures on top filter what is missing.

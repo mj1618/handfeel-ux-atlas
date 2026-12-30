@@ -3,7 +3,7 @@
 
 Press a pin and a small card with the facts stands on it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/map-parts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A picture, two or three facts and one or two buttons for each place.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No doubt which place it belongs to; The rest of the map stays as it was; Every map library has one
 - Costs: Covers the pins above the place; Must be small; The map may have to move to show it
 - Seen in: Google Maps, MapLibre GL JS
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/map-popup.html (add `?state=closed`, `?state=two-at-one-address`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-popup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-popup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-parts/map-popup.html (add `?state=closed`, `?state=two-at-one-address`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-parts/previews/map-popup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-parts/previews/map-popup-phone.jpg)
 
 ## Anatomy
 
@@ -71,11 +71,11 @@ The same card, 288 px wide. If it needs more than half the height of the map, us
 
 ## The same job elsewhere
 
-- phone: A sheet from below in place of a card on the pin. See [Side panel and bottom sheet](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-side-panel.md): Press a pin and all its facts open beside the map, or in a sheet on a phone.
+- phone: A sheet from below in place of a card on the pin. See [Side panel and bottom sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-side-panel.md): Press a pin and all its facts open beside the map, or in a sheet on a phone.
 - tablet: The same card, opened by a finger, with buttons of 44 px.
 - tv: The card stands at the right edge, and the remote goes from pin to pin.
 
 ## Also consider
 
-- [Side panel and bottom sheet](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-side-panel.md): Press a pin and all its facts open beside the map, or in a sheet on a phone.
-- [Price pins](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/price-pins.md): Each pin is a label with its price, so people compare without opening.
+- [Side panel and bottom sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-side-panel.md): Press a pin and all its facts open beside the map, or in a sheet on a phone.
+- [Price pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/price-pins.md): Each pin is a label with its price, so people compare without opening.

@@ -3,7 +3,7 @@
 
 All lines on one page, with delivery, discount code and total beside them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Every shop needs one. Best where orders have several lines, or where people come back over days to finish.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Room for everything: codes, postcode, saved things, 60 lines; Has its own address, so it can be opened, reloaded and sent; The full cost is known before the checkout
 - Costs: Leaves the shop, and people have to find their way back; One more page between adding and paying
 - Seen in: Shopify (cart page), WooCommerce Cart block
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/page-to-check.html (add `?state=code`, `?state=code-refused`, `?state=many`, `?state=signed-in`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/page-to-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/page-to-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/page-to-check.html (add `?state=code`, `?state=code-refused`, `?state=many`, `?state=signed-in`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/previews/page-to-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/previews/page-to-check-phone.jpg)
 
 ## Anatomy
 
@@ -85,17 +85,17 @@ One column. The summary follows the lines. A bar at the bottom keeps "Total with
 - tablet: Same two columns when wide; upright, the summary goes below and the bar appears.
 - kiosk: Large lines with plus and minus, the total always in view, and the cart is emptied after a minute without a touch.
 - voice: Read the number of items and the total first, then lines on request: "Four items, 155 dollars 50 with delivery".
-- Equivalent to [Abandoned cart email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/left-cart-reminder.md) in Newsletters and promotion emails: Shows the things left in the cart with the total, and one button back to it.
+- Equivalent to [Abandoned cart email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/left-cart-reminder.md) in Newsletters and promotion emails: Shows the things left in the cart with the total, and one button back to it.
 
 ## Also consider
 
-- [Cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/drawer-after-adding.md): Adding slides the whole cart in from the side, over the page you were on.
-- [Cart with issue resolution](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/sorts-out-trouble.md): What changed since last time stands on top, each with buttons that settle it.
-- [Cart grouped by seller](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/split-by-seller.md): Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
-- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
-- [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
-- Alternative to [Cart icon with count](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/cart-icon-with-count.md) in Add to cart, buy now and pay buttons: The number on the icon says how much is inside. Press it for a short look.
-- Alternative to [Promises at the cart total](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promises-in-cart.md) in Shop promises: delivery, returns, warranty: What is missing for free delivery above the total, arrival and return days below the button.
+- [Cart drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/drawer-after-adding.md): Adding slides the whole cart in from the side, over the page you were on.
+- [Cart with issue resolution](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/sorts-out-trouble.md): What changed since last time stands on top, each with buttons that settle it.
+- [Cart grouped by seller](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/split-by-seller.md): Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
+- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
+- [One-page checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- Alternative to [Cart icon with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/cart-icon-with-count.md) in Add to cart, buy now and pay buttons: The number on the icon says how much is inside. Press it for a short look.
+- Alternative to [Promises at the cart total](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promises-in-cart.md) in Shop promises: delivery, returns, warranty: What is missing for free delivery above the total, arrival and return days below the button.
 
 ## Tested by agents, not by people
 

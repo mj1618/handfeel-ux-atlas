@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Search the library: the web kit first, then specialist and experimental components. Reads the folders directly, so results are never stale.
+// Search the atlas: the web kit first, then specialist and experimental components. Reads the folders directly, so results are never stale.
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, usefulness, byUsefulness, listComponents, taxonomy, TIERS, tierOf, parseArgs, rejectUnknown } from './lib/components.mjs';

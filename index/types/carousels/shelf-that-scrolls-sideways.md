@@ -3,7 +3,7 @@
 
 A titled row of cards that runs off the edge; swipe along it, or press See all.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/carousels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home and overview pages with several groups of small things: products, articles, films, templates.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Several groups fit on one screen; The cut-off card shows without words that there is more; See all is always there for people who do not want to swipe
 - Costs: The end of the row is seen by few; Many shelves under each other get tiring; Needs a second page for the full list
 - Seen in: Netflix, App stores, Most online shops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/shelf-that-scrolls-sideways.html (add `?state=end`, `?state=few`, `?state=all`, `?state=empty`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/previews/shelf-that-scrolls-sideways.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/previews/shelf-that-scrolls-sideways-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/carousels/shelf-that-scrolls-sideways.html (add `?state=end`, `?state=few`, `?state=all`, `?state=empty`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/carousels/previews/shelf-that-scrolls-sideways.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/carousels/previews/shelf-that-scrolls-sideways-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ Two cards and a quarter of the third. No arrow buttons: the thumb moves the row,
 ## The same job elsewhere
 
 - phone: The same shelf, moved with the thumb.
-- tv: Move along the row with the remote; the screen fills with the one you are on. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
-- car: No row to swipe: a short list with large lines, and fewer of them while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- tv: Move along the row with the remote; the screen fills with the one you are on. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
+- car: No row to swipe: a short list with large lines, and fewer of them while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
 - voice: Says three of them and how many more there are, then asks.
 
 ## Also consider
 
-- [Shelf that opens into a grid](https://mj1618.github.io/handfeel-ux-library/index/types/carousels/row-that-opens-into-a-grid.md): A row of cards with Show all: one press unfolds it into a grid, right where it is.
-- [Carousel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/row-that-slides.md) in File viewers, galleries and players: A row of cards that slides sideways; the last one is cut off to show there is more.
-- [Recommendation row](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/recommendation-row.md) in Related products and add-ons: A row of product cards under the page, with a heading that says why they are there.
-- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- [Shelf that opens into a grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels/row-that-opens-into-a-grid.md): A row of cards with Show all: one press unfolds it into a grid, right where it is.
+- [Carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/row-that-slides.md) in File viewers, galleries and players: A row of cards that slides sideways; the last one is cut off to show there is more.
+- [Recommendation row](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/recommendation-row.md) in Related products and add-ons: A row of product cards under the page, with a heading that says why they are there.
+- [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.

@@ -3,7 +3,7 @@
 
 A short form beside the dates: what is free, until when, and what happens on that day.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trial-status.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where people start a trial by themselves from a pricing or landing page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers the card question in the first line; The dates are real days, so nobody has to count; Two fields without a card, five with one
 - Costs: Every reminder and end date it promises has to be kept; A card at the start puts some people off, without one more trials end unpaid; One more page before the product
 - Seen in: Pipedrive starts without billing details, Stripe Billing supports trials with and without a card
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/start-trial-page.html (add `?state=with-card`, `?state=errors`, `?state=started`, `?state=trial-used`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/start-trial-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/start-trial-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/trial-status/start-trial-page.html (add `?state=with-card`, `?state=errors`, `?state=started`, `?state=trial-used`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/trial-status/previews/start-trial-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/trial-status/previews/start-trial-page-phone.jpg)
 
 ## Anatomy
 
@@ -70,11 +70,11 @@ One column: title, form, button, then the dates and what is included. The first 
 ## The same job elsewhere
 
 - phone: The store's own purchase sheet starts the trial. The page before it shows the same three dates.
-- tv: Shows a code and an address. The trial is started on a phone. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/)
+- tv: Shows a code and an address. The trial is started on a phone. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/)
 - tablet: The same page with form and dates side by side.
 
 ## Also consider
 
-- [Trial timeline](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
-- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
-- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- [Trial timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
+- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.

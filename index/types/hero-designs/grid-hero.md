@@ -3,7 +3,7 @@
 
 White page, one huge tight headline, and flat bars that stand on the columns of a strict grid.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public services, transport, museums, sport, universities, engineering firms and any business with clear, countable facts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read in a second from across a room: size and position do the work; Needs no photos and no illustrator, only discipline; The picture carries facts, so it stays useful after the first look
 - Costs: Every small misalignment shows; Feels cool; the words must bring the people in; Without a real diagram it turns into a plain template
 - Seen in: Standards Manual: links and facts hang from one column grid over a single picture, Museum für Gestaltung Zürich: white page, small black type, most of the first screen left empty, Experimental Jetset: black and white blocks of picture and type on two strict columns
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/grid-hero.html (add `?state=error`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/grid-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/grid-hero-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/grid-hero.html (add `?state=error`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/previews/grid-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/previews/grid-hero-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ Headline fills the width. The eight bars keep their stair and stand edge to edge
 
 ## Also consider
 
-- [Split colour hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/split-colour-hero.md): Two flat colours meet at one line, and everything that crosses it swaps colour.
-- [Technical mono hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/monospace-technical-hero.md): One typewriter-width font, ruled lines and an exact drawing with dimensions that people can change.
-- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- [Split colour hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/split-colour-hero.md): Two flat colours meet at one line, and everything that crosses it swaps colour.
+- [Technical mono hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/monospace-technical-hero.md): One typewriter-width font, ruled lines and an exact drawing with dimensions that people can change.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.

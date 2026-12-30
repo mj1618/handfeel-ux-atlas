@@ -3,7 +3,7 @@
 
 List on the left, map on the right. Point at a home and its pin lights up.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Homes, stays and venues, compared on a computer by people who care about both place and price
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Place and facts are seen together; nothing has to be remembered; The map is found by everybody, because it is never behind a button; A pin, a row and a card all lead to the same home
 - Costs: Each half gets half the width, so no wide rows and no filter column; Two views have to agree at every moment; On a phone it is a compromise: a short map over a short list; The map loads on every visit, whether it is used or not; Says nothing about an area or the trip to the centre, so newcomers are left guessing
 - Seen in: Hilton hotel search (split view), Booking.com (split view in a layer), Airbnb on a computer
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/split-map-and-list.html (add `?state=pin-chosen`, `?state=area-moved`, `?state=two-at-one-address`, `?state=none-here`, `?state=map-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/previews/split-map-and-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/previews/split-map-and-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/split-map-and-list.html (add `?state=pin-chosen`, `?state=area-moved`, `?state=two-at-one-address`, `?state=none-here`, `?state=map-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/previews/split-map-and-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/previews/split-map-and-list-phone.jpg)
 
 ## Anatomy
 
@@ -85,20 +85,20 @@ The map takes the top 38% and stays there; the list scrolls under it, so the fin
 
 ## The same job elsewhere
 
-- phone: The list becomes a sheet over the map, because there is no room side by side. See [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/map-with-bottom-sheet.md): The map fills the screen. Pull a sheet up from the bottom for the list.
+- phone: The list becomes a sheet over the map, because there is no room side by side. See [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/map-with-bottom-sheet.md): The map fills the screen. Pull a sheet up from the bottom for the list.
 - tablet: Landscape: the same split at 40 to 60. Portrait: map on top at 45% of the height, list under it.
 - tv: A short list at the left that the remote moves through; the map follows the chosen one and is never moved by hand.
 - car: Six large rows sorted by minutes, the map only as background, and one button: Go.
 
 ## Also consider
 
-- [Results on a map](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-on-a-map.md) in Search results pages: List at the left, pins at the right; move the map and the list follows.
-- [Split list and map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
-- [List first with map toggle](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/list-first-with-map-toggle.md): A full-width list sorted by distance. One button swaps it for the map.
-- [Travel-time search](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/travel-time-search.md): Say where you need to be and how fast. The map shows every place that works.
-- Alternative to [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md) in Travel and availability results pages: Three tiles name the best, cheapest and fastest; press one to reorder the list.
-- Alternative to [Property search with cards](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/property-cards-and-search.md) in Property and rental listings: search and pages: Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
-- Alternative to [Use my location](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/use-my-location.md) in Address and place fields: Press one button and the address where you are is filled in. Or see the nearest stores.
+- [Results on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-on-a-map.md) in Search results pages: List at the left, pins at the right; move the map and the list follows.
+- [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- [List first with map toggle](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/list-first-with-map-toggle.md): A full-width list sorted by distance. One button swaps it for the map.
+- [Travel-time search](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/travel-time-search.md): Say where you need to be and how fast. The map shows every place that works.
+- Alternative to [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md) in Travel and availability results pages: Three tiles name the best, cheapest and fastest; press one to reorder the list.
+- Alternative to [Property search with cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/property-cards-and-search.md) in Property and rental listings: search and pages: Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
+- Alternative to [Use my location](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/use-my-location.md) in Address and place fields: Press one button and the address where you are is filled in. Or see the nearest stores.
 
 ## Tested by agents, not by people
 

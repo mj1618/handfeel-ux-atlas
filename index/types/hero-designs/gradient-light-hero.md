@@ -3,7 +3,7 @@
 
 The colours are light from one opening in a wall, and the whole page is lit by it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calm offers people feel more than compare: wellness, sleep, stays, lighting, music, fragrance, quiet software.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Sets a mood in a second, with no photo and no illustration; One set of colours per time of day gives four pages for one design; Large quiet areas leave room for words
 - Costs: Text on a gradient has to be measured at every point and in every light; Without a visible source it turns into the usual blurred blob; Large blurs can band on cheap screens and cost power
 - Seen in: Stripe: colour kept to one side, headline on a plain ground, Headspace: a dusk sky behind a short headline and one button, Dropbox: a blue field lit from its edge as the whole hero
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/gradient-light-hero.html (add `?state=last-light`, `?state=error`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/gradient-light-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/gradient-light-hero-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/gradient-light-hero.html (add `?state=last-light`, `?state=error`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/previews/gradient-light-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/previews/gradient-light-hero-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ Headline and sentence, then the opening with the figure at full width, then the 
 
 ## Also consider
 
-- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
-- [Product on flat colour hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/product-on-colour-hero.md): The product stands in a flat room of its own colour; choose a finish and the room follows.
-- [Dark product landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
-- Alternative to [Text over an image](https://mj1618.github.io/handfeel-ux-library/index/types/images/text-over-image.md) in Images and captions: A few words stand on the photo, with a dark fade or a box behind them.
+- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
+- [Product on flat colour hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/product-on-colour-hero.md): The product stands in a flat room of its own colour; choose a finish and the room follows.
+- [Dark product landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- Alternative to [Text over an image](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/text-over-image.md) in Images and captions: A few words stand on the photo, with a dark fade or a box behind them.

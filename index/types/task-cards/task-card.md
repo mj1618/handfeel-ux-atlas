@@ -3,7 +3,7 @@
 
 A small box with title, date, person and priority. Tick it or change date and person right there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Boards, day plans and search results in columns, where tasks are compared side by side.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything needed to choose the next task, without opening it; Date and person change with two presses; Can hold a picture, labels and subtask progress
 - Costs: Takes three to six times the height of a row; Too many facts on it, and the title drowns; Several press targets in one box need care
 - Seen in: Trello
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/task-card.html (add `?state=loading`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/task-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/task-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/task-card.html (add `?state=loading`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/task-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/task-card-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ One card per row, 14 px inside, all controls at least 44 px to a finger. Menus c
 
 ## The same job elsewhere
 
-- phone: Rows instead of cards: title, day under it, swipe for done or another day. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
-- watch: Title and time only, one press ticks it. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
+- phone: Rows instead of cards: title, day under it, swipe for done or another day. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/)
+- watch: Title and time only, one press ticks it. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/)
 - tablet: The same card at 280 px, held for half a second to drag it.
 
 ## Also consider
 
-- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
-- [Grouped issue list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/issue-list.md) in Task lists and task pages: One line per task, grouped by status, with every field changed in the row.
-- [Clickable card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- [Grouped issue list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/issue-list.md) in Task lists and task pages: One line per task, grouped by status, with every field changed in the row.
+- [Clickable card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.

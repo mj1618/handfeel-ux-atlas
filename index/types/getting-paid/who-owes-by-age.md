@@ -3,7 +3,7 @@
 
 One row per customer, one column per age of the debt. Press a figure to see its invoices.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
 Rebuild it with the product's own components. 
 
 - Best for: The weekly look at money, and the report a bookkeeper or a bank asks for.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows at once who is very late, not only who owes much; Everybody in accounting knows this table; Every figure opens, so nobody has to search for the invoices
 - Costs: It only shows. The next step is somewhere else; Wide: on a phone the ages become a small bar; Wrong while payments are not matched yet
 - Seen in: Xero, QuickBooks Online, Zoho Books
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/who-owes-by-age.html (add `?state=one-customer`, `?state=one-age`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/who-owes-by-age.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/who-owes-by-age-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/who-owes-by-age.html (add `?state=one-customer`, `?state=one-age`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/who-owes-by-age.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/who-owes-by-age-phone.jpg)
 
 ## Anatomy
 
@@ -76,20 +76,20 @@ The five ages stand two by two. Each customer is a card: name, oldest debt, tota
 
 ## The same job elsewhere
 
-- phone: Total late on top, then customers by how late they are, with a call button. See [Figures on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/stat-tiles-on-phone/)
-- watch: The three oldest debts, one per screen, with the phone number. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- phone: Total late on top, then customers by how late they are, with a call button. See [Figures on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/stat-tiles-on-phone/)
+- watch: The three oldest debts, one per screen, with the phone number. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - voice: "Who is more than 60 days late?" names up to three customers and the sum.
 - tablet: The full table; a press opens the invoices at the side.
 
 ## Also consider
 
-- [Collections call list](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/collections-call-list.md): Whom to call today and why. Note what they said, and they come back on the promised day.
-- [Reports by category](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
-- [Cash flow overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
-- [Account statement](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/several-to-pay.md) in Billing, payment methods and cancelling: All open invoices to tick and pay together, and a running balance of everything below.
-- Alternative to [Aged payables](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/owed-by-age.md) in Bills, receipts and expense claims: The weeks ahead with what falls due in each, and a table of what you owe per supplier by age.
-- Alternative to [Invoice list with detail](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/invoice-list-with-detail.md) in Accounting screens: Invoices on the left; the chosen one beside it, with what is owed and what happened.
-- Alternative to [Account statement](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/account-statement.md) in Printed documents and PDFs: Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with.
+- [Collections call list](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/collections-call-list.md): Whom to call today and why. Note what they said, and they come back on the promised day.
+- [Reports by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
+- [Cash flow overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
+- [Account statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/several-to-pay.md) in Billing, payment methods and cancelling: All open invoices to tick and pay together, and a running balance of everything below.
+- Alternative to [Aged payables](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/owed-by-age.md) in Bills, receipts and expense claims: The weeks ahead with what falls due in each, and a table of what you owe per supplier by age.
+- Alternative to [Invoice list with detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/invoice-list-with-detail.md) in Accounting screens: Invoices on the left; the chosen one beside it, with what is owed and what happened.
+- Alternative to [Account statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/account-statement.md) in Printed documents and PDFs: Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with.
 
 ## Tested by agents, not by people
 

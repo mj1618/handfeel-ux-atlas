@@ -3,7 +3,7 @@
 
 Change the code on the page, press Run, and see the result beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teaching a language, an API or formulas, where one changed value shows what it does.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to install; Mistakes are explained and do no harm; People copy something they have already seen working
 - Costs: Needs a closed-off place to run code safely; A practice copy of your service has to be kept true; Typing code on a phone is slow
 - Seen in: MDN Playground, Docusaurus
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/runnable-code.html (add `?state=edited`, `?state=error`, `?state=too-long`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/runnable-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/runnable-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/runnable-code.html (add `?state=edited`, `?state=error`, `?state=too-long`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/runnable-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/runnable-code-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ Code above, result below. The code is 16 px so the page does not zoom, and scrol
 
 ## Also consider
 
-- [Annotated code](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/annotated-code.md): Numbered notes stand right beside the lines they explain.
-- [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
-- [Two-column API reference](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
-- Alternative to [Code editor](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/code-editor.md) in Code, query and formula editors: A script in your product, with suggestions, marked problems and a safe test run beside it.
+- [Annotated code](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/annotated-code.md): Numbered notes stand right beside the lines they explain.
+- [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
+- [Two-column API reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
+- Alternative to [Code editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/code-editor.md) in Code, query and formula editors: A script in your product, with suggestions, marked problems and a safe test run beside it.

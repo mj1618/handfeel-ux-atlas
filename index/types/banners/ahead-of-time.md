@@ -3,7 +3,7 @@
 
 Announces a date and time, then changes its words before, during and after the event.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/banners.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
 Rebuild it with the product's own components. 
 
 - Best for: Maintenance, a move to a new version, closing days and other changes with a start and an end.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The date is read before anything else; People can plan around it; The same place tells them when it is over
 - Costs: Somebody must keep the times right, above all when it runs late; Shown to many people who will be asleep at that hour; Once hidden, it cannot be read again until the last hour
 - Seen in: GitLab
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/ahead-of-time.html (add `?state=soon`, `?state=now`, `?state=late`, `?state=over`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/previews/ahead-of-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/previews/ahead-of-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/ahead-of-time.html (add `?state=soon`, `?state=now`, `?state=late`, `?state=over`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/previews/ahead-of-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/previews/ahead-of-time-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ The date tile stays at the left and the text wraps next to it, with Details belo
 ## The same job elsewhere
 
 - phone: The same card in the app, and a notification an hour before, only to people who work at that time.
-- desktop: The whole page, when nothing can be used at all. See [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
+- desktop: The whole page, when nothing can be used at all. See [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
 - tv: A card on the home screen the evening before, with the hour in large figures.
 - voice: Said once, at the first question of the day: "Invoicing is off from two to five on Sunday".
 
 ## Also consider
 
-- [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
-- [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
-- [Planned maintenance calendar](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/planned-maintenance-calendar.md) in Service status pages: Coming work in a month calendar, with what stops, how long, and Add to calendar.
-- Alternative to [Updated terms prompt](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
-- Alternative to [New version available prompt](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/newer-version-waiting.md) in Offline, sync and live presence: A small card says a new version is ready; you reload when it suits you.
-- Alternative to [Trial ending notice](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-ending-notice.md) in Trial status and trial end: Three days before the end, one notice says what is charged and when, or that nothing is.
+- [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
+- [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
+- [Planned maintenance calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/planned-maintenance-calendar.md) in Service status pages: Coming work in a month calendar, with what stops, how long, and Add to calendar.
+- Alternative to [Updated terms prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
+- Alternative to [New version available prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/newer-version-waiting.md) in Offline, sync and live presence: A small card says a new version is ready; you reload when it suits you.
+- Alternative to [Trial ending notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-ending-notice.md) in Trial status and trial end: Three days before the end, one notice says what is charged and when, or that nothing is.
 
 ## Tested by agents, not by people
 

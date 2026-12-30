@@ -3,7 +3,7 @@
 
 Drawn people at a table show what you pay for; press a chair and the price changes.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pricing-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products paid for by the person, for small teams, families, clubs or schools, where the buyer is not a specialist and a free start matters.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The rule behind the price is understood from the picture alone; A small free plan looks welcoming, not cut down; The cast can be used again in emails, help and sign-up
 - Costs: One drawn metaphor must fit every plan, or it confuses; Artwork is slow to make and has to be kept in one style; Takes a tall page: pictures push the comparison further down
 - Seen in: Fly.io: a large painted character beside the pricing headline, Buttondown: small drawn objects around the word Pricing, then one price that follows a slider, Notion: a few ink-line faces beside otherwise plain plans
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/friendly-illustrated-pricing.html (add `?state=error`, `?state=ready`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/previews/friendly-illustrated-pricing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/previews/friendly-illustrated-pricing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/pricing-page-designs/friendly-illustrated-pricing.html (add `?state=error`, `?state=ready`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/pricing-page-designs/previews/friendly-illustrated-pricing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/pricing-page-designs/previews/friendly-illustrated-pricing-phone.jpg)
 
 ## Anatomy
 
@@ -82,6 +82,6 @@ One column. The table splits into two tables of four, still full width and press
 
 ## Also consider
 
-- [Colour block pricing](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/colour-block-pricing.md): Every price has its own flat colour; big touching blocks show when each one applies.
-- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
-- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- [Colour block pricing](https://mj1618.github.io/handfeel-ux-atlas/index/types/pricing-page-designs/colour-block-pricing.md): Every price has its own flat colour; big touching blocks show when each one applies.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.

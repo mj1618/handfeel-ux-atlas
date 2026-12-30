@@ -3,7 +3,7 @@
 
 Read a chat in your language and see what your answer becomes before you send it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support, travel, trade and teams across countries.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Both sides write their own language; The original is always one press away; You see what is sent in your name
 - Costs: Mistakes that neither side notices; Text goes to a translation service
 - Seen in: Microsoft Teams, Telegram
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/translate-message.html (add `?state=one-message`, `?state=original`, `?state=failed`, `?state=not-translated`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/translate-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/translate-message-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/translate-message.html (add `?state=one-message`, `?state=original`, `?state=failed`, `?state=not-translated`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/translate-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/translate-message-phone.jpg)
 
 ## Anatomy
 
@@ -73,11 +73,11 @@ The same. The preview stands above the keyboard.
 
 - phone: The same, with the preview above the keyboard.
 - voice: Speak in turns, each hears the other language.
-- kiosk: Two halves of the screen, one per person. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/message-threads-on-kiosk/)
+- kiosk: Two halves of the screen, one per person. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/message-threads-on-kiosk/)
 - watch: Incoming messages only, with the original below.
 - spatial: Captions beside the person who speaks.
 
 ## Also consider
 
-- [Language and region pickers](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers.md): Let someone read in their language, with the right country, currency and time zone.
-- [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
+- [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md): Let someone read in their language, with the right country, currency and time zone.
+- [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.

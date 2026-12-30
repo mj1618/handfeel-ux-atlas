@@ -3,7 +3,7 @@
 
 Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Trained people with real either-or logic: segments, fraud rules, permissions, report filters.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Any mix of and and or, without brackets; Count per group shows which part does the work; Groups can be moved as one
 - Costs: Newcomers must first see which box a condition belongs in; Takes much room, most of all on a phone; A list of matches, but no reason why one record is left out
 - Seen in: Front, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/nested-groups.html (add `?state=three-levels`, `?state=one-group`, `?state=empty-group`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/nested-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/nested-groups-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/nested-groups.html (add `?state=three-levels`, `?state=one-group`, `?state=empty-group`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/nested-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/nested-groups-phone.jpg)
 
 ## Anatomy
 
@@ -84,11 +84,11 @@ No handles: moving goes through More. The words and, or stand between the condit
 
 ## Also consider
 
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
-- [Decision table](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/decision-table.md): Every rule is a table row; the first row that fits decides what happens.
-- [Query language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/typed-query.md) in Filters: Type field:value in one line, with suggestions and errors at the exact word.
-- Alternative to [Campaign, ad set and ad tree](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/campaign-ad-set-ad-tree.md) in Customer journey builders: Campaigns hold ad sets, ad sets hold ads; choose one in the tree and edit it beside.
-- Alternative to [Workflow canvas](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
+- [Decision table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/decision-table.md): Every rule is a table row; the first row that fits decides what happens.
+- [Query language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/typed-query.md) in Filters: Type field:value in one line, with suggestions and errors at the exact word.
+- Alternative to [Campaign, ad set and ad tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/campaign-ad-set-ad-tree.md) in Customer journey builders: Campaigns hold ad sets, ad sets hold ads; choose one in the tree and edit it beside.
+- Alternative to [Workflow canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
 
 ## Tested by agents, not by people
 

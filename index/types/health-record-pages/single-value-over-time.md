@@ -3,7 +3,7 @@
 
 A sentence and a line show where one value is heading, with what was done marked on it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Blood pressure, blood sugar, weight and other values that are measured often and treated.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Direction in one sentence and one line; Shows if a new dose or habit worked; Patients can add their own readings
 - Costs: One value at a time; Small ups and downs invite worry; Needs three readings before it says anything
 - Seen in: MyChart (compare result trends), NHS App (test result history), TELUS Health CHR
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/single-value-over-time.html (add `?state=going-down`, `?state=few-values`, `?state=other-unit`, `?state=child`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/previews/single-value-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/previews/single-value-over-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/single-value-over-time.html (add `?state=going-down`, `?state=few-values`, `?state=other-unit`, `?state=child`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/single-value-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/single-value-over-time-phone.jpg)
 
 ## Anatomy
 
@@ -80,17 +80,17 @@ The list of measurements becomes a menu above the title. The chart is 260 px hig
 
 ## The same job elsewhere
 
-- phone: Hold the line to read one day, add a second finger to read the change between two. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/)
-- watch: The newest reading with a word for better or worse, and a button to measure now. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- phone: Hold the line to read one day, add a second finger to read the change between two. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/)
+- watch: The newest reading with a word for better or worse, and a button to measure now. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
 - voice: “My blood pressure is 132 over 84” is read back, saved and compared with the goal.
-- tablet: In a consultation: the doctor draws where the line should go, then both watch it. See [Draw Your Guess Chart](https://mj1618.github.io/handfeel-ux-library/components/tablet/draw-your-guess-chart/component.json): Sketch the line you think is true, then watch the real one draw itself and see where you were wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/draw-your-guess-chart/)
+- tablet: In a consultation: the doctor draws where the line should go, then both watch it. See [Draw Your Guess Chart](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/draw-your-guess-chart/component.json): Sketch the line you think is true, then watch the real one draw itself and see where you were wrong. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/draw-your-guess-chart/)
 
 ## Also consider
 
-- [Results table by date](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/results-table-by-date.md): One row per test, one column per date. Values outside the usual range say low or high.
-- [Annotated line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
-- [Line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
-- Alternative to [Test results in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
+- [Results table by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/results-table-by-date.md): One row per test, one column per date. Values outside the usual range say low or high.
+- [Annotated line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
+- [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- Alternative to [Test results in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
 
 ## Tested by agents, not by people
 

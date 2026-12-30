@@ -3,7 +3,7 @@
 
 One payment is spread over open invoices, oldest first. You correct the amounts.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
 Rebuild it with the product's own components. 
 
 - Best for: Business customers who pay a round sum, a statement, or several invoices at once.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Filled in already: often one press is enough; Always says how much is not placed yet; Handles credit, too much money and people who pay for others
 - Costs: The most figures of all options on one screen; A wrong guess is easy to accept unread; On a phone every invoice is a tall card
 - Seen in: QuickBooks Online, Zoho Books, Cliniko, Upflow, Microsoft Dynamics 365 Business Central
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/allocate-payment-to-invoices.html (add `?state=by-hand`, `?state=too-much`, `?state=payer-unknown`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/allocate-payment-to-invoices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/allocate-payment-to-invoices-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/allocate-payment-to-invoices.html (add `?state=by-hand`, `?state=too-much`, `?state=payer-unknown`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/allocate-payment-to-invoices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/allocate-payment-to-invoices-phone.jpg)
 
 ## Anatomy
 
@@ -83,16 +83,16 @@ Each invoice is a card: number, what for and days late at the left, amount left 
 
 ## The same job elsewhere
 
-- phone: Shows the suggested split as two or three lines with Accept; changing amounts waits for a larger screen. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
+- phone: Shows the suggested split as two or three lines with Accept; changing amounts waits for a larger screen. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/)
 - tablet: The same table; amounts typed on a number pad beside it.
 - desktop: In desktop accounting: arrow keys between amounts, and Space fills in the rest.
 
 ## Also consider
 
-- [Record a payment on an invoice](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/record-payment-on-invoice.md): A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
-- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
-- [Two-list matching](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/two-list-matching.md) in Bank reconciliation: Tick lines in the bank list and in the books list until the difference is zero.
-- [Statement with several invoices](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
+- [Record a payment on an invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/record-payment-on-invoice.md): A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
+- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
+- [Two-list matching](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/two-list-matching.md) in Bank reconciliation: Tick lines in the bank list and in the books list until the difference is zero.
+- [Statement with several invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
 
 ## Tested by agents, not by people
 

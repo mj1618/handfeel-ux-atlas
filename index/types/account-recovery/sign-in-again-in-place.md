@@ -3,7 +3,7 @@
 
 Your session ended: sign in again in a dialog, and nothing you typed is lost.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
 Rebuild it with the product's own components. 
 
 - Best for: Editors, long forms, admin screens and any page that stays open for hours or days.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing typed is lost, and nobody has to find their place again; One field, because the account is known; The press that was interrupted finishes by itself; Covers every reason a session ends, not only time
 - Costs: The page stays readable while signed out, until somebody closes the dialog and signs out from the menu; Everything that talks to the server must be able to wait and try again; What is not saved lives only in this tab until they sign in; Company sign-in needs a small window of its own
 - Seen in: WordPress admin
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/sign-in-again-in-place.html (add `?state=still-typing`, `?state=wrong-password`, `?state=by-code`, `?state=saved`, `?state=signed-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/previews/sign-in-again-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/previews/sign-in-again-in-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/sign-in-again-in-place.html (add `?state=still-typing`, `?state=wrong-password`, `?state=by-code`, `?state=saved`, `?state=signed-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/sign-in-again-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/sign-in-again-in-place-phone.jpg)
 
 ## Anatomy
 
@@ -78,10 +78,10 @@ The dialog is a sheet from the bottom with its two buttons side by side. The pag
 
 ## Also consider
 
-- [Session timeout warning](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/about-to-sign-out.md): A countdown asks if you are still there before it signs you out.
-- [Step-up authentication](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
-- [Saving changes](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
-- Alternative to [Sign-in dialog](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/sign-in-dialog.md) in Sign in to continue and guest access: A dialog over the page. Sign in, and the button you pressed does its work.
+- [Session timeout warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/about-to-sign-out.md): A countdown asks if you are still there before it signs you out.
+- [Step-up authentication](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
+- [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- Alternative to [Sign-in dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/sign-in-dialog.md) in Sign in to continue and guest access: A dialog over the page. Sign in, and the button you pressed does its work.
 
 ## Tested by agents, not by people
 

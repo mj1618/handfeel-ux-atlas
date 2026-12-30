@@ -3,7 +3,7 @@
 
 One menu chooses what to sort by. A button beside it turns the order round.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sorting.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists with 5 or more facts to sort by, where both directions are used.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Turning the order round is one press; A short menu, however many facts there are; Works for lists without headings
 - Costs: Two controls to understand in place of one; People can choose orders that help nobody, such as fewest items first; An arrow alone is a riddle: is down the highest or the lowest first?
 - Seen in: Shopify Polaris (list of facts, direction apart), GitHub Projects (press the field again to turn it round)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/field-and-direction.html (add `?state=customer-a-to-z`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/field-and-direction.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/field-and-direction-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/field-and-direction.html (add `?state=customer-a-to-z`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/previews/field-and-direction.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/previews/field-and-direction-phone.jpg)
 
 ## Anatomy
 
@@ -70,7 +70,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Also consider
 
-- [Sort menu](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-menu.md): One button names the order, such as Newest first, and opens a short list of others.
-- [Sortable column headings](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/click-the-column-heading.md): Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
-- [Sort by several columns](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-by-several.md): Rows of column and direction, dragged into order: first status, then total.
-- [Display options menu](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/display-options.md) in Saved views and columns: One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
+- [Sort menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/sort-menu.md): One button names the order, such as Newest first, and opens a short list of others.
+- [Sortable column headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/click-the-column-heading.md): Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
+- [Sort by several columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/sort-by-several.md): Rows of column and direction, dragged into order: first status, then total.
+- [Display options menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/display-options.md) in Saved views and columns: One menu sets grouping, sorting, row height and, with on-off buttons, the columns.

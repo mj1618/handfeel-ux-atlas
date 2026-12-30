@@ -3,7 +3,7 @@
 
 The beach from straight above: scroll from the sea over towel menus to the kiosk and car park.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Kiosks, food trucks, pools, markets, parks and holiday places, where the setting is half of what people come for.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole place is understood from one picture: water, sand, window, parking; The map is the form: people point at where they sit; Every season or event can be drawn into the same scene
 - Costs: Needs one illustrator with a strict overhead view and one light; Towels hold about five things each, so a long menu does not fit; Busy: headline and text need calm water or plain sand behind them
 - Seen in: Pipis Kiosk: beach and kiosk fill the first screen, kiosk and dining room are separate ways in, Promenade Bondi Beach: striped umbrellas as the picture, cream and red, kiosk with its own link, Manly Fish & Chips: food from straight above on a table, with menu, pick-up and delivery as the first buttons
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/beach-kiosk-page.html (add `?state=sent`, `?state=missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/previews/beach-kiosk-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/previews/beach-kiosk-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/restaurant-page-designs/beach-kiosk-page.html (add `?state=sent`, `?state=missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/restaurant-page-designs/previews/beach-kiosk-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/restaurant-page-designs/previews/beach-kiosk-page-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ One column. The headline stands on plain water and the shore fills the lower hal
 
 ## Also consider
 
-- [Neighbourhood cafe](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/neighbourhood-cafe-page.md): The page is a tiled wall: one letter per tile, food painted across tiles, green, white and yolk yellow.
-- [Retro pizzeria](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/pizzeria-page.md): Four painted 1970s stripes spell “pizza”, ring the pie and run down the page to the footer.
-- [Loud noodle bar](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/noodle-bar-page.md): Giant words made of five noodle strands, thick black outlines and flat clashing colours.
+- [Neighbourhood cafe](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs/neighbourhood-cafe-page.md): The page is a tiled wall: one letter per tile, food painted across tiles, green, white and yolk yellow.
+- [Retro pizzeria](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs/pizzeria-page.md): Four painted 1970s stripes spell “pizza”, ring the pie and run down the page to the footer.
+- [Loud noodle bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs/noodle-bar-page.md): Giant words made of five noodle strands, thick black outlines and flat clashing colours.

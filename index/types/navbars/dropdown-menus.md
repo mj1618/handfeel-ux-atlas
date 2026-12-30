@@ -3,7 +3,7 @@
 
 A few links on top. Those with an arrow open a short menu right under them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Sites and products with eight to 25 pages in two to five clear groups.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Any page is two clicks away, in a bar one line high; The open list is small and sits where you clicked, so most of the page stays in view; Plain links and lists can stand next to each other, so the most used page needs one click
 - Costs: You see one group at a time. If you guess wrong, you open the next one; The names in the lists are hidden until somebody clicks; On a phone a page in a group takes three taps, and an open group pushes Sign out below the screen
 - Seen in: Plausible, Buttondown, USWDS header
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/dropdown-menus.html (add `?state=closed`, `?state=inside-a-group`, `?state=phone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/dropdown-menus.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/dropdown-menus-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/dropdown-menus.html (add `?state=closed`, `?state=inside-a-group`, `?state=phone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/dropdown-menus.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/dropdown-menus-phone.jpg)
 
 ## Anatomy
 
@@ -84,20 +84,20 @@ Bar with logo, short name, the most used link (Orders) with its count, and Menu.
 
 ## The same job elsewhere
 
-- phone: All groups go behind a Menu button and fold open in place. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+- phone: All groups go behind a Menu button and fold open in place. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
 - tablet: The same bar, opened by a tap with rows of 44 px. Up to 820 px wide, the phone form.
 - desktop: In a native app these become the menus of the menu bar, for commands as well as places.
 - tv: Moving right along the words shows each list below at once. Down goes into it.
 
 ## Also consider
 
-- [Simple navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
-- [Mega menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/wide-panel.md): Click Products and a wide panel shows every product group in columns.
-- [Priority-plus navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/keeps-the-important.md): Links that do not fit move into a More menu, least used first.
-- [Two-row navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/two-rows.md): Areas of the product in the top row, pages of the chosen area below it.
-- [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
-- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
-- Alternative to [Category menu with side panel](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/category-menu-panel.md) in Shop categories: menu and pages: One button opens all departments at the left and everything in them at the right.
+- [Simple navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
+- [Mega menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/wide-panel.md): Click Products and a wide panel shows every product group in columns.
+- [Priority-plus navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/keeps-the-important.md): Links that do not fit move into a More menu, least used first.
+- [Two-row navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/two-rows.md): Areas of the product in the top row, pages of the chosen area below it.
+- [Dropdown menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
+- Alternative to [Category menu with side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/category-menu-panel.md) in Shop categories: menu and pages: One button opens all departments at the left and everything in them at the right.
 
 ## Tested by agents, not by people
 

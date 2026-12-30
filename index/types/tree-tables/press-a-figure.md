@@ -3,7 +3,7 @@
 
 Press a name to split it further, or any figure to see the records behind it. The trail leads back.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checking a number: reports, dashboards and statements that people ask "what is in this?" about.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every figure can be proved in one press; Each page is short and easy to read; Works the same on a phone; Every step has its own address to share
 - Costs: Only one branch at a time; The larger picture is gone while you are inside; Two kinds of press in one row need a hint
 - Seen in: Sage Intacct, NetSuite, QuickBooks Online
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/press-a-figure.html (add `?state=inside`, `?state=bills`, `?state=many-bills`, `?state=credit-note`, `?state=came-back`, `?state=loading`, `?state=failed`, `?state=no-access`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/previews/press-a-figure.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/previews/press-a-figure-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/tree-tables/press-a-figure.html (add `?state=inside`, `?state=bills`, `?state=many-bills`, `?state=credit-note`, `?state=came-back`, `?state=loading`, `?state=failed`, `?state=no-access`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/tree-tables/previews/press-a-figure.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/tree-tables/previews/press-a-figure-phone.jpg)
 
 ## Anatomy
 
@@ -87,11 +87,11 @@ A list: name at the left, one figure at the right, both easy to hit. Buttons abo
 
 ## Also consider
 
-- [Tree table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/rows-inside-rows.md): Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
-- [Stat with breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
-- [General ledger account view](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
-- [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/blocks-you-enter.md) in Bar and share charts: Larger share, larger block. Press a block to see what is inside it.
-- [Pivot table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/two-directions.md): Choose what goes down and what goes across. Each crossing shows the figure for both.
-- Alternative to [Table of figures over months](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/figures-over-months.md) in Data tables: Measures down the side, months across, then the total, the change and a small line for the trend.
-- Alternative to [Return boxes with their entries](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/boxes-with-entries.md) in Tax returns: The boxes of the return at the left; press one to see and fix the entries behind it.
-- Alternative to [Decomposition tree](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/decomposition-tree.md): Press a part and it splits into the next column. You choose the field for each split.
+- [Tree table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/rows-inside-rows.md): Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
+- [Stat with breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+- [General ledger account view](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
+- [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/blocks-you-enter.md) in Bar and share charts: Larger share, larger block. Press a block to see what is inside it.
+- [Pivot table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/two-directions.md): Choose what goes down and what goes across. Each crossing shows the figure for both.
+- Alternative to [Table of figures over months](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/figures-over-months.md) in Data tables: Measures down the side, months across, then the total, the change and a small line for the trend.
+- Alternative to [Return boxes with their entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/boxes-with-entries.md) in Tax returns: The boxes of the return at the left; press one to see and fix the entries behind it.
+- Alternative to [Decomposition tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/decomposition-tree.md): Press a part and it splits into the next column. You choose the field for each split.

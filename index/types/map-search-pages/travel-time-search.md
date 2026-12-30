@@ -3,7 +3,7 @@
 
 Say where you need to be and how fast. The map shows every place that works.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Homes, jobs, schools and care chosen by the daily trip, above all for two people with two trips
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Asks the question people really have, and nobody has to know suburb names; Finds places next to a fast train that a circle on a map leaves out; Two trips at once: the shape shows where both fit; The minutes stand in every row
 - Costs: Needs travel times for every result, from a paid service or your own data; Three inputs per place before the first look, unless good defaults are set; Minutes are estimates and will be taken as promises; The first trips are a guess: people who go elsewhere have to change them before anything fits; Cannot say what the whole city offers: with the first two trips, 9 of 54 homes that fitted were shown
 - Seen in: Zoopla travel time search, Foxtons commute search, RealScout travel time boundaries
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/travel-time-search.html (add `?state=one-place`, `?state=out-of-reach`, `?state=home-chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/previews/travel-time-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/previews/travel-time-search-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/travel-time-search.html (add `?state=one-place`, `?state=out-of-reach`, `?state=home-chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/previews/travel-time-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/previews/travel-time-search-phone.jpg)
 
 ## Anatomy
 
@@ -80,18 +80,18 @@ The trips are two lines in words: "Central Station, 20 min by train", each with 
 ## The same job elsewhere
 
 - phone: Trips as lines in words with a sheet to change them, list first, map behind a button.
-- desktop: The same shading for a group: where can all of us be in 30 minutes. See [Transit Reach and Meet-up Map](https://mj1618.github.io/handfeel-ux-library/components/desktop/transit-reach-meetup-map/component.json): Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/transit-reach-meetup-map/)
+- desktop: The same shading for a group: where can all of us be in 30 minutes. See [Transit Reach and Meet-up Map](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/transit-reach-meetup-map/component.json): Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/transit-reach-meetup-map/)
 - voice: "Homes up to 700, at most 20 minutes by train to Central Station": one sentence, then the count and the best three.
 - tablet: As on a computer, with the trips folded to one line each in portrait.
-- Equivalent to [Search by free time](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/search-by-free-time.md) in Event listing pages: Say when you are free and see only the events you can reach and be back from in time.
+- Equivalent to [Search by free time](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/search-by-free-time.md) in Event listing pages: Say when you are free and see only the events you can reach and be back from in time.
 
 ## Also consider
 
-- [Transit Reach and Meet-up Map](https://mj1618.github.io/handfeel-ux-library/components/desktop/transit-reach-meetup-map/component.json): Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/transit-reach-meetup-map/)
-- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
-- [Browse by area page](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/browse-by-area-page.md): Choose an area first: each has a sentence, usual rent and travel time to the centre.
-- Alternative to [Job search with filters](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-search-with-filters.md) in Job board and careers pages: Search by word and town, then tick pay, hours and team to shorten the list.
-- Alternative to [Jobs by weekly availability](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/jobs-by-weekly-availability.md) in Job board and careers pages: Tick when you are free, and see each job’s shifts against your week.
+- [Transit Reach and Meet-up Map](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/transit-reach-meetup-map/component.json): Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/transit-reach-meetup-map/)
+- [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
+- [Browse by area page](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/browse-by-area-page.md): Choose an area first: each has a sentence, usual rent and travel time to the centre.
+- Alternative to [Job search with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-search-with-filters.md) in Job board and careers pages: Search by word and town, then tick pay, hours and team to shorten the list.
+- Alternative to [Jobs by weekly availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/jobs-by-weekly-availability.md) in Job board and careers pages: Tick when you are free, and see each job’s shifts against your week.
 
 ## Tested by agents, not by people
 

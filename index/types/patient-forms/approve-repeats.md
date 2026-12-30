@@ -3,7 +3,7 @@
 
 Requests within your limits go in one press. The others say why they need a look.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Doctors and pharmacists with 10 or more requests a day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Minutes instead of an hour; Attention goes to the few that need it; A refusal reaches the patient with a next step
 - Costs: Only as safe as the rules behind the limits; One press for many needs a way back
 - Seen in: NHS App, Open Dental
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/approve-repeats.html (add `?state=only-safe`, `?state=failed`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/approve-repeats.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/approve-repeats-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/approve-repeats.html (add `?state=only-safe`, `?state=failed`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/approve-repeats.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/approve-repeats-phone.jpg)
 
 ## Anatomy
 
@@ -70,12 +70,12 @@ Rows stack, with the three buttons in one line under them.
 
 - phone: One request at a time with Approve and Decline under the thumb.
 - tablet: Same page.
-- desktop: The patient’s side. See [Repeat prescription request](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/repeat-prescription.md): Shows how many days each medicine lasts, ticks what runs out, and orders it.
+- desktop: The patient’s side. See [Repeat prescription request](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/repeat-prescription.md): Shows how many days each medicine lasts, ticks what runs out, and orders it.
 
 ## Also consider
 
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Approval thresholds](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
-- [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
-- [Repeat prescription request](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/repeat-prescription.md): Shows how many days each medicine lasts, ticks what runs out, and orders it.
-- Alternative to [Medication list](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/medication-list.md) in Patient records and visit notes: One row per medicine: dose, how to take it, why, since when and from whom.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Approval thresholds](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- [Repeat prescription request](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/repeat-prescription.md): Shows how many days each medicine lasts, ticks what runs out, and orders it.
+- Alternative to [Medication list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medication-list.md) in Patient records and visit notes: One row per medicine: dose, how to take it, why, since when and from whom.

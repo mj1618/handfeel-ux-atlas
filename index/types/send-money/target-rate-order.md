@@ -3,7 +3,7 @@
 
 Set the rate you want on the chart. The money is exchanged by itself when it comes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/send-money.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People and small firms that change larger sums and can wait
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to look at rates each day; Shows what the wish is worth in money, and how often it came true; A second way changes everything that comes in, for people paid in another currency
 - Costs: It may never happen, and people count on it; Looks like trading, which scares some; Needs rules for weekends, missing money and the end date
 - Seen in: Wise, Revolut
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/target-rate-order.html (add `?state=every-time`, `?state=order-waiting`, `?state=exchanged`, `?state=rate-reached-already`, `?state=too-much`, `?state=order-stopped`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/target-rate-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/target-rate-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/target-rate-order.html (add `?state=every-time`, `?state=order-waiting`, `?state=exchanged`, `?state=rate-reached-already`, `?state=too-much`, `?state=order-stopped`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/target-rate-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/target-rate-order-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ Chart on top (180 px), then the form, then the orders. The handle is 44 px high 
 
 ## Also consider
 
-- [Currency converter: send, fee, rate, they get](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/currency-converter.md): Two linked amounts. Type in either; fee and rate stand between them.
-- [Line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- [Currency converter: send, fee, rate, they get](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/currency-converter.md): Two linked amounts. Type in either; fee and rate stand between them.
+- [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.

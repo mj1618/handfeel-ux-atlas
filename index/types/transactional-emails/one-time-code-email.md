@@ -3,7 +3,7 @@
 
 Shows a six-digit code to type in the window you came from. There is no link.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Signing in, confirming an address or approving a payment, above all when the email is read on another device.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Often read in the notification, without opening the email; Works across devices: read on the phone, type on the computer; A mail scanner cannot use it up, and nobody lands in the wrong browser
 - Costs: Typing six digits is work, and people mix them up; A caller can talk people into reading it out; With the code in the subject, it shows on a locked phone
 - Seen in: Nylas example for one-time codes by email
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/one-time-code-email.html (add `?state=order-code`, `?state=address-code`, `?state=new-code`, `?state=type-it`, `?state=wrong-code`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/one-time-code-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/one-time-code-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/one-time-code-email.html (add `?state=order-code`, `?state=address-code`, `?state=new-code`, `?state=type-it`, `?state=wrong-code`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/previews/one-time-code-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/previews/one-time-code-email-phone.jpg)
 
 ## Anatomy
 
@@ -86,16 +86,16 @@ The code box goes across the width, digits stay 34 px. Several phones offer the 
 
 ## The same job elsewhere
 
-- phone: The page or app where the code is typed. The keyboard offers it by itself when it can. See [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- watch: The notification with the code in the subject is enough. Read it off the wrist. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- phone: The page or app where the code is typed. The keyboard offers it by itself when it can. See [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- watch: The notification with the code in the subject is enough. Read it off the wrist. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/)
 - voice: A phone call reads the digits in two groups, twice.
 
 ## Also consider
 
-- [Email with one button](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/email-with-one-button.md): One sentence says what happened, and one button does the next step.
-- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- [Email code verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
-- [Password reset by code](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/code-on-the-same-page.md) in Password reset and session timeout: Type a six-digit code and a new password without leaving the page.
+- [Email with one button](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/email-with-one-button.md): One sentence says what happened, and one button does the next step.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Email code verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
+- [Password reset by code](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/code-on-the-same-page.md) in Password reset and session timeout: Type a six-digit code and a new password without leaving the page.
 
 ## Tested by agents, not by people
 

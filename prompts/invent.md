@@ -6,7 +6,7 @@ Hand everything below the line to one sub-agent per theme. Placeholders are expl
 
 ---
 
-You are inventing UI components for the specialist part of handfeel-ux-library, a UX index. The index itself, `web/`, covers web applications. `components/` holds working pieces for other devices, single trades and new ideas, all ranked by how useful they are in normal products. Each component is a small working web demo with a record of how it feels to use.
+You are inventing UI components for the specialist part of handfeel-ux-atlas, a UX index. The index itself, `web/`, covers web applications. `components/` holds working pieces for other devices, single trades and new ideas, all ranked by how useful they are in normal products. Each component is a small working web demo with a record of how it feels to use.
 
 Repo: `{{REPO}}`. Your theme: {{TERRITORY}}. Propose {{COUNT}} original components.
 

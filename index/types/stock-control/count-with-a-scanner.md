@@ -3,7 +3,7 @@
 
 Scan item after item along the shelf; only at the end you see which counts differ.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-control.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Counting a shelf, an aisle or a whole shop on foot, alone or with several people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Hands and eyes stay on the goods; Not seeing the expected number keeps the count honest; Several people can count, each in their own aisle
 - Costs: Needs barcodes, and a scanner or camera; Not knowing the expected number means some things are counted twice; Far too long for one product: unscanned products and differences all need an answer; Has to work without a signal, which is real work to build
 - Seen in: Square for Retail, Lightspeed Restaurant
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/count-with-a-scanner.html (add `?state=ready`, `?state=unknown-code`, `?state=not-scanned`, `?state=differs`, `?state=offline`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/count-with-a-scanner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/count-with-a-scanner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/count-with-a-scanner.html (add `?state=ready`, `?state=unknown-code`, `?state=not-scanned`, `?state=differs`, `?state=offline`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/count-with-a-scanner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/count-with-a-scanner-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ Made for it. Scan field and large card on top, the list below, Finish at the bot
 
 ## The same job elsewhere
 
-- phone: The camera reads a code and brings up that product with its count. See [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
+- phone: The camera reads a code and brings up that product with its count. See [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
 - watch: A ring scanner does the reading, and the watch shows the last product and its count, with a tap for wrong ones.
 - voice: Name the shelf's product and say the number. It is read back, and the next product is named.
 
 ## Also consider
 
-- [Stock adjustment with reason](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/change-with-a-reason.md): Remove, add or set the count, say why, and see the new number before you save.
-- [Stock difference finder](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/find-the-difference.md): For each count that differs it names the likely cause, and one press repairs it.
-- [Always-open input column](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.
-- [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
-- Alternative to [Receive purchase order](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/what-arrived.md): The order is the checklist: press All here, and type only what is missing or damaged.
-- Alternative to [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
-- Alternative to [Barcode-first till](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/barcode-first-till.md) in Point of sale and till screens: Scan items one after another; the newest shows large on top and the list fills the screen.
+- [Stock adjustment with reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/change-with-a-reason.md): Remove, add or set the count, say why, and see the new number before you save.
+- [Stock difference finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/find-the-difference.md): For each count that differs it names the likely cause, and one press repairs it.
+- [Always-open input column](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.
+- [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
+- Alternative to [Receive purchase order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/what-arrived.md): The order is the checklist: press All here, and type only what is missing or damaged.
+- Alternative to [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- Alternative to [Barcode-first till](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/barcode-first-till.md) in Point of sale and till screens: Scan items one after another; the newest shows large on top and the list fills the screen.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Shows since when we check, until when, what you can do now and what waits.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every check that is not finished while the person looks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fewer messages to support; People go on with what is allowed; One page for running, late, one more thing and done
 - Costs: You must know your usual times and keep the promise; Each limit has to be built per feature
 - Seen in: Airbnb
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/verification-pending.html (add `?state=late`, `?state=one-more-thing`, `?state=verified`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/verification-pending.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/verification-pending-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/verification-pending.html (add `?state=late`, `?state=one-more-thing`, `?state=verified`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/verification-pending.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/verification-pending-phone.jpg)
 
 ## Anatomy
 
@@ -71,12 +71,12 @@ One column: state, time, what works, what waits, button.
 
 ## The same job elsewhere
 
-- phone: The same page, and a notice when the state changes. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/)
-- watch: Only the result: verified, or one more photo needed on the phone. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/)
+- phone: The same page, and a notice when the state changes. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/status-trackers-on-phone/)
+- watch: Only the result: verified, or one more photo needed on the phone. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/status-trackers-on-watch/)
 
 ## Also consider
 
-- [ID rejected, try again](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-rejected-retry.md): Shows on your own photo what was wrong, what to change, and another way.
-- [Application with approval](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
-- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/musts-then-extras.md) in Setup checklists: Three required steps, then “You can start now”, with the optional ones kept quiet below.
-- Alternative to [Open an account: checklist](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/open-account-checklist.md) in Sending and asking for money: The account works at once, with limits. A list of steps opens the rest, in any order.
+- [ID rejected, try again](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-rejected-retry.md): Shows on your own photo what was wrong, what to change, and another way.
+- [Application with approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
+- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/musts-then-extras.md) in Setup checklists: Three required steps, then “You can start now”, with the optional ones kept quiet below.
+- Alternative to [Open an account: checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/open-account-checklist.md) in Sending and asking for money: The account works at once, with limits. A list of steps opens the rest, in any order.

@@ -3,7 +3,7 @@
 
 Every product shows what can be sold; open it to see where it is and what is promised.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-control.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Any shop or warehouse with stock, and above all with two or more places.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One honest number for "can I sell it?"; Shows at once which place can help another; Low, sold out and below zero come first
 - Costs: Four figures per place have to be explained; More than about five places need a place filter instead of columns; Changing a count here keeps no reason, and does not say what to order
 - Seen in: Shopify, Square for Retail
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/counts-by-place.html (add `?state=one-place`, `?state=low`, `?state=below-zero`, `?state=move`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/counts-by-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/counts-by-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/counts-by-place.html (add `?state=one-place`, `?state=low`, `?state=below-zero`, `?state=move`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/counts-by-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/counts-by-place-phone.jpg)
 
 ## Anatomy
 
@@ -82,12 +82,12 @@ Each product is a card: name, For sale on the right, the places in one line belo
 
 ## Also consider
 
-- [Stock history with running balance](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/stock-history.md): Every change of one product in a list, with who, why and the count after it.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- [Always-open input column](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.
-- Alternative to [Stock adjustment with reason](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/change-with-a-reason.md): Remove, add or set the count, say why, and see the new number before you save.
-- Alternative to [Reorder suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/order-before-it-runs-out.md): See when each product runs out and send a ready-made order to each supplier.
-- Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/cash-drawer-closing.md) in Point of sale and till screens: Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
+- [Stock history with running balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/stock-history.md): Every change of one product in a list, with who, why and the count after it.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- [Always-open input column](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.
+- Alternative to [Stock adjustment with reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/change-with-a-reason.md): Remove, add or set the count, say why, and see the new number before you save.
+- Alternative to [Reorder suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/order-before-it-runs-out.md): See when each product runs out and send a ready-made order to each supplier.
+- Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/cash-drawer-closing.md) in Point of sale and till screens: Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
 
 ## Tested by agents, not by people
 

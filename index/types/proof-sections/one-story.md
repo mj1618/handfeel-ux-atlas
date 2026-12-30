@@ -3,7 +3,7 @@
 
 One customer: the result, their quote, and what it looked like before and after.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: A product whose effect can be shown, and a customer who looks like most of your visitors
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The most convincing proof for visitors in the same position; The picture shows the change before anybody reads; Works with a single customer; Can say what was hard, which makes the rest believable
 - Costs: Visitors from another trade may skip it; Needs real data from the customer, and their time; One bad month at that customer and the story is out of date
 - Seen in: Slack (one featured story above the others), Notion (large card for one customer), Preline (single quote filling the section)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/one-story.html (add `?state=longer`, `?state=no-figure`, `?state=unnamed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/one-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/one-story-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/proof-sections/one-story.html (add `?state=longer`, `?state=no-figure`, `?state=unnamed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/proof-sections/previews/one-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/proof-sections/previews/one-story-phone.jpg)
 
 ## Anatomy
 
@@ -80,11 +80,11 @@ One column: who, result, quote, then the two weeks side by side at half width, t
 
 ## Also consider
 
-- [Problem, solution, result case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/problem-solution-result-story.md) in Case study and customer story pages: Tells one customer’s story in three parts, with a box of facts at the side.
-- [Results-first case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
-- [Testimonial tabs](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/testimonial-tabs.md): Press the customer most like you; one large quote and one figure change below.
-- [Before and after comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
-- Alternative to [Video testimonial](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-video.md): A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
+- [Problem, solution, result case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/problem-solution-result-story.md) in Case study and customer story pages: Tells one customer’s story in three parts, with a box of facts at the side.
+- [Results-first case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
+- [Testimonial tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/testimonial-tabs.md): Press the customer most like you; one large quote and one figure change below.
+- [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Video testimonial](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/customer-video.md): A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
 
 ## Tested by agents, not by people
 

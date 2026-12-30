@@ -5,7 +5,7 @@ Fill the places of a class or event, keep a waiting list and know who is coming.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: class booking, reserve a spot, group class, class sign-up, gym timetable, class schedule, waitlist, attendee list, guest management, participants, RSVP tracker, RSVP list, VIP list, seating plan, event builder, ticket setup, publish event, event setup wizard, duplicate event.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -36,42 +36,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Class timetable with Book buttons (`class-timetable`)
 
 A week of days on top, the classes of one day below, each with places left and one button. Best for: Studios, gyms, pools, schools and libraries with fixed classes that people book one by one. Avoid when: People book the same classes for weeks ahead. Then let them tick several at once.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/class-timetable.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/class-timetable.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/class-timetable-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/class-timetable.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/class-timetable.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/class-timetable-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/class-timetable.html)
 
 ### 2. Guest list with RSVP counts (`guest-list-with-counts`)
 
 Large counts for coming, maybe, no answer and not coming. Press one to see and write to them. Best for: Dinners, openings, trainings, customer events and weddings with invited people. Avoid when: Fewer than about 15 people: the list inside the event is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/guest-list-with-counts.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/guest-list-with-counts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/guest-list-with-counts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/guest-list-with-counts.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guest-list-with-counts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/guest-list-with-counts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/guest-list-with-counts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/guest-list-with-counts.html)
 
 ### 3. Attendee list inside an event (`attendees-in-an-event`)
 
 Names with their answers inside the event card, with your own answer, adding and reminding. Best for: Meetings, trainings and small gatherings in any calendar. Avoid when: More than about 25 people, or you need meals, tickets or tables.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/attendees-in-an-event.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/attendees-in-an-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/attendees-in-an-event-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/attendees-in-an-event.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/attendees-in-an-event.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/attendees-in-an-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/attendees-in-an-event-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/attendees-in-an-event.html)
 
 ### 4. Create an event in steps, with a preview (`event-setup-steps`)
 
 Four short steps: event, tickets, questions, publish. The public page grows beside them. Best for: Ticket and booking products where people set up an event a few times a year. Avoid when: Organisers make events every week. Let them copy one or edit the page itself.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/event-setup-steps.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/event-setup-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/event-setup-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/event-setup-steps.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/event-setup-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/event-setup-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/event-setup-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/event-setup-steps.html)
 
 ### 5. Book several classes with a class pack (`class-pack-credits`)
 
 Credits left as a bar on top. Tick the classes you want and book them together. Best for: Members who buy 5 or 10 classes and plan their week in one sitting. Avoid when: Most people have an unlimited membership or book once a month.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/class-pack-credits.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/class-pack-credits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/class-pack-credits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/class-pack-credits.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-pack-credits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/class-pack-credits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/class-pack-credits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/class-pack-credits.html)
 
 ### 6. Waiting list that moves up (`waiting-list-place`)
 
 Shows your place in line, and lets you choose: book me in, or ask me first. Best for: Full classes, courses and tours where people cancel in the last days. Avoid when: A place opens less than once a week, or somebody at the desk decides who gets it.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/waiting-list-place.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/waiting-list-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/waiting-list-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/waiting-list-place.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/waiting-list-place.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/waiting-list-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/waiting-list-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/waiting-list-place.html)
 
 ### 7. Copy last year’s event (`copy-past-event`)
 
 Last time beside this time: choose the new date, check the prices and the old dates in the text. Best for: Yearly dinners, monthly workshops, open days, tours: anything that ran before. Avoid when: The same event only has more dates. Add dates to it, so all are on one page.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/copy-past-event.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/copy-past-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/copy-past-event-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/copy-past-event.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/copy-past-event.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/copy-past-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/copy-past-event-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/copy-past-event.html)
 
 ### 8. Guest list by table, with plus ones (`guests-by-table`)
 
 Parties without a seat on the left, tables with free seats on the right. Press one, then the other. Best for: Weddings, gala dinners and training days with tables or rooms. Avoid when: Seats are free to choose, or each seat has a number: use a plan of the room.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/guests-by-table.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/guests-by-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/guests-by-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/guests-by-table.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guests-by-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/guests-by-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/guests-by-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/guests-by-table.html)
 
 ## Pitfalls
 
@@ -88,6 +88,6 @@ Parties without a seat on the left, tables with free seats on the right. Press o
 
 ## Often used with it
 
-[Event pages](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages.md), [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md), [Calendar toolbar, mini calendar and events](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md), [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md)
+[Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Calendar toolbar, mini calendar and events](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=group-bookings. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=group-bookings. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.json

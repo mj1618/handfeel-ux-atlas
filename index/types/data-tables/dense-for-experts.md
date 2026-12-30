@@ -3,7 +3,7 @@
 
 A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Trained people who work in one table all day on a large screen
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: 25 rows on a laptop, twice as many as a normal table; Hands stay on the keyboard, also to jump to a product by SKU; Any block can be summed at once or pasted into a spreadsheet
 - Costs: Newcomers see a wall of figures; Every cell takes the focus, so it must behave as a grid in all details; Poor by touch and at large text sizes
 - Seen in: AG Grid
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/dense-for-experts.html (add `?state=block`, `?state=wide`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/dense-for-experts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/dense-for-experts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/dense-for-experts.html (add `?state=block`, `?state=wide`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/dense-for-experts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/dense-for-experts-phone.jpg)
 
 ## Anatomy
 
@@ -86,18 +86,18 @@ For looking something up only: rows 40 px high, SKU fixed, a tap puts the cursor
 
 ## The same job elsewhere
 
-- terminal: Type a few letters to cut thousands of lines down, with a preview of the current one. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
-- phone: Look up only: numbers fixed, columns scroll, tap for the full value. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
+- terminal: Type a few letters to cut thousands of lines down, with a preview of the current one. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
+- phone: Look up only: numbers fixed, columns scroll, tap for the full value. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - tablet: With a keyboard attached the same grid; without one, 40 px rows and handles at the corners of the block.
-- Equivalent to [Table with a totals row](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/totals-row.md): Sums and averages stand in a row that stays in view and follows filters and ticked rows.
+- Equivalent to [Table with a totals row](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/totals-row.md): Sums and averages stand in a row that stays in view and follows filters and ticked rows.
 
 ## Also consider
 
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
-- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
-- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
-- Alternative to [Transaction table with running balance](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transaction-table-with-running-balance.md) in Transaction history pages: One month as a table: date, name, out, in, and the balance after every line.
-- Alternative to [Density switch on the table](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/density-switch.md) in Row density and display settings: Compact, Standard or Comfortable: one press above the table changes the rows.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
+- Alternative to [Transaction table with running balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transaction-table-with-running-balance.md) in Transaction history pages: One month as a table: date, name, out, in, and the balance after every line.
+- Alternative to [Density switch on the table](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/density-switch.md) in Row density and display settings: Compact, Standard or Comfortable: one press above the table changes the rows.
 
 ## Tested by agents, not by people
 

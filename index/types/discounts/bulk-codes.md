@@ -3,7 +3,7 @@
 
 Make hundreds of codes that work once each, then see who used which.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md
 Rebuild it with the product's own components. 
 
 - Best for: Newsletters, partners, printed cards and apologies, where a public code would be passed on.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A code that works once cannot be shared; You see who used it, on which order; One bad code is stopped without touching the others
 - Costs: Codes have to get to people: a file or a link to your mail tool; Random codes are harder to read out and to type; Large numbers take time to make
 - Seen in: BigCommerce, Seguno, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/bulk-codes.html (add `?state=empty`, `?state=running-low`, `?state=shared`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/bulk-codes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/bulk-codes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/bulk-codes.html (add `?state=empty`, `?state=running-low`, `?state=shared`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/previews/bulk-codes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/previews/bulk-codes-phone.jpg)
 
 ## Anatomy
 
@@ -87,12 +87,12 @@ Each code is a card: code, name, status, order. The figures scroll sideways. The
 
 ## Also consider
 
-- [Discount form with summary](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
-- [Gift card manager](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/gift-cards.md): Find a card by its last 4 characters and see its balance and every change to it.
-- [Imports and exports](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
-- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- Alternative to [Promo code banner](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/promo-code-banner.md) in Promotion and sale sections: Shows a discount code with one button that puts it on your basket.
-- Alternative to [Digital stamp card](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/stamp-card.md) in Loyalty points and referrals: Ten circles that fill up; when all are stamped, the next one is free.
+- [Discount form with summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
+- [Gift card manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/gift-cards.md): Find a card by its last 4 characters and see its balance and every change to it.
+- [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Promo code banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/promo-code-banner.md) in Promotion and sale sections: Shows a discount code with one button that puts it on your basket.
+- Alternative to [Digital stamp card](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/stamp-card.md) in Loyalty points and referrals: Ten circles that fill up; when all are stamped, the next one is free.
 
 ## Tested by agents, not by people
 

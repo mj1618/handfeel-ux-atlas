@@ -3,7 +3,7 @@
 
 Activity in the wide column, editable details in a sidebar next to it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers, cases, orders and jobs that several people come back to over days or weeks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Activity and details in one view, no page change; Changing one fact costs two presses and never opens a form; A note, a call and a reply all start in the same box; Works for nearly every kind of record, so the whole product can share it
 - Costs: The side column fills up over the years, somebody has to keep it short; Details scroll away in a long activity list, and on a phone most of them wait behind "All details"; Related things get a few short lines, a long list only a link
 - Seen in: HubSpot, Sentry
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/story-and-facts.html (add `?state=editing`, `?state=save-failed`, `?state=new-job`, `?state=long-names`, `?state=no-permission`, `?state=archived`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/story-and-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/story-and-facts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/story-and-facts.html (add `?state=editing`, `?state=save-failed`, `?state=new-job`, `?state=long-names`, `?state=no-permission`, `?state=archived`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/story-and-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/story-and-facts-phone.jpg)
 
 ## Anatomy
 
@@ -83,22 +83,22 @@ One column in this order: name and state, next step, four details (when it is du
 ## The same job elsewhere
 
 - phone: The same page in one column: next step, four details, activity. A bar at the bottom for call and note if people work standing.
-- tablet: In landscape the list, the activity and the details stand side by side. See [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+- tablet: In landscape the list, the activity and the details stand side by side. See [Three-pane layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
 - watch: Name, state and next step with one button. The activity becomes the last line only.
 - voice: Say the name, the state and the next step, then offer "read the last message" and "add a note".
 
 ## Also consider
 
-- [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md): The header stays; messages, parts, files and money each get a tab.
-- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/sections-on-one-page.md): Everything on one long page, with a list of sections beside it.
-- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
-- [Customer context panel](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
-- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
-- [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/changes-since-last-visit.md): A line says what others changed since you last opened it, and marks each change.
-- Alternative to [Main column with sidebar (2/3 and 1/3)](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/main-with-side-column.md) in Page layouts, grids and sections: Work in the wide column, facts to look up in the narrow one beside it.
-- Alternative to [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
-- Alternative to [Three-column record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/three-column-record-page.md): Details at the left, activity in the middle, related records at the right.
+- [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md): The header stays; messages, parts, files and money each get a tab.
+- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/sections-on-one-page.md): Everything on one long page, with a list of sections beside it.
+- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
+- [Customer context panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
+- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+- [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/changes-since-last-visit.md): A line says what others changed since you last opened it, and marks each change.
+- Alternative to [Main column with sidebar (2/3 and 1/3)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/main-with-side-column.md) in Page layouts, grids and sections: Work in the wide column, facts to look up in the narrow one beside it.
+- Alternative to [Grouped description list](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- Alternative to [Three-column record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/three-column-record-page.md): Details at the left, activity in the middle, related records at the right.
 
 ## Tested by agents, not by people
 

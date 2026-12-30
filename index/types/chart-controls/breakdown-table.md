@@ -3,7 +3,7 @@
 
 A table under the chart lists every part with a bar; unfold it further and tick rows to draw them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Analysts and owners who compare many parts, or go two or three levels deep
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Any number of parts, with exact amounts; Up to three levels in one view; You choose which lines are drawn
 - Costs: Takes the height of a page; Needs a minute to understand
 - Seen in: Mixpanel
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/breakdown-table.html (add `?state=three-levels`, `?state=nothing-ticked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/breakdown-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/breakdown-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/breakdown-table.html (add `?state=three-levels`, `?state=nothing-ticked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/breakdown-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/breakdown-table-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ Name, net sales and change remain. Bars and share go. Each level is set in by 14
 
 ## Also consider
 
-- [Break down by menu](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/break-down-by.md): One menu splits the bars by channel, product, country or device; press a part to look inside.
-- [Funnel breakdown table](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-breakdown-table.md) in Funnels and retention: One row per group, one column per step; cells far below the others are red.
-- [Pivot table builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/pivot-table-builder.md) in Report builders: Drag fields into rows, columns, values and filters; the table turns as you move them.
+- [Break down by menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/break-down-by.md): One menu splits the bars by channel, product, country or device; press a part to look inside.
+- [Funnel breakdown table](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-breakdown-table.md) in Funnels and retention: One row per group, one column per step; cells far below the others are red.
+- [Pivot table builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/pivot-table-builder.md) in Report builders: Drag fields into rows, columns, values and filters; the table turns as you move them.

@@ -3,7 +3,7 @@
 
 One line per account with its sum; what is left to split is always shown.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Receipts and card payments that hold several things with their own prices
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Copies straight from a receipt; What is left is always in sight, and one press puts it on a line; Fast from the keyboard
 - Costs: Somebody has to add or type every sum; Must be done again for every payment
 - Seen in: YNAB, QuickBooks Self-Employed, Quicken
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/split-by-amount.html (add `?state=just-opened`, `?state=left-over`, `?state=too-much`, `?state=missing`, `?state=saved`, `?state=closed-month`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/previews/split-by-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/previews/split-by-amount-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/split-by-amount.html (add `?state=just-opened`, `?state=left-over`, `?state=too-much`, `?state=missing`, `?state=saved`, `?state=closed-month`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/split-by-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/split-by-amount-phone.jpg)
 
 ## Anatomy
 
@@ -79,5 +79,5 @@ The fields of a line stand under each other, amount beside remove. What is left 
 
 ## Also consider
 
-- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- [Split a transaction by percent](https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts/split-by-percent.md): Drag or type each share; the rest follows, so it is always 100%. Save it for next time.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- [Split a transaction by percent](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/split-by-percent.md): Drag or type each share; the rest follows, so it is always 100%. Save it for next time.

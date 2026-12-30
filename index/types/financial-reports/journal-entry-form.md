@@ -3,7 +3,7 @@
 
 Lines with debit and credit that must come out equal; what is missing is always shown.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
 Rebuild it with the product's own components. 
 
 - Best for: Accountants who book month end entries, corrections, depreciation and payments in advance
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Books anything; The missing sum can be put in with one press; Says in plain words what the entry does to profit
 - Costs: Easy to swap the sides; Only for people who know the accounts; Many fields on a phone
 - Seen in: QuickBooks Online, Xero, Dynamics 365 Business Central
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/journal-entry-form.html (add `?state=balanced`, `?state=repeats`, `?state=closed-month`, `?state=posted`, `?state=reversed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/previews/journal-entry-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/previews/journal-entry-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/journal-entry-form.html (add `?state=balanced`, `?state=repeats`, `?state=closed-month`, `?state=posted`, `?state=reversed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/journal-entry-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/journal-entry-form-phone.jpg)
 
 ## Anatomy
 
@@ -91,10 +91,10 @@ One block per line: account, then debit and credit side by side, then the note. 
 
 ## Also consider
 
-- [Split a total with amount remaining](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/split-a-total.md) in Repeating rows and line items: Type the total first, then share it over lines until “Left to place” is $0.00.
-- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
-- [General ledger account view](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/general-ledger-account-view.md): One account at a time: every entry in date order, with the balance after it.
+- [Split a total with amount remaining](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/split-a-total.md) in Repeating rows and line items: Type the total first, then share it over lines until “Left to place” is $0.00.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
+- [General ledger account view](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/general-ledger-account-view.md): One account at a time: every entry in date order, with the balance after it.
 
 ## Tested by agents, not by people
 

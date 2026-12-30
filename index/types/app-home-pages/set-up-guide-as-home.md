@@ -3,7 +3,7 @@
 
 Shows the set-up steps that are left until the account is ready to use.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: The first week of a new account, for the person who sets it up
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A first day with a direction and an end; Each step can be finished without leaving the page; Work that has already started stays in view beside it
 - Costs: You need a second home page for afterwards; Pushes daily work to the side, and on a phone below five steps; Steps that belong to other people can stay open for weeks
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/set-up-guide-as-home.html (add `?state=new`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/set-up-guide-as-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/set-up-guide-as-home-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/set-up-guide-as-home.html (add `?state=new`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/set-up-guide-as-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/set-up-guide-as-home-phone.jpg)
 
 ## Anatomy
 
@@ -83,11 +83,11 @@ The steps run from edge to edge, the time a step takes is left out, and its butt
 
 ## Also consider
 
-- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- [First-run questions and templates](https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
-- Alternative to [Sample workspace](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
+- Alternative to [Sample workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
 
 ## Tested by agents, not by people
 

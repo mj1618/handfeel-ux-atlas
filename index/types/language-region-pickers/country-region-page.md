@@ -3,7 +3,7 @@
 
 One page lists every country site by continent, with its languages as links.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Brands and services with more than about fifteen country sites, linked from the footer and the banner
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows at a glance where you are and in which languages; Has its own address: links, search engines and support can point to it; Works without any guess, and without script
 - Costs: People leave the page they were on, so you must bring them back; The language comes with the country: nobody can have German and stay in the Australian shop; A long page on a phone, even when folded; Continents are not where everybody looks: Turkey, Egypt and Israel need the search
 - Seen in: Revolut, Logitech, Dell
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/language-region-pickers/country-region-page.html (add `?state=search`, `?state=no-shop`, `?state=no-match`, `?state=chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/language-region-pickers/previews/country-region-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/language-region-pickers/previews/country-region-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/country-region-page.html (add `?state=search`, `?state=no-shop`, `?state=no-match`, `?state=chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/previews/country-region-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/previews/country-region-page-phone.jpg)
 
 ## Anatomy
 
@@ -79,14 +79,14 @@ One column. Suggested stays open, the continents fold, with the guessed one open
 - phone: The same page with folded continents. In an app: a full list with a search box and letters at the side.
 - tablet: Two columns per continent.
 - tv: Two columns: continents on the left, countries on the right.
-- kiosk: Not needed: a kiosk knows where it stands. Offer languages only. See [Settings on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/settings-pages-on-kiosk/component.json): Language, text size, contrast and sound for this visit only, low on the screen, gone for the next person. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/settings-pages-on-kiosk/)
+- kiosk: Not needed: a kiosk knows where it stands. Offer languages only. See [Settings on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/settings-pages-on-kiosk/component.json): Language, text size, contrast and sound for this visit only, low on the screen, gone for the next person. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/settings-pages-on-kiosk/)
 
 ## Also consider
 
-- [Region suggestion banner](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/region-suggestion-banner.md): A strip on top offers the site for your country and waits for your answer.
-- [Country, language and currency dialog](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/region-language-currency-dialog.md): Three choices in one dialog, with a real price and delivery date before you save.
-- [Language menu](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/language-menu.md): A button with the current language opens a short list, each written in its own words.
-- Alternative to [All sign-in options on one page](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/sign-in-options-page.md) in Choices before you enter: A page lists every service, grouped by kind of customer, with a line about each.
+- [Region suggestion banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/region-suggestion-banner.md): A strip on top offers the site for your country and waits for your answer.
+- [Country, language and currency dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/region-language-currency-dialog.md): Three choices in one dialog, with a real price and delivery date before you save.
+- [Language menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/language-menu.md): A button with the current language opens a short list, each written in its own words.
+- Alternative to [All sign-in options on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/sign-in-options-page.md) in Choices before you enter: A page lists every service, grouped by kind of customer, with a line about each.
 
 ## Tested by agents, not by people
 

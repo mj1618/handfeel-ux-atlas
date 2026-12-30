@@ -3,7 +3,7 @@
 
 A bar fixed at the bottom with one wide button, and room for the amount beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Orders, carts, bookings, forms and record pages: one screen, one next step.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Words and full width: hard to miss, easy to press with either hand; Never covers the content; Holds the amount or the reason next to the button
 - Costs: Takes about 70 px of every screen, plus the safe area; Two bars on top of each other if there is a tab bar; Feels heavy on a screen that is only for reading
 - Seen in: Toyota Europe design system, sticky bottom bar, Shop and booking apps with total and button at the bottom
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/sticky-bottom-bar.html (add `?state=order`, `?state=end`, `?state=form`, `?state=empty`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/previews/sticky-bottom-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/previews/sticky-bottom-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/sticky-bottom-bar.html (add `?state=order`, `?state=end`, `?state=form`, `?state=empty`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/previews/sticky-bottom-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/previews/sticky-bottom-bar-phone.jpg)
 
 ## Anatomy
 
@@ -71,15 +71,15 @@ This is the phone form. On its side, the bar is 56 px high and the button at mos
 ## The same job elsewhere
 
 - tablet: The button moves into the page header at the top right; no bar.
-- desktop: A normal filled button at the top right of the page header, or at the end of the form. See [Page headers](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
-- phone: A record with its next step under the thumb. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/)
-- watch: The main action follows the round edge at the end of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
-- Equivalent to [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/sticky-side-part.md) in Scroll areas, sticky parts and back to top: The summary, bar or heading stays in place while the rest scrolls past.
+- desktop: A normal filled button at the top right of the page header, or at the end of the form. See [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
+- phone: A record with its next step under the thumb. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/)
+- watch: The main action follows the round edge at the end of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/)
+- Equivalent to [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/sticky-side-part.md) in Scroll areas, sticky parts and back to top: The summary, bar or heading stays in place while the rest scrolls past.
 
 ## Also consider
 
-- [Button in the page that sticks when scrolled away](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/button-in-the-page.md): A normal button in the page. Scroll past it, and the same button waits at the bottom.
-- [Floating action button (FAB)](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/floating-action-button.md): One round or rounded button that floats over the bottom right corner of the list.
-- [Saving changes](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
-- Alternative to [Button in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/action-in-top-bar.md): The action stands at the top right, beside the title, and stays there while you scroll.
-- Alternative to [Call and message bar on a phone](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/sticky-call-bar.md) in Call bars, app badges and open-now marks: Call, message and directions stay at the bottom of the phone while you scroll.
+- [Button in the page that sticks when scrolled away](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/button-in-the-page.md): A normal button in the page. Scroll past it, and the same button waits at the bottom.
+- [Floating action button (FAB)](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/floating-action-button.md): One round or rounded button that floats over the bottom right corner of the list.
+- [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- Alternative to [Button in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/action-in-top-bar.md): The action stands at the top right, beside the title, and stays there while you scroll.
+- Alternative to [Call and message bar on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/sticky-call-bar.md) in Call bars, app badges and open-now marks: Call, message and directions stay at the bottom of the phone while you scroll.

@@ -3,7 +3,7 @@
 
 Each part of the order has a Change button until packing starts: size, quantity, address, day.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops where a wrong size, quantity or old address is common and an order waits an hour or more before packing
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A mistake seen right after paying is put right in place, without writing to anybody; The cost, the refund and the new arrival day show before anything is saved; Fewer orders placed twice, and fewer parcels that only travel to come back
 - Costs: The warehouse must really hold every order until the time that is promised; Stock, delivery price, tax and refunds have to be worked out again for every change; Many buttons on a page that should first of all say that it worked; Several small charges for one order on the card statement
 - Seen in: WooCommerce Edit Order After Checkout, Shopify shops with Editly, OrderEditing.com or AfterShip Order Edits
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/confirmation-with-order-editing.html (add `?state=editing`, `?state=changed`, `?state=card-refused`, `?state=packed`, `?state=too-late`, `?state=cancelled`, `?state=from-email`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/confirmation-with-order-editing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/confirmation-with-order-editing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-confirmation-pages/confirmation-with-order-editing.html (add `?state=editing`, `?state=changed`, `?state=card-refused`, `?state=packed`, `?state=too-late`, `?state=cancelled`, `?state=from-email`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-confirmation-pages/previews/confirmation-with-order-editing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-confirmation-pages/previews/confirmation-with-order-editing-phone.jpg)
 
 ## Anatomy
 
@@ -109,13 +109,13 @@ Change stands under the text of its row, 44 px high, and the amount stays at the
 
 ## Also consider
 
-- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md): The thank-you page later shows packing, shipping and delivery at the same address.
-- [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
-- [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md): After the order facts comes one extra that you add or decline with one press.
-- [What happens next page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
-- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
-- [Edit one section at a time](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
-- Alternative to [Copy of your answers](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/copy-of-the-answers.md) in Form sent and thank-you pages: Shows everything you sent, line by line, with Change on each line until a set time.
+- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md): The thank-you page later shows packing, shipping and delivery at the same address.
+- [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
+- [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md): After the order facts comes one extra that you add or decline with one press.
+- [What happens next page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
+- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
+- [Edit one section at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
+- Alternative to [Copy of your answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/copy-of-the-answers.md) in Form sent and thank-you pages: Shows everything you sent, line by line, with Change on each line until a set time.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 One field with its own Save button, and a line that shows the result.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/action-panels.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A single short value: prefix, reply address, currency, late fee.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Can be changed without opening anything; No doubt about what Save saves; The result is shown before saving
 - Costs: Many Save buttons on one page; People forget to press Save
 - Seen in: GitHub settings
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/panel-with-field.html (add `?state=changed`, `?state=error`, `?state=saved`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/previews/panel-with-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/previews/panel-with-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/action-panels/panel-with-field.html (add `?state=changed`, `?state=error`, `?state=saved`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/action-panels/previews/panel-with-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/action-panels/previews/panel-with-field-phone.jpg)
 
 ## Anatomy
 
@@ -69,13 +69,13 @@ The field takes the full width, Save and Cancel go under it. The text is 16 px, 
 
 ## The same job elsewhere
 
-- phone: A row with the value. It opens a page with one field and Done. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- phone: A row with the value. It opens a page with one field and Done. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
 - tv: The value is changed on the phone. The TV shows a code to scan.
 - voice: Say the new value, hear it back and say yes.
 
 ## Also consider
 
-- [Panel with the current value and Change](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/panel-with-current-value.md): The setting as it is now in large text, with Change to edit it in place.
-- [Save and Cancel buttons](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/save-button.md) in Saving changes: Save and Cancel stand under the form. The result appears right beside them.
-- [Text fields](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
-- Alternative to [Action panel with a switch](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/panel-with-switch.md): A title, one line and a switch that counts the moment you press it.
+- [Panel with the current value and Change](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels/panel-with-current-value.md): The setting as it is now in large text, with Change to edit it in place.
+- [Save and Cancel buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/save-button.md) in Saving changes: Save and Cancel stand under the form. The result appears right beside them.
+- [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- Alternative to [Action panel with a switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels/panel-with-switch.md): A title, one line and a switch that counts the moment you press it.

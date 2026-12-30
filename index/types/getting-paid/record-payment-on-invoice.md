@@ -3,7 +3,7 @@
 
 A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product with invoices: money that came by transfer, cash, cheque or a card terminal.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press for the usual case: the full amount, today; Short and too large payments are settled in the same form; The invoice stays in view, so the figures can be compared
 - Costs: One invoice at a time; Typed by hand, so it can double what the bank feed brings; Nobody sees the other invoices of the same customer
 - Seen in: Zoho Books, QuickBooks Online, Xero, Cliniko
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/record-payment-on-invoice.html (add `?state=part`, `?state=too-much`, `?state=in-the-bank`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/record-payment-on-invoice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/record-payment-on-invoice-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/record-payment-on-invoice.html (add `?state=part`, `?state=too-much`, `?state=in-the-bank`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/record-payment-on-invoice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/record-payment-on-invoice-phone.jpg)
 
 ## Anatomy
 
@@ -85,10 +85,10 @@ One column: title with what is left, then the form, then the lines and the payme
 
 ## Also consider
 
-- [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/allocate-payment-to-invoices.md): One payment is spread over open invoices, oldest first. You correct the amounts.
-- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
-- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
-- Alternative to [Payments received](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/payments-received.md): A list of all payments with their status. Open one to see its history, the reason and what to do.
+- [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/allocate-payment-to-invoices.md): One payment is spread over open invoices, oldest first. You correct the amounts.
+- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
+- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
+- Alternative to [Payments received](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payments-received.md): A list of all payments with their status. Open one to see its history, the reason and what to do.
 
 ## Tested by agents, not by people
 

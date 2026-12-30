@@ -3,7 +3,7 @@
 
 Press your picture and choose light, dark or same as device in the menu.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with an account and a full top bar: CRM, accounting, shop admin, help desk.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Takes no room in the bar; People look for personal settings there; All three choices and the present one in plain words
 - Costs: Two presses instead of one; Visitors without an account never see it; Makes a long account menu longer
 - Seen in: YouTube
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/item-in-the-account-menu.html (add `?state=dark`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/item-in-the-account-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/item-in-the-account-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/light-dark-switches/item-in-the-account-menu.html (add `?state=dark`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/light-dark-switches/previews/item-in-the-account-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/light-dark-switches/previews/item-in-the-account-menu-phone.jpg)
 
 ## Anatomy
 
@@ -66,12 +66,12 @@ The menu comes up from the bottom edge as a sheet with 48 px rows. A press outsi
 ## The same job elsewhere
 
 - phone: The same three rows in the account sheet, or on the Settings page.
-- tablet: A row under Settings. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
+- tablet: A row under Settings. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/)
 - car: Leave it out: the car follows its headlights.
 
 ## Also consider
 
-- [Light, dark or system](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/light-dark-or-system.md): Three buttons in a row: light, dark, or the same as your device.
-- [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
-- [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
-- Alternative to [Dark mode button](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/one-button.md): One sun or moon button in the bar changes the whole page at once.
+- [Light, dark or system](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches/light-dark-or-system.md): Three buttons in a row: light, dark, or the same as your device.
+- [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+- [Dropdown menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+- Alternative to [Dark mode button](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches/one-button.md): One sun or moon button in the bar changes the whole page at once.

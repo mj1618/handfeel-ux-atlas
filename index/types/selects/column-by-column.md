@@ -3,7 +3,7 @@
 
 Pick a level and the next one opens in a column beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to five levels where only the last one counts and people know their way around
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The way there and all neighbours are visible, so a wrong turn costs one press; No indents and no folding: every list is short and starts at the top; People who know the name skip all of it with the search
 - Costs: Needs about 200 px per level side by side; a phone gets another form; Slow for people who do not know which branch their thing is in; Every level must have a name that means something; On a phone every step up is a press on Back, so another department takes six presses where the tree takes four
 - Seen in: Ant Design (Cascader), Mantine (Cascader)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/column-by-column.html (add `?state=first`, `?state=path-search`, `?state=branch-failed`, `?state=closed`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/previews/column-by-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/previews/column-by-column-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/selects/column-by-column.html (add `?state=first`, `?state=path-search`, `?state=branch-failed`, `?state=closed`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/selects/previews/column-by-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/selects/previews/column-by-column-phone.jpg)
 
 ## Anatomy
 
@@ -87,7 +87,7 @@ Not columns: one level per screen in a sheet that keeps one height (74% of the s
 
 ## The same job elsewhere
 
-- phone: One level per screen, with a back arrow and the way so far under the title. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
+- phone: One level per screen, with a back arrow and the way so far under the title. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
 - tablet: Upright: two columns, the current one and the one before. Sideways: as on a computer.
 - tv: Two columns at a time. Right goes deeper, Left goes back, and the way so far stands at the top.
 - kiosk: One level per screen in large tiles, the steps on top, each of them a way back.
@@ -96,12 +96,12 @@ Not columns: one level per screen in a sheet that keeps one height (74% of the s
 
 ## Also consider
 
-- [Tree select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/tree-in-a-list.md): A folder tree inside a dropdown; pick any level, wide or exact.
-- [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- [File picker dialog](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
-- [Move-to dialog](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
-- Alternative to [Linked dropdowns](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/linked-dropdowns.md) in Fields that depend on other fields: The second list waits for the first, then shows only what fits.
+- [Tree select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/tree-in-a-list.md): A folder tree inside a dropdown; pick any level, wide or exact.
+- [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [File picker dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
+- [Move-to dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
+- Alternative to [Linked dropdowns](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/linked-dropdowns.md) in Fields that depend on other fields: The second list waits for the first, then shows only what fits.
 
 ## Tested by agents, not by people
 

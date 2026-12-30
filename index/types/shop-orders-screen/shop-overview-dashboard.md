@@ -3,7 +3,7 @@
 
 First what is stuck, then sales and stock; each line opens the orders behind it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners and managers of small shops who look in a few times a day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The most urgent thing is the title of the page; A handful of problems is solved in a drawer, without leaving the overview; Sales always stand beside what they are compared with
 - Costs: It does not replace an orders page: you can find an order, but not change, hold or message it; Packing 31 orders in a drawer is a long scroll, with nothing to tick; Every line has to be true and worth a press, or people stop reading it; Figures and tasks come from different systems and load at different speeds
 - Seen in: Shopify Home (order tasks with counts, chosen metrics)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/shop-overview-dashboard.html (add `?state=answering`, `?state=nothing-waiting`, `?state=new-shop`, `?state=no-sales`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/previews/shop-overview-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/previews/shop-overview-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shop-orders-screen/shop-overview-dashboard.html (add `?state=answering`, `?state=nothing-waiting`, `?state=new-shop`, `?state=no-sales`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shop-orders-screen/previews/shop-overview-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shop-orders-screen/previews/shop-overview-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -84,17 +84,17 @@ One column, with “Find an order” under the title. In a line the button stand
 ## The same job elsewhere
 
 - phone: The same page in one column. As an app: the lines arrive as a morning message with their buttons.
-- watch: Late, needs an answer and sales today, one figure per screen. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
-- tv: To pack, time to the courier and sales today on the wall. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
+- watch: Late, needs an answer and sales today, one figure per screen. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
+- tv: To pack, time to the courier and sales today on the wall. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
 - email: A message at 8 am with the title as its subject and the lines as links.
 - voice: “How is the shop?” answers with the title.
 
 ## Also consider
 
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
-- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- [Order table with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/order-table-with-detail-panel.md): A table of orders by step, with the chosen order open beside it.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- [My work today](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- [Order table with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/order-table-with-detail-panel.md): A table of orders by step, with the chosen order open beside it.
 
 ## Tested by agents, not by people
 

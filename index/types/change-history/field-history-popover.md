@@ -3,7 +3,7 @@
 
 A clock button beside a value opens its earlier values, with "Use again".
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices, rates, dates and limits that change now and then and get questioned.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The answer is one press from the question; Small enough to add to any form or table; Shows from when to when a value was valid
 - Costs: A button on every field makes a form busy; Hides that other fields changed in the same save; Long texts do not fit
 - Seen in: Google Sheets, edit history of a cell, HubSpot, history of one property, Smartsheet cell history
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/field-history-popover.html (add `?state=closed`, `?state=restored`, `?state=never-changed`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/field-history-popover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/field-history-popover-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/field-history-popover.html (add `?state=closed`, `?state=restored`, `?state=never-changed`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/field-history-popover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/field-history-popover-phone.jpg)
 
 ## Anatomy
 
@@ -75,11 +75,11 @@ The popover comes up as a sheet from the bottom, so the thumb reaches "Use again
 
 ## Also consider
 
-- [Record history panel](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
-- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
-- [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
-- Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/last-confirmed.md) in Details and inline editing: Details show when they were last confirmed. Use an old one and it asks if it is still right.
-- Alternative to [Visible corrections](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/visible-corrections.md): The wrong figure stays, struck through, beside the new one, with the reason under it.
+- [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
+- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/last-confirmed.md) in Details and inline editing: Details show when they were last confirmed. Use an old one and it asks if it is still right.
+- Alternative to [Visible corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/visible-corrections.md): The wrong figure stays, struck through, beside the new one, with the reason under it.
 
 ## Tested by agents, not by people
 

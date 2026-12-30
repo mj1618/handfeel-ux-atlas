@@ -3,7 +3,7 @@
 
 A small dialog with a title and a description; person, date and priority are chips below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Task tools used all day, where a task comes to mind in the middle of other work.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Only the title is needed; The page behind stays as it was; Create another keeps person, project and priority
 - Costs: Tasks arrive short, and questions follow; Little room for long text and pictures; Drafts have to be kept, or work is lost
 - Seen in: Linear, GitHub Issues, Todoist
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/create-task-dialog.html (add `?state=filled`, `?state=not-saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/previews/create-task-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/previews/create-task-dialog-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/create-task-dialog.html (add `?state=filled`, `?state=not-saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/previews/create-task-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/previews/create-task-dialog-phone.jpg)
 
 ## Anatomy
 
@@ -76,14 +76,14 @@ A sheet from the bottom. The chips wrap. The button fills the rest of the line n
 
 ## The same job elsewhere
 
-- phone: One line above the keyboard; the day is typed with it. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
-- watch: Speak the title. Everything else later. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
+- phone: One line above the keyboard; the day is typed with it. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/)
+- watch: Speak the title. Everything else later. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/)
 - voice: “Remind me to call the school tomorrow.” It repeats title and day.
 
 ## Also consider
 
-- [Quick create dialog](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/quick-create-dialog.md) in New button and create menu: Two to four fields over the page you are on, then Create, or Create and open.
-- [Add row in the list](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/inline-add-row.md) in New button and create menu: “+ Add task” is the last line of the list. Type there, press Enter, type the next.
-- [Quick add in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/quick-add-in-plain-words.md) in New button and create menu: Type name, date and person in one line. What was understood is marked.
-- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/type-and-tick.md) in Task lists and task pages: Type a task with its date in one line, press Enter, tick it when done.
-- Alternative to [Create task from a message](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation/create-task-from-a-message.md): Press Make a task on an email or chat message; title and date are filled in from its words.
+- [Quick create dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/quick-create-dialog.md) in New button and create menu: Two to four fields over the page you are on, then Create, or Create and open.
+- [Add row in the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/inline-add-row.md) in New button and create menu: “+ Add task” is the last line of the list. Type there, press Enter, type the next.
+- [Quick add in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/quick-add-in-plain-words.md) in New button and create menu: Type name, date and person in one line. What was understood is marked.
+- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/type-and-tick.md) in Task lists and task pages: Type a task with its date in one line, press Enter, tick it when done.
+- Alternative to [Create task from a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/create-task-from-a-message.md): Press Make a task on an email or chat message; title and date are filled in from its words.

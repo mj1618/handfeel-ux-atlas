@@ -3,7 +3,7 @@
 
 One button opens a short menu: your web calendar, a calendar file, or follow all dates.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everything with a date that people have booked or want to remember: events, appointments, webinars, deadlines, deliveries.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The date stands where people look every morning, with address and link; Works with any calendar and without an account; A followed calendar moves the entry when the date moves
 - Costs: You never know whether the entry was saved; An entry added by link or file keeps the old date when the event moves; People must know what their calendar is called
 - Seen in: Add to Calendar Button (web component), AddEvent, Outlook.com (subscribe to a calendar)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/add-to-calendar.html (add `?state=closed`, `?state=added`, `?state=follow`, `?state=moved`, `?state=moved-following`, `?state=called-off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/previews/add-to-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/previews/add-to-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-pages/add-to-calendar.html (add `?state=closed`, `?state=added`, `?state=follow`, `?state=moved`, `?state=moved-following`, `?state=called-off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-pages/previews/add-to-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-pages/previews/add-to-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -87,6 +87,6 @@ The button is as wide as the screen and the menu comes up from the bottom with r
 
 ## Also consider
 
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
-- [Event invitation page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-invitation-page.md): Somebody invites you by name; answer Yes, Maybe or No with one press.
-- [Full event form](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
+- [Event invitation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-invitation-page.md): Somebody invites you by name; answer Yes, Maybe or No with one press.
+- [Full event form](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.

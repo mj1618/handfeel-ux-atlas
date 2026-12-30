@@ -3,7 +3,7 @@
 
 Explains the two or three kinds in plain words, each with a button to its shelf.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things people buy every few years: duvets, mattresses, washing machines, paint, bikes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People choose with confidence and send less back; Same facts in the same order, easy to compare; A clear answer for whoever is not sure
 - Costs: Somebody has to write it and keep it true; More to read before the first product; Works for one question at a time
 - Seen in: Ace Hardware (extra help on the category page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/category-with-buying-guide.html (add `?state=duvets`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/category-with-buying-guide.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/category-with-buying-guide-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/category-with-buying-guide.html (add `?state=duvets`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/category-with-buying-guide.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/category-with-buying-guide-phone.jpg)
 
 ## Anatomy
 
@@ -70,12 +70,12 @@ The kinds stand under each other, each with its facts and a full-width button. T
 
 ## The same job elsewhere
 
-- phone: One kind per screen height, or three questions with one answer at the end. See [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- phone: One kind per screen height, or three questions with one answer at the end. See [Product finder quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
 - voice: "Do you sleep warm or cold?" and then one suggestion with its reason.
 - kiosk: Samples to touch beside the screen, the same three kinds on it.
 
 ## Also consider
 
-- [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
-- [Shop by need or room](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/by-need-or-room.md): Entrances such as "Too hot at night" or "Guest room" stand beside the usual groups.
-- [Category page with subcategory tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/subcategory-tiles.md): A picture tile for each subcategory, View all beside the title, and a few products below.
+- [Product finder quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- [Shop by need or room](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/by-need-or-room.md): Entrances such as "Too hot at night" or "Guest room" stand beside the usual groups.
+- [Category page with subcategory tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/subcategory-tiles.md): A picture tile for each subcategory, View all beside the title, and a few products below.

@@ -3,7 +3,7 @@
 
 Tick the days and hours that suit you; only free times that fit are listed, soonest first.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: People with fixed weeks: shifts, school runs, part-time work. Clinics, tutors, trades and classes with evening or Saturday times.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Several days, each with its own hours, in one question; Never ends in nothing: the closest times say what is different about them; The wish is kept for next time, and shows the business which hours it lacks
 - Costs: A table of ticks before the times, which people in a hurry must see past; Hides good times just outside the ticks, unless nothing fits; On a phone the times start below the ticks
 - Seen in: MyChart
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/your-times-first.html (add `?state=ticked`, `?state=nothing-fits`, `?state=remembered`, `?state=details`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/your-times-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/your-times-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/your-times-first.html (add `?state=ticked`, `?state=nothing-fits`, `?state=remembered`, `?state=details`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/your-times-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/your-times-first-phone.jpg)
 
 ## Anatomy
 
@@ -92,13 +92,13 @@ The table comes first, at full width with cells 44 px high, then the dates, then
 
 ## Also consider
 
-- [Preferred time calendar](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/nearest-time-calendar.md): Set the time that suits you; every day shows its free time closest to it.
-- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
-- [Week availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
-- [Paintable availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/paint-the-week.md) in Opening hours and booking rules: Drag over a grid of the week to open hours, and drag over open hours to close them.
-- Alternative to [Visit type that changes the free times](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/visit-type-filters-times.md) in Booking payment, extras and rules: A switch above the times: any way, in person, phone or video. Times come and go with it.
-- Alternative to [Waitlist for an earlier time](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/earlier-time-waitlist.md): Book a time now; when an earlier one opens, see both and choose to move or keep.
-- Alternative to [Flexible dates search](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/flexible-dates.md) in Travel search forms: Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
+- [Preferred time calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/nearest-time-calendar.md): Set the time that suits you; every day shows its free time closest to it.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
+- [Week availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
+- [Paintable availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/paint-the-week.md) in Opening hours and booking rules: Drag over a grid of the week to open hours, and drag over open hours to close them.
+- Alternative to [Visit type that changes the free times](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/visit-type-filters-times.md) in Booking payment, extras and rules: A switch above the times: any way, in person, phone or video. Times come and go with it.
+- Alternative to [Waitlist for an earlier time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/earlier-time-waitlist.md): Book a time now; when an earlier one opens, see both and choose to move or keep.
+- Alternative to [Flexible dates search](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/flexible-dates.md) in Travel search forms: Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
 
 ## Tested by agents, not by people
 

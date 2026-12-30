@@ -3,7 +3,7 @@
 
 Says which address got the link, sends it again, and lets you correct the address.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-up, magic links, password reset, and any change of email address.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A typo in the address is fixed here, not in support; People know when to stop waiting; Works for every kind of link
 - Costs: Sends people away to another program; Depends on an email that may be slow or filtered
 - Seen in: GOV.UK services, with this as a set pattern, Slack, which sends a code to the email you sign in with
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/check-your-email.html (add `?state=change-address`, `?state=bounced`, `?state=too-many`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/check-your-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/check-your-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/check-your-email.html (add `?state=change-address`, `?state=bounced`, `?state=too-many`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/check-your-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/check-your-email-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ The same card, edge to edge with 16 px of air. Buttons fill the width and stand 
 ## The same job elsewhere
 
 - phone: The same page with a button that opens the mail app. In an app prefer a code, which the keyboard offers by itself.
-- email: The other half: sender people know, one button, the end time. See [Email with one button](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
-- tv: No email on a TV. Show a code and let the phone do it. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/)
+- email: The other half: sender people know, one button, the end time. See [Email with one button](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
+- tv: No email on a TV. Show a code and let the phone do it. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/)
 
 ## Also consider
 
-- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
-- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
-- Alternative to [Link expired or already used](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/link-expired.md): Says why the link does not work, and one press sends a new one.
-- Alternative to [Confirm by email (double opt-in)](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/confirm-by-email.md) in Bot checks (CAPTCHA): No puzzle: the form is kept, and counts once you press the link we mailed you.
+- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- Alternative to [Link expired or already used](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/link-expired.md): Says why the link does not work, and one press sends a new one.
+- Alternative to [Confirm by email (double opt-in)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/confirm-by-email.md) in Bot checks (CAPTCHA): No puzzle: the form is kept, and counts once you press the link we mailed you.

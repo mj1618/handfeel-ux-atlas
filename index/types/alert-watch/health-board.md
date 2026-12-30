@@ -3,7 +3,7 @@
 
 A tile for every check, always in the same place. Only the ones with trouble have colour.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Twenty to a hundred things that are watched, on a wall screen or first thing in the morning
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One look tells whether all is well; Same place each day: people learn where things are; Shows what is fine and what is unknown too
 - Costs: Most of the space says that nothing is wrong; No order of importance; Does not say who is on it
 - Seen in: Datadog, Grafana
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/health-board.html (add `?state=detail`, `?state=all-good`, `?state=no-data`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/health-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/health-board-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/health-board.html (add `?state=detail`, `?state=all-good`, `?state=no-data`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/health-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/health-board-phone.jpg)
 
 ## Anatomy
 
@@ -70,15 +70,15 @@ An area is one block with a line for each problem, and “4 others fine” to op
 
 ## The same job elsewhere
 
-- tv: The board on the wall, larger, without the switch. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/)
-- panel: All lines on one calm screen, colour only where there is trouble. See [Plant overview on a control panel](https://mj1618.github.io/handfeel-ux-library/components/panel/dashboards-on-panel/component.json): All lines on one calm screen where only trouble has colour, with the alarms beside it and one press to each line. [Demo](https://mj1618.github.io/handfeel-ux-library/components/panel/dashboards-on-panel/)
-- terminal: Panes for each area, with the troubled lines numbered. See [Live dashboard in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/dashboards-on-terminal/component.json): Four numbered panes fill the terminal: what needs you, all services, a chart and the log of the one you choose. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/dashboards-on-terminal/)
+- tv: The board on the wall, larger, without the switch. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/dashboards-on-tv/)
+- panel: All lines on one calm screen, colour only where there is trouble. See [Plant overview on a control panel](https://mj1618.github.io/handfeel-ux-atlas/components/panel/dashboards-on-panel/component.json): All lines on one calm screen where only trouble has colour, with the alarms beside it and one press to each line. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/panel/dashboards-on-panel/)
+- terminal: Panes for each area, with the troubled lines numbered. See [Live dashboard in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/dashboards-on-terminal/component.json): Four numbered panes fill the terminal: what needs you, all services, a chart and the log of the one you choose. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/dashboards-on-terminal/)
 - phone: Only the areas, each with its problems.
-- watch: One number: how many need a look. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- watch: One number: how many need a look. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
 
 ## Also consider
 
-- [Overall status with component list](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/overall-status-with-component-list.md) in Service status pages: One sentence says how things are; below it, a line for each service with its state.
-- [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
-- [Service status by region](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/service-by-region-grid.md) in Service status pages: A table with services down and regions across; only cells with trouble have colour.
-- [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- [Overall status with component list](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/overall-status-with-component-list.md) in Service status pages: One sentence says how things are; below it, a line for each service with its state.
+- [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- [Service status by region](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/service-by-region-grid.md) in Service status pages: A table with services down and regions across; only cells with trouble have colour.
+- [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.

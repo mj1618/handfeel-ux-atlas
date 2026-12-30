@@ -3,7 +3,7 @@
 
 Press "Choose file"; the file and its actions take the button's place.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms that need one known file, or a few: a logo, a guide, a receipt, an attachment.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody knows it, and Replace fixes a wrong file in one step; Takes one line in a form; Same on a phone, with camera included
 - Costs: A file can be dropped on the field, but nothing says so; Slow for more than about five files, and you wait on the form; Easy to miss in a long form
 - Seen in: GOV.UK Design System
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/file-upload-button.html (add `?state=one-field`, `?state=wrong-kind`, `?state=stopped`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/file-upload-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/file-upload-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/file-upload-button.html (add `?state=one-field`, `?state=wrong-kind`, `?state=stopped`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/file-upload-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/file-upload-button-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ The same field. The system sheet offers photos, camera and files. Buttons are at
 
 ## Also consider
 
-- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
-- [File picker dialog](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
-- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
-- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
-- Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
-- Alternative to [Drop a file, get a file](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/file-converter.md) in Free tool pages: Drop in one file, compare before and after, press Download.
-- Alternative to [Job application form](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-application-form.md) in Job board and careers pages: Add your CV, check the details read from it, and answer a few questions for this job.
+- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
+- [File picker dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
+- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
+- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
+- Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
+- Alternative to [Drop a file, get a file](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/file-converter.md) in Free tool pages: Drop in one file, compare before and after, press Download.
+- Alternative to [Job application form](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-application-form.md) in Job board and careers pages: Add your CV, check the details read from it, and answer a few questions for this job.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The tile you are on grows, lifts and gets a thick frame.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: TV apps, meeting room screens, consoles, kiosks with a remote
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seen from three metres at once; Four arrows and OK are all it takes; Never hidden: something always has the focus
 - Costs: Room is needed for the tile that grows; Long rows need many presses
 - Seen in: Android TV grows things by 1.025 to 1.1 and adds a border, a glow or another colour
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/tv-focus.html (add `?state=second-row`, `?state=menu`, `?state=buttons`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/tv-focus.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/tv-focus-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/tv-focus.html (add `?state=second-row`, `?state=menu`, `?state=buttons`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/tv-focus.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/tv-focus-phone.jpg)
 
 ## Anatomy
 
@@ -70,13 +70,13 @@ A phone does not have this focus: people touch the tile. The demo shows the TV a
 
 ## The same job elsewhere
 
-- tv: The whole screen becomes the title in focus. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
-- tv: Rows instead of tiles, the one in focus opens. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
-- console: Shoulder buttons change the page. See [App layout on a console](https://mj1618.github.io/handfeel-ux-library/components/console/app-shells-on-console/component.json): The shoulder buttons change the page from anywhere, and the search for players goes on at the top meanwhile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/app-shells-on-console/)
-- car: A turning knob moves the frame. See [App layout in a car](https://mj1618.github.io/handfeel-ux-library/components/car/app-shells-on-car/component.json): Four places on top, four large rows below, and what is playing always at the bottom. Never deeper than two steps. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/app-shells-on-car/)
+- tv: The whole screen becomes the title in focus. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
+- tv: Rows instead of tiles, the one in focus opens. See [List on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/)
+- console: Shoulder buttons change the page. See [App layout on a console](https://mj1618.github.io/handfeel-ux-atlas/components/console/app-shells-on-console/component.json): The shoulder buttons change the page from anywhere, and the search for players goes on at the top meanwhile. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/console/app-shells-on-console/)
+- car: A turning knob moves the frame. See [App layout in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/app-shells-on-car/component.json): Four places on top, four large rows below, and what is playing always at the bottom. Never deeper than two steps. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/app-shells-on-car/)
 
 ## Also consider
 
-- [Focus ring](https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus/focus-ring.md): A 2 px ring around the control you are on, only for the keyboard.
-- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- [Focused row or cell](https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus/focus-on-a-row.md): One Tab stop for the whole list. Arrow keys move a tinted row or cell.
+- [Focus ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/focus-ring.md): A 2 px ring around the control you are on, only for the keyboard.
+- [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- [Focused row or cell](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/focus-on-a-row.md): One Tab stop for the whole list. Arrow keys move a tinted row or cell.

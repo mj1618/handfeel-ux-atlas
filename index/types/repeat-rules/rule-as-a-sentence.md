@@ -3,15 +3,15 @@
 
 Read the rule as one sentence and change any part of it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages where the rule is the point: scheduled reports, standing orders, invoices that repeat.
 - Avoid when: A small field inside a longer form.
 - Gains: Reads as what will happen; All parts in one place, no dialog
 - Costs: Needs room and breaks over lines; Hard to translate: word order differs
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/rule-as-a-sentence.html (add `?state=monthly`, `?state=fixed-number`, `?state=no-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/rule-as-a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/rule-as-a-sentence-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/rule-as-a-sentence.html (add `?state=monthly`, `?state=fixed-number`, `?state=no-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/rule-as-a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/rule-as-a-sentence-phone.jpg)
 
 ## Anatomy
 
@@ -74,8 +74,8 @@ The sentence wraps over three or four lines with 44 px parts. Lists are the phon
 
 ## Also consider
 
-- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
-- [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
-- [Automation builders](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
-- Alternative to [Repeating task, counted from done](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/counted-from-done.md): Finish the task and it sets its own next date, counted from the day it was done.
-- Alternative to [Scheduled task offered in the chat](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/schedule-in-chat.md) in Prompt libraries and playgrounds: Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card.
+- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
+- [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
+- [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
+- Alternative to [Repeating task, counted from done](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/counted-from-done.md): Finish the task and it sets its own next date, counted from the day it was done.
+- Alternative to [Scheduled task offered in the chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/schedule-in-chat.md) in Prompt libraries and playgrounds: Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card.

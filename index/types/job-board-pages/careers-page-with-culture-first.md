@@ -3,7 +3,7 @@
 
 Shows the people, a working day and the hard parts first, then the open jobs.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Employers people do not know, and work that many leave in the first months.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People know what they apply for, so fewer leave early; Still useful with no open jobs; Answers the questions nobody dares to ask: weekends, January, how long it takes; The only layout that gives a reason to choose you
 - Costs: The jobs are four screens down; Goes stale: stories, pictures and survey need a yearly round; Easily turns into slogans, and then it is worse than a plain list; Little help with choosing between jobs
 - Seen in: Buffer, Figma, 37signals, Linear
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/careers-page-with-culture-first.html (add `?state=warehouse-day`, `?state=jobs`, `?state=no-openings`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/careers-page-with-culture-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/careers-page-with-culture-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/careers-page-with-culture-first.html (add `?state=warehouse-day`, `?state=jobs`, `?state=no-openings`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/careers-page-with-culture-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/careers-page-with-culture-first-phone.jpg)
 
 ## Anatomy
 
@@ -91,9 +91,9 @@ One column. The four people stay as two by two under the button. The good and th
 
 ## Also consider
 
-- [Open roles by department](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
-- [Team page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
-- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- [Open roles by department](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
+- [Team page](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
+- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
 
 ## Tested by agents, not by people
 

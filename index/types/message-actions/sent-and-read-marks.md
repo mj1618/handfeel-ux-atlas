@@ -3,7 +3,7 @@
 
 Ticks, words or small faces show whether your message was sent, delivered and read.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Direct messages with customers or colleagues, and small groups up to about 20 people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fewer "did you see this?" messages; A message that did not go out is noticed
 - Costs: Puts pressure on people to answer; Read is not the same as understood; Ticks have to be learned
 - Seen in: WhatsApp: ticks, Microsoft Teams: icons and a list of readers
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/sent-and-read-marks.html (add `?state=read`, `?state=who-read`, `?state=not-sent`, `?state=receipts-off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/previews/sent-and-read-marks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/previews/sent-and-read-marks-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-actions/sent-and-read-marks.html (add `?state=read`, `?state=who-read`, `?state=not-sent`, `?state=receipts-off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-actions/previews/sent-and-read-marks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-actions/previews/sent-and-read-marks-phone.jpg)
 
 ## Anatomy
 
@@ -70,7 +70,7 @@ The same marks. The faces get a target of 44 px. The three forms stand under eac
 
 - phone: The same marks in the bubble or under it.
 - tablet: The same.
-- watch: One word under the last message. See [Chat on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/)
+- watch: One word under the last message. See [Chat on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/message-threads-on-watch/)
 - tv: Left out: others may be looking.
 - desktop: The same.
 - voice: "Has Rosa read it?".
@@ -78,6 +78,6 @@ The same marks. The faces get a target of 44 px. The three forms stand under eac
 
 ## Also consider
 
-- [Typing indicator](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/typing-indicator.md): Three dots in a bubble, or the name in words, show that somebody is writing.
-- [Chat bubbles](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
-- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
+- [Typing indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions/typing-indicator.md): Three dots in a bubble, or the name in words, show that somebody is writing.
+- [Chat bubbles](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
+- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.

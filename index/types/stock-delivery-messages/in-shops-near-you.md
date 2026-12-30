@@ -3,7 +3,7 @@
 
 Lists nearby shops with stock and hours, and keeps one for you to collect.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chains with shops people can reach, and goods needed today or worth seeing first.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Can be had today, with no delivery price; One kept for you takes the doubt away; Brings people into the shop
 - Costs: Needs counts per shop that are minutes old; Somebody has to fetch and keep it; A longer list on the product page
 - Seen in: Shopify pickup availability, IKEA click and collect
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/in-shops-near-you.html (add `?state=number`, `?state=kept`, `?state=none-nearby`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/previews/in-shops-near-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/previews/in-shops-near-you-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/in-shops-near-you.html (add `?state=number`, `?state=kept`, `?state=none-nearby`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/previews/in-shops-near-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/previews/in-shops-near-you-phone.jpg)
 
 ## Anatomy
 
@@ -84,6 +84,6 @@ One column, the button at the right of each shop. Add a call button and a map li
 
 ## Also consider
 
-- [Delivery date by postcode](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/arrival-for-my-postcode.md): Type a postcode once and see the day and price of each way of delivery.
-- [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
-- [In stock with delivery date](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/in-stock-with-arrival-day.md): One line says it is in stock, which day it arrives, and until when to order.
+- [Delivery date by postcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/arrival-for-my-postcode.md): Type a postcode once and see the day and price of each way of delivery.
+- [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
+- [In stock with delivery date](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/in-stock-with-arrival-day.md): One line says it is in stock, which day it arrives, and until when to order.

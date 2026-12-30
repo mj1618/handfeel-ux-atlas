@@ -3,7 +3,7 @@
 
 The day large, the month small, in a box like a calendar leaf.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/small-marks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Events, bookings, posts and deadlines in a list
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Found without reading; All dates in one straight column; A quiet picture where there is none
 - Costs: Takes the room of a small picture; Says neither time nor how soon
 - Seen in: European Commission: date block for events, with past and cancelled looks, Siemens iX: card with date and time
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/date-tile.html (add `?state=two-months`, `?state=today`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/date-tile.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/date-tile-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/small-marks/date-tile.html (add `?state=two-months`, `?state=today`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/small-marks/previews/date-tile.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/small-marks/previews/date-tile-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ Same size. The title wraps to two lines and the tile stays in the middle of the 
 
 ## Also consider
 
-- [Dates and times as text](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text.md): Show when something happened or will happen, so it is understood at once.
-- [Day headings with times](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/day-headings.md) in Dates and times as text: The list is split by day: Today, Yesterday, Thursday 24 December. Rows show only a time.
-- [Calendar toolbar, mini calendar and events](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts.md): Move through a calendar, and see, open and change what is in it.
-- [Event listing pages](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages.md): Find an event to go to, on a day that suits you and near enough.
+- [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md): Show when something happened or will happen, so it is understood at once.
+- [Day headings with times](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/day-headings.md) in Dates and times as text: The list is split by day: Today, Yesterday, Thursday 24 December. Rows show only a time.
+- [Calendar toolbar, mini calendar and events](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md): Move through a calendar, and see, open and change what is in it.
+- [Event listing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md): Find an event to go to, on a day that suits you and near enough.

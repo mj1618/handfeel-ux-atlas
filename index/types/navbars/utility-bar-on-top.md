@@ -3,7 +3,7 @@
 
 A thin row on top holds help, phone, language and account; the main menu sits below it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, banks, insurers, councils and schools whose visitors look for a phone number, a language or their account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The menu keeps its room for the pages people come for; Phone, language and account are where people look for them, top right; The row leaves when people scroll, the menu stays
 - Costs: 36 px more before the page begins; Small, quiet links are easy to miss; On a phone everything in it is behind Menu
 - Seen in: GOV.WALES (language on top), U.S. Web Design System, extended header (secondary links), The New York Times (tools at the top right)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/utility-bar-on-top.html (add `?state=signed-in`, `?state=signed-out`, `?state=language`, `?state=scrolled`, `?state=phone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/utility-bar-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/utility-bar-on-top-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/utility-bar-on-top.html (add `?state=signed-in`, `?state=signed-out`, `?state=language`, `?state=scrolled`, `?state=phone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/utility-bar-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/utility-bar-on-top-phone.jpg)
 
 ## Anatomy
 
@@ -73,15 +73,15 @@ One bar with logo, the most used link and Menu. The menu shows the main pages in
 
 ## The same job elsewhere
 
-- phone: The same links come last in the menu, after the pages. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+- phone: The same links come last in the menu, after the pages. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
 - tablet: Both rows in landscape, the phone form in portrait.
 - tv: No thin row: language and account are in the settings at the end of the row of words.
 - kiosk: Language as large buttons on the first screen, help in a fixed corner.
 
 ## Also consider
 
-- [Simple navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
-- [Two-row navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/two-rows.md): Areas of the product in the top row, pages of the chosen area below it.
-- [Mega menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/wide-panel.md): Click Products and a wide panel shows every product group in columns.
-- [Language and region pickers](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers.md): Let someone read in their language, with the right country, currency and time zone.
-- [Footers](https://mj1618.github.io/handfeel-ux-library/index/types/footers.md): At the end of a page, find contact details, main links and the small print.
+- [Simple navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
+- [Two-row navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/two-rows.md): Areas of the product in the top row, pages of the chosen area below it.
+- [Mega menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/wide-panel.md): Click Products and a wide panel shows every product group in columns.
+- [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md): Let someone read in their language, with the right country, currency and time zone.
+- [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md): At the end of a page, find contact details, main links and the small print.

@@ -3,7 +3,7 @@
 
 Credits left as a bar on top. Tick the classes you want and book them together.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Members who buy 5 or 10 classes and plan their week in one sitting.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what is left before and after booking; Clashes and end dates are caught before booking; Buying what is missing happens in place
 - Costs: Two steps for somebody who wants one class; Needs a clear rule when a pack ends
 - Seen in: Mindbody, ABC Glofox
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/class-pack-credits.html (add `?state=chosen`, `?state=not-enough`, `?state=pack-ends-soon`, `?state=no-credits`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/class-pack-credits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/class-pack-credits-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/class-pack-credits.html (add `?state=chosen`, `?state=not-enough`, `?state=pack-ends-soon`, `?state=no-credits`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/class-pack-credits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/class-pack-credits-phone.jpg)
 
 ## Anatomy
 
@@ -77,5 +77,5 @@ Time stands above the name. The sum and the button stay at the bottom, with the 
 
 ## Also consider
 
-- [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/class-timetable.md): A week of days on top, the classes of one day below, each with places left and one button.
-- [Week availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
+- [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md): A week of days on top, the classes of one day below, each with places left and one button.
+- [Week availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.

@@ -3,7 +3,7 @@
 
 Say which field goes where, and see a real record change as you choose.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Connections where every company uses its fields differently, such as orders to invoices.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Mistakes show on a real record, before anything is sent; Good guesses leave only one or two questions; Values with other names are matched on the same page
 - Costs: The longest set-up of all options here; People need to know both systems; Breaks quietly when either side renames a field, unless you watch for it
 - Seen in: HubSpot, Zapier
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/match-the-fields.html (add `?state=wrong-kind`, `?state=tested`, `?state=all-matched`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/match-the-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/match-the-fields-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/match-the-fields.html (add `?state=wrong-kind`, `?state=tested`, `?state=all-matched`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/match-the-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/match-the-fields-phone.jpg)
 
 ## Anatomy
 
@@ -84,12 +84,12 @@ The receiving field comes first as a label, with the select and the value below 
 
 ## Also consider
 
-- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- [Sample record mapping](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/sample-record-mapping.md) in Imports and exports: Check three finished records and fix what is wrong; all rows follow.
-- [Import preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
-- [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
-- Alternative to [Settings of one connection](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/connection-settings.md): One page per connection: what is synced, which way, how often, and how the last run went.
-- Alternative to [Connect a social or store channel](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/connect-a-sales-channel.md): Four steps on one page: sign in there, choose the page, choose the products, publish.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Sample record mapping](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/sample-record-mapping.md) in Imports and exports: Check three finished records and fix what is wrong; all rows follow.
+- [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
+- Alternative to [Settings of one connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connection-settings.md): One page per connection: what is synced, which way, how often, and how the last run went.
+- Alternative to [Connect a social or store channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connect-a-sales-channel.md): Four steps on one page: sign in there, choose the page, choose the products, publish.
 
 ## Tested by agents, not by people
 

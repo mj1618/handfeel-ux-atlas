@@ -3,7 +3,7 @@
 
 One large score beside a bar of its three groups, and how many people gave each answer.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Survey results with one question asked again and again: NPS, CSAT, support ratings, staff surveys.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The score is explained where it stands; Shows whether unhappy or lukewarm people hold it down; One press leads from a group to what those people wrote; Small groups get no score, so nobody chases chance
 - Costs: The rules (9 and 10, 7 and 8, 0 to 6) have to be written out for newcomers; A score between −100 and +100 is easily read as a percentage; Small changes are often chance; The score alone says nothing about why
 - Seen in: Gainsight (NPS Analytics), Qualtrics (NPS)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/satisfaction-score.html (add `?state=detractors-open`, `?state=over-time`, `?state=by-group`, `?state=no-answers`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/satisfaction-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/satisfaction-score-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/satisfaction-score.html (add `?state=detractors-open`, `?state=over-time`, `?state=by-group`, `?state=no-answers`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/satisfaction-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/satisfaction-score-phone.jpg)
 
 ## Anatomy
 
@@ -79,14 +79,14 @@ Score and its sum side by side, then the bar over the full width with the three 
 ## The same job elsewhere
 
 - phone: Score and bar first; comments open as a sheet when there are more than ten.
-- watch: The score and its change. New low answers come as a notification. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
-- tv: Score, three-part bar and one new comment at a time. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
+- watch: The score and its change. New low answers come as a notification. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
+- tv: Score, three-part bar and one new comment at a time. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
 - email: A weekly message with the score, the change and the three newest low answers.
-- web: Where the answers come from: one question in a corner card. See [In-app survey card](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/in-app-survey.md) in Ratings and reviews: After a task, a small card in the corner asks one question. You can ignore or close it.
+- web: Where the answers come from: one question in a corner card. See [In-app survey card](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/in-app-survey.md) in Ratings and reviews: After a task, a small card in the corner asks one question. You can ignore or close it.
 
 ## Also consider
 
-- [Stacked share bar](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
-- [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
-- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
-- [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- [Stacked share bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
+- [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.

@@ -3,7 +3,7 @@
 
 One email or call shows on several records, with links to each of them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Mail and calls that concern a customer, a person, an order and an invoice at once.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No copies: a change shows everywhere; One press from an event to the whole story of its order or invoice; Something filed wrongly is put right on the spot
 - Costs: A row of links under every event: 5 events on a phone screen instead of 8; Automatic links are sometimes wrong; Rights get harder: who may see it on which record?
 - Seen in: HubSpot activity associations
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/one-thing-many-histories.html (add `?state=editing`, `?state=moved`, `?state=other-timeline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/one-thing-many-histories.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/one-thing-many-histories-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/one-thing-many-histories.html (add `?state=editing`, `?state=moved`, `?state=other-timeline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/previews/one-thing-many-histories.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/previews/one-thing-many-histories-phone.jpg)
 
 ## Anatomy
 
@@ -80,11 +80,11 @@ The row of links uses the full width beside the marks and wraps, with Change at 
 
 ## Also consider
 
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md): A box on top adds your note or call to the same line as the system events.
-- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
-- [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
-- Alternative to [Multi-parcel tracker](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/newest-first-with-notes.md): A box on top adds your note or call to the same line as the system events.
+- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+- [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- Alternative to [Multi-parcel tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
 
 ## Tested by agents, not by people
 

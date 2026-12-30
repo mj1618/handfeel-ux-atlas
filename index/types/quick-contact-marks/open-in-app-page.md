@@ -3,7 +3,7 @@
 
 A link asks once: open this booking in the app, or continue here in the browser?.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Links in emails and text messages that both the app and the website can show
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody lands in the wrong place or at a store by surprise; Works when the app is missing; The answer is remembered
 - Costs: One page and one press before the thing itself; The website has to be able to do the same
 - Seen in: Social, map and meeting links on phones, App Clip cards show the same choice as a system sheet
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/open-in-app-page.html (add `?state=opening`, `?state=app-missing`, `?state=remembered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/open-in-app-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/open-in-app-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/open-in-app-page.html (add `?state=opening`, `?state=app-missing`, `?state=remembered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/open-in-app-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/open-in-app-page-phone.jpg)
 
 ## Anatomy
 
@@ -67,12 +67,12 @@ The card fills the width, both buttons 48 px high.
 
 ## The same job elsewhere
 
-- phone: With app links the system opens the app at once and this page is not needed. See [Smart app banner](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/smart-app-banner.md): A strip at the top of the phone page that gets the app, or opens it if you have it.
+- phone: With app links the system opens the app at once and this page is not needed. See [Smart app banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/smart-app-banner.md): A strip at the top of the phone page that gets the app, or opens it if you have it.
 - desktop: Skipped, or “Open in the desktop app” as for meetings.
 - tv: Shows a code that opens the thing on the phone.
 
 ## Also consider
 
-- [Smart app banner](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/smart-app-banner.md): A strip at the top of the phone page that gets the app, or opens it if you have it.
-- [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls.md): Ask people to sign in when they are in the middle of something, without losing it.
-- [Shared link and password pages](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages.md): Let someone open what was sent to them, and ask only for what is really needed.
+- [Smart app banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/smart-app-banner.md): A strip at the top of the phone page that gets the app, or opens it if you have it.
+- [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md): Ask people to sign in when they are in the middle of something, without losing it.
+- [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md): Let someone open what was sent to them, and ask only for what is really needed.

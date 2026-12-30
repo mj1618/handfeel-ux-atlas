@@ -3,7 +3,7 @@
 
 Lists every setting that will change, now and after, and lets you keep some.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A page or a whole product back to the start, after trying a lot or taking over from somebody.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise: old and new values side by side; Single ones can be kept; Undo for 30 days
 - Costs: A step more than a yes or no question; Long for a product with 200 settings: group them; Old values have to be stored
 - Seen in: Browsers and phones ask before a reset, mostly without a list
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/reset-all-review.html (add `?state=some-kept`, `?state=one-locked`, `?state=nothing-to-reset`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/reset-all-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/reset-all-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/reset-all-review.html (add `?state=some-kept`, `?state=one-locked`, `?state=nothing-to-reset`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/reset-all-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/reset-all-review-phone.jpg)
 
 ## Anatomy
 
@@ -77,5 +77,5 @@ Each setting is a block with tick, name, Now and After under each other. Buttons
 
 ## Also consider
 
-- [Changed setting with reset](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/changed-setting-reset.md): A dot marks what was changed. Under it stands the default, with Reset beside it.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Changed setting with reset](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/changed-setting-reset.md): A dot marks what was changed. Under it stands the default, with Reset beside it.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.

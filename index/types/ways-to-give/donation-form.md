@@ -3,7 +3,7 @@
 
 Pick an amount and see what it does, then your details and card, all on one page.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charities, schools, clubs and churches that send people to one address to give.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything is in view, so nobody wonders what comes next; Room for the special cases: in memory, one project, tax relief; Works without a script-heavy pop-up, and can be linked and printed
 - Costs: Long on a phone: about four screens; Many small choices before the payment
 - Seen in: Donorbox: suggested amounts with a short note on what each does, a chosen programme, tribute gifts, Blackbaud donation forms: tribute gifts and frequencies
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/donation-form.html (add `?state=monthly`, `?state=in-memory`, `?state=errors`, `?state=declined`, `?state=thanks`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/previews/donation-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/previews/donation-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/donation-form.html (add `?state=monthly`, `?state=in-memory`, `?state=errors`, `?state=declined`, `?state=thanks`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/donation-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/donation-form-phone.jpg)
 
 ## Anatomy
 
@@ -81,14 +81,14 @@ One column, amounts still two by two. What the money does moves below the form. 
 
 ## The same job elsewhere
 
-- phone: The amounts as large keys, with a number pad for another amount. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/)
-- kiosk: Four large amounts and a card reader at the door. No name or email: a code on the screen opens the receipt. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
+- phone: The amounts as large keys, with a number pad for another amount. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/)
+- kiosk: Four large amounts and a card reader at the door. No name or email: a code on the screen opens the receipt. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/)
 - watch: Confirm a gift you give often: one amount, double press to pay.
 - tv: A code to scan with the phone, and the amount gifts stand at.
 
 ## Also consider
 
-- [Donation pop-up in steps](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give/donation-pop-up.md): A small window over the page asks for amount, details and card, one step at a time.
-- [Fundraising appeal page](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give/fundraising-appeal-page.md): The story on the left. Goal, total so far and the Give button stay beside it.
-- [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
-- Alternative to [Ways to give page](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give/ways-to-give-page.md): Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
+- [Donation pop-up in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/donation-pop-up.md): A small window over the page asks for amount, details and card, one step at a time.
+- [Fundraising appeal page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/fundraising-appeal-page.md): The story on the left. Goal, total so far and the Give button stay beside it.
+- [One-page checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- Alternative to [Ways to give page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/ways-to-give-page.md): Five ways on top: money, time, goods, a will, your work. Each one starts on this page.

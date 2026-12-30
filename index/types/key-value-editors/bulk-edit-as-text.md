@@ -3,7 +3,7 @@
 
 Switch the rows to plain text, one NAME=value per line, and paste or edit them all.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who have the pairs in a file, or copy them from one project to another.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Twenty pairs in one paste; Copy all gives the list back as it is; Search, replace and undo of the text box just work
 - Costs: A small slip can break a line; No help with names while typing; Secrets would be in plain sight
 - Seen in: Postman, Netlify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/bulk-edit-as-text.html (add `?state=rows`, `?state=errors`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/previews/bulk-edit-as-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/previews/bulk-edit-as-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/key-value-editors/bulk-edit-as-text.html (add `?state=rows`, `?state=errors`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/key-value-editors/previews/bulk-edit-as-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/key-value-editors/previews/bulk-edit-as-text-phone.jpg)
 
 ## Anatomy
 
@@ -72,11 +72,11 @@ Text is 16 px and scrolls sideways inside the box. Copy all and the lines to fix
 
 - phone: Import a file from the share menu, then check it as rows.
 - terminal: Open the list in the editor, or import a file with one command.
-- Equivalent to [Form and code side by side](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/form-or-code.md) in Code, query and formula editors: The same settings as a form and as a file, each following the other.
+- Equivalent to [Form and code side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/form-or-code.md) in Code, query and formula editors: The same settings as a form and as a file, each following the other.
 
 ## Also consider
 
-- [Key and value rows](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/key-value-rows.md): One row per pair: a box for the name, a box for the value, a cross to remove it.
-- [Imports and exports](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
-- [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks.md): Let someone read, copy and adapt code.
-- Alternative to [Code field](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/code-field.md) in Code, query and formula editors: A form field for JSON, YAML or a one-line rule, with the error on its line.
+- [Key and value rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors/key-value-rows.md): One row per pair: a box for the name, a box for the value, a cross to remove it.
+- [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md): Let someone read, copy and adapt code.
+- Alternative to [Code field](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/code-field.md) in Code, query and formula editors: A form field for JSON, YAML or a one-line rule, with the error on its line.

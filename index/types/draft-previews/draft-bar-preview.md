@@ -3,7 +3,7 @@
 
 The real page at full size, with a bar that says Draft and lets you edit or publish.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last look before publishing, for articles, products, events and landing pages
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Exactly what readers get; One press to publish or to go back; Shows the page as a visitor or as a member
 - Costs: Every correction is a trip back to the editor; Only one screen size: your own
 - Seen in: WordPress (preview in a new tab), Silverstripe (draft notice on the page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/draft-bar-preview.html (add `?state=member`, `?state=changes`, `?state=published`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/draft-bar-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/draft-bar-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/draft-previews/draft-bar-preview.html (add `?state=member`, `?state=changes`, `?state=published`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/draft-previews/previews/draft-bar-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/draft-previews/previews/draft-bar-preview-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The bar moves to the bottom in two rows: label and text, then View as, Edit and 
 
 ## Also consider
 
-- [Secret preview link](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/share-preview-link.md): Make a link that shows the draft to anybody who has it, until a day you choose.
-- [Live preview beside the editor](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/side-by-side-preview.md): Fields at the left, the page at the right. It changes with every key.
-- [Publish checklist](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Secret preview link](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/share-preview-link.md): Make a link that shows the draft to anybody who has it, until a day you choose.
+- [Live preview beside the editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/side-by-side-preview.md): Fields at the left, the page at the right. It changes with every key.
+- [Publish checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.

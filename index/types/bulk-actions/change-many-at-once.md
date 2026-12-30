@@ -3,7 +3,7 @@
 
 One form for many records. Only the fields you touch are changed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Changing several facts of many records: owners, dates, categories, tags, notes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Several changes in one save, and one Undo; Mixed values are shown as mixed, so nobody overwrites blindly; Can calculate: 2 days later, add to the end; The exact result is visible before saving
 - Costs: A screen away from the list, and no way to add more records there; Each field needs its own verbs: set, later, add, replace, remove; Long on a phone, with the preview below the form; Useless when each record needs a different value
 - Seen in: WooCommerce, HubSpot, Zendesk
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/change-many-at-once.html (add `?state=changed`, `?state=refused`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/previews/change-many-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/previews/change-many-at-once-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/change-many-at-once.html (add `?state=changed`, `?state=refused`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/change-many-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/change-many-at-once-phone.jpg)
 
 ## Anatomy
 
@@ -86,21 +86,21 @@ One column: fields first, then "What will change". The bar at the bottom always 
 
 ## The same job elsewhere
 
-- phone: A sheet with one row per fact and its present value. A row opens, you choose, and it comes back marked as changed. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- phone: A sheet with one row per fact and its present value. A row opens, you choose, and it comes back marked as changed. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - tablet: The form slides in beside the list, and the list itself shows the old and new values.
-- desktop: When the new values follow a pattern rather than being equal: type two, accept the rest. See [Fill by Example Column](https://mj1618.github.io/handfeel-ux-library/components/desktop/fill-by-example-column/component.json): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/fill-by-example-column/)
+- desktop: When the new values follow a pattern rather than being equal: type two, accept the rest. See [Fill by Example Column](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/fill-by-example-column/component.json): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/fill-by-example-column/)
 - terminal: One command with the changes as options and a dry run that prints old and new per record before the real one.
 
 ## Also consider
 
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md): Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- [Batch edits with review](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
-- [Import preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
-- Alternative to [Assignee picker](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/assignee-picker.md) in People and avatars: Press the avatar to search people and give the task to somebody else.
-- Alternative to [Tag picker](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
-- Alternative to [Several selected: mixed values](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/several-things-selected.md) in Properties and side panels: Select many things and change them together; what differs says Mixed.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md): Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [Batch edits with review](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
+- [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- Alternative to [Assignee picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/assignee-picker.md) in People and avatars: Press the avatar to search people and give the task to somebody else.
+- Alternative to [Tag picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
+- Alternative to [Several selected: mixed values](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/several-things-selected.md) in Properties and side panels: Select many things and change them together; what differs says Mixed.
 
 ## Tested by agents, not by people
 

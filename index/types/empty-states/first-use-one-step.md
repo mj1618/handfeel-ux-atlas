@@ -3,7 +3,7 @@
 
 Says nothing is here yet and gives one button to add the first item.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/empty-states.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md
 Rebuild it with the product's own components. 
 
 - Best for: Any new list, page or card where people add things by hand
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Understood at a glance; The next step is obvious; One block works for every list; Has a small form for cards
 - Costs: Does not show what the page will look like; Slow for somebody with 40 items to bring; Needs other words for no access, deleted and failed
 - Seen in: Shopify Polaris, IBM Carbon, Salesforce Lightning, Atlassian design system
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/first-use-one-step.html (add `?state=added`, `?state=last-one-deleted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/previews/first-use-one-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/previews/first-use-one-step-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/first-use-one-step.html (add `?state=added`, `?state=last-one-deleted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/first-use-one-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/first-use-one-step-phone.jpg)
 
 ## Anatomy
 
@@ -79,14 +79,14 @@ The same block at full width. The form opens as a sheet from the bottom.
 
 ## Also consider
 
-- [Empty state with starting options](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/pick-a-way-to-start.md): Offers three cards: import a file, use a template, or start from scratch.
-- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
-- [No-access page with request](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
-- [Section error with retry](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
-- Alternative to [No results state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/nothing-matches.md): Says what was not found and offers to remove one filter at a time.
-- Alternative to [Simple error page](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/simple-error-page.md) in Error and no-access pages: One heading, one line of help and a button back to the dashboard.
-- Alternative to [Create first project wizard](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/first-project-with-help.md) in First-run questions and templates: Name your first project, get a starting list of tasks, invite people; it opens ready to work in.
+- [Empty state with starting options](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/pick-a-way-to-start.md): Offers three cards: import a file, use a template, or start from scratch.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
+- [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- [Section error with retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
+- Alternative to [No results state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/nothing-matches.md): Says what was not found and offers to remove one filter at a time.
+- Alternative to [Simple error page](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/simple-error-page.md) in Error and no-access pages: One heading, one line of help and a button back to the dashboard.
+- Alternative to [Create first project wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/first-project-with-help.md) in First-run questions and templates: Name your first project, get a starting list of tasks, invite people; it opens ready to work in.
 
 ## Tested by agents, not by people
 

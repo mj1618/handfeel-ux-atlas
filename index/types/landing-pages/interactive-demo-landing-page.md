@@ -3,7 +3,7 @@
 
 The first screen is a working tool you can use without an account.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools that give a useful result from very little input: planners, calculators, editors, converters, charts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Proof by doing: nothing to believe; Asking for an address is fair, there is something to keep; You see which inputs people try, and people share the page as a tool
 - Costs: Costs as much as a feature, and has to be kept working like one; People may take the small piece for the whole product; An empty tool frightens some; it needs an example and a first step; Little room for price, trust and terms
 - Seen in: Squoosh (the first screen is the tool), Excalidraw (the address opens the drawing board), Datawrapper (main button opens the tool, no account needed), Navattic (guided copies of a product)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/interactive-demo-landing-page.html (add `?state=tried`, `?state=result`, `?state=save-asks`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/interactive-demo-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/interactive-demo-landing-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-pages/interactive-demo-landing-page.html (add `?state=tried`, `?state=result`, `?state=save-asks`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-pages/previews/interactive-demo-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-pages/previews/interactive-demo-landing-page-phone.jpg)
 
 ## Anatomy
 
@@ -94,13 +94,13 @@ Names on top, the week below with days as rows and morning, midday, evening as c
 
 ## Also consider
 
-- [Product screenshot landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/product-screenshot-landing-page.md): A large product picture fills the first screen, and each section shows another part.
-- [Interactive hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/try-it-right-here.md) in Hero sections: A small working tool in the hero: move a slider and your own price changes at once.
-- [Try first, sign up later](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
-- [Describe it to start](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
-- Alternative to [Lead capture page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/lead-capture-page.md): One offer and one email field, with no menu and nothing else to click.
-- Alternative to [Dark product landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
-- Alternative to [AI product website](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/ai-product-website.md) in Solution pages: Try the AI on the first screen, then see examples, what it gets wrong, tests and prices.
+- [Product screenshot landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/product-screenshot-landing-page.md): A large product picture fills the first screen, and each section shows another part.
+- [Interactive hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/try-it-right-here.md) in Hero sections: A small working tool in the hero: move a slider and your own price changes at once.
+- [Try first, sign up later](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
+- [Describe it to start](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
+- Alternative to [Lead capture page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/lead-capture-page.md): One offer and one email field, with no menu and nothing else to click.
+- Alternative to [Dark product landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- Alternative to [AI product website](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/ai-product-website.md) in Solution pages: Try the AI on the first screen, then see examples, what it gets wrong, tests and prices.
 
 ## Tested by agents, not by people
 

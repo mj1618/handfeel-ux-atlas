@@ -3,7 +3,7 @@
 
 Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs.md
 Rebuild it with the product's own components. 
 
 - Best for: Advice, finance, law, research, publishing and other businesses that sell judgement and have something to say in words.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Feels considered and trustworthy before a word is read; Prices, long explanations and caveats have a natural place, and the answers stand open; Needs no photography: type, one engraving and charts carry it
 - Costs: Lives or dies by the writing; Reads slowly; a visitor in a hurry sees less product; High-contrast serif needs large sizes and good fallbacks
 - Seen in: Works in Progress: tinted paper, boxed rules, serif headlines, Harper’s Magazine: old-style serif, ruled columns, Aeon: large serif title over one picture, small sans captions
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/editorial-landing-page.html (add `?state=error`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/previews/editorial-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/previews/editorial-landing-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-page-designs/editorial-landing-page.html (add `?state=error`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-page-designs/previews/editorial-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-page-designs/previews/editorial-landing-page-phone.jpg)
 
 ## Anatomy
 
@@ -83,11 +83,11 @@ One column. Headline at about 20% of the width still in three lines, the engravi
 
 ## Also consider
 
-- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
-- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md): Bright flat colours, big round shapes and drawn characters that react when you press them.
-- Alternative to [Quiet luxury shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/luxury-minimal-shop.md) in Shop home page designs: A few objects on one long table, in soft daylight, with very little text and no boxes.
-- Alternative to [Full-picture landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/full-picture-landing-page.md): One large scene fills the first screen, text sits on it, and a picture leads every section.
-- Alternative to [Dense catalogue shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/catalogue-shop.md) in Shop home page designs: A printed parts catalogue: thirty line drawings with numbers and prices, and yellow for what you picked.
+- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/playful-landing-page.md): Bright flat colours, big round shapes and drawn characters that react when you press them.
+- Alternative to [Quiet luxury shop](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs/luxury-minimal-shop.md) in Shop home page designs: A few objects on one long table, in soft daylight, with very little text and no boxes.
+- Alternative to [Full-picture landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/full-picture-landing-page.md): One large scene fills the first screen, text sits on it, and a picture leads every section.
+- Alternative to [Dense catalogue shop](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs/catalogue-shop.md) in Shop home page designs: A printed parts catalogue: thirty line drawings with numbers and prices, and yellow for what you picked.
 
 ## Tested by agents, not by people
 

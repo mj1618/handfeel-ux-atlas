@@ -3,7 +3,7 @@
 
 Put a line below the cart. It stays there, out of the total, until you want it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with large carts, repeat visits and things people think about
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The total shows what is really being bought; No account and no name for a list; Tells what got cheaper since
 - Costs: A second list in the cart page; Old entries pile up; Prices must be kept for comparison
 - Seen in: Amazon
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/save-for-later.html (add `?state=just-saved`, `?state=nothing-saved`, `?state=empty-cart`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/save-for-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/save-for-later-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/save-for-later.html (add `?state=just-saved`, `?state=nothing-saved`, `?state=empty-cart`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/save-for-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/save-for-later-phone.jpg)
 
 ## Anatomy
 
@@ -70,12 +70,12 @@ The words stay visible under each name. The swipe is an extra, and shows “Save
 
 ## The same job elsewhere
 
-- phone: Swipe a cart line to the left, beside the visible words. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: Swipe a cart line to the left, beside the visible words. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - watch: Not here. The shopping list is enough.
 - voice: “Leave the mugs for later.” “Done. Your total is 38 dollars.”.
 
 ## Also consider
 
-- [Saved list with add to basket](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/saved-list-with-add-to-basket.md) in Saved items and wish list pages: Everything you saved in one list, with today's price and a buy button on each row.
-- [Price and stock watch list](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/price-and-stock-watch-list.md) in Saved items and wish list pages: Shows what each thing cost when saved and costs now, and tells you at your price.
-- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+- [Saved list with add to basket](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/saved-list-with-add-to-basket.md) in Saved items and wish list pages: Everything you saved in one list, with today's price and a buy button on each row.
+- [Price and stock watch list](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/price-and-stock-watch-list.md) in Saved items and wish list pages: Shows what each thing cost when saved and costs now, and tells you at your price.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.

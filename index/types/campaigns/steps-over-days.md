@@ -3,7 +3,7 @@
 
 Emails on a line of days, with the wait before each, who is waiting, and what ends it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/campaigns.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Welcome emails, trial tips, follow-ups after a quote, and reminders that start with something a person does.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Timing is read at a glance, with real dates; Results stand on the email they belong to; Stops by itself when somebody orders or replies
 - Costs: Only one path, no yes and no; Changes have to say what happens to people inside; Mistakes show weeks later
 - Seen in: Attio, HubSpot, Klaviyo, Front
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/campaigns/steps-over-days.html (add `?state=email-open`, `?state=who-is-waiting`, `?state=changes-not-live`, `?state=draft`, `?state=paused`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/campaigns/previews/steps-over-days.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/campaigns/previews/steps-over-days-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/steps-over-days.html (add `?state=email-open`, `?state=who-is-waiting`, `?state=changes-not-live`, `?state=draft`, `?state=paused`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/steps-over-days.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/steps-over-days-phone.jpg)
 
 ## Anatomy
 
@@ -85,15 +85,15 @@ One column. Day and date stand above each email, its three figures below the wor
 ## The same job elsewhere
 
 - phone: The same line in one column: good for reading results, fixing words and pausing.
-- terminal: The series as a numbered plan in text, with a yes at the end. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- terminal: The series as a numbered plan in text, with a yes at the end. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 - tablet: Line and panel side by side when held sideways, a sheet when upright.
 
 ## Also consider
 
-- [Vertical step builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
-- [Automation run history](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
-- [Automation templates](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
-- [Send later and undo send](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/when-and-how.md) in Message composers: An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
-- Alternative to [List of automatic messages](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/list-by-event.md) in Message and email templates: All messages in the order a customer gets them, each with a switch, last sent and edited.
-- Alternative to [Plain email from a person](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/personal-email.md) in Transactional emails: A few sentences from a named person, with no logo or button. A reply reaches them.
-- Alternative to [Journey builder canvas](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/journey-canvas.md) in Customer journey builders: Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.
+- [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- [Automation run history](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
+- [Automation templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
+- [Send later and undo send](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/when-and-how.md) in Message composers: An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
+- Alternative to [List of automatic messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/list-by-event.md) in Message and email templates: All messages in the order a customer gets them, each with a switch, last sent and edited.
+- Alternative to [Plain email from a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/personal-email.md) in Transactional emails: A few sentences from a named person, with no logo or button. A reply reaches them.
+- Alternative to [Journey builder canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/journey-canvas.md) in Customer journey builders: Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.

@@ -3,7 +3,7 @@
 
 One payment fills the screen: what was this? Tap an answer and the next one comes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners and card holders who know what was bought but not where it is booked
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No bookkeeping words at all; Works with one thumb in a spare minute; "I’m not sure" is an answer too
 - Costs: Slow for many lines; No overview, and no proof that the books agree; Somebody has to choose the questions and answers well
 - Seen in: Digits, Uplinq
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/one-transaction-at-a-time.html (add `?state=answered`, `?state=not-sure`, `?state=asked`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/previews/one-transaction-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/previews/one-transaction-at-a-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/one-transaction-at-a-time.html (add `?state=answered`, `?state=not-sure`, `?state=asked`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/previews/one-transaction-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/previews/one-transaction-at-a-time-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ The same page. Answers are full width and at least 56 px high, "Something else" 
 
 ## The same job elsewhere
 
-- phone: The same questions; a swipe can stand for the two most likely answers when the buttons stay. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: The same questions; a swipe can stand for the two most likely answers when the buttons stay. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - watch: Right after paying by card: "Tinsmith $38.20, what was it?" with two answers and Later.
 - voice: Reads name, sum and day, takes the answer in own words and repeats it.
 - email: One question per message with the answers as links, without signing in.
-- Equivalent to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/bank-reconciliation-workspace.md) in Accounting screens: Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
+- Equivalent to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/bank-reconciliation-workspace.md) in Accounting screens: Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
 
 ## Also consider
 
-- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/exceptions-only-review.md): Sure lines are done for you; you only see the few that need a decision.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- Alternative to [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/bookkeeping-to-do-list.md) in Accounting screens: Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
-- Alternative to [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.
+- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/exceptions-only-review.md): Sure lines are done for you; you only see the few that need a decision.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/bookkeeping-to-do-list.md) in Accounting screens: Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
+- Alternative to [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.
 
 ## Tested by agents, not by people
 

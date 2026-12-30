@@ -5,7 +5,7 @@ Read what people answered: all together, one person at a time, and what needs a 
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: survey results, survey responses, form submissions, form entries, questionnaire results, feedback results, response summary, response viewer, NPS results, poll results, crosstab, text analysis, submission inbox.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Summary by question (`question-summary`)
 
 One block per question, in the order of the form, each with a chart and who skipped it. Best for: The first view of any form or survey with closed questions. Avoid when: Every answer is a case of its own, such as a job application or an order.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/question-summary.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/question-summary.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/question-summary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/question-summary.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/question-summary.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/question-summary.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/question-summary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/question-summary.html)
 
 ### 2. Response table (`response-table`)
 
 One row per person and one column per question, to sort, filter and export. Best for: Finding particular people, checking odd answers and taking the data to a spreadsheet. Avoid when: Somebody wants to know the overall result in ten seconds.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/response-table.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/response-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/response-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/response-table.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/response-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/response-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/response-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/response-table.html)
 
 ### 3. Single response with next and previous (`single-response`)
 
 One person’s whole form, as they filled it in, with arrows to the next person. Best for: Applications, orders, incident reports and interviews, where the answers of one person belong together. Avoid when: There are hundreds of answers and only the total counts.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/single-response.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/single-response.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/single-response-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/single-response.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/single-response.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/single-response.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/single-response-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/single-response.html)
 
 ### 4. Response inbox with status and owner (`response-inbox`)
 
 New answers wait in a list until somebody takes them, replies and marks them as done. Best for: Contact, feedback, quote and sign-up forms where people expect an answer. Avoid when: The form is anonymous, or nobody will ever reply.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/response-inbox.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/response-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/response-inbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/response-inbox.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/response-inbox.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/response-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/response-inbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/response-inbox.html)
 
 ### 5. Comments grouped by theme (`text-themes`)
 
 Comments are sorted into themes with counts; open one to read the words, move what is wrong. Best for: An open question with more than about 20 comments, asked again every few months. Avoid when: There are only a few comments: read them all.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/text-themes.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/text-themes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/text-themes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/text-themes.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/text-themes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/text-themes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/text-themes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/text-themes.html)
 
 ### 6. Two groups compared (`compare-groups`)
 
 Choose two groups; every answer shows both shares and whether the difference is clear. Best for: Asking whether customers on one plan, role or month answered differently from another. Avoid when: A group has fewer than about 20 people.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/compare-groups.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/compare-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/compare-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/compare-groups.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/compare-groups.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/compare-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/compare-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/compare-groups.html)
 
 ## Pitfalls
 
@@ -75,6 +75,6 @@ Choose two groups; every answer shows both shares and whether the difference is 
 
 ## Often used with it
 
-[Analytics report pages](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-library/index/types/hiring.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md), [App home pages](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-library/index/types/ratings.md), [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md), [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms.md), [Surveys](https://mj1618.github.io/handfeel-ux-library/index/types/surveys.md)
+[Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=form-responses. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/form-responses.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=form-responses. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.json

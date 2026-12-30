@@ -3,7 +3,7 @@
 
 Rules by time, page, visits, screen and how often, with a test visitor who says if it shows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A pop-up that should come at the right moment and leave regular visitors alone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each rule is one plain line; The test visitor names the rule that stops it; How often it comes back is decided, not forgotten
 - Costs: All rules must be true: “or” needs a second pop-up; Leaving is hard to notice on a phone; The visitor must be recognised, which needs consent in many places
 - Seen in: Omnisend, Judge.me, Wisepops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/popup-display-rules.html (add `?state=not-shown`, `?state=no-moment`, `?state=leaving`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/previews/popup-display-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/previews/popup-display-rules-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/popup-display-rules.html (add `?state=not-shown`, `?state=no-moment`, `?state=leaving`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/previews/popup-display-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/previews/popup-display-rules-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ Rules in one column. The answer for the test visitor stays at the bottom in one 
 
 ## Also consider
 
-- [Pop-up builder with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/popup-builder.md): Choose a shape, write the words in the pop-up itself, and see it on a page for computer and phone.
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
-- [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
-- [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md): Take the next step or get in touch, without giving more than needed.
+- [Pop-up builder with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/popup-builder.md): Choose a shape, write the words in the pop-up itself, and see it on a page for computer and phone.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
+- [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
+- [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md): Take the next step or get in touch, without giving more than needed.

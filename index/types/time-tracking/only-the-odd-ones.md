@@ -3,7 +3,7 @@
 
 For the approver: one press for all weeks that match the plan, a closer look at the rest.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Team leads and payroll with ten or more timesheets a week and a plan to compare with.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Time goes to the few weeks that need it; The reason stands on top of each case; Proof and decision are in one place
 - Costs: Depends on a good plan and a fair tolerance; Matching weeks are approved without being opened; People must trust the rule that chose them
 - Seen in: Deputy, Gusto
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/only-the-odd-ones.html (add `?state=waiting-for-answer`, `?state=correcting`, `?state=nothing-odd`, `?state=all-approved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/only-the-odd-ones.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/only-the-odd-ones-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/only-the-odd-ones.html (add `?state=waiting-for-answer`, `?state=correcting`, `?state=nothing-odd`, `?state=all-approved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/only-the-odd-ones.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/only-the-odd-ones-phone.jpg)
 
 ## Anatomy
 
@@ -77,18 +77,18 @@ One column. The two bars stand under the reason, and the answers are full-width 
 
 ## The same job elsewhere
 
-- phone: One case per card: a short swipe approves, a long one asks. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: One case per card: a short swipe approves, a long one asks. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - tablet: The same page, two cases side by side.
-- watch: Only the bulk part: "19 match the plan. Approve?". See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- watch: Only the bulk part: "19 match the plan. Approve?". See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 - voice: "Who is odd this week?", read as three reasons.
 
 ## Also consider
 
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
-- [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/confirm-planned-hours.md): The planned shifts are filled in already. Change only the day that was different.
-- Alternative to [Clock-in kiosk](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/clock-in-here.md): Tap your name on a shared tablet, enter a PIN, and press one large button.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
+- [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/confirm-planned-hours.md): The planned shifts are filled in already. Change only the day that was different.
+- Alternative to [Clock-in kiosk](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/clock-in-here.md): Tap your name on a shared tablet, enter a PIN, and press one large button.
 
 ## Tested by agents, not by people
 

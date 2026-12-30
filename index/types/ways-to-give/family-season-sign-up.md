@@ -3,7 +3,7 @@
 
 Add each person first, then tick what each one does. The family price adds up beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sports clubs, holiday programmes, music schools and swimming lessons that parents book.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Only classes that fit the age are shown; One payment for the whole family; The family discount and the better deal are found by themselves
 - Costs: Needs ages, places and prices that are always right; Long with four people and many classes
 - Seen in: Jersey Watch: lower prices for more people in one account
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/family-season-sign-up.html (add `?state=empty`, `?state=waiting-list`, `?state=membership-pays`, `?state=held`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/previews/family-season-sign-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/previews/family-season-sign-up-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/family-season-sign-up.html (add `?state=empty`, `?state=waiting-list`, `?state=membership-pays`, `?state=held`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/family-season-sign-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/family-season-sign-up-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ One card per person below each other. A bar at the bottom keeps the sum and the 
 
 ## Also consider
 
-- [Join as a member with level cards](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give/membership-join-form.md): Compare the levels, pick one, add who lives with you, and pay for the year.
-- [Booking for someone else](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/for-somebody-else.md) in Booking details forms and widgets: Who comes and who books are asked apart, and you choose who gets the reminder.
-- [Classes and guest lists](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings.md): Fill the places of a class or event, keep a waiting list and know who is coming.
+- [Join as a member with level cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/membership-join-form.md): Compare the levels, pick one, add who lives with you, and pay for the year.
+- [Booking for someone else](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/for-somebody-else.md) in Booking details forms and widgets: Who comes and who books are asked apart, and you choose who gets the reminder.
+- [Classes and guest lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md): Fill the places of a class or event, keep a waiting list and know who is coming.

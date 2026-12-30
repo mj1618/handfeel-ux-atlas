@@ -3,7 +3,7 @@
 
 Click a column header to sort. Header, first column and totals stay in view.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Product performance, price lists, balances: choosing by several figures
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Any figure can be held against any other; The order is written out and can have three levels; Totals and averages follow the search
 - Costs: On a laptop some columns are always out of view; The table scrolls inside itself, which wants the full height of the window; On a phone only two columns fit beside the names; A total per category means one filter after the other
 - Seen in: AG Grid, IBM Carbon data table
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/sort-and-compare.html (add `?state=by-name`, `?state=two-sorts`, `?state=totals`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/sort-and-compare.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/sort-and-compare-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/sort-and-compare.html (add `?state=by-name`, `?state=two-sorts`, `?state=totals`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/sort-and-compare.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/sort-and-compare-phone.jpg)
 
 ## Anatomy
 
@@ -84,18 +84,18 @@ Still a table. The name column is 160 px with the name on up to two lines, the r
 
 ## The same job elsewhere
 
-- phone: Names stay, one or two columns at a time beside them. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
-- desktop: For 200 rows and more at once: values as thin bars, with a lens for the real figures. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/)
+- phone: Names stay, one or two columns at a time beside them. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
+- desktop: For 200 rows and more at once: values as thin bars, with a lens for the real figures. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/table-lens-grid/)
 - voice: Answer the comparison itself: 'White desks sold best, 32,319 dollars in 30 days'.
 
 ## Also consider
 
-- [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/dense-for-experts.md): A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
-- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
-- [Column picker table](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
-- Alternative to [Usual cell types](https://mj1618.github.io/handfeel-ux-library/index/types/table-cells/usual-cell-types.md) in Table cells: One table with a name, person, status, date, yes or no, number and amount, each lined up right.
-- Alternative to [Table with a totals row](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/totals-row.md): Sums and averages stand in a row that stays in view and follows filters and ticked rows.
-- Alternative to [Sortable column headings](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/click-the-column-heading.md) in Sorting a list: Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
+- [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/dense-for-experts.md): A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Column picker table](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
+- Alternative to [Usual cell types](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/usual-cell-types.md) in Table cells: One table with a name, person, status, date, yes or no, number and amount, each lined up right.
+- Alternative to [Table with a totals row](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/totals-row.md): Sums and averages stand in a row that stays in view and follows filters and ticked rows.
+- Alternative to [Sortable column headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/click-the-column-heading.md) in Sorting a list: Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
 
 ## Tested by agents, not by people
 

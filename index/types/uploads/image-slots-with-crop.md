@@ -3,7 +3,7 @@
 
 Named places show which photos you need; crop, swap or replace each in place.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Products, homes, menus and profiles, where a known set of pictures is shown in a fixed shape.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows which pictures are missing; The result looks as it will in the shop; Order and crop without another program
 - Costs: Fixed number of places; Crop needs care on touch and by keyboard; More work to build than a list
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/image-slots-with-crop.html (add `?state=crop`, `?state=empty`, `?state=uploading`, `?state=refused`, `?state=full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/image-slots-with-crop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/image-slots-with-crop-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/image-slots-with-crop.html (add `?state=crop`, `?state=empty`, `?state=uploading`, `?state=refused`, `?state=full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/image-slots-with-crop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/image-slots-with-crop-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ Main photo across the full width, the others two in a row. No dragging between p
 - phone: The camera opens from the empty place, with the wanted frame drawn over the picture.
 - tablet: Drag with a finger after a short press, crop with two fingers.
 - desktop: Photo editor windows with a fixed crop shape.
-- Equivalent to [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
+- Equivalent to [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
 
 ## Also consider
 
-- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
-- [Product from photo](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/photo-first.md) in Product and variant editors: Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
-- [Document checklist](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
-- Alternative to [Image frame with drag to reposition](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/drag-to-reposition-frame.md) in Profile picture and photo fields: The empty frame has the real shape; drop a picture in and drag it until it sits right.
-- Alternative to [Photo list with captions](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/photos-with-captions.md) in Profile picture and photo fields: One photo after another, each with a line of text beside it, in the order you choose.
+- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
+- [Product from photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/photo-first.md) in Product and variant editors: Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
+- [Document checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
+- Alternative to [Image frame with drag to reposition](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/drag-to-reposition-frame.md) in Profile picture and photo fields: The empty frame has the real shape; drop a picture in and drag it until it sits right.
+- Alternative to [Photo list with captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/photos-with-captions.md) in Profile picture and photo fields: One photo after another, each with a line of text beside it, in the order you choose.
 
 ## Tested by agents, not by people
 

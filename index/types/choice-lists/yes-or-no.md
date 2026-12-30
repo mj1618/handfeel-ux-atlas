@@ -3,7 +3,7 @@
 
 Yes and No as two equal boxes side by side, with neither selected at the start.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short questions with two honest answers: is it a gift, will someone be home, are you 18 or over
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read and answered in a second; A skipped question is noticed, because no answer is not the same as No; What an answer leads to appears right under it
 - Costs: More room than one checkbox; Hides everything between yes and no, unless you add Not sure; An answer cannot be taken back, only changed
 - Seen in: NHS digital service manual, Refiner, SurveyMonkey
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/yes-or-no.html (add `?state=chosen`, `?state=error`, `?state=detail-missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/yes-or-no.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/yes-or-no-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/yes-or-no.html (add `?state=chosen`, `?state=error`, `?state=detail-missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/previews/yes-or-no.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/previews/yes-or-no-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ The two boxes stay side by side at 52 px high, half the width each. Answers long
 
 ## The same job elsewhere
 
-- phone: When it is the only question on the screen: two large buttons, and pressing one goes on. See [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
+- phone: When it is the only question on the screen: two large buttons, and pressing one goes on. See [Auto-advance choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
 - watch: The question as one line, then two full-width buttons under each other. A press answers and closes.
 - voice: Ask it, take yes, no or a sentence, and say back what was understood when it costs money.
 - tv: Two large buttons of the same look side by side. The focus starts on Yes, and only OK selects.
 
 ## Also consider
 
-- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
-- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/opens-its-own-questions.md): Selecting an option opens the extra fields it needs, right under it.
-- [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
-- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
-- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
+- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/opens-its-own-questions.md): Selecting an option opens the extra fields it needs, right under it.
+- [Auto-advance choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
+- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
+- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.

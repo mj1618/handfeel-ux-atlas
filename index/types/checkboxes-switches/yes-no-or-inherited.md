@@ -3,7 +3,7 @@
 
 Three positions: On, Off, or Default, which follows the company’s setting.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings that exist on two levels: company and shop, team and person, all projects and this one. Also yes or no questions that may still be open.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You see whether a value was chosen here or taken over; A change for the whole company reaches everybody who follows it; No answer and no are told apart
 - Costs: Three positions take more width than a switch; Default needs its value beside it, or people must look it up; Somebody has to explain that the same value can be set here and by default
 - Seen in: Azure DevOps permissions (Allow, Deny, Not set), Chrome (settings for all sites, and per site)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/yes-no-or-inherited.html (add `?state=all-default`, `?state=company`, `?state=not-saved`, `?state=nothing-answered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/yes-no-or-inherited.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/yes-no-or-inherited-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/yes-no-or-inherited.html (add `?state=all-default`, `?state=company`, `?state=not-saved`, `?state=nothing-answered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/yes-no-or-inherited.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/yes-no-or-inherited-phone.jpg)
 
 ## Anatomy
 
@@ -82,8 +82,8 @@ The track goes under the name and takes the full width, with positions 44 px hig
 
 ## Also consider
 
-- [Toggle switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/switch-saves-itself.md): Slide it on or off; it saves by itself, so there is no Save button.
-- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
-- [Access level per area](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
-- [Permission matrix](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
-- [Autonomy level per task](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
+- [Toggle switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/switch-saves-itself.md): Slide it on or off; it saves by itself, so there is no Save button.
+- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- [Access level per area](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
+- [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
+- [Autonomy level per task](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.

@@ -3,7 +3,7 @@
 
 A dialog over the product list shows enough to choose and buy, then closes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long lists of things chosen by eye: clothes, furniture, posters, gifts. Also for adding several things in one visit.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The place in the list is never lost; Next and Previous look through products without going back; Two presses from list to basket
 - Costs: No room for reviews and little for facts, so many still open the full page; One more template to keep in step with the full page; Little gain on a phone, where a sheet is as large as a page
 - Seen in: Microsoft Dynamics 365 Commerce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/quick-view.html (add `?state=sold-out`, `?state=added`, `?state=list-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/quick-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/quick-view-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/quick-view.html (add `?state=sold-out`, `?state=added`, `?state=list-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/quick-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/quick-view-phone.jpg)
 
 ## Anatomy
 
@@ -74,20 +74,20 @@ A sheet of fixed height, nearly the whole screen: Previous, Next and close stay 
 
 ## The same job elsewhere
 
-- phone: A sheet that stops at half height for the picture and price, and at full height for the choices. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
-- tablet: A panel at the side, with the list still usable. See [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- tv: Resting on a product shows its price and facts beside the row. Nothing opens. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- phone: A sheet that stops at half height for the picture and price, and at full height for the choices. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
+- tablet: A panel at the side, with the list still usable. See [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- tv: Resting on a product shows its price and facts beside the row. Nothing opens. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - kiosk: The usual way in a self-order screen: press a tile, choose, add, back to the tiles.
 
 ## Also consider
 
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md): Pictures at the left. Price, choices and button stay in view at the right.
-- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
-- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- Alternative to [Quick add: size asked on Add to basket](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/asked-when-adding.md) in Size, colour and option pickers: Press Add to basket on a product card and the sizes open; the size you press is added.
-- Alternative to [Featured product](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/one-featured-product.md) in Related products and add-ons: One product inside another page, with a large picture, its choices, price and buy button.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md): Pictures at the left. Price, choices and button stay in view at the right.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- Alternative to [Quick add: size asked on Add to basket](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/asked-when-adding.md) in Size, colour and option pickers: Press Add to basket on a product card and the sizes open; the size you press is added.
+- Alternative to [Featured product](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/one-featured-product.md) in Related products and add-ons: One product inside another page, with a large picture, its choices, price and buy button.
 
 ## Tested by agents, not by people
 

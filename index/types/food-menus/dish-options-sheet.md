@@ -3,7 +3,7 @@
 
 Size, side, sauce and extras in groups; what is required comes first, and the total is on the button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/food-menus.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Menus where the kitchen needs answers: size, side, how it is cooked, milk in the coffee.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing the kitchen needs can be forgotten; The menu stays behind it, so people come back to where they were; Limits and extra prices are clear before they matter
 - Costs: Every dish costs at least one more press; More than about five groups make a long sheet; Leaving out one ingredient has to go into a note
 - Seen in: Square Online, Square Kiosk
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/dish-options-sheet.html (add `?state=something-missing`, `?state=all-chosen`, `?state=changing-a-line`, `?state=no-options`, `?state=menu`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/dish-options-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/dish-options-sheet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/dish-options-sheet.html (add `?state=something-missing`, `?state=all-chosen`, `?state=changing-a-line`, `?state=no-options`, `?state=menu`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/dish-options-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/dish-options-sheet-phone.jpg)
 
 ## Anatomy
 
@@ -81,12 +81,12 @@ A bottom sheet almost as high as the screen, with a handle to pull it down. Pict
 
 ## The same job elsewhere
 
-- kiosk: One question per screen with large tiles, because people stand and others wait behind them. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
-- phone: The same sheet; each group is a list with thumb-sized rows. See [Select in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/selects-on-phone/component.json): Press a row, slide to the choice and let go; long lists open a page with search and letters. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/selects-on-phone/)
+- kiosk: One question per screen with large tiles, because people stand and others wait behind them. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/)
+- phone: The same sheet; each group is a list with thumb-sized rows. See [Select in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/selects-on-phone/component.json): Press a row, slide to the choice and let go; long lists open a page with search and letters. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/selects-on-phone/)
 - voice: Asks only what is required: "Chips, salad or sweet potato chips with that?".
 
 ## Also consider
 
-- [Take out and add ingredients](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/take-out-and-add.md): Starts from the finished dish: untick what you do not want, add what you do, and read it back.
-- [Quick add: size asked on Add to basket](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/asked-when-adding.md) in Size, colour and option pickers: Press Add to basket on a product card and the sizes open; the size you press is added.
-- [Dialog that becomes a sheet](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/dialog-or-sheet.md) in Dialogs: The same content opens in the middle on a wide screen and slides up from below on a phone.
+- [Take out and add ingredients](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/take-out-and-add.md): Starts from the finished dish: untick what you do not want, add what you do, and read it back.
+- [Quick add: size asked on Add to basket](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/asked-when-adding.md) in Size, colour and option pickers: Press Add to basket on a product card and the sizes open; the size you press is added.
+- [Dialog that becomes a sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/dialog-or-sheet.md) in Dialogs: The same content opens in the middle on a wide screen and slides up from below on a phone.

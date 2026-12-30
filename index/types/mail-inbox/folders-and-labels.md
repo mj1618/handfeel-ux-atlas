@@ -3,7 +3,7 @@
 
 Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work mail that belongs to jobs, customers or cases and is looked for again weeks later
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything about one job is in one place, whoever wrote it; A mail can be in a job’s folder and still show under “Waiting for others”; One tick files all later mail of a sender
 - Costs: Filing is work with every mail, and half of it stays undone; Two systems to explain: one folder, many labels; The side menu grows, and rows with labels are higher
 - Seen in: Gmail (labels in the side menu, Move to and Label as), Outlook (folders inside folders, rules that move mail)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/folders-and-labels.html (add `?state=moving`, `?state=labelling`, `?state=in-a-folder`, `?state=with-a-label`, `?state=new-folder`, `?state=empty-folder`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/folders-and-labels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/folders-and-labels-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/folders-and-labels.html (add `?state=moving`, `?state=labelling`, `?state=in-a-folder`, `?state=with-a-label`, `?state=new-folder`, `?state=empty-folder`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/folders-and-labels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/folders-and-labels-phone.jpg)
 
 ## Anatomy
 
@@ -82,16 +82,16 @@ One pane at a time. The name of the folder at the top opens a sheet with all fol
 
 ## The same job elsewhere
 
-- phone: A long swipe on the row opens Move; the last three folders come first. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
-- tablet: The side menu slides in; rows can be dragged onto it. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
-- watch: Archive and mark only. Filing waits for a larger screen. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
-- terminal: A key, the first letters of the folder, Enter. See [Inbox in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/mail-inbox-on-terminal/component.json): Limit the list with a few letters, tag what is left, and archive all of it with one key. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/mail-inbox-on-terminal/)
+- phone: A long swipe on the row opens Move; the last three folders come first. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
+- tablet: The side menu slides in; rows can be dragged onto it. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/)
+- watch: Archive and mark only. Filing waits for a larger screen. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/)
+- terminal: A key, the first letters of the folder, Enter. See [Inbox in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/mail-inbox-on-terminal/component.json): Limit the list with a few letters, tag what is left, and archive all of it with one key. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/mail-inbox-on-terminal/)
 - desktop: Drag onto the folder tree, or right-click and Move to.
 
 ## Also consider
 
-- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
-- [Full-width list](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/full-width-list.md): One line per message across the page; a message opens as its own page.
-- [Split inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
-- [Tree view](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
-- [Tag picker](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
+- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
+- [Full-width list](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/full-width-list.md): One line per message across the page; a message opens as its own page.
+- [Split inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
+- [Tree view](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
+- [Tag picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.

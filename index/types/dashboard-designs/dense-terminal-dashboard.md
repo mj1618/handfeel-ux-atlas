@@ -3,7 +3,7 @@
 
 A blue text-mode screen: one letter width, thin frames, everything at once, run by keys.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who sit at it all day and act in seconds: trading, dispatch, purchasing, stock control, operations desks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Figures, twelve lots, chart and order fit on one screen; Fast by hand: letters move, buy and switch, a command line does it in one line; One selected lot drives picture, chart and order, so nothing gets mixed up
 - Costs: Looks hard on the first day; needs people who come back; One wrong size or second font breaks the whole grid; On a phone the panels stack and the overview is gone
 - Seen in: Bloomberg Terminal: black screen, four panels with a command line each, coloured function keys, TradingView chart page: chart in the middle, watchlist and order controls around it, no empty space, Koyfin: several watchlists and charts on one screen
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/dense-terminal-dashboard.html (add `?state=bought`, `?state=refused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/previews/dense-terminal-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/previews/dense-terminal-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/dense-terminal-dashboard.html (add `?state=bought`, `?state=refused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/previews/dense-terminal-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/previews/dense-terminal-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -86,6 +86,6 @@ At 390 px the figures stand two by three, then list, picture, order, chart and l
 
 ## Also consider
 
-- [Dark control room](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/dark-control-room-dashboard.md): A lit drawing of the whole system in a dark room, with each figure at the place it is measured.
-- [Black and white lines](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/mono-line-dashboard.md): Only black lines of one width on white: figures, buildings, chart and form are all drawn.
-- [Table of all locations](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/table-of-all-locations.md) in Dashboards: One row per site or client with the same figures. A press opens its dashboard.
+- [Dark control room](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/dark-control-room-dashboard.md): A lit drawing of the whole system in a dark room, with each figure at the place it is measured.
+- [Black and white lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/mono-line-dashboard.md): Only black lines of one width on white: figures, buildings, chart and form are all drawn.
+- [Table of all locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/table-of-all-locations.md) in Dashboards: One row per site or client with the same figures. A press opens its dashboard.

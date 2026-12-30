@@ -3,7 +3,7 @@
 
 One page of rules, each saying how many people it touches before you change it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/security-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product that companies use together. The version an owner expects under Settings, Security.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known form, nothing to learn; Nobody is locked out by surprise; A start date with reminders brings most people over before the day
 - Costs: One rule for all, however different the work; Counts per rule must be worked out and kept fresh; Says nothing about whether somebody is inside right now
 - Seen in: Slack, GitHub, Google Workspace
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/sign-in-policy-page.html (add `?state=starts-soon`, `?state=required`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/sign-in-policy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/sign-in-policy-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/sign-in-policy-page.html (add `?state=starts-soon`, `?state=required`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/sign-in-policy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/sign-in-policy-page-phone.jpg)
 
 ## Anatomy
 
@@ -75,12 +75,12 @@ One column. Switches stay at the right, buttons go under their text at full widt
 
 ## The same job elsewhere
 
-- phone: The same rules as rows that show their value, each opening its own page. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
-- tablet: Groups at the left, the rules of one group at the right. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
+- phone: The same rules as rows that show their value, each opening its own page. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
+- tablet: Groups at the left, the rules of one group at the right. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/)
 - email: To each person not ready: what changes, from which day, and one button to set it up now.
 
 ## Also consider
 
-- [Policy per group](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/policy-per-group.md): A table of rules by group. Each follows the company until it gets its own rule.
-- [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
-- [Team members and invitations](https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
+- [Policy per group](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/policy-per-group.md): A table of rules by group. Each follows the company until it gets its own rule.
+- [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md): Prove it is really you, with something besides a password.
+- [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md): See who has access, let people in, and take access away cleanly.

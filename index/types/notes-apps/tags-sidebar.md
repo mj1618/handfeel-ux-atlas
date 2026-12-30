@@ -3,7 +3,7 @@
 
 All tags with their number of notes on the left. Press one to see its notes, then narrow down.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Notes that belong to a customer, a subject and a kind at once. Also for articles, contacts and files with tags.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A note is found from every side it belongs to; The list of tags shows what the collection is about; Rename or merge once, and all notes follow
 - Costs: Every note needs a moment of care; Similar tags pile up unless somebody tidies; Sixty tags are a list to search in themselves
 - Seen in: Apple Notes, Bear, Obsidian
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/tags-sidebar.html (add `?state=two-tags`, `?state=rename`, `?state=no-tags`, `?state=many-tags`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/tags-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/tags-sidebar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/tags-sidebar.html (add `?state=two-tags`, `?state=rename`, `?state=no-tags`, `?state=many-tags`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/tags-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/tags-sidebar-phone.jpg)
 
 ## Anatomy
 
@@ -79,11 +79,11 @@ The list comes first, with a Tags button beside New. It brings up the tags as a 
 ## The same job elsewhere
 
 - phone: A sheet with all tags, one press.
-- tablet: Tags slide in over the list. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
-- terminal: Type # and a few letters, the note shows beside the list. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- tablet: Tags slide in over the list. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/)
+- terminal: Type # and a few letters, the note shows beside the list. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 
 ## Also consider
 
-- [Notes list and editor](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/list-and-note.md): All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
-- [One field to search and create](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/search-or-create.md): Type: notes with those words show up. If yours is not there, Enter makes it.
-- [Daily notes with linked pages](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/daily-notes-with-links.md): One page per day, today on top. Type [[ to link a name, and its page collects every mention.
+- [Notes list and editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/list-and-note.md): All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
+- [One field to search and create](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/search-or-create.md): Type: notes with those words show up. If yours is not there, Enter makes it.
+- [Daily notes with linked pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/daily-notes-with-links.md): One page per day, today on top. Type [[ to link a name, and its page collects every mention.

@@ -3,7 +3,7 @@
 
 Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Design, map and image editors where things overlap.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Reaches what lies behind something else; A small picture tells layers apart that have no good name; Groups fold away what is finished
 - Costs: Takes a side of the screen; Dragging in a nested list needs care; Names go out of date
 - Seen in: Figma, Penpot, Krita
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/layers-panel.html (add `?state=some-hidden`, `?state=renaming`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/layers-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/layers-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/layers-panel.html (add `?state=some-hidden`, `?state=renaming`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/layers-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/layers-panel-phone.jpg)
 
 ## Anatomy
 
@@ -67,10 +67,10 @@ The list stands under the canvas and takes half the height. Rows are 48 px high,
 
 ## The same job elsewhere
 
-- phone: Pick up, then press where it goes. See [Select rows, then click where they go](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-up-and-place.md) in Trees and reordering: Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
+- phone: Pick up, then press where it goes. See [Select rows, then click where they go](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pick-up-and-place.md) in Trees and reordering: Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
 
 ## Also consider
 
-- [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
-- [Page tree with publish state](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
-- [Numbered position input](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/type-the-position.md) in Trees and reordering: Every row has its number in a field. Type another number to send it there.
+- [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
+- [Page tree with publish state](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
+- [Numbered position input](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/type-the-position.md) in Trees and reordering: Every row has its number in a field. Type another number to send it there.

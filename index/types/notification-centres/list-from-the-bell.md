@@ -3,7 +3,7 @@
 
 A list opens under the bell, new ones first. Press one to go there.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Most products: a few notifications a day, and work that happens on other pages
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press from every page, and everybody knows the bell; Never in the way of people who do not care; Small to build, and grouping or answers in place can be added later
 - Costs: The panel closes after every press: ten items are ten round trips; Nothing can be put off or finished. “Mark as unread” brings back the dot, but not the number on the bell; A question sits among news: with hundreds waiting it took three presses to see what needs you
 - Seen in: Jira and Confluence (drawer from the bell), SuperOffice (panel from the bell)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/notification-centres/list-from-the-bell.html (add `?state=many`, `?state=all-read`, `?state=empty`, `?state=loading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/notification-centres/previews/list-from-the-bell.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/notification-centres/previews/list-from-the-bell-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/notification-centres/list-from-the-bell.html (add `?state=many`, `?state=all-read`, `?state=empty`, `?state=loading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/notification-centres/previews/list-from-the-bell.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/notification-centres/previews/list-from-the-bell-phone.jpg)
 
 ## Anatomy
 
@@ -83,20 +83,20 @@ The panel fills the screen, with a cross at the top right. The rows are the same
 
 ## The same job elsewhere
 
-- phone: On the lock screen: hold the notification to read it, then reply or dismiss it without opening the app. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/)
+- phone: On the lock screen: hold the notification to read it, then reply or dismiss it without opening the app. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ux-atlas/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/peek-hold-notifications/)
 - watch: One notification per screen: who, what, and two answers at most. The crown scrolls to the next; dismissing it there marks it as read everywhere.
 - tv: No list. One line in a corner for a few seconds, and the rest waits on the phone.
 - email: One mail a day with the unread rows as links, sent only if the person did not open the app.
 
 ## Also consider
 
-- [Notification inbox page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/inbox-to-work-through.md): A list with the open item beside it. Mark each one Done or Later.
-- [Grouped notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/grouped-by-thing.md): All updates about one task are one row with a count. Unfold it, or mute it.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- Alternative to [Browser tab icon (favicon)](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/browser-tab-icon.md) in Icons, logos and illustrations: The small icon in the browser tab, with a dot or sign when something is new.
-- Alternative to [Dismissible announcement bar](https://mj1618.github.io/handfeel-ux-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
-- Alternative to [Background task tray](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
+- [Notification inbox page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/inbox-to-work-through.md): A list with the open item beside it. Mark each one Done or Later.
+- [Grouped notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/grouped-by-thing.md): All updates about one task are one row with a count. Unfold it, or mute it.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- Alternative to [Browser tab icon (favicon)](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/browser-tab-icon.md) in Icons, logos and illustrations: The small icon in the browser tab, with a dot or sign when something is new.
+- Alternative to [Dismissible announcement bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
+- Alternative to [Background task tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
 
 ## Tested by agents, not by people
 

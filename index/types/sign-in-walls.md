@@ -5,7 +5,7 @@ Ask people to sign in when they are in the middle of something, without losing i
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 5 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: login wall, sign-in wall, sign in to continue, login modal, sign-in popup, auth gate, registration wall, members only page, gated content, soft wall, guest checkout, guest access, continue without an account, lazy registration, deferred sign-up.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -30,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Sign-in dialog (`sign-in-dialog`)
 
 A dialog over the page. Sign in, and the button you pressed does its work. Best for: Shops, content sites and communities where most of the page is public and Save, Follow or Download need an account. Avoid when: The page itself is private, or people have just written something long that the dialog would cover.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/sign-in-dialog.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/sign-in-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/sign-in-dialog-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/sign-in-dialog.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/sign-in-dialog.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/sign-in-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/sign-in-dialog-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/sign-in-dialog.html)
 
 ### 2. Continue as guest (guest checkout) (`continue-as-guest`)
 
 Guest and sign-in side by side. The account is offered when the order is done. Best for: Checkouts, bookings, donations and any one-time job that needs only a name and an address. Avoid when: The thing bought lives in the account: software, courses, subscriptions, medical results.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/continue-as-guest.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/continue-as-guest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/continue-as-guest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/continue-as-guest.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/continue-as-guest.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/continue-as-guest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/continue-as-guest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/continue-as-guest.html)
 
 ### 3. Login wall (message in place of the content) (`message-in-place-of-content`)
 
 The page says what is behind it and why, with sign in and join beside it. Best for: Shared links to private things, member areas, order pages and team documents. Avoid when: The content is public in spirit and you only want more sign-ups. Then people simply leave.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/message-in-place-of-content.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/message-in-place-of-content.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/message-in-place-of-content-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/message-in-place-of-content.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/message-in-place-of-content.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/message-in-place-of-content.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/message-in-place-of-content-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/message-in-place-of-content.html)
 
 ### 4. Sign-in asked at the action (inline) (`asked-at-the-action`)
 
 Everything is open. Press Save or Post, and one email field opens right under it. Best for: Comments, reviews, questions, saved lists and votes on pages that everybody may read. Avoid when: The action needs a full profile, a password or a contract before it can happen.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/asked-at-the-action.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/asked-at-the-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/asked-at-the-action-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/asked-at-the-action.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/asked-at-the-action.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/asked-at-the-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/asked-at-the-action-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/asked-at-the-action.html)
 
 ### 5. Content fades out (soft wall) (`content-fades-out`)
 
 Read the first part. The text fades into a box, and the rest opens there with your email. Best for: Long guides, reports and news where a sample shows the worth. Avoid when: Help pages, product facts, and anything people need right now.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/content-fades-out.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/content-fades-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/content-fades-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/content-fades-out.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/content-fades-out.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/content-fades-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/content-fades-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/content-fades-out.html)
 
 ## Pitfalls
 
@@ -68,6 +68,6 @@ Read the first part. The text fades into a box, and the rest opens there with yo
 
 ## Often used with it
 
-[Checkouts](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md), [Content management pages](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md), [Sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md), [Dialogs](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages.md)
+[Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=sign-in-walls. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=sign-in-walls. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.json

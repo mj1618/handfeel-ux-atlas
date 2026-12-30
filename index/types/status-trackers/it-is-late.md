@@ -3,15 +3,15 @@
 
 The new date is on top, with the reason, and you choose to wait, move or cancel.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
 Rebuild it with the product's own components. 
 
 - Best for: Deliveries, repairs, trips and appointments that people have planned their day around.
 - Avoid when: The slip is a few hours that nobody planned around, or you cannot carry out any of the choices.
 - Gains: Answers "when now?" and "what can I do?" together; Saves calls to support; Doing nothing is safe, and says so
 - Costs: Every choice needs a process behind it; A wrong new date hurts more than the first delay; Too heavy for small slips
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/it-is-late.html (add `?state=no-date`, `?state=failed`, `?state=answered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/previews/it-is-late.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/previews/it-is-late-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/it-is-late.html (add `?state=no-date`, `?state=failed`, `?state=answered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/it-is-late.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/it-is-late-phone.jpg)
 
 ## Anatomy
 
@@ -87,14 +87,14 @@ Same order. The button fills the width and sits right after the choices. Free da
 
 ## Also consider
 
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
-- [Multi-parcel tracker](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/parts-travel-apart.md): One order in several parcels: each has its own date, progress and contents.
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
-- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
-- Alternative to [Latest order first](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
-- Alternative to [Order status email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/order-status-email.md) in Transactional emails: The same email comes at each stage, with the arrival day on top and all stages below.
-- Alternative to [Back order and pre-order](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/order-now-arrives-later.md) in Stock and delivery date messages: Sold out or not out yet: order today, with the arrival day and payment day shown.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
+- [Multi-parcel tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/parts-travel-apart.md): One order in several parcels: each has its own date, progress and contents.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
+- Alternative to [Latest order first](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
+- Alternative to [Order status email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/order-status-email.md) in Transactional emails: The same email comes at each stage, with the arrival day on top and all stages below.
+- Alternative to [Back order and pre-order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/order-now-arrives-later.md) in Stock and delivery date messages: Sold out or not out yet: order today, with the arrival day and payment day shown.
 
 ## Tested by agents, not by people
 

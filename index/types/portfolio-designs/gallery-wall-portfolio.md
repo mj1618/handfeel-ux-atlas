@@ -3,7 +3,7 @@
 
 Paintings hang at true scale in rooms with floors, visitors and wall labels.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Painters, printmakers, photographers and makers who sell or show single pieces, and small galleries.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Size is felt at once: a 40 cm picture and a 2 m picture do not look alike; Few pieces look deliberate, and each has room; Price, size and sold sit on the label, where gallery visitors look for them
 - Costs: Shows about two pieces per screen; Needs the true size of every work and pictures without background; The room turns into a stage set if the walls get textures, spotlights or perspective
 - Seen in: Nadav Kander: one picture at a time on empty white, with a count and a one-line caption, White Cube: one work fills the page, with only artist, dates and place on it, Alec Soth: a sentence in his own words comes before any work
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/gallery-wall-portfolio.html (add `?state=close-up`, `?state=sold`, `?state=held`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/gallery-wall-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/gallery-wall-portfolio-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-designs/gallery-wall-portfolio.html (add `?state=close-up`, `?state=sold`, `?state=held`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-designs/previews/gallery-wall-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-designs/previews/gallery-wall-portfolio-phone.jpg)
 
 ## Anatomy
 
@@ -86,7 +86,7 @@ At 390 px the largest painting fills the width and the visitor overlaps its corn
 
 ## Also consider
 
-- [Typographic index portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/index-list-portfolio.md): The work is a list of large titles; pointing at one shows it and colours the page.
-- [Dark cinema portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/dark-cinema-portfolio.md): Wide film stills glow on a black page, and a bar you drag shows each one before and after.
-- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
-- Alternative to [Desk with scattered work](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/desk-scatter-portfolio.md): The work lies loose on a cutting mat, seen from above; pick a piece up, or press it to read about it.
+- [Typographic index portfolio](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs/index-list-portfolio.md): The work is a list of large titles; pointing at one shows it and colours the page.
+- [Dark cinema portfolio](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs/dark-cinema-portfolio.md): Wide film stills glow on a black page, and a bar you drag shows each one before and after.
+- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
+- Alternative to [Desk with scattered work](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs/desk-scatter-portfolio.md): The work lies loose on a cutting mat, seen from above; pick a piece up, or press it to read about it.

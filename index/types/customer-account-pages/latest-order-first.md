@@ -3,7 +3,7 @@
 
 Opens on the current order: delivery date, tracking and items. The rest is below.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops where most visits ask where the parcel is, and links from "your order has shipped" emails
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The most common question costs no press at all; What can still be changed is beside the answer: delivery instructions, receipt, report a problem; A late parcel is explained where the person looks, before they write; Older orders open in the same place, one press away, so there is one page to learn
 - Costs: Everything else is under the order and opens in a drawer; Between orders the page shows old news; A subscription is two presses away, and more than a screen down on a phone
 - Seen in: Shopify customer accounts (orders page first)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/latest-order-first.html (add `?state=late`, `?state=several`, `?state=payment-failed`, `?state=no-orders`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/previews/latest-order-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/previews/latest-order-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/customer-account-pages/latest-order-first.html (add `?state=late`, `?state=several`, `?state=payment-failed`, `?state=no-orders`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/customer-account-pages/previews/latest-order-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/customer-account-pages/previews/latest-order-first-phone.jpg)
 
 ## Anatomy
 
@@ -87,20 +87,20 @@ One column: line, title, steps from top to bottom, actions, goods, then earlier 
 
 ## The same job elsewhere
 
-- phone: On the day of delivery the order lives at the top of the screen with the hours that are left, without opening the shop. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- phone: On the day of delivery the order lives at the top of the screen with the hours that are left, without opening the shop. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/)
 - watch: One screen: "Arrives today, 9 to 1" and the step it is at. One button: leave it at the door.
 - voice: "Your grinder arrives on Wednesday between nine and one." Then ask if it should be left at the door.
 - email: The shipping email carries the same title and the four steps, and links to this page with that order on top.
 
 ## Also consider
 
-- [Account overview with sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/account-overview-with-side-menu.md): A sidebar lists the sections. The overview shows the current order and subscription.
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
-- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
-- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
-- Alternative to [Order cards by date](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
-- Alternative to [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- [Account overview with sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/account-overview-with-side-menu.md): A sidebar lists the sections. The overview shows the current order and subscription.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
+- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
+- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
+- Alternative to [Order cards by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
+- Alternative to [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
 
 ## Tested by agents, not by people
 

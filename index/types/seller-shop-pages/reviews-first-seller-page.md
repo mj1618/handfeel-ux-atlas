@@ -3,7 +3,7 @@
 
 Score, star bars and newest reviews come first; products stand beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Used, expensive or breakable goods, and marketplaces where the seller matters more than the product.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "can I trust them?" without a press; The lowest reviews, with the answers of the shop, are one press away; Separate marks show what goes wrong: goods, packing, answers or delivery; Reviews can be searched and narrowed to one kind of thing
 - Costs: Harsh for somebody who has just started; One bad week is the first thing everybody reads; Only four products near the top, the rest behind a link
 - Seen in: eBay seller feedback: the score of the seller with four separate marks behind it
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/reviews-first-seller-page.html (add `?state=bad-review`, `?state=away`, `?state=new`, `?state=closed`, `?state=renamed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/previews/reviews-first-seller-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/previews/reviews-first-seller-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/reviews-first-seller-page.html (add `?state=bad-review`, `?state=away`, `?state=new`, `?state=closed`, `?state=renamed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/reviews-first-seller-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/reviews-first-seller-page-phone.jpg)
 
 ## Anatomy
 
@@ -89,10 +89,10 @@ Average and stars side by side, then the five bars with 40 px each, then the mar
 
 ## Also consider
 
-- [Trust profile](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
-- [Seller panel on the product page](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/seller-panel-on-product-page.md): Press "Sold by" and the seller opens beside the product, not on a new page.
-- [Seller page with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/seller-page-with-tabs.md): Cover and name on top; shop, services, reviews and about in tabs below.
-- Alternative to [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- [Trust profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
+- [Seller panel on the product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-panel-on-product-page.md): Press "Sold by" and the seller opens beside the product, not on a new page.
+- [Seller page with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-page-with-tabs.md): Cover and name on top; shop, services, reviews and about in tabs below.
+- Alternative to [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
 
 ## Tested by agents, not by people
 

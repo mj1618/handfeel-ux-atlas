@@ -3,7 +3,7 @@
 
 Several people add their own things to one order; one person closes it and pays.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Offices, classes, clubs and families: lunches, supplies, uniforms, equipment for new staff.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody collects wishes by email; One delivery and one payment; A limit per person needs no policing
 - Costs: The order waits for the slowest person; Needs an invitation, two views and a closing time; People see each other's names, and perhaps their things; Nothing can be kept for later, and the one who pays cannot raise a number for others
 - Seen in: DoorDash (group orders), Uber Eats (group orders)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/ordering-for-several.html (add `?state=member`, `?state=over-limit`, `?state=ready`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/ordering-for-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/ordering-for-several-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/ordering-for-several.html (add `?state=member`, `?state=over-limit`, `?state=ready`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/previews/ordering-for-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/previews/ordering-for-several-phone.jpg)
 
 ## Anatomy
 
@@ -81,10 +81,10 @@ The bar at the bottom shows how many have chosen and Close the order, for member
 
 ## Also consider
 
-- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
-- [Purchase order checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
-- [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
-- Alternative to [Gifts for several people, by address or link](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/gift-recipients.md) in Gifts, tips and other basket choices: Say who gets which present. Type their address, or let them fill it in by a link.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
+- [Purchase order checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
+- [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- Alternative to [Gifts for several people, by address or link](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/gift-recipients.md) in Gifts, tips and other basket choices: Say who gets which present. Type their address, or let them fill it in by a link.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 When a question needs an app, a card in the chat asks to connect it, then answers.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New users, and apps that only some people need.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The reason is clear: it is your own question; Two presses, and the question is answered; Saying no still gives an answer
 - Costs: Interrupts the first time; People press yes for the answer, not for the right; Easily shown too often
 - Seen in: Kokonut UI (component)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/connect-in-chat.html (add `?state=signing-in`, `?state=connected`, `?state=skipped`, `?state=not-finished`, `?state=ask-administrator`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/connect-in-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/connect-in-chat-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/connect-in-chat.html (add `?state=signing-in`, `?state=connected`, `?state=skipped`, `?state=not-finished`, `?state=ask-administrator`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/connect-in-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/connect-in-chat-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ The card fills the width, both buttons share a row. The sign-in opens as a full 
 
 ## Also consider
 
-- [AI connectors list](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-connectors-list.md): All apps the assistant may use, each with a switch, its sign-in and what it may do there.
-- [Incremental consent: one more right later](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/more-rights-later.md) in Allow an app to use your account (OAuth consent): Switch on a feature, and a small window asks only for the one right it needs.
-- [Allow once or always](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
-- [Just-in-time consent](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/just-in-time-consent.md) in Terms and consent checkboxes: Nothing is asked at sign-up. The question comes when you first use the feature it is for.
+- [AI connectors list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-connectors-list.md): All apps the assistant may use, each with a switch, its sign-in and what it may do there.
+- [Incremental consent: one more right later](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/more-rights-later.md) in Allow an app to use your account (OAuth consent): Switch on a feature, and a small window asks only for the one right it needs.
+- [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
+- [Just-in-time consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/just-in-time-consent.md) in Terms and consent checkboxes: Nothing is asked at sign-up. The question comes when you first use the feature it is for.

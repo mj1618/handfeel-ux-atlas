@@ -3,7 +3,7 @@
 
 Outside hours the chat becomes a short form that says when the answer comes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md
 Rebuild it with the product's own components. 
 
 - Best for: Small teams with opening hours, as the night side of any other chat.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Honest: nobody waits in an empty chat; One complete message instead of five short ones; Cheap to build, and it works with only a mailbox
 - Costs: No promise tonight: only two ready answers and a time; The promised time has to be kept every morning; More fields than a chat
 - Seen in: Gorgias, Zendesk, Shopify Inbox
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/offline-message.html (add `?state=error`, `?state=not-sent`, `?state=sent`, `?state=answered`, `?state=holiday`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/previews/offline-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/previews/offline-message-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/offline-message.html (add `?state=error`, `?state=not-sent`, `?state=sent`, `?state=answered`, `?state=holiday`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/offline-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/offline-message-phone.jpg)
 
 ## Anatomy
 
@@ -86,11 +86,11 @@ Almost full screen, one column, with Send fixed at the bottom. The email field b
 
 ## Also consider
 
-- [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
-- [Contact form with details beside](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
-- [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
-- Alternative to [Contact form with topic routing](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
-- Alternative to [Message us button](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/message-us-button.md) in Call bars, app badges and open-now marks: Press it and your own chat app opens with the first sentence already written.
+- [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
+- [Contact form with details beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
+- [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
+- Alternative to [Contact form with topic routing](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
+- Alternative to [Message us button](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/message-us-button.md) in Call bars, app badges and open-now marks: Press it and your own chat app opens with the first sentence already written.
 
 ## Tested by agents, not by people
 

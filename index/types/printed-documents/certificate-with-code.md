@@ -3,7 +3,7 @@
 
 One page with a name, a date and a code. Anybody can scan it and see if it is real.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Course certificates, tickets, permits, vouchers and warranties that are shown to somebody who does not know you.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A stranger can check it in seconds, without an account; A mistake can be withdrawn after it was printed; Copies of a ticket do not work twice
 - Costs: The check page has to stay online as long as the paper lives; The code shows a name to whoever holds it: keep the page short; Needs a phone or a computer at the place where it is checked
 - Seen in: Moodle Workplace, Certifier, EventCreate, GoTickets
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/certificate-with-code.html (add `?state=ticket`, `?state=long-name`, `?state=withdrawn`, `?state=code-not-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/certificate-with-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/certificate-with-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/certificate-with-code.html (add `?state=ticket`, `?state=long-name`, `?state=withdrawn`, `?state=code-not-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/certificate-with-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/certificate-with-code-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ The page is shown whole, with the check below it and print at the bottom. For th
 
 ## The same job elsewhere
 
-- phone: The ticket on the screen with a large code, one per person. See [Ticket wallet](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
+- phone: The ticket on the screen with a large code, one per person. See [Ticket wallet](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
 - watch: Only the code, full screen and bright, when you are near the place.
 - kiosk: A gate that reads the code and shows a tick or a cross with one reason.
 
 ## Also consider
 
-- [Ticket wallet](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
-- [Invoice PDF](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
-- [Guided contract signing](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
-- Alternative to [Inspection report with problems first](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/inspection-report.md) in Inspections and safety checklists: A page to send or print: the result and each problem with its photo first, then every check.
+- [Ticket wallet](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
+- [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
+- Alternative to [Inspection report with problems first](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/inspection-report.md) in Inspections and safety checklists: A page to send or print: the result and each problem with its photo first, then every check.
 
 ## Tested by agents, not by people
 

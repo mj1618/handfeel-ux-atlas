@@ -3,7 +3,7 @@
 
 Tells one customer’s story in three parts, with a box of facts at the side.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Purchases that take weeks and more than one person: sales sends the link, everybody reads as far as they need
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody knows the order, so people find their part at once; The short version on top is enough for most; Works with figures, without figures and without a name; Easy to write to a template
 - Costs: Predictable: the tenth one reads like the first; The result comes last in the text, so the short version has to carry it; Needs somebody who writes well; How the switch went is only a paragraph
 - Seen in: Attio (facts about the company, parts under headings), GitHub (problem and solution summary of a featured story), BuildOps (challenge, solution, value, with a customer snapshot)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/problem-solution-result-story.html (add `?state=no-name`, `?state=no-figures`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/previews/problem-solution-result-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/previews/problem-solution-result-story-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/case-study-pages/problem-solution-result-story.html (add `?state=no-name`, `?state=no-figures`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/case-study-pages/previews/problem-solution-result-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/case-study-pages/previews/problem-solution-result-story-phone.jpg)
 
 ## Anatomy
 
@@ -89,13 +89,13 @@ One column in this order: title, sentence, the three short parts as rows, pictur
 
 ## Also consider
 
-- [Results-first case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/results-first-case-study.md): Three large figures come first; charts and text below explain each one.
-- [Implementation timeline case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/implementation-timeline-case-study.md): Shows the switch week by week: what was done, by whom, and what went wrong.
-- [Featured customer story](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
-- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
-- [Selected case studies](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/selected-case-studies.md) in Portfolio pages: Three to five projects told in full on the page, each beside a large picture.
-- Alternative to [Customer story index with filters](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/story-index-with-filters.md): Lists all stories as cards; filter by trade, size and use to find one like you.
-- Alternative to [Customer interview page](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/customer-interview-page.md): Questions and answers in the customer’s words, with a film that follows the text.
+- [Results-first case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/results-first-case-study.md): Three large figures come first; charts and text below explain each one.
+- [Implementation timeline case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/implementation-timeline-case-study.md): Shows the switch week by week: what was done, by whom, and what went wrong.
+- [Featured customer story](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- [Selected case studies](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/selected-case-studies.md) in Portfolio pages: Three to five projects told in full on the page, each beside a large picture.
+- Alternative to [Customer story index with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/story-index-with-filters.md): Lists all stories as cards; filter by trade, size and use to find one like you.
+- Alternative to [Customer interview page](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/customer-interview-page.md): Questions and answers in the customer’s words, with a film that follows the text.
 
 ## Tested by agents, not by people
 

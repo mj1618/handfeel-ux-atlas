@@ -3,7 +3,7 @@
 
 A full-width list sorted by distance. One button swaps it for the map.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, and shops, clinics and pick-up points where "which is nearest" is the question
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Room for more facts per result than any other layout; No map to fight with while scrolling; Fast on a slow line: the map is not drawn until somebody asks; The easiest one to use without seeing or pointing
 - Costs: On a computer many people never press Map; You have to remember what was where; Two homes 400 m away can lie in opposite directions, and the list does not show it
 - Seen in: Store locators, Hotel and holiday home sites that open as a list
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/list-first-with-map-toggle.html (add `?state=map`, `?state=no-location`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/previews/list-first-with-map-toggle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/previews/list-first-with-map-toggle-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/list-first-with-map-toggle.html (add `?state=map`, `?state=no-location`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/previews/list-first-with-map-toggle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/previews/list-first-with-map-toggle-phone.jpg)
 
 ## Anatomy
 
@@ -83,17 +83,17 @@ The switch becomes a dark round-ended button at the bottom centre: "Map", then "
 - phone: The same page: it is the phone form by design.
 - watch: The three nearest with distance and a direction arrow. Pressing one starts directions.
 - voice: "The nearest is 200 metres away, on School Avenue. Next one?".
-- tablet: There is room for both: show the split in landscape. See [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
-- Equivalent to [Split list and map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- tablet: There is room for both: show the split in landscape. See [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
+- Equivalent to [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 
 ## Also consider
 
-- [Office locations page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
-- [Directory pages](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages.md): Find the right business, app or service among many you do not know.
-- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
-- [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/map-with-bottom-sheet.md): The map fills the screen. Pull a sheet up from the bottom for the list.
-- Alternative to [Property search with cards](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/property-cards-and-search.md) in Property and rental listings: search and pages: Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
-- Alternative to [Marketplace feed near you](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/nearby-feed.md) in Selling something: The newest things within a few kilometres, with distance on each and no search needed.
+- [Office locations page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md): Find the right business, app or service among many you do not know.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
+- [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/map-with-bottom-sheet.md): The map fills the screen. Pull a sheet up from the bottom for the list.
+- Alternative to [Property search with cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/property-cards-and-search.md) in Property and rental listings: search and pages: Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
+- Alternative to [Marketplace feed near you](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/nearby-feed.md) in Selling something: The newest things within a few kilometres, with distance on each and no search needed.
 
 ## Tested by agents, not by people
 

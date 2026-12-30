@@ -3,7 +3,7 @@
 
 Releases run down one page by date: one story with a picture, then short lines.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Hosted products that change every few weeks, read by customers who drop in now and then
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows at a glance that the product is alive; One simple habit for the people who write it; Returning readers see where they stopped last time; Holds a big story and a tiny fix on the same page
 - Costs: A deadline sinks as newer entries arrive, so it needs a notice on top. That one names only the nearest; Long to scroll when somebody looks for an old change; Weeks without news are visible to everybody
 - Seen in: Linear, Notion, GitHub
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/dated-changelog-stream.html (add `?state=filtered`, `?state=older`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/previews/dated-changelog-stream.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/previews/dated-changelog-stream-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/changelog-pages/dated-changelog-stream.html (add `?state=filtered`, `?state=older`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/changelog-pages/previews/dated-changelog-stream.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/changelog-pages/previews/dated-changelog-stream-phone.jpg)
 
 ## Anatomy
 
@@ -90,18 +90,18 @@ One column. Date and version stand in one line above the entry. Kind and part of
 ## The same job elsewhere
 
 - phone: A sheet after the app was updated, at most once, with one picture, three lines and Continue. The full list is under Settings, About.
-- tv: Releases at the left, the chosen one at the right, three lines each, no search. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
-- terminal: Print the newest three releases, and page through the rest. See [List in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/)
-- Equivalent to [Product update email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/product-update-email.md) in Newsletters and promotion emails: Each new feature gets a picture of the screen, two sentences and a link that opens it.
+- tv: Releases at the left, the chosen one at the right, three lines each, no search. See [List on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/)
+- terminal: Print the newest three releases, and page through the rest. See [List in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/stacked-lists-on-terminal/)
+- Equivalent to [Product update email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/product-update-email.md) in Newsletters and promotion emails: Each new feature gets a picture of the screen, two sentences and a link that opens it.
 
 ## Also consider
 
-- [Version list by change type](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/version-list-with-change-types.md): Every version has its number, with changes under Added, Changed, Removed and Fixed.
-- [Blog list by year](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/dated-text-list.md) in Blog and news front pages: All posts as plain dated rows under their year, with no pictures.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- [What changed since you last read](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/changes-since-last-read.md) in Team wiki pages: Only the lines that changed in pages you know, old crossed out and new marked.
-- Alternative to [What’s new panel](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/what-is-new.md) in Product tours, hints and what’s new: A count in the top bar opens a short dated list of changes, each with Try it.
-- Alternative to [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/public-roadmap-with-shipped-items.md): Ideas, plans, current work and shipped items stand side by side, and people vote.
+- [Version list by change type](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/version-list-with-change-types.md): Every version has its number, with changes under Added, Changed, Removed and Fixed.
+- [Blog list by year](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/dated-text-list.md) in Blog and news front pages: All posts as plain dated rows under their year, with no pictures.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
+- [What changed since you last read](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/changes-since-last-read.md) in Team wiki pages: Only the lines that changed in pages you know, old crossed out and new marked.
+- Alternative to [What’s new panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/what-is-new.md) in Product tours, hints and what’s new: A count in the top bar opens a short dated list of changes, each with Try it.
+- Alternative to [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/public-roadmap-with-shipped-items.md): Ideas, plans, current work and shipped items stand side by side, and people vote.
 
 ## Tested by agents, not by people
 

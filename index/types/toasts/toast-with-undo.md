@@ -3,7 +3,7 @@
 
 Says what happened and gives you a few seconds to take it back.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md
 Rebuild it with the product's own components. 
 
 - Best for: Quick, reversible actions: archive, move, delete to a bin, send, mark as paid.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Replaces "Are you sure?" for everything that can be undone; Always in the same place, also after a change of page; Little to build and widely understood
 - Costs: After 8 seconds the way back is on another tab; Only the last action has a button; On a phone it covers the buttons of the last rows; Says nothing when a save fails later
 - Seen in: Gmail, after sending a message, Base UI, the undo example
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/toast-with-undo.html (add `?state=many`, `?state=undone`, `?state=slow-undo`, `?state=expired`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/previews/toast-with-undo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/previews/toast-with-undo-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/toasts/toast-with-undo.html (add `?state=many`, `?state=undone`, `?state=slow-undo`, `?state=expired`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/toasts/previews/toast-with-undo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/toasts/previews/toast-with-undo-phone.jpg)
 
 ## Anatomy
 
@@ -79,20 +79,20 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 ## The same job elsewhere
 
 - phone: A snackbar above the tab bar, closed with a sideways swipe.
-- phone: Triage by swiping: the row leaves with the finger and the undo toast is the safety net. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: Triage by swiping: the row leaves with the finger and the undo toast is the safety net. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - watch: A full-screen tick, with Undo as the first button for a few seconds.
 - tv: One line at the bottom with "Press back to undo"; the remote's focus stays where it was.
 - voice: "Done, invoice 2046 is paid." Then "undo that" works for the next request.
 
 ## Also consider
 
-- [Basic toast](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/basic-toast.md): A small card slides in at the bottom, says one thing and leaves by itself.
-- [Inline confirmation](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/inline-confirmation.md): No toast: the row or button you pressed says it worked, with Undo beside it.
-- [Stacked toasts](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/stacked-toasts.md): Several toasts pile up; open the pile to undo any one of them.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
-- Alternative to [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
-- Alternative to [Message beside the button](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
-- Alternative to [Email compose window](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/email-compose-window.md) in Message composers: A window in the corner with To, Subject and text, while the page behind stays usable.
+- [Basic toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/basic-toast.md): A small card slides in at the bottom, says one thing and leaves by itself.
+- [Inline confirmation](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/inline-confirmation.md): No toast: the row or button you pressed says it worked, with Undo beside it.
+- [Stacked toasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/stacked-toasts.md): Several toasts pile up; open the pile to undo any one of them.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- Alternative to [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- Alternative to [Message beside the button](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
+- Alternative to [Email compose window](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/email-compose-window.md) in Message composers: A window in the corner with To, Subject and text, while the page behind stays usable.
 
 ## Tested by agents, not by people
 

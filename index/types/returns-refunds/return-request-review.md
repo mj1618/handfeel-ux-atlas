@@ -3,7 +3,7 @@
 
 Requests that fit your rules are approved together; the rest you decide one by one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops where customers may ask for exceptions: late, final sale, faulty, or many returns.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Most requests need one press together; The broken rule, photo and history are beside the decision; A third way besides yes and no: money to keep the item
 - Costs: Customers wait for an answer; Rules have to be written down first; Judging people by past returns can be unfair
 - Seen in: Shopify, AfterShip, eBay
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/return-request-review.html (add `?state=inside-the-rules`, `?state=late-request`, `?state=offer-money`, `?state=decline`, `?state=none-left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/return-request-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/return-request-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/return-request-review.html (add `?state=inside-the-rules`, `?state=late-request`, `?state=offer-money`, `?state=decline`, `?state=none-left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/return-request-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/return-request-review-phone.jpg)
 
 ## Anatomy
 
@@ -74,16 +74,16 @@ First the list, then one request on the full screen with "All requests" on top. 
 
 ## The same job elsewhere
 
-- phone: One request per card: swipe to approve, swipe the other way to open the answers. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
-- tablet: The same two panes, with the photo larger. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: One request per card: swipe to approve, swipe the other way to open the answers. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
+- tablet: The same two panes, with the photo larger. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - watch: Only the count and "Approve all 4". Exceptions wait for a larger screen.
 
 ## Also consider
 
-- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- [Self-service return request](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/self-service-return-request.md): The customer picks items, a reason and what they want, and gets a return code at once.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- [Self-service return request](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/self-service-return-request.md): The customer picks items, a reason and what they want, and gets a return code at once.
 
 ## Tested by agents, not by people
 

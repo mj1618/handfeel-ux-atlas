@@ -3,7 +3,7 @@
 
 The table keeps the columns that fit. Press a row to unfold the others.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Tables that are scanned by two columns, with details needed now and then: stock, members, payments
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Still a table with heads that sort; Details open under the row, so the place in the list is never lost and two rows can be open together; One rule covers every width: as room grows, columns come back one by one
 - Costs: Showing and then sorting by a hidden column takes five presses, the most of these options; The hidden columns are easy to miss without a clear sign on the row; An opened row pushes the others down; Somebody has to rank the columns, and will not please everybody
 - Seen in: DataTables (Responsive extension)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/priority-columns.html (add `?state=one-open`, `?state=several-open`, `?state=other-columns`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/previews/priority-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/previews/priority-columns-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/small-screen-tables/priority-columns.html (add `?state=one-open`, `?state=several-open`, `?state=other-columns`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/small-screen-tables/previews/priority-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/small-screen-tables/previews/priority-columns-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ This is the phone form: two columns beside the customer at 360 to 430 px. From a
 
 ## The same job elsewhere
 
-- desktop: With all columns visible, the row opens for things that were never columns: notes, photos, history. See [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- desktop: With all columns visible, the row opens for things that were never columns: notes, photos, history. See [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - tablet: The same rule gives four to six columns; the arrow goes away when nothing is folded.
-- car: The same idea of rank: when attention is short, lower-ranked text leaves the row first. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- car: The same idea of rank: when attention is short, lower-ranked text leaves the row first. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
 
 ## Also consider
 
-- [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/two-line-rows.md): Each row becomes a two-line list item. Press it to see every field.
-- [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md): The name column stays in place while the other columns scroll sideways.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- Alternative to [Horizontal scroll area](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/sideways-scroll-area.md) in Scroll areas, sticky parts and back to top: Wide content moves left and right inside its frame, the page stays still.
-- Alternative to [Column chooser panel](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
-- Alternative to [Table as stacked cards](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/labelled-cards.md): Each row becomes a card that lists every field with its label.
+- [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/two-line-rows.md): Each row becomes a two-line list item. Press it to see every field.
+- [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/fixed-name-column.md): The name column stays in place while the other columns scroll sideways.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- Alternative to [Horizontal scroll area](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/sideways-scroll-area.md) in Scroll areas, sticky parts and back to top: Wide content moves left and right inside its frame, the page stays still.
+- Alternative to [Column chooser panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
+- Alternative to [Table as stacked cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/labelled-cards.md): Each row becomes a card that lists every field with its label.
 
 ## Tested by agents, not by people
 

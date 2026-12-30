@@ -3,7 +3,7 @@
 
 One large picture in the page with small ones below it; press a small one to swap.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: A product, a home, a room or a car: 3 to 20 pictures of one thing, looked at beside its price and facts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody sees how many pictures there are and what is on them; One press goes straight to the floor plan, without passing ten others; The page, the price and the button stay in view
 - Costs: Takes a lot of height near the top of the page; The large picture is still smaller than the screen, so a full-screen view is needed too; More than about 14 pictures no longer fit in one row; Made for looking only: there is no download, and the line under it is all the text it holds
 - Seen in: SAP Fiori, Most online shops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/image-gallery-with-thumbnails.html (add `?state=magnified`, `?state=many`, `?state=one`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/image-gallery-with-thumbnails.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/image-gallery-with-thumbnails-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/image-gallery-with-thumbnails.html (add `?state=magnified`, `?state=many`, `?state=one`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/image-gallery-with-thumbnails.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/image-gallery-with-thumbnails-phone.jpg)
 
 ## Anatomy
 
@@ -77,18 +77,18 @@ The picture runs from edge to edge and is swiped. The arrows are left out, the s
 
 - phone: Edge to edge and swiped, with the small pictures below.
 - tablet: Large picture on the left, small ones as a column beside it in landscape.
-- tv: Moving along the row changes the large picture behind it. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: Moving along the row changes the large picture behind it. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - kiosk: Small pictures at least 20 mm wide, large picture above them.
 - voice: Reads the descriptions, and can send the pictures to the phone.
 
 ## Also consider
 
-- [Image lightbox](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/picture-in-full.md): Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
-- [Carousel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/row-that-slides.md): A row of cards that slides sideways; the last one is cut off to show there is more.
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
-- Alternative to [Main picture with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/main-picture-with-thumbnails.md) in Product picture galleries: One large picture with small ones beside or below it; press a small one to change it.
-- Alternative to [File cards with a preview](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-cards-with-preview.md) in File and document lists: A small picture of the first page or photo, with the name below.
-- Alternative to [Large pictures in a column](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/large-picture-column.md) in Product image zoom and size views: All pictures stand large below each other, while price and button stay beside them.
+- [Image lightbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/picture-in-full.md): Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+- [Carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/row-that-slides.md): A row of cards that slides sideways; the last one is cut off to show there is more.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- Alternative to [Main picture with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries/main-picture-with-thumbnails.md) in Product picture galleries: One large picture with small ones beside or below it; press a small one to change it.
+- Alternative to [File cards with a preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists/file-cards-with-preview.md) in File and document lists: A small picture of the first page or photo, with the name below.
+- Alternative to [Large pictures in a column](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/large-picture-column.md) in Product image zoom and size views: All pictures stand large below each other, while price and button stay beside them.
 
 ## Tested by agents, not by people
 

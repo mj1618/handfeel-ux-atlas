@@ -3,7 +3,7 @@
 
 One press takes a thing out of the list; it is kept and can come back.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects, mail, customers, products and anything with a history
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The list shows only what is alive; No fear: nothing is lost; No question to answer first
 - Costs: Needs a place where archived things live; Search has to say whether it looks there too
 - Seen in: Gmail: out of the inbox, still in All mail, key E, Trello: archived items in the board menu, with Restore, Slack: an archived channel is closed but readable
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/archive-button.html (add `?state=archived-list`, `?state=nothing-archived`, `?state=all-archived`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/archive-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/archive-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/single-job-buttons/archive-button.html (add `?state=archived-list`, `?state=nothing-archived`, `?state=all-archived`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/single-job-buttons/previews/archive-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/single-job-buttons/previews/archive-button-phone.jpg)
 
 ## Anatomy
 
@@ -72,13 +72,13 @@ Same button at the end of the row, 44 px. A swipe to the left may do the same, n
 
 ## The same job elsewhere
 
-- phone: Swipe the row: a short pull archives, a long one does the second thing. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: Swipe the row: a short pull archives, a long one does the second thing. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - watch: Swipe left on a message, then a large Archive button.
 - voice: "Archive that", answered with what was archived and "undo".
 
 ## Also consider
 
-- [Edit and Done button](https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons/edit-and-done-button.md): Edit shows rename, move and remove tools on every row; Done puts them away.
-- [Show and hide toggle](https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons/show-and-hide-toggle.md): An eye on the row keeps the thing but takes it out of view.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
-- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- [Edit and Done button](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/edit-and-done-button.md): Edit shows rename, move and remove tools on every row; Done puts them away.
+- [Show and hide toggle](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/show-and-hide-toggle.md): An eye on the row keeps the thing but takes it out of view.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.

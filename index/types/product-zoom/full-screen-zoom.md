@@ -3,7 +3,7 @@
 
 Press the picture and it fills the screen; pinch, scroll or press to go closer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nearly every shop. The one way that works the same on all devices.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Closest view, up to five times; Fingers, wheel, buttons and keys all work; The whole screen for the picture
 - Costs: One press away from price and button; Needs large originals; Easy to build badly: page zooms, place gets lost
 - Seen in: Shops built with PhotoSwipe, Large marketplaces and fashion shops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/full-screen-zoom.html (add `?state=open`, `?state=zoomed`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/full-screen-zoom.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/full-screen-zoom-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/full-screen-zoom.html (add `?state=open`, `?state=zoomed`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/previews/full-screen-zoom.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/previews/full-screen-zoom-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ The same, without the side arrows: swipe instead. Name and buttons on top, small
 
 ## Also consider
 
-- [Image lightbox](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
-- [Hover zoom](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/hover-zoom.md): Point at the picture and a panel beside it shows that part enlarged.
-- Alternative to [Main picture with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/main-picture-with-thumbnails.md) in Product picture galleries: One large picture with small ones beside or below it; press a small one to change it.
-- Alternative to [Whole image, never cropped](https://mj1618.github.io/handfeel-ux-library/index/types/images/whole-image.md) in Images and captions: The picture gets smaller until all of it fits in the box. Nothing is cut off.
+- [Image lightbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+- [Hover zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/hover-zoom.md): Point at the picture and a panel beside it shows that part enlarged.
+- Alternative to [Main picture with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries/main-picture-with-thumbnails.md) in Product picture galleries: One large picture with small ones beside or below it; press a small one to change it.
+- Alternative to [Whole image, never cropped](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/whole-image.md) in Images and captions: The picture gets smaller until all of it fits in the box. Nothing is cut off.

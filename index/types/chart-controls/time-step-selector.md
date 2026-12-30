@@ -3,7 +3,7 @@
 
 By hour, day, week or month; Automatic picks a step that fits the period.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every chart over time where the period can be changed
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Never too many bars and never one; Steps that make no sense say why; The choice comes back when the period allows it again
 - Costs: Automatic can surprise somebody who compares two periods; One more control beside the period
 - Seen in: Azure Monitor, PostHog
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/time-step-selector.html (add `?state=week`, `?state=step-does-not-fit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/time-step-selector.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/time-step-selector-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/time-step-selector.html (add `?state=week`, `?state=step-does-not-fit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/time-step-selector.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/time-step-selector-phone.jpg)
 
 ## Anatomy
 
@@ -67,12 +67,12 @@ Period and step share a row. The menu comes up from below.
 
 ## The same job elsewhere
 
-- phone: Only the period is chosen, the step always follows. See [Trend chart on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/trend-charts-on-phone/component.json): Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/trend-charts-on-phone/)
-- watch: Day, week, month as pages. See [Trend chart on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/trend-charts-on-watch/component.json): Read ahead or behind in words above a small line, then turn the crown to go from point to point. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/trend-charts-on-watch/)
+- phone: Only the period is chosen, the step always follows. See [Trend chart on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/trend-charts-on-phone/component.json): Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/trend-charts-on-phone/)
+- watch: Day, week, month as pages. See [Trend chart on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/trend-charts-on-watch/component.json): Read ahead or behind in words above a small line, then turn the crown to go from point to point. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/trend-charts-on-watch/)
 - voice: "Sales by week for the last three months".
 
 ## Also consider
 
-- [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
-- [Unfinished period marker](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/unfinished-period.md) in Chart axes, gaps, limits and marked periods: The bar of the week that is still running is hatched, with a dashed outline of its likely end.
-- [Date ranges and periods](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+- [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
+- [Unfinished period marker](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/unfinished-period.md) in Chart axes, gaps, limits and marked periods: The bar of the week that is still running is hatched, with a dashed outline of its likely end.
+- [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.

@@ -3,7 +3,7 @@
 
 A cross at the end of the box, only while there is text. Press it, or Escape, to empty the box.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Filters, lookups and search boxes, and values that people try one after the other.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Emptying takes one press instead of select all and delete, which is hard on a phone; The cross also shows that a filter is on; The caret stays, so the next word can follow at once
 - Costs: Takes about 36 px from the text; One more stop with Tab in every box that has it; One wrong press empties the box; undo helps only those who know the shortcut
 - Seen in: IBM Carbon search (cross after the first letter, Escape clears), Mantine (clear button for any input), Shopify Polaris (text field with clear button)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/clear-button.html (add `?state=filters-a-list`, `?state=no-matches`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/clear-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/clear-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/clear-button.html (add `?state=filters-a-list`, `?state=no-matches`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/clear-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/clear-button-phone.jpg)
 
 ## Anatomy
 
@@ -85,7 +85,7 @@ The same, with a box of 44 px. The cross looks the same but answers in the full 
 
 ## Also consider
 
-- [Text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
-- [Input with a button or menu](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/field-with-attached-button.md): A button or a small menu is joined to the box, so both look and work as one thing.
-- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
-- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- [Text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- [Input with a button or menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/field-with-attached-button.md): A button or a small menu is joined to the box, so both look and work as one thing.
+- [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.

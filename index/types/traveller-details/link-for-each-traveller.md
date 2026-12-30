@@ -3,7 +3,7 @@
 
 Everybody fills in their own passport by link. You see who is done, but not their numbers.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups, tours, company trips and conferences booked by one person.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No passport numbers in chats and emails; Each person checks their own name; The booker sees at once who is missing
 - Costs: Someone always answers late; Names must be known before the last ticket day
 - Seen in: TrovaTrip (several travellers in one booking)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/link-for-each-traveller.html (add `?state=nobody-yet`, `?state=what-they-see`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/link-for-each-traveller.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/link-for-each-traveller-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/link-for-each-traveller.html (add `?state=nobody-yet`, `?state=what-they-see`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/link-for-each-traveller.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/link-for-each-traveller-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Buttons stand under the name. Sending opens the share sheet of the phone.
 
 ## Also consider
 
-- [Saved travellers](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/saved-travellers.md): Tick who comes along. Names, birth dates and passports are already there.
-- [Attendee names on each ticket](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/name-on-each-ticket.md) in Ticket type and quantity pickers: Each ticket is a line for a name. Fill it in now, later, or send a link.
-- [Delegate a question](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/delegate-a-question.md) in Multi-step forms: Ask somebody else for one answer. They reply from a link, and it lands in your form.
+- [Saved travellers](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/saved-travellers.md): Tick who comes along. Names, birth dates and passports are already there.
+- [Attendee names on each ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/name-on-each-ticket.md) in Ticket type and quantity pickers: Each ticket is a line for a name. Fill it in now, later, or send a link.
+- [Delegate a question](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/delegate-a-question.md) in Multi-step forms: Ask somebody else for one answer. They reply from a link, and it lands in your form.

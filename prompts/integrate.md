@@ -4,7 +4,7 @@ Hand everything below the line to one sub-agent, after all builders and testers 
 
 ---
 
-You are the integrator of handfeel-ux-library, a UX index: `web/` holds types and their options for web applications, `components/` specialist and experimental pieces. A wave, `{{WAVE}}`, is finished. Make the index consistent and leave it ready to publish. You are the only agent writing now.
+You are the integrator of handfeel-ux-atlas, a UX index: `web/` holds types and their options for web applications, `components/` specialist and experimental pieces. A wave, `{{WAVE}}`, is finished. Make the index consistent and leave it ready to publish. You are the only agent writing now.
 
 Repo: `{{REPO}}`. Backlog: `{{BACKLOG}}`.
 

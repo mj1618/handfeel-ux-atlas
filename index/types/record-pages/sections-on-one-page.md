@@ -3,7 +3,7 @@
 
 Everything on one long page, with a list of sections beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Reading, checking or printing a whole record, and finding a word anywhere in it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing is hidden behind a tab, so nothing is missed; The search and print of the browser just work; A part can be edited as a whole, with one Save; It grows: a tenth part does not change the layout
 - Costs: Long, and the last parts are far away; The page loads everything at once; The next step scrolls out of sight; Changing one fact opens the form of its section, about twice the presses of editing in place
 - Seen in: SAP UI5
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/sections-on-one-page.html (add `?state=scrolled`, `?state=folded`, `?state=editing`, `?state=archived`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/sections-on-one-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/sections-on-one-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/sections-on-one-page.html (add `?state=scrolled`, `?state=folded`, `?state=editing`, `?state=archived`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/sections-on-one-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/sections-on-one-page-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ The list becomes one line that stays under the top bar: "Section: Parts, 5 of 9"
 
 - phone: One page with a line on top that says where you are and opens the list of parts.
 - tablet: The list of parts folds to the line on top in portrait and stands beside the page in landscape.
-- desktop: To see two far parts of one long record together, fold away what is between them. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/)
+- desktop: To see two far parts of one long record together, fold away what is between them. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/)
 - voice: Read the names of the parts with their one-line answers, then read the one that is asked for.
 
 ## Also consider
 
-- [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md): The header stays; messages, parts, files and money each get a tab.
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
-- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
-- [Long form with section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
-- [Accordion with value summary](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
-- Alternative to [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- Alternative to [One-page profile with sections](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/one-page-profile-with-sections.md) in Public profile pages: Everything on one long page: about, work, services and reviews under each other.
-- Alternative to [First few, then show all](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/first-few-then-all.md) in Lists and feeds: Five rows and a button, Show all 23 orders. The rest opens in the same place.
+- [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md): The header stays; messages, parts, files and money each get a tab.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- [Long form with section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
+- [Accordion with value summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
+- Alternative to [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- Alternative to [One-page profile with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/one-page-profile-with-sections.md) in Public profile pages: Everything on one long page: about, work, services and reviews under each other.
+- Alternative to [First few, then show all](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/first-few-then-all.md) in Lists and feeds: Five rows and a button, Show all 23 orders. The rest opens in the same place.
 
 ## Tested by agents, not by people
 

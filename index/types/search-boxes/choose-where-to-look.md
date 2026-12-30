@@ -3,7 +3,7 @@
 
 Choose where to look, such as Orders or Items, right in the search field.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with several big collections, folders or sites, for people who know which one they want.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No results of the wrong kind to read past; The words can stay short, because the place says the rest; The grey example text can say exactly what works in that place
 - Costs: People overlook where it looks and believe a thing is not there; One more choice before the search; Takes width from the field, most of all on a phone
 - Seen in: Shops with a menu of departments in the search box, SAP UI5 (search with a scope)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/choose-where-to-look.html (add `?state=everywhere`, `?state=wrong-place`, `?state=nothing`, `?state=misspelt`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/choose-where-to-look.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/choose-where-to-look-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/choose-where-to-look.html (add `?state=everywhere`, `?state=wrong-place`, `?state=nothing`, `?state=misspelt`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/choose-where-to-look.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/choose-where-to-look-phone.jpg)
 
 ## Anatomy
 
@@ -77,13 +77,13 @@ The menu keeps its place in front and opens as a sheet from the bottom. The Sear
 
 ## The same job elsewhere
 
-- phone: A row of kinds just above the field at the bottom of the screen. See [Search on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/)
-- tablet: Kinds as a row under the field. See [Search on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/search-boxes-on-tablet/component.json): Results narrow in the left column while the order you opened stays on the right, with the matching lines marked. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/search-boxes-on-tablet/)
+- phone: A row of kinds just above the field at the bottom of the screen. See [Search on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/)
+- tablet: Kinds as a row under the field. See [Search on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/search-boxes-on-tablet/component.json): Results narrow in the left column while the order you opened stays on the right, with the matching lines marked. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/search-boxes-on-tablet/)
 - desktop: A row under the search field of a window: This folder, This computer.
 - voice: Said in the sentence: find orders for Harlow.
 
 ## Also consider
 
-- [Grouped global search](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/everything-by-kind.md): One search over customers, orders, items and suppliers, grouped by kind.
-- [Search with filter tokens](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/words-become-filters.md): Type status:unpaid and it turns into a filter chip inside the search field.
-- [Quick filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/one-press-chips.md) in Filters: Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
+- [Grouped global search](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/everything-by-kind.md): One search over customers, orders, items and suppliers, grouped by kind.
+- [Search with filter tokens](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/words-become-filters.md): Type status:unpaid and it turns into a filter chip inside the search field.
+- [Quick filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/one-press-chips.md) in Filters: Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.

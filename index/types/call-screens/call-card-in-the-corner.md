@@ -3,7 +3,7 @@
 
 A small card or a bar on top holds the call while you go on working.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-screens.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: CRM, orders and help desk, where people read and write while they talk.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Order, customer and note are in sight during the call; Can be moved, or shrunk to a bar on top; The note is saved where it belongs
 - Costs: Always covers something; Small buttons, one hand on the mouse
 - Seen in: Slack huddles
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/call-card-in-the-corner.html (add `?state=bar-on-top`, `?state=on-hold`, `?state=keypad`, `?state=transfer`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/call-card-in-the-corner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/call-card-in-the-corner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/call-card-in-the-corner.html (add `?state=bar-on-top`, `?state=on-hold`, `?state=keypad`, `?state=transfer`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/call-card-in-the-corner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/call-card-in-the-corner-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ Starts as the bar on top with Mute, Open and Hang up. Open shows the card across
 
 ## Also consider
 
-- [Voice call screen](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/voice-call-screen.md): One name, the time, six round buttons and a red one to hang up.
-- [Video call](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
-- [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/log-a-call.md) in Customer profiles and duplicates: After a call, press how it went, write a line, and set the next step in one form.
-- Alternative to [Video call with control bar](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/video-call-with-control-bar.md): Faces above, and one row of labelled buttons at the foot that never moves.
+- [Voice call screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/voice-call-screen.md): One name, the time, six round buttons and a red one to hang up.
+- [Video call](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
+- [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/log-a-call.md) in Customer profiles and duplicates: After a call, press how it went, write a line, and set the next step in one form.
+- Alternative to [Video call with control bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/video-call-with-control-bar.md): Faces above, and one row of labelled buttons at the foot that never moves.

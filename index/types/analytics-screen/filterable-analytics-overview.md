@@ -3,7 +3,7 @@
 
 Four figures, one chart and four lists; press any row to narrow the whole page.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weekly looks by owners, marketers and product teams who want the reason on the same page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Names the group that moved most, without a press; Everything on the page follows one filter; Nothing to set up or to learn
 - Costs: Only the figures you chose for it; Four lists make a long page on a phone; One split at a time: two combined need two presses
 - Seen in: Plausible (metrics, graph, lists that filter)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/filterable-analytics-overview.html (add `?state=filtered`, `?state=too-few`, `?state=late-data`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/previews/filterable-analytics-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/previews/filterable-analytics-overview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/analytics-screen/filterable-analytics-overview.html (add `?state=filtered`, `?state=too-few`, `?state=late-data`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/analytics-screen/previews/filterable-analytics-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/analytics-screen/previews/filterable-analytics-overview-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ One column. Figures two by two, chart 220 px high, the button under the sentence
 
 ## The same job elsewhere
 
-- phone: The four figures, then the sentence. Lists open one at a time. See [Dashboard in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/dashboards-on-phone/component.json): Swipe from all locations to one, settle the urgent things at the top, and pull a figure up to see what caused it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/dashboards-on-phone/)
-- tablet: Two columns of lists in landscape, one in portrait. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/)
-- tv: Figures and chart only. Nothing can be pressed, so no lists. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/)
-- watch: One figure with its change, and only when it left its usual range. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- phone: The four figures, then the sentence. Lists open one at a time. See [Dashboard in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/dashboards-on-phone/component.json): Swipe from all locations to one, settle the urgent things at the top, and pull a figure up to see what caused it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/dashboards-on-phone/)
+- tablet: Two columns of lists in landscape, one in portrait. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/dashboards-on-tablet/)
+- tv: Figures and chart only. Nothing can be pressed, so no lists. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/dashboards-on-tv/)
+- watch: One figure with its change, and only when it left its usual range. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
 
 ## Also consider
 
-- [One-page overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
-- [Cross-filter dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/press-to-narrow.md) in Dashboards: Press a bar in one chart and all the other charts show only that.
-- [Explain a selected dip](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/explain-a-selected-dip.md): Drag over the odd days on the chart; the page shows which group was different then.
-- [Single report explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/single-report-explorer.md): Fill in a sentence to ask a question, then save the chart with what you found.
-- Alternative to [Marketing dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/marketing-dashboard.md) in Dashboards: Goals on top, cost beside sales for every channel, then what became of each email.
-- Alternative to [Headcount and turnover dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen/headcount-turnover-dashboard.md) in HR screens: How many people there are against the plan, who joined and left, and why, for all or for one team.
+- [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- [Cross-filter dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/press-to-narrow.md) in Dashboards: Press a bar in one chart and all the other charts show only that.
+- [Explain a selected dip](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/explain-a-selected-dip.md): Drag over the odd days on the chart; the page shows which group was different then.
+- [Single report explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/single-report-explorer.md): Fill in a sentence to ask a question, then save the chart with what you found.
+- Alternative to [Marketing dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/marketing-dashboard.md) in Dashboards: Goals on top, cost beside sales for every channel, then what became of each email.
+- Alternative to [Headcount and turnover dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen/headcount-turnover-dashboard.md) in HR screens: How many people there are against the plan, who joined and left, and why, for all or for one team.

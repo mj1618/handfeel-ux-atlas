@@ -3,7 +3,7 @@
 
 See the product with somebody else’s access, and ask why something is hidden.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Checking a new role before giving it out, and answering “I cannot find Reports”.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the real result, not a list of rights; Answers why in one press, and can fix it there; Finds what is missing by mistake, and what is visible by mistake
 - Costs: An admin sees what the person sees, so it needs limits and a log; It adds a missing right but cannot take one away; Every screen has to be able to say what it left out
 - Seen in: WordPress, Atlassian Jira
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/view-as-user.html (add `?state=choose`, `?state=hidden-shown`, `?state=why-not`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/view-as-user.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/view-as-user-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/view-as-user.html (add `?state=choose`, `?state=hidden-shown`, `?state=why-not`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/view-as-user.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/view-as-user-phone.jpg)
 
 ## Anatomy
 
@@ -80,15 +80,15 @@ The bar takes two lines, with the three buttons in a row. Hidden menu items show
 - phone: The same bar in two lines. Useful for seeing what staff see on their phones.
 - tablet: As on a desktop.
 - terminal: A command that takes a person and an action, and prints allowed or refused with the rule that decided it.
-- Equivalent to [Log in as a user (impersonation)](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/log-in-as-user.md) in Admin panels and customer accounts: See the product as that customer sees it, under a bar with a timer and a Stop button.
+- Equivalent to [Log in as a user (impersonation)](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/log-in-as-user.md) in Admin panels and customer accounts: See the product as that customer sees it, under a bar with a timer and a Stop button.
 
 ## Also consider
 
-- [Permission matrix](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
-- [Predefined roles](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
-- [No-access page with request](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
-- Alternative to [Rate tester](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/try-one-case.md) in Shipping zones and tax rates: Type one order and see what it costs, which rule decided, and why the others did not.
-- Alternative to [Switch to act for someone](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/switch-to-act-for-someone.md) in Apps and people with access: Choose a person you act for. A bar says so until you switch back, and work is signed for both.
+- [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
+- [Predefined roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
+- [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- Alternative to [Rate tester](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/try-one-case.md) in Shipping zones and tax rates: Type one order and see what it costs, which rule decided, and why the others did not.
+- Alternative to [Switch to act for someone](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/switch-to-act-for-someone.md) in Apps and people with access: Choose a person you act for. A bar says so until you switch back, and work is signed for both.
 
 ## Tested by agents, not by people
 

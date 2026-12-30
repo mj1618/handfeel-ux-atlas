@@ -3,7 +3,7 @@
 
 The page is the receipt on paper: lines, tax, address. Print, save or email it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Business buyers, wholesale, and orders that are claimed back or filed.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Prints exactly as it looks; The reference and company name can be corrected without writing to the shop; Everything about the money on one sheet
 - Costs: Tracking and returns are second; Feels like office work for a private buyer
 - Seen in: Business shops on BigCommerce, Wholesale portals
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/order-as-receipt.html (add `?state=just-placed`, `?state=all-delivered`, `?state=returned`, `?state=cancelled`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-as-receipt.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-as-receipt-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/order-as-receipt.html (add `?state=just-placed`, `?state=all-delivered`, `?state=returned`, `?state=cancelled`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/previews/order-as-receipt.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/previews/order-as-receipt-phone.jpg)
 
 ## Anatomy
 
@@ -69,11 +69,11 @@ The sheet runs edge to edge. The price column goes, quantity and amount stay. Th
 ## The same job elsewhere
 
 - phone: Share sheet in place of printing: save to files or send as PDF.
-- email: The same receipt in the message itself. See [Receipt email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/receipt-email.md) in Transactional emails: The whole receipt is in the email: items, total, tax and address. No click needed.
+- email: The same receipt in the message itself. See [Receipt email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/receipt-email.md) in Transactional emails: The whole receipt is in the email: items, total, tax and address. No click needed.
 - kiosk: Prints on the receipt printer, or sends it to an email address.
 
 ## Also consider
 
-- [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/receipt-confirmation.md) in Order confirmation and thank-you pages: The page is the receipt: number, items, tax and address on one sheet you can print.
-- [Orders table for business buyers](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
-- [Status-first order page](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/status-first-order.md): The arrival day is the page title, with the steps under it. Items and sums come below.
+- [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/receipt-confirmation.md) in Order confirmation and thank-you pages: The page is the receipt: number, items, tax and address on one sheet you can print.
+- [Orders table for business buyers](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
+- [Status-first order page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/status-first-order.md): The arrival day is the page title, with the steps under it. Items and sums come below.

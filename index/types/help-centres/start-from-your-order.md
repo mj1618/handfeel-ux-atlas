@@ -3,7 +3,7 @@
 
 Pick the order it is about, then what is wrong. The answer has your dates and amounts.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, delivery, travel and tickets, where most questions are about one order or booking.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No order number to look up and nothing to describe; Offers only what is possible now: cancel before packing, return after delivery; Many matters end right there, with a refund, a label or a new delivery
 - Costs: Needs live data, rules and payments behind every answer; People must be signed in, or find the order number; Useless for general questions, so the topics must stand below
 - Seen in: Etsy, Shop
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/start-from-your-order.html (add `?state=order-picked`, `?state=answer`, `?state=signed-out`, `?state=no-orders`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/start-from-your-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/start-from-your-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/start-from-your-order.html (add `?state=order-picked`, `?state=answer`, `?state=signed-out`, `?state=no-orders`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/start-from-your-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/start-from-your-order-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ The same order of things in one column. The strip with the order stays on top, b
 
 ## Also consider
 
-- [Search-first help centre](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
-- [My support requests](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/your-own-requests.md): Everything you asked support, sorted by whose turn it is, with the thing they need on top.
-- [Order history pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
-- [Returns and refunds](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds.md): Take something back and return the right amount of money.
-- Alternative to [Self-service return request](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
-- Alternative to [Help centre by product or audience](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-centre-by-product-or-audience.md): First pick your product or your role; then you see only the articles that fit.
-- Alternative to [Tenant portal](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/tenant-portal.md) in Property: homes, rents and repairs: The tenant’s own page: pay the rent, report a repair, and see who comes when.
+- [Search-first help centre](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
+- [My support requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/your-own-requests.md): Everything you asked support, sorted by whose turn it is, with the thing they need on top.
+- [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
+- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back and return the right amount of money.
+- Alternative to [Self-service return request](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
+- Alternative to [Help centre by product or audience](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/help-centre-by-product-or-audience.md): First pick your product or your role; then you see only the articles that fit.
+- Alternative to [Tenant portal](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/tenant-portal.md) in Property: homes, rents and repairs: The tenant’s own page: pay the rent, report a repair, and see who comes when.
 
 ## Tested by agents, not by people
 

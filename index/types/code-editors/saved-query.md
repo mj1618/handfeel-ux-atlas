@@ -3,7 +3,7 @@
 
 Somebody writes the query once. Everybody else fills in two fields and gets the rows.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support and finance teams who look up the same thing for another customer every day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No query in sight for those who only need the answer; A link opens it with the same answers; A new name in the query makes its field
 - Costs: Somebody has to write and look after the query; Only the questions somebody thought of
 - Seen in: Metabase
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/saved-query.html (add `?state=no-rows`, `?state=nothing-chosen`, `?state=editing-query`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/saved-query.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/saved-query-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/saved-query.html (add `?state=no-rows`, `?state=nothing-chosen`, `?state=editing-query`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/saved-query.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/saved-query-phone.jpg)
 
 ## Anatomy
 
@@ -63,10 +63,10 @@ Fields under each other, rows as a table that scrolls sideways or as cards when 
 
 ## The same job elsewhere
 
-- phone: Search one customer, then read. See [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- phone: Search one customer, then read. See [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 
 ## Also consider
 
-- [SQL editor](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/sql-editor.md): Write a query, see the rows under it, and look at any change before it happens.
-- [Step-by-step query builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/step-by-step-query-builder.md) in Report builders: Stack steps such as keep, summarise and sort; each one shows how many rows are left.
-- [Natural-language report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
+- [SQL editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/sql-editor.md): Write a query, see the rows under it, and look at any change before it happens.
+- [Step-by-step query builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/step-by-step-query-builder.md) in Report builders: Stack steps such as keep, summarise and sort; each one shows how many rows are left.
+- [Natural-language report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.

@@ -5,7 +5,7 @@ Decide once what happens to mail, and get back what went the wrong way.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: mail filters, inbox rules, email filters and rules, junk mail, spam folder, screener, unknown sender filter, vacation responder, auto-reply, away message, email signature, signature editor, company signature.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -36,42 +36,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Email rules editor (`email-rules-editor`)
 
 When these conditions are true, do this: with a list of rules and a test on your own mail. Best for: Mail products and shared mailboxes where people sort a lot and want exact control. Avoid when: Most people only want one sender out of the way: start from the message instead.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/email-rules-editor.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/email-rules-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/email-rules-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/email-rules-editor.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/email-rules-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/email-rules-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/email-rules-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/email-rules-editor.html)
 
 ### 2. Out-of-office reply (`out-of-office-reply`)
 
 Choose the days, a stand-in and the text, and see the mail that people will get. Best for: Any product where people get mail or messages and sometimes are away. Avoid when: A team mailbox somebody always looks after: change who is on duty instead.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/out-of-office-reply.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/out-of-office-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/out-of-office-reply-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/out-of-office-reply.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/out-of-office-reply.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/out-of-office-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/out-of-office-reply-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/out-of-office-reply.html)
 
 ### 3. Spam folder with reasons (`spam-folder-with-reasons`)
 
 Messages that may be real stand on top, each with why it is here and a Not spam button. Best for: Every product that holds mail, comments or form entries back. Avoid when: Nothing is held back by a filter; then a block list is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/spam-folder-with-reasons.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/spam-folder-with-reasons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/spam-folder-with-reasons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/spam-folder-with-reasons.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/spam-folder-with-reasons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/spam-folder-with-reasons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/spam-folder-with-reasons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/spam-folder-with-reasons.html)
 
 ### 4. Rule from a message (`rule-from-a-message`)
 
 Open a mail, press Make a rule, and pick which others like it should go the same way. Best for: Everybody. It is the first way to a rule in any mail product, with the editor behind it. Avoid when: Rules must cover several senders or have exceptions: open the full editor or write it in words.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/rule-from-a-message.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/rule-from-a-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/rule-from-a-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/rule-from-a-message.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/rule-from-a-message.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/rule-from-a-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/rule-from-a-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/rule-from-a-message.html)
 
 ### 5. Email signature editor (`signature-editor`)
 
 A small text box for the lines under your mail, with a shorter one for replies. Best for: Personal mail and small teams, where everybody writes their own. Avoid when: The company needs one look, a logo or a legal line: use the builder.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/signature-editor.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/signature-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/signature-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/signature-editor.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/signature-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/signature-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/signature-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/signature-editor.html)
 
 ### 6. New sender screener (`new-sender-screener`)
 
 The first time somebody writes, you say yes or no. After that they get in, or never again. Best for: People with a public address who drown in first contacts and lists. Avoid when: New people are the business: sales, support and bookings must see every first mail at once.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/new-sender-screener.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/new-sender-screener.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/new-sender-screener-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/new-sender-screener.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/new-sender-screener.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/new-sender-screener.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/new-sender-screener-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/new-sender-screener.html)
 
 ### 7. Company signature builder (`signature-builder`)
 
 Fill in your name and phone; layout, logo and legal line come from the company. Best for: Companies that want the same signature under every mail, from the first day of a new colleague. Avoid when: One person or a few friends: a text box is quicker.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/signature-builder.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/signature-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/signature-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/signature-builder.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/signature-builder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/signature-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/signature-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/signature-builder.html)
 
 ### 8. Rule written in plain words (`rule-in-plain-words`)
 
 Write what should happen in one sentence, then press the messages it got wrong. Best for: Products with a language model, and rules with exceptions that a form makes hard. Avoid when: Mail must be sorted by law or contract in a way that can be checked: show exact conditions.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/rule-in-plain-words.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/rule-in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/rule-in-plain-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/rule-in-plain-words.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/rule-in-plain-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/rule-in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/rule-in-plain-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/rule-in-plain-words.html)
 
 ## Pitfalls
 
@@ -92,6 +92,6 @@ Write what should happen in one sentence, then press the messages it got wrong. 
 
 ## Often used with it
 
-[Inbox pages](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md), [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Message composers](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md)
+[Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=mail-rules. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=mail-rules. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules.json

@@ -3,7 +3,7 @@
 
 People on the left, one running chat with each person on the right.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: Short messages with customers or colleagues, from any channel, where the history with a person matters.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything with one person is in one place; Answering takes no step: the box is always there; Same form on phone and computer
 - Costs: Different subjects mix in one stream; Long mail and tables look bad in bubbles; Notices do not fit and need a place of their own; Rows show the last line, not the subject, so an urgent one is hard to spot; People are put away one at a time
 - Seen in: Spike (mail as chat), Shopify Inbox (customer chats)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/chat-style.html (add `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/chat-style.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/chat-style-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/chat-style.html (add `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/chat-style.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/chat-style-phone.jpg)
 
 ## Anatomy
 
@@ -78,16 +78,16 @@ The people list is the first screen, a conversation the second, with Back, Later
 - phone: The same two screens; this is the usual form of a phone messenger.
 - watch: Last message of a person, answer by voice or a ready line.
 - car: Reads new messages aloud and takes a spoken answer.
-- Equivalent to [Community spaces with chat](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/community-spaces-with-chat.md) in Forum and community home pages: A list of rooms at the left; each opens as a running chat, with threads and kept answers.
+- Equivalent to [Community spaces with chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/community-spaces-with-chat.md) in Forum and community home pages: A list of rooms at the left; each opens as a running chat, with threads and kept answers.
 
 ## Also consider
 
-- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
-- [Kanban inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/board-by-stage.md): Messages are cards in columns: New, To answer, Waiting, Done.
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- [Chat bubbles](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
-- Alternative to [One chat list, latest first](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/one-chat-list.md) in Team chat home pages: Channels and people mixed in one list, newest on top, with the last line of each.
-- Alternative to [New message: choose people, then write](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/start-a-conversation.md) in Message composers: Pick one or more people by name at the top. If you talked before, that conversation comes up.
+- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
+- [Kanban inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/board-by-stage.md): Messages are cards in columns: New, To answer, Waiting, Done.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- [Chat bubbles](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
+- Alternative to [One chat list, latest first](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages/one-chat-list.md) in Team chat home pages: Channels and people mixed in one list, newest on top, with the last line of each.
+- Alternative to [New message: choose people, then write](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/start-a-conversation.md) in Message composers: Pick one or more people by name at the top. If you talked before, that conversation comes up.
 
 ## Tested by agents, not by people
 

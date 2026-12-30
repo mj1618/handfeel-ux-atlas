@@ -3,7 +3,7 @@
 
 Paste names and emails in any format; each becomes a chip, and bad ones are listed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md
 Rebuild it with the product's own components. 
 
 - Best for: Invitations, email recipients, adding a team, anything that arrives as text from somewhere else
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Twelve people in one paste instead of twelve searches; A mistake costs one row, not the whole list; Takes people nobody has saved yet
 - Costs: The most logic to build; Two places to look: the field, and what is held back; Cannot know whether a well-formed address reaches anyone; No teams: without a list, people are found only by name or address
 - Seen in: Gmail
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/paste-a-messy-list.html (add `?state=empty`, `?state=duplicates`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/previews/paste-a-messy-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/previews/paste-a-messy-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/multi-selects/paste-a-messy-list.html (add `?state=empty`, `?state=duplicates`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/multi-selects/previews/paste-a-messy-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/multi-selects/previews/paste-a-messy-list-phone.jpg)
 
 ## Anatomy
 
@@ -82,16 +82,16 @@ One column. Paste a list is the main way in, because pasting by long press is fi
 
 - phone: Paste a list as a button, and picking from the phone's contacts with ticks.
 - email: Forward the message with the names to an address; the reply lists who was added and what needs a decision.
-- Equivalent to [Paste a list to select rows](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/paste-a-list.md) in Bulk actions: Paste order numbers from an email: matching rows are ticked, missing ones are named.
+- Equivalent to [Paste a list to select rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/paste-a-list.md) in Bulk actions: Paste order numbers from an email: matching rows are ticked, missing ones are named.
 
 ## Also consider
 
-- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
-- [Multi-select with chips](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/chips-in-the-field.md): Every pick becomes a removable chip inside the text field.
-- [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
-- [Invite people with roles](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
-- Alternative to [To, Cc and Bcc fields](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/to-cc-and-bcc.md) in Message composers: Addresses become chips as you type or paste. Wrong ones turn red. Cc and Bcc open when asked for.
-- Alternative to [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
+- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
+- [Multi-select with chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/chips-in-the-field.md): Every pick becomes a removable chip inside the text field.
+- [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
+- Alternative to [To, Cc and Bcc fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/to-cc-and-bcc.md) in Message composers: Addresses become chips as you type or paste. Wrong ones turn red. Cc and Bcc open when asked for.
+- Alternative to [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
 
 ## Tested by agents, not by people
 

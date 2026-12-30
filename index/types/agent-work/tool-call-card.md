@@ -3,7 +3,7 @@
 
 One line in the chat for each tool the AI used. Open it to see what it sent and what came back.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/agent-work.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants in a chat that look things up or change records, with 1 to about 20 calls per answer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see which system was used and what it gave back; A failure stands at the place where it happened, with Try again; The same card works for every tool
 - Costs: Many cards push the answer down. Group them, or show a plan; Tool names need plain words written for each one; Says what was called, not whether the result is right
 - Seen in: AI Elements (folding tool card with states), Nuxt UI (one line that folds), Slack (plan and task blocks in a message)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/tool-call-card.html (add `?state=running`, `?state=opened`, `?state=grouped`, `?state=failed`, `?state=as-a-plan`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/tool-call-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/tool-call-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/tool-call-card.html (add `?state=running`, `?state=opened`, `?state=grouped`, `?state=failed`, `?state=as-a-plan`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/tool-call-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/tool-call-card-phone.jpg)
 
 ## Anatomy
 
@@ -87,8 +87,8 @@ The result and the time go under the name, so nothing is cut off. Rows are at le
 
 ## Also consider
 
-- [Agent step log](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/steps-in-plain-words.md): A list of steps in plain words: done, running now and still to come. Open one to see the work.
-- [Agent plan you can edit](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/plan-first.md): It shows its steps before it starts. You change, add or remove steps, then press Start.
-- [Action preview and approval](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
-- [Reasoning trace](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/how-it-got-there.md) in AI answers and sources: “Thought for 14 seconds” above the answer. Press it to read the steps in between.
-- [Staged progress steps](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
+- [Agent step log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/steps-in-plain-words.md): A list of steps in plain words: done, running now and still to come. Open one to see the work.
+- [Agent plan you can edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/plan-first.md): It shows its steps before it starts. You change, add or remove steps, then press Start.
+- [Action preview and approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
+- [Reasoning trace](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/how-it-got-there.md) in AI answers and sources: “Thought for 14 seconds” above the answer. Press it to read the steps in between.
+- [Staged progress steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.

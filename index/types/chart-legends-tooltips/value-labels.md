@@ -3,7 +3,7 @@
 
 The number stands on each bar, so nobody has to point or read a scale.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Up to about 12 bars in reports, slides, emails and print
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything can be read at once; Works in print, in a screenshot and on touch; The scale and the grid can go
 - Costs: Busy above 12 bars; On a phone the values are rounded; The eye reads numbers before it sees the shape
 - Seen in: Datawrapper
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/value-labels.html (add `?state=high-low-latest`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/value-labels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/value-labels-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/value-labels.html (add `?state=high-low-latest`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/value-labels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/value-labels-phone.jpg)
 
 ## Anatomy
 
@@ -65,10 +65,10 @@ Twelve bars with values in thousands. Touch a bar for the exact amount.
 - print: The same; the best form for paper.
 - email: A picture with the values on the bars, and the finding as text above it.
 - voice: Says the highest, the lowest and the latest.
-- Equivalent to [Chart tooltip](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/tooltip-at-the-point.md): Point at a line and a small box over the point gives the month, name and value.
+- Equivalent to [Chart tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/tooltip-at-the-point.md): Point at a line and a small box over the point gives the month, name and value.
 
 ## Also consider
 
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
-- [Chart and table switch](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/chart-or-table.md) in Chart cards: A switch shows the same data as a chart, as rows, or both at once.
-- Alternative to [Chart axis with round steps](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/chart-axis.md) in Chart axes, gaps, limits and marked periods: Round numbers up the side and only as many dates as fit, starting at zero or not.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
+- [Chart and table switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/chart-or-table.md) in Chart cards: A switch shows the same data as a chart, as rows, or both at once.
+- Alternative to [Chart axis with round steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/chart-axis.md) in Chart axes, gaps, limits and marked periods: Round numbers up the side and only as many dates as fit, starting at zero or not.

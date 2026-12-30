@@ -3,7 +3,7 @@
 
 All tags in one table with their use. Tick several to merge or delete, press a name to rename it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Long lists that everybody adds to: product tags, customer tags, ticket labels, keywords
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Hundreds of tags stay manageable; Merging and deleting many takes one step; Shows what is unused and what a rule depends on
 - Costs: You have to spot the doubles yourself: nothing points them out; Says nothing about what a tag means; Too much for a short list
 - Seen in: Zendesk, Document360, GitHub (rename in the row)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/tag-table-bulk-actions.html (add `?state=selected`, `?state=renaming`, `?state=merging`, `?state=never-used`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/previews/tag-table-bulk-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/previews/tag-table-bulk-actions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/shared-lists/tag-table-bulk-actions.html (add `?state=selected`, `?state=renaming`, `?state=merging`, `?state=never-used`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/shared-lists/previews/tag-table-bulk-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/shared-lists/previews/tag-table-bulk-actions-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ Rows become cards with checkbox, name, number and last use. The bar stands at th
 
 ## The same job elsewhere
 
-- phone: Cards instead of rows, with the actions in a bar at the bottom. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- phone: Cards instead of rows, with the actions in a bar at the bottom. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
 - tablet: The same table with taller rows; ticking by touch, no Shift range.
 - terminal: A list command with counts, then rename and merge commands that print what they would change.
 
 ## Also consider
 
-- [Merge duplicate tags](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/merge-duplicate-tags.md): Tags that look alike are put side by side: choose the name to keep, then merge or say they differ.
-- [Category list with side form](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/category-list-side-form.md): The list on the left, one small form beside it to add a category or edit the chosen one.
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- Alternative to [Tag groups](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/tag-groups.md): Tags sorted into groups such as Material and Room, each with a rule: one or several per product.
+- [Merge duplicate tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/merge-duplicate-tags.md): Tags that look alike are put side by side: choose the name to keep, then merge or say they differ.
+- [Category list with side form](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/category-list-side-form.md): The list on the left, one small form beside it to add a category or edit the chosen one.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- Alternative to [Tag groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/tag-groups.md): Tags sorted into groups such as Material and Room, each with a rule: one or several per product.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The bar of the week that is still running is hatched, with a dashed outline of its likely end.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every chart by day, week or month that goes up to today
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody mistakes a new week for a fall in sales; The likely end answers the next question at once; Works for bars and lines
 - Costs: The expected end can be wrong, above all early in the period; A second fill and an outline need a legend
 - Seen in: PostHog
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/unfinished-period.html (add `?state=line`, `?state=left-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/unfinished-period.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/unfinished-period-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/unfinished-period.html (add `?state=line`, `?state=left-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/unfinished-period.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/unfinished-period-phone.jpg)
 
 ## Anatomy
 
@@ -67,13 +67,13 @@ The label stands above the last bars with a thin line down to its own. The legen
 
 ## The same job elsewhere
 
-- phone: The same marks on the last point. See [Trend chart on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/trend-charts-on-phone/component.json): Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/trend-charts-on-phone/)
+- phone: The same marks on the last point. See [Trend chart on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/trend-charts-on-phone/component.json): Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/trend-charts-on-phone/)
 - tv: So far as a number under the last bar, no guess.
 - print: A star and "until 28 December" below the chart.
 
 ## Also consider
 
-- [Forecast chart with range](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
-- [Gap for missing data](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/missing-data.md): The line stops where nothing is known; press the hatched gap to see why and fetch the days.
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- Alternative to [Time step selector](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/time-step-selector.md) in Chart controls: type, time step, breakdown and records: By hour, day, week or month; Automatic picks a step that fits the period.
+- [Forecast chart with range](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
+- [Gap for missing data](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/missing-data.md): The line stops where nothing is known; press the hatched gap to see why and fetch the days.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- Alternative to [Time step selector](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/time-step-selector.md) in Chart controls: type, time step, breakdown and records: By hour, day, week or month; Automatic picks a step that fits the period.

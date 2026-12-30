@@ -3,7 +3,7 @@
 
 A row per person across four weeks, with a bar when they are away. Or a list by day.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/leave.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Seeing who is away tomorrow and next week, before planning a meeting, a shift or your own leave.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Overlaps show at a glance, across teams; The first line answers the usual question, who is away tomorrow, without the chart; Bars say when somebody is back; Nobody learns why a colleague is away
 - Costs: Shows, but does not decide: no balance and no minimum; Over about 40 people it is long, even with folded teams; On a phone the chart shrinks to two weeks, so the list does the work; Late spring is several presses away: it moves four weeks at a time
 - Seen in: Timetastic (Wallchart), Vacation Tracker, Workday
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/team-absence-calendar.html (add `?state=everybody`, `?state=list`, `?state=nobody-away`, `?state=details-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/previews/team-absence-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/previews/team-absence-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/team-absence-calendar.html (add `?state=everybody`, `?state=list`, `?state=nobody-away`, `?state=details-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/team-absence-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/team-absence-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -76,21 +76,21 @@ Opens as the list, by day. The calendar is one press away and shows two weeks wi
 
 ## The same job elsewhere
 
-- phone: The next two weeks as a list by day. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
-- tablet: The chart as on the desktop, with a finger to move the weeks. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
-- tv: The team's wall screen: who is away today and tomorrow in large type, the week beside it. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/)
-- watch: One line in the morning: "Away today: Aisha, Daniel". See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
+- phone: The next two weeks as a list by day. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/)
+- tablet: The chart as on the desktop, with a finger to move the weeks. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/)
+- tv: The team's wall screen: who is away today and tomorrow in large type, the week beside it. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/calendars-on-tv/)
+- watch: One line in the morning: "Away today: Aisha, Daniel". See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/)
 - email: Monday morning: who is away this week, by day. For many teams this replaces the page.
 - chat: A post at 9 in the team channel, and "away until 11 Jan" beside the name.
 
 ## Also consider
 
-- [Year planner](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
-- [Leave approval with team calendar](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-approval-with-team-calendar.md): The request drawn on the team's calendar, with how many people are in each day.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
-- Alternative to [Week capacity grid](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
-- Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
-- Alternative to [Workload heatmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
+- [Year planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
+- [Leave approval with team calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-approval-with-team-calendar.md): The request drawn on the team's calendar, with how many people are in each day.
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- Alternative to [Week capacity grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
+- Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
+- Alternative to [Workload heatmap](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
 
 ## Tested by agents, not by people
 

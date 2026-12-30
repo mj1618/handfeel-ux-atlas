@@ -3,7 +3,7 @@
 
 Each record you open gets a tab you can close, pin, move and reopen.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md
 Rebuild it with the product's own components. 
 
 - Best for: People who work on several records at once and jump between them all day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Going back to half-finished work takes one press; Two or more records can be used at once without losing the place in any; Closing is safe, so people keep the row tidy
 - Costs: Another thing to look after: tabs pile up; Competes with the tabs of the browser itself; Closing, pinning, moving and overflow all have to be built; What belongs to one customer is spread over several records, so each record has to carry its own totals
 - Seen in: Visual Studio Code, IBM Carbon, Ant Design
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/open-documents.html (add `?state=unsaved`, `?state=overflow`, `?state=restored`, `?state=none-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/open-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/open-documents-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/tabs/open-documents.html (add `?state=unsaved`, `?state=overflow`, `?state=restored`, `?state=none-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/tabs/previews/open-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/tabs/previews/open-documents-phone.jpg)
 
 ## Anatomy
 
@@ -83,20 +83,20 @@ No bar of tabs. On top is the name of what is open and a button with the number 
 
 ## The same job elsewhere
 
-- phone: Hold a button at the bottom, slide to a recent record, let go. See [Hold-and-Slide Thumb Button](https://mj1618.github.io/handfeel-ux-library/components/phone/thumb-hold-tab-dock/component.json): Hold one button at the bottom of the screen, slide out to a recent tab or page action, and let go to jump there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/thumb-hold-tab-dock/)
-- phone: Pull down past the top to open, reload or close. See [Pull-Down Action Picker](https://mj1618.github.io/handfeel-ux-library/components/phone/pull-action-picker/component.json): Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/pull-action-picker/)
+- phone: Hold a button at the bottom, slide to a recent record, let go. See [Hold-and-Slide Thumb Button](https://mj1618.github.io/handfeel-ux-atlas/components/phone/thumb-hold-tab-dock/component.json): Hold one button at the bottom of the screen, slide out to a recent tab or page action, and let go to jump there. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/thumb-hold-tab-dock/)
+- phone: Pull down past the top to open, reload or close. See [Pull-Down Action Picker](https://mj1618.github.io/handfeel-ux-atlas/components/phone/pull-action-picker/component.json): Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/pull-action-picker/)
 - tablet: The bar with 44 px tabs. Drag a tab to the edge to see two records side by side.
-- desktop: Small windows docked at the bottom, for writing while looking at something else. See [Docked windows](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
+- desktop: Small windows docked at the bottom, for writing while looking at something else. See [Docked windows](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
 - terminal: A line of numbered names. Alt and the number goes there.
 - tv: Not used. A row of recent things on the start screen does this job.
-- Equivalent to [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- Equivalent to [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 
 ## Also consider
 
-- [Docked windows](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
-- [Customizable sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- Alternative to [Workspace rail](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/workspace-rail.md) in Account and workspace switchers: All your companies stay in a strip at the left, with a count of what is new in each.
+- [Docked windows](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
+- [Customizable sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- Alternative to [Workspace rail](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/workspace-rail.md) in Account and workspace switchers: All your companies stay in a strip at the left, with a count of what is new in each.
 
 ## Tested by agents, not by people
 

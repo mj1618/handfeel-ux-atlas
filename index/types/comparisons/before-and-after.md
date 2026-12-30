@@ -3,7 +3,7 @@
 
 One place at two moments; drag the divider or read the list of changes.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Building work, cleaning, design changes, photo editing, maps, plans: one thing that was changed
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Understood at once, without reading; Fun to use, so people stay; The list says what the picture cannot: figures; A press on a line shows the place
 - Costs: Needs two pictures from exactly the same spot; You never see both whole at once in the slider; Small changes are missed without the list; Every place has to be set by hand in both pictures
 - Seen in: Juxtapose by Knight Lab (used on news sites)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/before-and-after.html (add `?state=side-by-side`, `?state=marked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/before-and-after.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/before-and-after-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/before-and-after.html (add `?state=side-by-side`, `?state=marked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/before-and-after.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/before-and-after-phone.jpg)
 
 ## Anatomy
 
@@ -73,19 +73,19 @@ The picture has the full width, 4 to 3, and is dragged with the thumb. Side by s
 ## The same job elsewhere
 
 - phone: The same with a thumb. Holding the picture to see the old one is a good second way.
-- tablet: For long documents: fold away the middle so two places stand side by side. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/)
+- tablet: For long documents: fold away the middle so two places stand side by side. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/)
 - tv: Left and right move the divider in steps of ten; OK changes over completely.
 - print: Two pictures next to each other with their dates, and the list below.
 
 ## Also consider
 
-- [Before and after gallery](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/before-and-after-gallery.md) in Portfolio pages: Each project is one picture with a handle; drag it to see the old state.
-- [Side-by-side diff](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
-- [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/which-one-is-right.md): Two sources disagree: pick the right value for each fact that differs.
-- [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
-- Alternative to [Results-first case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
-- Alternative to [Featured customer story](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
-- Alternative to [Quote with change requests](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
+- [Before and after gallery](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/before-and-after-gallery.md) in Portfolio pages: Each project is one picture with a handle; drag it to see the old state.
+- [Side-by-side diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
+- [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md): Two sources disagree: pick the right value for each fact that differs.
+- [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
+- Alternative to [Results-first case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
+- Alternative to [Featured customer story](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
+- Alternative to [Quote with change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
 
 ## Tested by agents, not by people
 

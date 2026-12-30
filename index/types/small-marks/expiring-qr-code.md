@@ -3,7 +3,7 @@
 
 A code that works for 30 seconds, renews itself, then asks for a new one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/small-marks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Signing in, connecting a phone, paying, clocking in at work
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A photo of it is soon worthless; Shows that it was scanned; No password on this screen
 - Costs: Can change in the middle of a scan; Needs a connection and a second device
 - Seen in: Ant Design: loading, scanned and expired states, Chat apps that connect a computer
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/expiring-qr-code.html (add `?state=scanned`, `?state=expired`, `?state=connected`, `?state=loading`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/expiring-qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/expiring-qr-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/small-marks/expiring-qr-code.html (add `?state=scanned`, `?state=expired`, `?state=connected`, `?state=loading`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/small-marks/previews/expiring-qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/small-marks/previews/expiring-qr-code-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ Nobody can scan their own screen: put Open the app first, and the code behind Us
 ## The same job elsewhere
 
 - phone: The other half: camera, then a question with Yes and No.
-- tv: The same on a TV, with a short address and letters below. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
+- tv: The same on a TV, with a short address and letters below. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
 - panel: A code at the entrance that changes every 30 seconds, to clock in.
 - watch: Only the question: Connect to this computer?.
 
 ## Also consider
 
-- [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
-- [Device code: type a code from a TV or terminal](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/code-from-another-device.md) in Allow an app to use your account (OAuth consent): The TV shows a short code; type it here, compare, then allow.
-- [QR code with link](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/qr-code.md): A square code a phone camera opens, with the same link written below.
-- [Ticket or pass QR code](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/ticket-qr-code.md): A code to show at the door: press it and it fills the screen in white.
+- [QR code sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
+- [Device code: type a code from a TV or terminal](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/code-from-another-device.md) in Allow an app to use your account (OAuth consent): The TV shows a short code; type it here, compare, then allow.
+- [QR code with link](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/qr-code.md): A square code a phone camera opens, with the same link written below.
+- [Ticket or pass QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/ticket-qr-code.md): A code to show at the door: press it and it fills the screen in white.

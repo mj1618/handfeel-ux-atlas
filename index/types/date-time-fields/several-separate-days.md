@@ -3,7 +3,7 @@
 
 Press as many days as you want in one calendar; they are listed beside it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Days that do not follow each other: training days, shifts wanted, days a person is away, delivery days, dates to offer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press for each day, in any order; The list shows what is chosen in months that are not in view; A whole weekday or stretch goes in at once
 - Costs: Needs room for a calendar that stays open; A slip can take a day off, so the count has to be in view; Slow for days many months apart
 - Seen in: Apple MultiDatePicker, React DayPicker, Ant Design DatePicker
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/several-separate-days.html (add `?state=none`, `?state=every-tuesday`, `?state=at-the-limit`, `?state=holiday`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/several-separate-days.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/several-separate-days-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/several-separate-days.html (add `?state=none`, `?state=every-tuesday`, `?state=at-the-limit`, `?state=holiday`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/several-separate-days.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/several-separate-days-phone.jpg)
 
 ## Anatomy
 
@@ -74,14 +74,14 @@ The month comes first, days of 44 px, then the count and the labels, and Use acr
 
 ## The same job elsewhere
 
-- phone: The month in a full-height sheet, the count in the button at the bottom. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/)
-- tablet: Two months beside the list. See [Date and time on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/date-time-fields-on-tablet/component.json): Drag the booking up and down the day beside the form; the start and end fields follow, and you can type in them too. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/date-time-fields-on-tablet/)
-- kiosk: Large day cells and the list below; whole weekdays as buttons. See [Date of birth at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/date-time-fields-on-kiosk/component.json): Asks for the day, then the month, then the year, one big pad at a time, and reads the date back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/date-time-fields-on-kiosk/)
+- phone: The month in a full-height sheet, the count in the button at the bottom. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/)
+- tablet: Two months beside the list. See [Date and time on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/date-time-fields-on-tablet/component.json): Drag the booking up and down the day beside the form; the start and end fields follow, and you can type in them too. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/date-time-fields-on-tablet/)
+- kiosk: Large day cells and the list below; whole weekdays as buttons. See [Date of birth at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/date-time-fields-on-kiosk/component.json): Asks for the day, then the month, then the year, one big pad at a time, and reads the date back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/date-time-fields-on-kiosk/)
 - voice: "The 13th, the 19th and every Tuesday in June." It reads the list back with the count.
 
 ## Also consider
 
-- [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/days-explained.md): An always open month where each day shows seats left, Full or Closed.
-- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
-- [Start and end date fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
-- [Weekday picker](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/weekday-picker.md) in Repeat and weekday pickers: Seven buttons, one per day. Press the days you want.
+- [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/days-explained.md): An always open month where each day shows seats left, Full or Closed.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
+- [Start and end date fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
+- [Weekday picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/weekday-picker.md) in Repeat and weekday pickers: Seven buttons, one per day. Press the days you want.

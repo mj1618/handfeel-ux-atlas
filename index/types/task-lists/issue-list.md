@@ -3,7 +3,7 @@
 
 One line per task, grouped by status, with every field changed in the row.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that sort and hand out many tasks every day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Many tasks on one screen; Status, priority, person and date change without opening; Several tasks change at once
 - Costs: Small marks have to be learned; Rows are dense on a phone; Says little about time or order of work
 - Seen in: Linear, GitHub
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/issue-list.html (add `?state=selected`, `?state=by-person`, `?state=nothing-found`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/issue-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/issue-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/issue-list.html (add `?state=selected`, `?state=by-person`, `?state=nothing-found`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/issue-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/issue-list-phone.jpg)
 
 ## Anatomy
 
@@ -78,23 +78,23 @@ Two-line rows: title, then marks, person and date. A Select button shows the box
 
 ## The same job elsewhere
 
-- phone: Swipe a short or long way for the two usual changes. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
-- terminal: Tag several rows with the keyboard, then act on all. See [Process Tree with Signal Menu](https://mj1618.github.io/handfeel-ux-library/components/terminal/process-tree-signal-menu/component.json): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/process-tree-signal-menu/)
-- desktop: The same status as columns, with a limit on each. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ux-library/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/wip-limit-kanban/)
+- phone: Swipe a short or long way for the two usual changes. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
+- terminal: Tag several rows with the keyboard, then act on all. See [Process Tree with Signal Menu](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/process-tree-signal-menu/component.json): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/process-tree-signal-menu/)
+- desktop: The same status as columns, with a limit on each. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/wip-limit-kanban/)
 
 ## Also consider
 
-- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md): My tasks under Overdue, Today, This week and Later, moved with one key.
-- [Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
-- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- [Checklist grid](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/checklist-grid.md): Customers down the side, the same steps across the top. Tick where they meet.
-- [Task list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
-- Alternative to [Task card](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/task-card.md) in Task cards, due dates and priority: A small box with title, date, person and priority. Tick it or change date and person right there.
-- Alternative to [Task detail page](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
-- Alternative to [Board column with menu](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/column-with-its-own-menu.md) in Kanban boards: The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.
+- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md): My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Checklist grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/checklist-grid.md): Customers down the side, the same steps across the top. Tick where they meet.
+- [Task list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
+- Alternative to [Task card](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/task-card.md) in Task cards, due dates and priority: A small box with title, date, person and priority. Tick it or change date and person right there.
+- Alternative to [Task detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
+- Alternative to [Board column with menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/column-with-its-own-menu.md) in Kanban boards: The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.
 
 ## Tested by agents, not by people
 

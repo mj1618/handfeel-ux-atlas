@@ -3,7 +3,7 @@
 
 Lines fall from 100% as customers leave; the 50% line shows when half are gone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Comparing plans, sources or customer types, and finding out when people settle.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows at a glance where it levels off; Groups are easy to compare; One plain figure per group: half have left after 7 months; Fits a phone
 - Costs: Hides which start month changed; The right end stands on few, older customers; More than five lines get hard to follow
 - Seen in: Mixpanel, PostHog, Amplitude, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/retention-curve.html (add `?state=month-read`, `?state=one-line`, `?state=newer-customers`, `?state=everybody`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/retention-curve.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/retention-curve-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/retention-curve.html (add `?state=month-read`, `?state=one-line`, `?state=newer-customers`, `?state=everybody`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/retention-curve.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/retention-curve-phone.jpg)
 
 ## Anatomy
 
@@ -79,12 +79,12 @@ Chart and names side by side, 112 px for the names, 320 px high. Every second mo
 
 - phone: The same chart with the names beside the lines.
 - watch: One figure and a small line: 72% stay three months.
-- tv: One or two lines with names and the half line, nothing to press. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: One or two lines with names and the half line, nothing to press. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: Says when half have left, and what share is still here after three months.
 - print: Names and shares at the line ends, different dashes instead of colours.
 
 ## Also consider
 
-- [Retention cohort table](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/retention-cohort-table.md): One row per month joined; cells show how many still pay after 1, 2, 3 months.
-- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
-- [Indexed line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/common-start.md) in Line charts and trends: Every line starts at 0% and shows how much it grew since the day you pick.
+- [Retention cohort table](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/retention-cohort-table.md): One row per month joined; cells show how many still pay after 1, 2, 3 months.
+- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
+- [Indexed line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/common-start.md) in Line charts and trends: Every line starts at 0% and shows how much it grew since the day you pick.

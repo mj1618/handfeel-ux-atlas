@@ -3,7 +3,7 @@
 
 Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Daily or hourly figures that react to campaigns, outages, holidays or opening hours
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows how long something lasted, not only when; The list says what the period did to an average day; Anybody can add what they know
 - Costs: Bands that overlap are hard to tell apart; Somebody has to keep the list; Dragging has to be learned
 - Seen in: Grafana, Highcharts, TradingView
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/shaded-periods.html (add `?state=weekends`, `?state=one-chosen`, `?state=new-period`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/shaded-periods.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/shaded-periods-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/shaded-periods.html (add `?state=weekends`, `?state=one-chosen`, `?state=new-period`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/shaded-periods.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/shaded-periods-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ Sliding reads values, so press Mark a period first: the chart gets a frame, then
 ## The same job elsewhere
 
 - tablet: A long press and a slide mark the period.
-- phone: Two fingers on the line hold a period and give its change. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/)
-- tv: Bands and names only, no list. See [Trend chart on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/trend-charts-on-tv/component.json): See from across the room how far ahead or behind the year is, with two climbing lines and one sentence. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trend-charts-on-tv/)
+- phone: Two fingers on the line hold a period and give its change. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/)
+- tv: Bands and names only, no list. See [Trend chart on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trend-charts-on-tv/component.json): See from across the room how far ahead or behind the year is, with two climbing lines and one sentence. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trend-charts-on-tv/)
 
 ## Also consider
 
-- [Annotated line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
-- [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
-- [Goal, limit or average line](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/goal-line.md) in Chart legends, tooltips and goal lines: A named line across the chart shows what reached the goal and what did not.
-- Alternative to [Threshold coloured line](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/threshold-coloured-line.md): The line changes colour exactly where it goes past a limit, or below zero.
+- [Annotated line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
+- [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
+- [Goal, limit or average line](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/goal-line.md) in Chart legends, tooltips and goal lines: A named line across the chart shows what reached the goal and what did not.
+- Alternative to [Threshold coloured line](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/threshold-coloured-line.md): The line changes colour exactly where it goes past a limit, or below zero.

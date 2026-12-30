@@ -3,7 +3,7 @@
 
 Each row is a job: what it is for, what is left of it, and an arrow to do it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The start page of an area with five to twelve different jobs: packing, settings, month end, an account
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People who do not know the product see what can be done and what for; What is left stands beside each job, so nothing has to be opened to look; Rows never change places, so regulars press without reading
 - Costs: One page more between people and their work; Up to about twelve jobs; beyond that it is a menu and needs groups or search; Every state needs somebody to count it, and a wrong count is worse than none
 - Seen in: GOV.UK Design System task list, Primer ActionList, Apple lists with a disclosure arrow
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/action-list.html (add `?state=all-done`, `?state=long`, `?state=loading`, `?state=no-counts`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/action-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/action-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/action-list.html (add `?state=all-done`, `?state=long`, `?state=loading`, `?state=no-counts`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/action-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/action-list-phone.jpg)
 
 ## Anatomy
 
@@ -77,15 +77,15 @@ The cards run from edge to edge. The state moves under the second line, at the l
 ## The same job elsewhere
 
 - phone: The same rows from edge to edge, with the state under the words.
-- tablet: Jobs at the left, the chosen one at the right; the state changes beside it. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- watch: Only jobs with something left, one per flick, with the number large. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
-- car: Two or three jobs that are safe while driving, the rest wait. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- tablet: Jobs at the left, the chosen one at the right; the state changes beside it. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- watch: Only jobs with something left, one per flick, with the number large. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/)
+- car: Two or three jobs that are safe while driving, the rest wait. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
 - voice: "Four things are left today. Six orders to pack, two questions waiting. Start with the orders?".
 
 ## Also consider
 
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md): A name, a quiet second line and a fact at the end. Press the row to open it.
-- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
-- [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
-- [Links with one line each](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/links-with-one-line-each.md) in Section landing pages: Every page of the area as a link, with one line that says what is inside.
-- [Next best action cards](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md): A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
+- [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- [Links with one line each](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages/links-with-one-line-each.md) in Section landing pages: Every page of the area as a link, with one line that says what is inside.
+- [Next best action cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.

@@ -3,7 +3,7 @@
 
 Press Speak, see your words appear, fix the doubtful one, then send.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, field work, busy hands, and long requests that are tiring to type
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Long requests take less effort than typing them; Words are seen before they are sent; Doubtful names are pointed out, with your own customers as choices
 - Costs: Not usable where others can hear; Misheard names take two more presses to put right; Needs a permission that people refuse
 - Seen in: ChatGPT (dictation into the box, edited before sending; voice conversation is a separate button), AI Elements (speech button in the prompt field)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/talk-to-it.html (add `?state=ready`, `?state=check-the-words`, `?state=blocked`, `?state=nothing-heard`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/talk-to-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/talk-to-it-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/talk-to-it.html (add `?state=ready`, `?state=check-the-words`, `?state=blocked`, `?state=nothing-heard`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/talk-to-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/talk-to-it-phone.jpg)
 
 ## Anatomy
 
@@ -72,19 +72,19 @@ The main form. Speak is a large button in reach of the thumb; Done takes its pla
 
 ## The same job elsewhere
 
-- phone: A spoken conversation back and forth, with cutting in. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
-- phone: Hold to talk, slide to cancel or lock. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/)
-- home: No screen: light shows that it listens, thinks and answers. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/)
+- phone: A spoken conversation back and forth, with cutting in. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/)
+- phone: Hold to talk, slide to cancel or lock. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-atlas/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/hold-slide-lock-voice-note/)
+- home: No screen: light shows that it listens, thinks and answers. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/)
 - watch: Raise the wrist and speak; the words show with Send and Again.
 - car: Speak only; the request is read back and a yes sends it.
-- Equivalent to [Write with AI button](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
+- Equivalent to [Write with AI button](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
 
 ## Also consider
 
-- [Prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
-- [Prompt suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/start-from-examples.md): Real requests under the box. Press one, change the marked word, send.
-- Alternative to [Text field with microphone button](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/microphone-in-field.md) in Speaking instead of typing: A normal field with a microphone in it. Press, say it, and the words are filled in.
-- Alternative to [Live dictation](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/live-dictation.md) in Speaking instead of typing: Talk and watch the text appear. Grey words are still a guess, black ones have settled.
+- [Prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- [Prompt suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/start-from-examples.md): Real requests under the box. Press one, change the marked word, send.
+- Alternative to [Text field with microphone button](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/microphone-in-field.md) in Speaking instead of typing: A normal field with a microphone in it. Press, say it, and the words are filled in.
+- Alternative to [Live dictation](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/live-dictation.md) in Speaking instead of typing: Talk and watch the text appear. Grey words are still a guess, black ones have settled.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Lists all stories as cards; filter by trade, size and use to find one like you.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: About ten stories or more, and products sold to several trades or sizes of business
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People find a business like theirs in one or two presses; Sales can send a filtered list as a link; Shows how broad the customer base is; Grows without a redesign
 - Costs: Every story needs the same tags, kept by somebody; Filters show where stories are missing; It is only the door: the stories need a layout of their own; Weak stories stand next to strong ones
 - Seen in: HubSpot (five groups of filters, count, sort), GitHub (industry, feature, region, size), Stripe (by size and use), Shopify (several hundred, in pages), Cord (each filtered list has an address)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/story-index-with-filters.html (add `?state=filtered`, `?state=no-match`, `?state=few-stories`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/previews/story-index-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/previews/story-index-with-filters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/case-study-pages/story-index-with-filters.html (add `?state=filtered`, `?state=no-match`, `?state=few-stories`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/case-study-pages/previews/story-index-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/case-study-pages/previews/story-index-with-filters-phone.jpg)
 
 ## Anatomy
 
@@ -85,14 +85,14 @@ Trades scroll sideways and show a cut-off word at the edge. Search takes the ful
 
 ## Also consider
 
-- [Problem, solution, result case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/problem-solution-result-story.md): Tells one customer’s story in three parts, with a box of facts at the side.
-- [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
-- [Featured post with card grid](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
-- [Filterable directory list](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
-- Alternative to [Selected case studies](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/selected-case-studies.md) in Portfolio pages: Three to five projects told in full on the page, each beside a large picture.
-- Alternative to [Customer logo strip](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
-- Alternative to [Credentials and cases profile](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/credentials-and-cases-profile.md) in Staff profile pages: Closed cases with their results first, then training; press “Mine is similar” to ask about one.
+- [Problem, solution, result case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/problem-solution-result-story.md): Tells one customer’s story in three parts, with a box of facts at the side.
+- [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
+- [Featured post with card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
+- [Filterable directory list](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+- Alternative to [Selected case studies](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/selected-case-studies.md) in Portfolio pages: Three to five projects told in full on the page, each beside a large picture.
+- Alternative to [Customer logo strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
+- Alternative to [Credentials and cases profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/credentials-and-cases-profile.md) in Staff profile pages: Closed cases with their results first, then training; press “Mine is similar” to ask about one.
 
 ## Tested by agents, not by people
 

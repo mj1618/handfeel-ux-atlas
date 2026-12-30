@@ -3,7 +3,7 @@
 
 A whole month with event names in each day, and the chosen day in full beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: One venue, club, school or library with up to about three events a day and regular visitors
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows gaps, repeats and busy weekends at a glance; Good for planning weeks ahead; Everybody can read it; The day beside it holds what a cell cannot: end, place, price
 - Costs: Three names fit in a day; the rest is “17 more”; Names are cut short in the cells; On a phone only counts are left, so you press day after day; Empty weeks look like a dead place
 - Seen in: The Events Calendar (month view, three events a day by default)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/month-calendar-of-events.html (add `?state=busy-day`, `?state=free-day`, `?state=next-month`, `?state=nothing-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/previews/month-calendar-of-events.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/previews/month-calendar-of-events-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/month-calendar-of-events.html (add `?state=busy-day`, `?state=free-day`, `?state=next-month`, `?state=nothing-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/month-calendar-of-events.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/month-calendar-of-events-phone.jpg)
 
 ## Anatomy
 
@@ -82,17 +82,17 @@ The month keeps seven columns but a cell holds only the date and the number of e
 
 ## The same job elsewhere
 
-- phone: Month with counts, the day’s list below. See [Month with day agenda](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
+- phone: Month with counts, the day’s list below. See [Month with day agenda](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
 - eink: The month as a poster by the door, printed or on a screen that changes once a day.
-- desktop: The same grid in the person’s own calendar, by subscribing to the feed. See [Month view](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
+- desktop: The same grid in the person’s own calendar, by subscribing to the feed. See [Month view](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
 - voice: “When is the next choir night?” One date, and an offer to add it.
 
 ## Also consider
 
-- [Event list by day](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
-- [Month with day agenda](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
-- [Month view](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
-- [Preferred time calendar](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/nearest-time-calendar.md) in Booking pages and time slots: Set the time that suits you; every day shows its free time closest to it.
+- [Event list by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
+- [Month with day agenda](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
+- [Month view](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
+- [Preferred time calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/nearest-time-calendar.md) in Booking pages and time slots: Set the time that suits you; every day shows its free time closest to it.
 
 ## Tested by agents, not by people
 

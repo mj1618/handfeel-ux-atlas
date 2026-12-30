@@ -3,7 +3,7 @@
 
 A small note under the cart button shows what was added, then goes away.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops where people add one thing after another, and pages that must not be covered.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The page stays usable, so the next add is one press away; Shows where the cart is; Light to build: no dialog, no focus to manage
 - Costs: Easy to miss on a big screen; Taking something out or fewer of it needs a trip to the cart page; Hard to reach by keyboard, so the way on must also stand at the product
 - Seen in: Shopify themes (cart type Popup notification)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/added-popup.html (add `?state=before`, `?state=again`, `?state=limit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/added-popup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/added-popup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/added-popup.html (add `?state=before`, `?state=again`, `?state=limit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/previews/added-popup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/previews/added-popup-phone.jpg)
 
 ## Anatomy
 
@@ -70,18 +70,18 @@ The card sits at the bottom, 8 px from the edges, above the thumb. The page gets
 
 ## The same job elsewhere
 
-- phone: In an app, a pill at the top edge that shows the thing and the new number for a moment. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- phone: In an app, a pill at the top edge that shows the thing and the new number for a moment. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/)
 - watch: A tap on the wrist and the new number of items.
 - voice: "Added. That makes four items." and nothing more.
 
 ## Also consider
 
-- [Cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/drawer-after-adding.md): Adding slides the whole cart in from the side, over the page you were on.
-- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
-- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
-- Alternative to [Add to cart button](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/add-to-cart-button.md) in Add to cart, buy now and pay buttons: Says Adding, then Added, and the number on the cart goes up.
-- Alternative to [Cart icon with count](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/cart-icon-with-count.md) in Add to cart, buy now and pay buttons: The number on the icon says how much is inside. Press it for a short look.
-- Alternative to [Product listing with cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
+- [Cart drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/drawer-after-adding.md): Adding slides the whole cart in from the side, over the page you were on.
+- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
+- Alternative to [Add to cart button](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/add-to-cart-button.md) in Add to cart, buy now and pay buttons: Says Adding, then Added, and the number on the cart goes up.
+- Alternative to [Cart icon with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/cart-icon-with-count.md) in Add to cart, buy now and pay buttons: The number on the icon says how much is inside. Press it for a short look.
+- Alternative to [Product listing with cart drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
 
 ## Tested by agents, not by people
 

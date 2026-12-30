@@ -3,7 +3,7 @@
 
 Choose a signer, then drag signature, date and text onto the page.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One-off contracts and papers with a layout of their own
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Full control over every place; What you see is what the signer gets; Works with any PDF
 - Costs: Slow with many pages or signers; A forgotten field is found only when it is checked
 - Seen in: Docusign, Dropbox Sign
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/place-signature-fields.html (add `?state=nothing-placed`, `?state=field-selected`, `?state=signer-missing`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/place-signature-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/place-signature-fields-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/place-signature-fields.html (add `?state=nothing-placed`, `?state=field-selected`, `?state=signer-missing`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/place-signature-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/place-signature-fields-phone.jpg)
 
 ## Anatomy
 
@@ -84,6 +84,6 @@ Signers and fields are in a bar at the bottom, fields in one row that scrolls si
 
 ## Also consider
 
-- [Auto-detected signature fields](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/auto-detected-fields.md): The places to sign are found for you. Go through them and say yes or no.
-- [Signature template with roles](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/signature-template-with-roles.md): Fields belong to roles such as Customer. Each time you only fill in names and amounts.
-- [Signers and signing order](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/signing-order.md): List who approves, signs or gets a copy, in steps. Fields come afterwards.
+- [Auto-detected signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/auto-detected-fields.md): The places to sign are found for you. Go through them and say yes or no.
+- [Signature template with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signature-template-with-roles.md): Fields belong to roles such as Customer. Each time you only fill in names and amounts.
+- [Signers and signing order](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signing-order.md): List who approves, signs or gets a copy, in steps. Fields come afterwards.

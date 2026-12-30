@@ -3,7 +3,7 @@
 
 What a team lead must settle, most urgent first and answered in place; beside it, who is in today.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leads of 5 to 30 people on shifts or with a minimum number present
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each request is answered with its consequence next to the button; A gap comes with people who can fill it, already checked for rest and hours; One look says who is in, away or missing
 - Costs: Needs rules for rest, skills and how many are needed; Gets long with more than about 8 open things; Says nothing about trends
 - Seen in: Tanda, Workforce.com, Infor Workforce Management
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/manager-team-dashboard.html (add `?state=short-staffed`, `?state=all-settled`, `?state=clock-offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/previews/manager-team-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/previews/manager-team-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/hr-screen/manager-team-dashboard.html (add `?state=short-staffed`, `?state=all-settled`, `?state=clock-offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/hr-screen/previews/manager-team-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/hr-screen/previews/manager-team-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -78,14 +78,14 @@ Things first, then who is in. The deadline stands above the title. Candidates ha
 
 ## The same job elsewhere
 
-- phone: Urgent things on top, one per card. A sick call is a notification with the three candidates. See [Dashboard in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/dashboards-on-phone/component.json): Swipe from all locations to one, settle the urgent things at the top, and pull a figure up to see what caused it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/dashboards-on-phone/)
-- watch: One question at a time: “Daniel is sick. Ask Rosa?” Yes or Later. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
-- tv: In the staff room: who is on this shift and which place is open. No reasons, no requests. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/)
-- tablet: Both columns side by side at the nurses’ station, with 44 px rows. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/)
+- phone: Urgent things on top, one per card. A sick call is a notification with the three candidates. See [Dashboard in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/dashboards-on-phone/component.json): Swipe from all locations to one, settle the urgent things at the top, and pull a figure up to see what caused it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/dashboards-on-phone/)
+- watch: One question at a time: “Daniel is sick. Ask Rosa?” Yes or Later. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
+- tv: In the staff room: who is on this shift and which place is open. No reasons, no requests. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/dashboards-on-tv/)
+- tablet: Both columns side by side at the nurses’ station, with 44 px rows. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/dashboards-on-tablet/)
 
 ## Also consider
 
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
-- [Find cover for a shift](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/find-shift-cover.md) in Shift rosters: Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
-- [Leave approval with team calendar](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-approval-with-team-calendar.md) in Leave and absence: The request drawn on the team's calendar, with how many people are in each day.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- [Find cover for a shift](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/find-shift-cover.md) in Shift rosters: Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
+- [Leave approval with team calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-approval-with-team-calendar.md) in Leave and absence: The request drawn on the team's calendar, with how many people are in each day.

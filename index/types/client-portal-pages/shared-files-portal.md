@@ -3,7 +3,7 @@
 
 Missing documents on top, each with its own upload box. Shared folders below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Accountants, lawyers, lenders and HR, where work waits for papers and both sides send files.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The client sees what is missing without reading old emails; Each file is tied to the request it answers; One place for papers from both sides, with search
 - Costs: Says little about how the work is going: one line; Choices and payments are pushed to the side; Folders need somebody who keeps them tidy
 - Seen in: Thomson Reuters SafeSend, TaxCaddy, Smokeball
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/shared-files-portal.html (add `?state=all-sent`, `?state=sent-back`, `?state=new-project`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/previews/shared-files-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/previews/shared-files-portal-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/shared-files-portal.html (add `?state=all-sent`, `?state=sent-back`, `?state=new-project`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/previews/shared-files-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/previews/shared-files-portal-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ Each request stacks, with the upload as a button that says "Choose a file or pho
 
 ## The same job elsewhere
 
-- phone: Each request opens the camera first, with edges found and pages joined into one PDF. See [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- phone: Each request opens the camera first, with edges found and pages joined into one PDF. See [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
 - tablet: Folders and table side by side in landscape, a strip of folders in portrait.
 - email: The missing list with one button per document. Replying with an attachment also works.
 - desktop: A synced folder "From you" on the computer, for clients who send papers every month.
 
 ## Also consider
 
-- [File managers](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
-- [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
-- [Files with a readme](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/readme-and-files.md) in Project home pages: Folders and files come first, and the readme below them explains where to start.
-- [Next step first](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
+- [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [Files with a readme](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages/readme-and-files.md) in Project home pages: Folders and files come first, and the readme below them explains where to start.
+- [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
 
 ## Tested by agents, not by people
 

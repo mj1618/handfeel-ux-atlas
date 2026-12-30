@@ -3,15 +3,15 @@
 
 The text runs in two columns side by side, like a page in a magazine.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Four to six short, equal parts on a wide page where height matters
 - Avoid when: The text is long and in order, or most visitors come on a phone
 - Gains: Half the height of one column; Short lines on a wide page; All parts in view together
 - Costs: It is unclear whether to read down or across; Taller than the window, it makes people scroll back up; Any change of text moves the break between the columns
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/two-column-text.html (add `?state=long`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/two-column-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/two-column-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/two-column-text.html (add `?state=long`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/previews/two-column-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/previews/two-column-text-phone.jpg)
 
 ## Anatomy
 
@@ -60,10 +60,10 @@ One column in the same order.
 
 - phone: One column.
 - tablet: Two columns on its side, one upright.
-- print: Where it comes from: two columns of about 80 mm. See [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
+- print: Where it comes from: two columns of about 80 mm. See [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
 
 ## Also consider
 
-- [Feature grid](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/feature-grid.md) in Feature sections: Three to six short features in equal columns: an icon, a title and one line.
-- [Text with headings at the side](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-side-headings.md): Headings stand in a column at the left, each with its text at the right.
-- [Single column of text](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/single-column-text.md): One readable column down the middle of the page, with headings and a picture where it helps.
+- [Feature grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/feature-grid.md) in Feature sections: Three to six short features in equal columns: an icon, a title and one line.
+- [Text with headings at the side](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/text-with-side-headings.md): Headings stand in a column at the left, each with its text at the right.
+- [Single column of text](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/single-column-text.md): One readable column down the middle of the page, with headings and a picture where it helps.

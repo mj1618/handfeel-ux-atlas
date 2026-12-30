@@ -3,7 +3,7 @@
 
 The outline stays at the left. The lesson you pick is edited at the right.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/course-builders.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Authors who write texts, questions and pages inside the product.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No going back and forth between lessons; The place in the course is always visible; One press shows the lesson as a learner sees it
 - Costs: Two columns need a wide screen; Easy to polish one lesson and forget the rest
 - Seen in: LearnDash
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/outline-with-lesson-editor.html (add `?state=as-a-learner`, `?state=empty-lesson`, `?state=published`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/outline-with-lesson-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/outline-with-lesson-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/outline-with-lesson-editor.html (add `?state=as-a-learner`, `?state=empty-lesson`, `?state=published`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/outline-with-lesson-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/outline-with-lesson-editor-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ First the outline, then the lesson over the whole screen with a back arrow. Goin
 
 ## Also consider
 
-- [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/course-outline.md): Sections and lessons in one list. Type to add, drag to move, publish what is ready.
-- [Inline visual editing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
-- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
-- [Inline question cards](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/inline-question-cards.md) in Form and field builders: Press a question and it opens as a card where you edit everything about it.
+- [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-outline.md): Sections and lessons in one list. Type to add, drag to move, publish what is ready.
+- [Inline visual editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
+- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+- [Inline question cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/inline-question-cards.md) in Form and field builders: Press a question and it opens as a card where you edit everything about it.

@@ -3,7 +3,7 @@
 
 A short "sent" stands above an empty form that keeps the values you would repeat.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who send several in a row: damaged items, expenses, visits, stock counts, issues
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The next one starts without a press; Repeated values are typed once; The list shows what is already done
 - Costs: The end is less clear: is it finished?; Kept values can be wrong for the next one; No room for next steps until the end
 - Seen in: GitHub issues ("Create more"), Airtable forms ("Submit another response"), Jotform (fill again button)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/send-another.html (add `?state=first`, `?state=several`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/previews/send-another.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/previews/send-another-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/send-another.html (add `?state=first`, `?state=several`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/previews/send-another.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/previews/send-another-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ One column: message, form, then the list of what was sent. After sending, the pa
 
 ## Also consider
 
-- [Page with a reference](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/page-with-a-reference.md): A page says it is sent, gives a number to keep, and says what happens by which day.
-- [Thank-you message in place of the form](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/thanks-in-place.md): The form turns into a short thank-you in the same spot, and the page around it stays.
-- [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
+- [Page with a reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/page-with-a-reference.md): A page says it is sent, gives a number to keep, and says what happens by which day.
+- [Thank-you message in place of the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/thanks-in-place.md): The form turns into a short thank-you in the same spot, and the page around it stays.
+- [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.

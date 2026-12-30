@@ -3,7 +3,7 @@
 
 All courses in one week. Drag each task to the day you will do it; due dates stay put.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/education-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Students with two or more courses, evening classes next to a job, schools with several teachers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Due dates from every course in one place; Shows how many minutes each day holds, before Sunday gets too full; Late work gets a day instead of a reproach
 - Costs: Minutes are estimates by the teacher and can be wrong; A second date per task has to be explained: the day you do it and the day it is due; Seven columns need about 900 px
 - Seen in: BetterCampus, Canvas, Google Classroom
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/student-home-with-week-planner.html (add `?state=behind`, `?state=marks-in`, `?state=week-done`, `?state=first-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/previews/student-home-with-week-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/previews/student-home-with-week-planner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/education-screen/student-home-with-week-planner.html (add `?state=behind`, `?state=marks-in`, `?state=week-done`, `?state=first-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/education-screen/previews/student-home-with-week-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/education-screen/previews/student-home-with-week-planner-phone.jpg)
 
 ## Anatomy
 
@@ -76,15 +76,15 @@ The days stand below each other, today first. A free day is one thin line. The n
 
 ## The same job elsewhere
 
-- phone: Today as a list to tick, the other days below. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
-- tablet: The same seven columns, cards move with finger or pen after a long press. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
-- watch: What is left for today, and a reminder at the time you usually learn. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
-- home: The week of each child on the kitchen display, to look at. See [Family calendar on a home display](https://mj1618.github.io/handfeel-ux-library/components/home/calendars-on-home/component.json): Today large, the next two days beside it, and a face on every entry. Ask or add by voice or a few taps. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/calendars-on-home/)
+- phone: Today as a list to tick, the other days below. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/)
+- tablet: The same seven columns, cards move with finger or pen after a long press. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/)
+- watch: What is left for today, and a reminder at the time you usually learn. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/)
+- home: The week of each child on the kitchen display, to look at. See [Family calendar on a home display](https://mj1618.github.io/handfeel-ux-atlas/components/home/calendars-on-home/component.json): Today large, the next two days beside it, and a face on every entry. Ask or add by voice or a few taps. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/calendars-on-home/)
 
 ## Also consider
 
-- [Assignments and due dates page](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/assignments-and-due-dates-page.md) in Course home pages: Work to hand in, by date: late, due, marked. Each task lists the lessons it needs.
-- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
-- [Reschedule overdue items](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
-- Alternative to [Course player with outline](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/course-player-with-outline.md): The course at the left, one step in the middle, and one button that finishes it and opens the next.
+- [Assignments and due dates page](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/assignments-and-due-dates-page.md) in Course home pages: Work to hand in, by date: late, due, marked. Each task lists the lessons it needs.
+- [My work today](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- [Reschedule overdue items](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
+- Alternative to [Course player with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/course-player-with-outline.md): The course at the left, one step in the middle, and one button that finishes it and opens the next.

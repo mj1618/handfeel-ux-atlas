@@ -3,7 +3,7 @@
 
 Signed-in customers see what is running low, their order and past buys.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Food, supplies, pet, office and trade shops, where most orders repeat an earlier one
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The usual order takes one press, in the right size; Where is my order is answered without a search; A new size or colour of a thing they own is easy to offer
 - Costs: Needs an account, orders and honest guesses; You need a second front page for everybody else; Feels like being watched if it uses more than people told you; No help for anything new: a lead takes the same way through the menu as on any page
 - Seen in: Instacart: past purchases on the home page with a plus to add them, Amazon Whole Foods: Buy it again near the top of the page, Chipotle: the regular order can be added from the home page
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/personal-home-for-returning-customers.html (add `?state=signed-out`, `?state=nothing-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/previews/personal-home-for-returning-customers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/previews/personal-home-for-returning-customers-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/personal-home-for-returning-customers.html (add `?state=signed-out`, `?state=nothing-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/personal-home-for-returning-customers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/personal-home-for-returning-customers-phone.jpg)
 
 ## Anatomy
 
@@ -93,11 +93,11 @@ The running-low box with its full-width button fills the first screen. The parce
 
 ## Also consider
 
-- [Order history pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
-- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
-- [Hero banner with product rows](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
-- Alternative to [Purchased items list](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
-- Alternative to [Reorder home page](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/reorder-home-page.md) in Storefront: finding and buying: The shop opens with your last order filled in. Change the numbers and send it.
+- [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
+- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
+- [Hero banner with product rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
+- Alternative to [Purchased items list](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
+- Alternative to [Reorder home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/reorder-home-page.md) in Storefront: finding and buying: The shop opens with your last order filled in. Change the numbers and send it.
 
 ## Tested by agents, not by people
 

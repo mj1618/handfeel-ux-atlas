@@ -3,7 +3,7 @@
 
 Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every assistant whose team reads the feedback and improves answers with it
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press counts, everything after it is optional; Reasons to press show what kind of mistake it was; The same reasons can be used for a better answer right away
 - Costs: Only few people rate, and mostly when they are annoyed; Somebody has to read it, or it is only decoration; A thumb says nothing about whether the answer is true
 - Seen in: HighLevel Ask AI (thumbs, reasons, a short note; a rating can be changed or cleared), AI Elements (like and dislike among the actions under an answer)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/rate-the-answer.html (add `?state=not-rated`, `?state=thumb-down`, `?state=sent`, `?state=not-sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/rate-the-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/rate-the-answer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/rate-the-answer.html (add `?state=not-rated`, `?state=thumb-down`, `?state=sent`, `?state=not-sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/rate-the-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/rate-the-answer-phone.jpg)
 
 ## Anatomy
 
@@ -84,7 +84,7 @@ The box stands in the chat below the answer, not over it, so the answer can stil
 
 ## Also consider
 
-- [Was this helpful](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
-- [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/score-then-why.md) in Ratings and reviews: Press a star and it is saved. Then a short question appears that fits your score.
-- [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
-- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md): Source names stand in the text. Press one to see the exact words it came from.
+- [Was this helpful](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
+- [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/score-then-why.md) in Ratings and reviews: Press a star and it is saved. Then a short question appears that fits your score.
+- [AI chat answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md): Source names stand in the text. Press one to see the exact words it came from.

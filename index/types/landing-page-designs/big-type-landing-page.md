@@ -3,7 +3,7 @@
 
 The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs.md
 Rebuild it with the product's own components. 
 
 - Best for: A simple offer that fits in six words, such as one price or one promise, from a business that wants to sound direct and has no product pictures.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Remembered after one look, without a photo, a drawing or a screenshot; Fast to load and cheap to make: only text and flat colour; Offer and price are read first, with no press and nothing competing
 - Costs: Shows nothing of the product itself, and the look alone does not say what is sold; A weak or long headline has nowhere to hide; Loud: two pages of it in one site are tiring
 - Seen in: Wise (very heavy capital headlines on flat green), Gumroad (headlines up to 192 px on flat colour, with drawings)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/big-type-landing-page.html (add `?state=error`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/previews/big-type-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/previews/big-type-landing-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-page-designs/big-type-landing-page.html (add `?state=error`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-page-designs/previews/big-type-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-page-designs/previews/big-type-landing-page-phone.jpg)
 
 ## Anatomy
 
@@ -86,13 +86,13 @@ The headline breaks into three lines (Pay everyone. / Pay us / $49.), each fitte
 
 ## Also consider
 
-- [Dark product landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/dark-product-landing-page.md): A near-black page where the live product is the only light: fine lines, small type, one big headline.
-- [Text-only hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/words-first.md) in Hero sections: One very large sentence, a line under it and one button. No picture at all.
-- [Hero with a form](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/form-in-the-hero.md) in Hero sections: The promise on the left, a short form on the right. Sending it is the main action.
-- [Lead capture page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
-- Alternative to [Swiss grid hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/grid-hero.md) in Hero designs: White page, one huge tight headline, and flat bars that stand on the columns of a strict grid.
-- Alternative to [Phone on a colour field](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/phone-in-colour-field.md) in App download page designs: One big phone on one flat, loud colour, and the colour changes with what is on the screen.
-- Alternative to [Poster event page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/poster-event-page.md) in Event page designs: One evening as a screen-printed poster: the drawn title fills the screen, three inks, no photos.
+- [Dark product landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/dark-product-landing-page.md): A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- [Text-only hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/words-first.md) in Hero sections: One very large sentence, a line under it and one button. No picture at all.
+- [Hero with a form](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/form-in-the-hero.md) in Hero sections: The promise on the left, a short form on the right. Sending it is the main action.
+- [Lead capture page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- Alternative to [Swiss grid hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/grid-hero.md) in Hero designs: White page, one huge tight headline, and flat bars that stand on the columns of a strict grid.
+- Alternative to [Phone on a colour field](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs/phone-in-colour-field.md) in App download page designs: One big phone on one flat, loud colour, and the colour changes with what is on the screen.
+- Alternative to [Poster event page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs/poster-event-page.md) in Event page designs: One evening as a screen-printed poster: the drawn title fills the screen, three inks, no photos.
 
 ## Tested by agents, not by people
 

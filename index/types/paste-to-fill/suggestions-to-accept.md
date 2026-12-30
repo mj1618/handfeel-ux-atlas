@@ -3,7 +3,7 @@
 
 New values appear under each field. Nothing changes until you press Accept.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill.md
+One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Updating a customer, supplier or person that already exists, and forms with rules about who changed what.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The old value is always in view; Each change is a decision; Works for part of a record
 - Costs: One press per field, unless you accept all; The form gets longer; People may press Save with suggestions still open
 - Seen in: Power Apps and Dynamics 365: suggestions in the form with Accept and Accept all, Code editors that show a proposed change in place
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/suggestions-to-accept.html (add `?state=before-pasting`, `?state=some-accepted`, `?state=all-the-same`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/suggestions-to-accept.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/suggestions-to-accept-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/paste-to-fill/suggestions-to-accept.html (add `?state=before-pasting`, `?state=some-accepted`, `?state=all-the-same`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/paste-to-fill/previews/suggestions-to-accept.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/paste-to-fill/previews/suggestions-to-accept-phone.jpg)
 
 ## Anatomy
 
@@ -83,6 +83,6 @@ One column, strips under their fields, the bar sticks to the top with its two bu
 
 ## Also consider
 
-- [Smart paste button](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/smart-paste-button.md): Copy an email, press one button, and the empty fields fill in. Undo takes it back.
-- [AI field suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
-- [Address verification](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/suggested-correction.md) in Address and place fields: After Continue, the corrected address stands beside yours, with the changes marked.
+- [Smart paste button](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/smart-paste-button.md): Copy an email, press one button, and the empty fields fill in. Undo takes it back.
+- [AI field suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
+- [Address verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/suggested-correction.md) in Address and place fields: After Continue, the corrected address stands beside yours, with the changes marked.

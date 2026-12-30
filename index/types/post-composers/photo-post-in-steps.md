@@ -3,7 +3,7 @@
 
 Pictures first: choose, crop, then write the caption, one step per screen.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/post-composers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, food, travel and portfolios, where the picture says most of it. Phones above all.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each step has one job and the whole screen; Cropping is seen large before anybody else sees it; Works with one thumb
 - Costs: Three screens for one picture and three words; Going back for a small change takes presses; Words come last and often stay short
 - Seen in: Instagram, Lemon8
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/photo-post-in-steps.html (add `?state=crop`, `?state=caption`, `?state=nothing-chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/photo-post-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/photo-post-in-steps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/photo-post-in-steps.html (add `?state=crop`, `?state=caption`, `?state=nothing-chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/photo-post-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/photo-post-in-steps-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ Picture above, controls below, buttons in the top bar. On a desktop the controls
 
 ## Also consider
 
-- [Create post box above a feed](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/create-post-box.md): One line above the feed that opens into a text field with photo, link and poll.
-- [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
-- [Cross-post composer with previews](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.
+- [Create post box above a feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/create-post-box.md): One line above the feed that opens into a text field with photo, link and poll.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [Cross-post composer with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.

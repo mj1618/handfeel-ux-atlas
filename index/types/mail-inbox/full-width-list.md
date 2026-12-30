@@ -3,7 +3,7 @@
 
 One line per message across the page; a message opens as its own page.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: Lots of mail, much of it cleared in groups without opening, and inboxes inside another product.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows about twice as many messages as three panes; Ticking many and clearing them at once is easy; The message gets the whole width and its own address
 - Costs: The list is gone while you read; Looking something up and returning takes 4 presses, against 2 with panes; A long line is hard to follow on a very wide screen
 - Seen in: Gmail (no split)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/full-width-list.html (add `?state=open`, `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/full-width-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/full-width-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/full-width-list.html (add `?state=open`, `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/full-width-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/full-width-list-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ Rows get three lines: sender and time, subject, one line of text. A "Select" but
 
 ## The same job elsewhere
 
-- phone: The list, then the message; the list shows behind while you swipe back. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/)
+- phone: The list, then the message; the list shows behind while you swipe back. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-atlas/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/predictive-back-peek/)
 - tablet: Same as on a computer, with rows 56 px high.
 
 ## Also consider
 
-- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
-- [Split inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
-- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
-- Alternative to [Folders and labels](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/folders-and-labels.md): Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
-- Alternative to [One message at a time](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/one-at-a-time.md): Shows one new message with four large buttons, then the next.
-- Alternative to [Recent topics table](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/recent-topics-table.md) in Team chat home pages: Topics from all channels in one table: who wrote, how many are unread, when.
+- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
+- [Split inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
+- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- Alternative to [Folders and labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/folders-and-labels.md): Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
+- Alternative to [One message at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/one-at-a-time.md): Shows one new message with four large buttons, then the next.
+- Alternative to [Recent topics table](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages/recent-topics-table.md) in Team chat home pages: Topics from all channels in one table: who wrote, how many are unread, when.
 
 ## Tested by agents, not by people
 

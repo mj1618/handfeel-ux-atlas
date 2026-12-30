@@ -3,7 +3,7 @@
 
 The heading says what needs doing now, with one button that does it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md
 Rebuild it with the product's own components. 
 
 - Best for: Pages opened every day with the same question: what is due, is anything wrong.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One look tells you if there is anything to do; One press does it all, or one per row; When nothing needs doing, the page says so
 - Costs: One wrong sentence and nobody believes it again; The usual main action (Add product) becomes the second button; Every state needs its own sentence, in every language
 - Seen in: GitHub Status
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/title-answers.html (add `?state=good`, `?state=nothing-yet`, `?state=loading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/previews/title-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/previews/title-answers-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/page-headers/title-answers.html (add `?state=good`, `?state=nothing-yet`, `?state=loading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/page-headers/previews/title-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/page-headers/previews/title-answers-phone.jpg)
 
 ## Anatomy
 
@@ -76,15 +76,15 @@ The heading takes the whole width and up to two lines. Reason below, then the bu
 
 - phone: The same sentence as a widget or a notification. Pressing it opens the rows.
 - watch: The sentence is the whole screen, with one button. On the watch face only the number.
-- phone: While the work is going on, the number that is left stays at the top of the screen. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- phone: While the work is going on, the number that is left stays at the top of the screen. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/)
 - voice: The heading is already the spoken answer. Say it, then ask whether to read the list.
 - email: The heading is the subject line of the morning mail. No mail when everything is well.
 
 ## Also consider
 
-- [Page header with key figures](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-with-figures.md): Up to four counts under the title. Press one to filter the list to those rows.
-- [All caught up state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/all-done.md) in Empty states: Says that everything is done, and asks for nothing.
-- [App home pages](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
+- [Page header with key figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/title-with-figures.md): Up to four counts under the title. Press one to filter the list to those rows.
+- [All caught up state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/all-done.md) in Empty states: Says that everything is done, and asks for nothing.
+- [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
 
 ## Tested by agents, not by people
 

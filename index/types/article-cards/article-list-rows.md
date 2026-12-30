@@ -3,7 +3,7 @@
 
 One article per row: title and first lines, with a small picture at the side.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blogs, news and topic pages where people go through many articles in order
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read straight down, no jumping between columns; The first lines tell more than one short sentence; Works the same with and without pictures
 - Costs: Looks plain beside a page of cards; Long: five rows fill a screen
 - Seen in: Smashing Magazine, U.S. Web Design System collection with a picture
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/article-list-rows.html (add `?state=titles-only`, `?state=loading`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/article-list-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/article-list-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/article-list-rows.html (add `?state=titles-only`, `?state=loading`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/article-list-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/article-list-rows-phone.jpg)
 
 ## Anatomy
 
@@ -68,14 +68,14 @@ The picture is 96 px and square, the text lines go, topic and date stay. Titles 
 
 ## The same job elsewhere
 
-- phone: The same row with a square picture. See [Media list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
+- phone: The same row with a square picture. See [Media list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
 - eink: Titles only, twelve to a page, page buttons to turn.
 - terminal: A numbered list; type the number to read.
 - voice: Reads three titles at a time, "next" for more.
 
 ## Also consider
 
-- [Article card](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/article-card.md): Picture on top, then topic, title, one line and date; the whole card is one link.
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- [Blog list by year](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/dated-text-list.md) in Blog and news front pages: All posts as plain dated rows under their year, with no pictures.
-- Alternative to [Most read list](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/most-read-list.md): Ten numbered titles in the order of how many people read them, for today, week or year.
+- [Article card](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/article-card.md): Picture on top, then topic, title, one line and date; the whole card is one link.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Blog list by year](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/dated-text-list.md) in Blog and news front pages: All posts as plain dated rows under their year, with no pictures.
+- Alternative to [Most read list](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/most-read-list.md): Ten numbered titles in the order of how many people read them, for today, week or year.

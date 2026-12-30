@@ -3,7 +3,7 @@
 
 A number with a small line chart of how it changed. Point at it to read a day.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Values that vary from day to day and are related: sales, orders, items and returns of one shop.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: All shapes in one look, no press needed; A day that stands out in one figure can be checked in the others at once; Shows a slow decline that a total hides
 - Costs: The most to look at, and no verdict; Tiny lines have no scale: heights cannot be compared between figures; Exact reading needs a steady hand or the keyboard
 - Seen in: Tremor, Power BI (trend behind the KPI)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/figure-with-its-shape.html (add `?state=one-day-pinned`, `?state=gap-in-data`, `?state=three-days`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/previews/figure-with-its-shape.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/previews/figure-with-its-shape-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/figure-with-its-shape.html (add `?state=one-day-pinned`, `?state=gap-in-data`, `?state=three-days`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/figure-with-its-shape.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/figure-with-its-shape-phone.jpg)
 
 ## Anatomy
 
@@ -73,19 +73,19 @@ One field per row: name left, figure right, the line below at 60 px over the ful
 
 ## The same job elsewhere
 
-- phone: One figure at full size: one finger reads a day, two read the change between days. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/)
+- phone: One figure at full size: one finger reads a day, two read the change between days. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/)
 - watch: One figure and its line per page; turning the crown moves the day, with a tick at each week.
 - tablet: The same grid; a finger on one line marks the day in all.
 - e-ink: The lines without reading a day: peak and lowest day are printed beside them.
-- Equivalent to [Big number with chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/figure-over-the-chart.md) in Chart cards: The total and its change stand large on top, with buttons for the period.
+- Equivalent to [Big number with chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/figure-over-the-chart.md) in Chart cards: The total and its change stand large on top, with buttons for the period.
 
 ## Also consider
 
-- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/tiles-switch-the-chart.md): Press a number and the large chart below switches to it.
-- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
-- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
-- Alternative to [Line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
-- Alternative to [Change with direction](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/change-with-direction.md) in Numbers, money and changes as text: An arrow says up or down, then by how much and from what. Colour only marks what needs a look.
+- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/tiles-switch-the-chart.md): Press a number and the large chart below switches to it.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
+- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
+- Alternative to [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- Alternative to [Change with direction](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/change-with-direction.md) in Numbers, money and changes as text: An arrow says up or down, then by how much and from what. Colour only marks what needs a look.
 
 ## Tested by agents, not by people
 

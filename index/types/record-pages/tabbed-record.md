@@ -3,7 +3,7 @@
 
 The header stays; messages, parts, files and money each get a tab.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Records that own four or more kinds of things: messages, parts, files, money, other jobs.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Hundreds of related rows get search and a real table; The counts say where something is before you press; Each tab can load on its own and has its own address; Easy to give one part to another team or to lock it
 - Costs: Things that belong together are pressed apart, and people switch back and forth; On a phone the later tabs are out of sight; An overview has to be designed and kept short, or people live in one tab and miss the rest
 - Seen in: Attio, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/tabbed-record.html (add `?state=tab`, `?state=empty-tab`, `?state=many`, `?state=locked-tab`, `?state=archived`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/tabbed-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/tabbed-record-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/tabbed-record.html (add `?state=tab`, `?state=empty-tab`, `?state=many`, `?state=locked-tab`, `?state=archived`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/tabbed-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/tabbed-record-phone.jpg)
 
 ## Anatomy
 
@@ -79,21 +79,21 @@ The tabs become one row that scrolls sideways and stays under the top bar. The c
 
 ## The same job elsewhere
 
-- phone: With more than five parts: an overview with one row per part and its count, each opening a page of its own. See [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
+- phone: With more than five parts: an overview with one row per part and its count, each opening a page of its own. See [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
 - tablet: The tabs stay. In landscape the overview can stand beside the open tab.
 - tv: Tabs along the top, moved through with left and right, with one part on the screen at a time.
-- desktop: In a tool people have open all day, records themselves are tabs and the parts move to the side. See [Closable document tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/open-documents.md) in Tabs: Each record you open gets a tab you can close, pin, move and reopen.
+- desktop: In a tool people have open all day, records themselves are tabs and the parts move to the side. See [Closable document tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/open-documents.md) in Tabs: Each record you open gets a tab you can close, pin, move and reopen.
 
 ## Also consider
 
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
-- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/sections-on-one-page.md): Everything on one long page, with a list of sections beside it.
-- [Page header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- [Sticky section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
-- Alternative to [Profile header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
-- Alternative to [Three-column record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/three-column-record-page.md): Details at the left, activity in the middle, related records at the right.
-- Alternative to [Seller page with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/seller-page-with-tabs.md) in Seller pages in a marketplace: Cover and name on top; shop, services, reviews and about in tabs below.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
+- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/sections-on-one-page.md): Everything on one long page, with a list of sections beside it.
+- [Page header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- [Sticky section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
+- Alternative to [Profile header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
+- Alternative to [Three-column record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/three-column-record-page.md): Details at the left, activity in the middle, related records at the right.
+- Alternative to [Seller page with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-page-with-tabs.md) in Seller pages in a marketplace: Cover and name on top; shop, services, reviews and about in tabs below.
 
 ## Tested by agents, not by people
 

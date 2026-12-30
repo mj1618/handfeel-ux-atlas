@@ -3,7 +3,7 @@
 
 Shows the lowest day in the next six weeks, and what comes in and goes out each week.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners, bookkeepers and treasurers who must know if wages, rent and tax are covered
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows trouble weeks before it happens, with the day; People can try a client who pays late, without changing the invoice; What clients owe and what waits for approval sit beside the forecast; Every figure opens into the payments behind it
 - Costs: Only as good as the bills and invoices in it; The most to read, and the most to build; The balance of today is a small line above the chart; One account is forecast; the others are only listed; Payments that arrived are behind See payments, not on the page
 - Seen in: QuickBooks cash flow planner, Quicken Simplifi projected cash flow
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/business-cash-overview.html (add `?state=low-soon`, `?state=hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/previews/business-cash-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/previews/business-cash-overview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/business-cash-overview.html (add `?state=low-soon`, `?state=hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/business-cash-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/business-cash-overview-phone.jpg)
 
 ## Anatomy
 
@@ -78,19 +78,19 @@ Answer, chart, weeks, then what is at the right. A week shows what is left, with
 
 ## The same job elsewhere
 
-- phone: The answer and the line on one screen, the weeks as a list below. See [Forecast chart with range](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
+- phone: The answer and the line on one screen, the weeks as a list below. See [Forecast chart with range](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
 - email: A message on Monday: the lowest day, who is late, what to approve. Sent earlier if the lowest day falls under the limit.
 - watch: One figure and its day: "Lowest $3,846, Thu 14 Jan".
-- tv: Not for a wall: balances are private. Show orders or tickets there. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: Not for a wall: balances are private. Show orders or tickets there. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 
 ## Also consider
 
-- [Safe to spend overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/safe-to-spend-overview.md): One figure: what is free until payday, after the bills that are sure to come.
-- [Forecast chart with range](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- Alternative to [Aged receivables table](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
-- Alternative to [Business owner dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/business-owner-dashboard.md) in Accounting screens: Three money figures, what is left after this week’s bills, and who to chase.
-- Alternative to [Cash flow forecast](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- [Safe to spend overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/safe-to-spend-overview.md): One figure: what is free until payday, after the bills that are sure to come.
+- [Forecast chart with range](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- Alternative to [Aged receivables table](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
+- Alternative to [Business owner dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/business-owner-dashboard.md) in Accounting screens: Three money figures, what is left after this week’s bills, and who to chase.
+- Alternative to [Cash flow forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
 
 ## Tested by agents, not by people
 

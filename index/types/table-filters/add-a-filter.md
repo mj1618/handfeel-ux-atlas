@@ -3,7 +3,7 @@
 
 One Add filter button offers every field; each condition becomes a chip you can edit.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Records with ten or more fields, where each person uses a different two or three
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Takes the same small space for five fields or fifty; Says "is not" and "match any", which rows of dropdowns cannot; Typing a value ("retail", "overdue") finds it without knowing its field
 - Costs: The possible filters are hidden behind a button; The slowest for a first filter: add, field, value, done; Three pressable parts and a cross in one small chip need care with fingers
 - Seen in: Linear (each part of a filter can be pressed to change it, F opens the menu), Notion, Shopify order lists
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/add-a-filter.html (add `?state=several`, `?state=none`, `?state=any`, `?state=old-value`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/add-a-filter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/add-a-filter-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/add-a-filter.html (add `?state=several`, `?state=none`, `?state=any`, `?state=old-value`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/add-a-filter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/add-a-filter-phone.jpg)
 
 ## Anatomy
 
@@ -83,22 +83,22 @@ Chips wrap, 40 px high, with a 44 px cross. Add filter and every chip part open 
 
 ## The same job elsewhere
 
-- phone: All fields as rows in one sheet. Chips above the list show what is on. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
-- desktop: A launcher can offer "Filter by..." as a command, and then ask for the value in the same box. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
-- terminal: Type parts of any value and the list shrinks. No fields to choose. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- phone: All fields as rows in one sheet. Chips above the list show what is on. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
+- desktop: A launcher can offer "Filter by..." as a command, and then ask for the value in the same box. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/)
+- terminal: Type parts of any value and the list shrinks. No fields to choose. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 
 ## Also consider
 
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
-- [Query language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/typed-query.md): Type field:value in one line, with suggestions and errors at the exact word.
-- [Rule and condition builders](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
-- [Saved views and columns](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md): All values are listed beside the results with counts; tick to narrow.
-- [Natural-language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
-- [Sentence filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/a-sentence.md): The filter is a readable sentence, and its underlined words are menus.
-- Alternative to [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
-- Alternative to [Search, filters and main button in one row](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/search-filters-and-action.md) in Toolbars over tables and lists: Search at the left, filters beside it, view settings and New invoice at the right.
-- Alternative to [Result count line with filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/result-count-line.md) in Toolbars over tables and lists: "37 of 310 invoices" above the list, with a chip for each filter and Clear filters.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
+- [Query language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/typed-query.md): Type field:value in one line, with suggestions and errors at the exact word.
+- [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md): All values are listed beside the results with counts; tick to narrow.
+- [Natural-language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
+- [Sentence filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/a-sentence.md): The filter is a readable sentence, and its underlined words are menus.
+- Alternative to [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
+- Alternative to [Search, filters and main button in one row](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/search-filters-and-action.md) in Toolbars over tables and lists: Search at the left, filters beside it, view settings and New invoice at the right.
+- Alternative to [Result count line with filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/result-count-line.md) in Toolbars over tables and lists: "37 of 310 invoices" above the list, with a chip for each filter and Clear filters.
 
 ## Tested by agents, not by people
 

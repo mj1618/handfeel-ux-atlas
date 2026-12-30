@@ -3,7 +3,7 @@
 
 What goes wrong on the left, what happens instead on the right, row by row.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Landing pages for products that replace a habit, a spreadsheet or a nuisance
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Visitors see that you know their work; Each benefit has a reason; Skimmers can read one side only
 - Costs: Puts something negative high on the page; Weak when the troubles are guessed; Every trouble needs a real answer
 - Seen in: Basecamp home page (as a letter)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/problem-then-answer.html (add `?state=story`, `?state=signs`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/problem-then-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/problem-then-answer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/problem-then-answer.html (add `?state=story`, `?state=signs`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/previews/problem-then-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/previews/problem-then-answer-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ Each trouble with its answer right below it in one box, with the two titles repe
 
 ## Also consider
 
-- [Feature sections](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
-- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
-- [Start from your situation](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/start-from-your-situation.md) in Services sections and pages: Press a sentence such as “I am hiring my first person” and see only what you need, in order.
-- [Single column of text](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/single-column-text.md): One readable column down the middle of the page, with headings and a picture where it helps.
+- [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Start from your situation](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/start-from-your-situation.md) in Services sections and pages: Press a sentence such as “I am hiring my first person” and see only what you need, in order.
+- [Single column of text](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/single-column-text.md): One readable column down the middle of the page, with headings and a picture where it helps.

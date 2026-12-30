@@ -3,17 +3,17 @@
 
 Leave a half-filled form to fix something, and a bar takes you back to it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Halfway through an invoice the tax rate is missing. Existing ways: a dialog for small things, a new browser tab for big ones, or a draft you have to find again in a list. The closest things found are a bar that leads back to a running call, and a "restore draft" link on the form's own page. This bar follows the person to every page and also carries back what was made. It fails if it shows up after every half-typed box, or stays when the work is done.
+A new idea of this atlas, not seen in a product yet. Halfway through an invoice the tax rate is missing. Existing ways: a dialog for small things, a new browser tab for big ones, or a draft you have to find again in a list. The closest things found are a bar that leads back to a running call, and a "restore draft" link on the form's own page. This bar follows the person to every page and also carries back what was made. It fails if it shows up after every half-typed box, or stays when the work is done.
 
 - Best for: Long forms that depend on things set up elsewhere: invoices, orders, quotes, bookings, new staff.
 - Avoid when: The missing thing is small: let people create it in a dialog and never leave the form.
 - Gains: Nothing is typed twice, and no second browser tab; One press back to the same field, however many pages later; What you just created is filled in for you
 - Costs: Takes 60 px at the bottom of every page until the work is done or the bar is closed; Forms must save drafts and know which field was left; Holds one form only. Older ones are in Drafts, and do not return to the bar by themselves
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/return-to-draft-bar.html (add `?state=made`, `?state=form`, `?state=drafts`, `?state=not-saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/return-to-draft-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/return-to-draft-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/return-to-draft-bar.html (add `?state=made`, `?state=form`, `?state=drafts`, `?state=not-saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/return-to-draft-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/return-to-draft-bar-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ It sits above the bottom bar, 56 px high: the customer, "Invoice not finished", 
 
 ## The same job elsewhere
 
-- phone: A small pill at the top of the screen for something still open; press it to return. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- phone: A small pill at the top of the screen for something still open; press it to return. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/)
 - tablet: Settings open beside the form, so nothing has to be left.
-- desktop: The unfinished form itself stays as a small window at the bottom edge. See [Docked windows](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
+- desktop: The unfinished form itself stays as a small window at the bottom edge. See [Docked windows](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
 - watch: Nothing to write there. A reminder: "Invoice for Cedar Lane Bakery is not finished".
-- Equivalent to [Unfinished work home](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/unfinished-work-home.md) in App home pages: Lists what you started and never finished, and what each thing still needs.
+- Equivalent to [Unfinished work home](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/unfinished-work-home.md) in App home pages: Lists what you started and never finished, and what each thing still needs.
 
 ## Also consider
 
-- [Back link](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/back-link.md): One link that returns to the list you came from, with its filter and scroll place.
-- [Small form dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
-- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
-- [Docked windows](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
+- [Back link](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/back-link.md): One link that returns to the list you came from, with its filter and scroll place.
+- [Small form dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- [Docked windows](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
 
 ## Tested by agents, not by people
 

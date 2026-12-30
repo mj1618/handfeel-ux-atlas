@@ -3,7 +3,7 @@
 
 A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parcel sizes, product weights, body height, room sizes: anything people measure in more than one unit
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to convert, or look it up; All values arrive in one unit; The line below shows the same size in the other system, so a slip is seen
 - Costs: Two things in one box: number and unit can each be wrong; The parser has to know every spelling; Typing the unit needs letters, so on a phone the menu does that job
 - Seen in: Blender, Jotform (height converter), Zoho Commerce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/measure-with-its-unit.html (add `?state=unit-changed`, `?state=feet-and-inches`, `?state=point-in-feet`, `?state=too-much`, `?state=not-a-unit`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/measure-with-its-unit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/measure-with-its-unit-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/measure-with-its-unit.html (add `?state=unit-changed`, `?state=feet-and-inches`, `?state=point-in-feet`, `?state=too-much`, `?state=not-a-unit`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/measure-with-its-unit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/measure-with-its-unit-phone.jpg)
 
 ## Anatomy
 
@@ -82,14 +82,14 @@ Full width, with a decimal keypad and the system's own unit list. The keypad has
 
 ## The same job elsewhere
 
-- phone: In a native app a wheel for whole numbers and one for the unit, or the keypad with the units as keys above it. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/)
-- watch: Turn the crown for the number. The unit comes from the settings and is only shown. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
+- phone: In a native app a wheel for whole numbers and one for the unit, or the keypad with the units as keys above it. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/)
+- watch: Turn the crown for the number. The unit comes from the settings and is only shown. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/)
 - kiosk: The scale or scanner fills it in. A person only checks the number.
 - voice: Say it as you know it, five foot three, and hear it back in both units.
 
 ## Also consider
 
-- [Number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
-- [Amount or percent field](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/amount-or-percent.md): One field with a $ and % switch that always shows the other value.
-- [Calculator field](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/sums-in-the-field.md): Type a sum such as 12*45+20 and the field works it out.
-- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
+- [Number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
+- [Amount or percent field](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/amount-or-percent.md): One field with a $ and % switch that always shows the other value.
+- [Calculator field](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/sums-in-the-field.md): Type a sum such as 12*45+20 and the field works it out.
+- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.

@@ -3,7 +3,7 @@
 
 Work in the wide column, facts to look up in the narrow one beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages about one record: order, product, customer, ticket, project
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Facts stay in sight while people work; Half the scrolling of a single column; Says by its place what is work and what is reference; The side can load or fail by itself
 - Costs: On a phone the side drops below everything, where few look; Invites people to put leftovers in the side; Needs about 900 px to be worth it
 - Seen in: Shopify Polaris uses 2/3 and 1/3 for product and order pages, GOV.UK two thirds and one third, GitHub Primer has a pane beside the main area
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/main-with-side-column.html (add `?state=side-loading`, `?state=side-failed`, `?state=layout-shown`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/main-with-side-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/main-with-side-column-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/main-with-side-column.html (add `?state=side-loading`, `?state=side-failed`, `?state=layout-shown`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/main-with-side-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/main-with-side-column-phone.jpg)
 
 ## Anatomy
 
@@ -67,13 +67,13 @@ One column: title, main column, then the side groups in the same order. The date
 ## The same job elsewhere
 
 - phone: Side groups below the main column, with the most important fact lifted into the title line.
-- tablet: Both columns when held sideways, one when held upright. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
+- tablet: Both columns when held sideways, one when held upright. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/)
 - foldable: Main part on one half, facts on the other, nothing across the fold.
 - tv: Facts in a third of the screen on the right; only the main part takes focus.
 
 ## Also consider
 
-- [Single centred column](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/one-centred-column.md): Everything stands in one column in the middle, in order of importance.
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- [Layout with right side panel](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
-- [Two-column product editor](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/page-with-side-facts.md) in Product and variant editors: What shoppers see on the left. Status, places to sell and grouping on the right.
+- [Single centred column](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/one-centred-column.md): Everything stands in one column in the middle, in order of importance.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- [Layout with right side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
+- [Two-column product editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/page-with-side-facts.md) in Product and variant editors: What shoppers see on the left. Status, places to sell and grouping on the right.

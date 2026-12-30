@@ -3,7 +3,7 @@
 
 Two short lists: what was decided, and who does what by when. One press sends the tasks on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that already have a task tool, and people who only want the result.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read in twenty seconds; A missing person or date is easy to see and to fill in; Tasks end up where people work
 - Costs: No reasons and no discussion; Needs somebody to write or check it
 - Seen in: Zoom, Fellow
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/action-items-and-decisions.html (add `?state=sent`, `?state=nothing-decided`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/action-items-and-decisions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/action-items-and-decisions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/action-items-and-decisions.html (add `?state=sent`, `?state=nothing-decided`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/action-items-and-decisions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/action-items-and-decisions-phone.jpg)
 
 ## Anatomy
 
@@ -66,15 +66,15 @@ Each task is two lines: the sentence, then person and date as two buttons. Send 
 
 ## The same job elsewhere
 
-- phone: The same tasks in the list on the phone. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
-- watch: Your own tasks from the meeting, to tick. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
-- home: Asked aloud: what do I have to do from Monday’s meeting?. See [Task list on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/task-lists-on-home/component.json): Say several things in one breath and see them split into separate tasks. One touch joins a wrong split. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/task-lists-on-home/)
+- phone: The same tasks in the list on the phone. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/)
+- watch: Your own tasks from the meeting, to tick. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/)
+- home: Asked aloud: what do I have to do from Monday’s meeting?. See [Task list on a smart display](https://mj1618.github.io/handfeel-ux-atlas/components/home/task-lists-on-home/component.json): Say several things in one breath and see them split into separate tasks. One touch joins a wrong split. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/task-lists-on-home/)
 
 ## Also consider
 
-- [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/summary-with-transcript.md): Press any line of the summary and the transcript beside it shows the words behind it.
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- [Assigned comments](https://mj1618.github.io/handfeel-ux-library/index/types/comments/comment-with-a-job.md) in Comments and mentions: Name a person and a day in a comment; it stays on their list until it is done.
-- Alternative to [Structured summary: open, decided, who does what](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-by-question.md) in AI summaries: Answers three fixed questions beside the original; press an answer to see its place.
-- Alternative to [Shared agenda with live notes](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/shared-agenda.md): The agenda is the page. Everybody writes notes, decisions and tasks under the topic at hand.
-- Alternative to [Recurring meeting notes](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/recurring-meeting-notes.md): One page for a meeting that repeats. What is still open from earlier dates stands on top.
+- [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/summary-with-transcript.md): Press any line of the summary and the transcript beside it shows the words behind it.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Assigned comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/comment-with-a-job.md) in Comments and mentions: Name a person and a day in a comment; it stays on their list until it is done.
+- Alternative to [Structured summary: open, decided, who does what](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-by-question.md) in AI summaries: Answers three fixed questions beside the original; press an answer to see its place.
+- Alternative to [Shared agenda with live notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/shared-agenda.md): The agenda is the page. Everybody writes notes, decisions and tasks under the topic at hand.
+- Alternative to [Recurring meeting notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/recurring-meeting-notes.md): One page for a meeting that repeats. What is still open from earlier dates stands on top.

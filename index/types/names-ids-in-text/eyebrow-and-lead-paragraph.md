@@ -3,7 +3,7 @@
 
 A few words above the title say what it is; a larger first paragraph gives the answer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, guides, landing pages, cards and steps
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People know the kind of page before they read the title; The answer is read even by those who leave after one paragraph
 - Costs: One more line above every title, soon used for nothing; A long lead pushes the content down
 - Seen in: GOV.UK opens pages with a lead paragraph that stands out from the rest, Cedar (REI) has a part of its own for the line above a heading
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/eyebrow-and-lead-paragraph.html (add `?state=large-first-letter`, `?state=without`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/eyebrow-and-lead-paragraph.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/eyebrow-and-lead-paragraph-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/names-ids-in-text/eyebrow-and-lead-paragraph.html (add `?state=large-first-letter`, `?state=without`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/names-ids-in-text/previews/eyebrow-and-lead-paragraph.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/names-ids-in-text/previews/eyebrow-and-lead-paragraph-phone.jpg)
 
 ## Anatomy
 
@@ -72,6 +72,6 @@ Title 30 px, lead 20 px with a line height of 30, text 18 px. The large letter s
 
 ## Also consider
 
-- [Long reading text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/long-reading-text.md) in Text styles and lists: Larger text, more space between lines and a narrow column for reading.
-- [Article header with featured picture](https://mj1618.github.io/handfeel-ux-library/index/types/article-parts/article-header-with-picture.md) in Parts of an article: Topic, title, short summary, author and date, then one large picture before the text.
-- [Key points box (TL;DR)](https://mj1618.github.io/handfeel-ux-library/index/types/article-parts/key-points-box.md) in Parts of an article: Three to five main points in a tinted box above the text, each with a link to its part.
+- [Long reading text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/long-reading-text.md) in Text styles and lists: Larger text, more space between lines and a narrow column for reading.
+- [Article header with featured picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/article-header-with-picture.md) in Parts of an article: Topic, title, short summary, author and date, then one large picture before the text.
+- [Key points box (TL;DR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/key-points-box.md) in Parts of an article: Three to five main points in a tinted box above the text, each with a link to its part.

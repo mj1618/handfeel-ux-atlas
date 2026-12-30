@@ -3,7 +3,7 @@
 
 A list of sections at the left that shows each present value, the fields at the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/site-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Name, web address, language, home page and who can see a site, shop or customer portal
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows it; The list answers most questions without opening anything; Takes on new sections easily
 - Costs: The effect on the site is not in view; One Save for all sections has to be understood; Grows into a drawer of leftovers without care
 - Seen in: WordPress general settings, Shopify online store preferences
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/site-settings-page.html (add `?state=address`, `?state=unsaved`, `?state=not-open-yet`, `?state=read-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/site-settings-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/site-settings-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/site-settings-page.html (add `?state=address`, `?state=unsaved`, `?state=not-open-yet`, `?state=read-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/site-settings-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/site-settings-page-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ First only the list with values, then one section with "Website settings" as the
 
 ## Also consider
 
-- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- [DNS record verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
-- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- [DNS record verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
+- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.

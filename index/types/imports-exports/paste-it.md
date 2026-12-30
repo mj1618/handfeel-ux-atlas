@@ -3,7 +3,7 @@
 
 Copy cells, paste them into a box, and see them as rows right below.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to a few hundred rows that are open in a spreadsheet, a table or an email.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No file to save, find and upload; The result appears at once; Good for adding ten more later
 - Costs: Limited to about 500 rows; Half a selection pastes without a warning; Hard on a phone
 - Seen in: HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/paste-it.html (add `?state=empty`, `?state=email`, `?state=too-many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/paste-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/paste-it-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/imports-exports/paste-it.html (add `?state=empty`, `?state=email`, `?state=too-many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/imports-exports/previews/paste-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/imports-exports/previews/paste-it-phone.jpg)
 
 ## Anatomy
 
@@ -83,16 +83,16 @@ The box stays. Fields come first as a short list, then each row is a card. The f
 - tablet: Drag selected cells from a spreadsheet beside the app.
 - desktop: Paste straight into the list or grid, which adds rows.
 - terminal: Lines piped in from the clipboard.
-- Equivalent to [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/paste-and-match.md) in Editable tables: Paste codes and new values in any order, and each value finds its own row.
+- Equivalent to [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/paste-and-match.md) in Editable tables: Paste codes and new values in any order, and each value finds its own row.
 
 ## Also consider
 
-- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
-- [Paste a list of emails](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
-- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
-- Alternative to [Paste box with highlighted source](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/paste-and-review.md) in Paste text and fill the form: The pasted text stays on the left; every word that was used is marked with its field.
-- Alternative to [Two-pane converter, input left, result right](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/two-pane-converter.md) in Free tool pages: Paste on the left and the converted result stands on the right as you type.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- [Paste a list of emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- Alternative to [Paste box with highlighted source](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/paste-and-review.md) in Paste text and fill the form: The pasted text stays on the left; every word that was used is marked with its field.
+- Alternative to [Two-pane converter, input left, result right](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/two-pane-converter.md) in Free tool pages: Paste on the left and the converted result stands on the right as you type.
 
 ## Tested by agents, not by people
 

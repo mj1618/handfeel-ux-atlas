@@ -3,7 +3,7 @@
 
 An icon without a word; its name appears when you point at it or tab to it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Search, close, more, back, edit and delete on a row, formatting
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Very little room, so many fit in a row; Same look in every language; Fast for people who use it daily
 - Costs: New people guess or do not press; No tooltip with a finger
 - Seen in: GitLab asks for a tooltip and a hidden name on icons without a label, NHS gives its search icon a hidden name, Nielsen Norman Group found few icons that everybody understands
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/icon-only.html (add `?state=names-shown`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/previews/icon-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/previews/icon-only-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/icon-only.html (add `?state=names-shown`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/icon-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/icon-only-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ Target of 44 px with 8 px between. There is no tooltip, so keep only the icons e
 
 ## Also consider
 
-- [Icon with label](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/icon-beside-a-word.md): The word says it, and the icon beside it helps you find it again.
-- [Tooltip](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/name-of-the-icon.md) in Tooltips and popovers: Point at an icon or focus it, and a small label says its name and shortcut.
-- [Basic toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/basic-toolbar.md) in Toolbars and menu bars: One row of grouped tools above the content. All of them are always in sight.
-- [Toggle button (Follow, Following)](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/stays-on.md) in Buttons: Press once and it stays on. Press again and it is off.
+- [Icon with label](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/icon-beside-a-word.md): The word says it, and the icon beside it helps you find it again.
+- [Tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/name-of-the-icon.md) in Tooltips and popovers: Point at an icon or focus it, and a small label says its name and shortcut.
+- [Basic toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/basic-toolbar.md) in Toolbars and menu bars: One row of grouped tools above the content. All of them are always in sight.
+- [Toggle button (Follow, Following)](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/stays-on.md) in Buttons: Press once and it stays on. Press again and it is off.

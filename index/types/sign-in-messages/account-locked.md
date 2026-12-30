@@ -3,7 +3,7 @@
 
 Says until when it is locked, and offers a link by email instead of waiting.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-in with passwords or PINs, where guessing has to be stopped.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The owner gets in at once with another proof; A clear time, so nobody keeps trying; Shows the owner that somebody else may be trying
 - Costs: Anybody can lock somebody out who knows the email; Attackers learn how many tries they have
 - Seen in: Login.gov: 10 minutes, or a new password, A Department for Education service: five wrong codes, 15 minutes, Microsoft Entra, where a password reset clears the lock
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/account-locked.html (add `?state=last-try`, `?state=link-sent`, `?state=time-over`, `?state=by-admin`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/account-locked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/account-locked-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/account-locked.html (add `?state=last-try`, `?state=link-sent`, `?state=time-over`, `?state=by-admin`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/account-locked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/account-locked-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ The same card, edge to edge with 16 px of air. Buttons fill the width and stand 
 
 ## The same job elsewhere
 
-- phone: Finger or face opens the account during the lock, so the message is rare. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
-- tablet: On a shared till the PIN waits a minute, and a manager can open it. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/)
-- email: One email per lock, with a button that signs the owner in. See [Email with one button](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
+- phone: Finger or face opens the account during the lock, so the message is rare. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/sign-in-on-phone/)
+- tablet: On a shared till the PIN waits a minute, and a manager can open it. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/)
+- email: One email per lock, with a button that signs the owner in. See [Email with one button](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
 
 ## Also consider
 
-- [Alternative verification methods](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/choose-another-way.md) in Second factor and extra checks: A list of every way to sign in, with what you need and how long each takes.
-- [Password reset by email link](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
-- [Account suspended](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/account-suspended.md): Says which bill or rule is behind it, what still works, until when, and how to object.
-- Alternative to [Sign-in failed](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/could-not-sign-you-in.md): Says why the sign-in did not work and whose turn it is, with one button that helps.
+- [Alternative verification methods](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/choose-another-way.md) in Second factor and extra checks: A list of every way to sign in, with what you need and how long each takes.
+- [Password reset by email link](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
+- [Account suspended](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/account-suspended.md): Says which bill or rule is behind it, what still works, until when, and how to object.
+- Alternative to [Sign-in failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/could-not-sign-you-in.md): Says why the sign-in did not work and whose turn it is, with one button that helps.

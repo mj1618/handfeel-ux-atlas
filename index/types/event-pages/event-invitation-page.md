@@ -3,7 +3,7 @@
 
 Somebody invites you by name; answer Yes, Maybe or No with one press.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Free events for people you know: members, customers, staff, partners, friends
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answered in one press, without a form or an account; A “no” is as easy as a “yes”, so the numbers are real; A person asks, not a brand: more answers; Fits one phone screen
 - Costs: Needs a personal link for each guest, and a plan for links that are passed on; No room for a programme or a choice; “Maybe” leaves you guessing about chairs and food; Names of guests are personal: they need consent
 - Seen in: Partiful (invitation page with capacity and wait list), Google Calendar (Yes, No, Maybe and a note), Cal.com (going count or guest names)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/event-invitation-page.html (add `?state=going`, `?state=maybe`, `?state=full`, `?state=waiting-list`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/previews/event-invitation-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/previews/event-invitation-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-pages/event-invitation-page.html (add `?state=going`, `?state=maybe`, `?state=full`, `?state=waiting-list`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-pages/previews/event-invitation-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-pages/previews/event-invitation-page-phone.jpg)
 
 ## Anatomy
 
@@ -92,15 +92,15 @@ The sheet fills the screen. Picture, host, title, when, where and the three answ
 - email: The invitation itself: host, when, where and three links that open this page with the answer ready.
 - watch: A notice with Yes, Maybe and No, and the date above them.
 - chat: Three quick replies under the message; the answer can be changed by pressing another.
-- Equivalent to [Event invitation email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/event-invitation-email.md) in Newsletters and promotion emails: What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
+- Equivalent to [Event invitation email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/event-invitation-email.md) in Newsletters and promotion emails: What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
 
 ## Also consider
 
-- [Webinar registration page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/webinar-registration-page.md): Sign up with name and email; the same page later plays the stream and the recording.
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
-- [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
-- Alternative to [Add to calendar button](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/add-to-calendar.md): One button opens a short menu: your web calendar, a calendar file, or follow all dates.
-- Alternative to [Meeting invitation in the inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/invitation-with-answers.md) in Inbox pages: The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash.
+- [Webinar registration page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/webinar-registration-page.md): Sign up with name and email; the same page later plays the stream and the recording.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
+- [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- Alternative to [Add to calendar button](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/add-to-calendar.md): One button opens a short menu: your web calendar, a calendar file, or follow all dates.
+- Alternative to [Meeting invitation in the inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/invitation-with-answers.md) in Inbox pages: The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash.
 
 ## Tested by agents, not by people
 

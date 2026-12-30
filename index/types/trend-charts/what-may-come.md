@@ -3,7 +3,7 @@
 
 The line goes on past today as a dashed line inside a band that gets wider.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Planning stock, staff and cash from figures with a yearly pattern.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows how uncertain the plan is; Plans can be tried before they are decided; Past forecasts show how far to trust it
 - Costs: People read the middle line as a promise; Needs a year or more of data and a method somebody owns; Blind to anything new unless it is added; Little room for the past, least on a phone
 - Seen in: Power BI
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/what-may-come.html (add `?state=scenario`, `?state=wrong-before`, `?state=too-short`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/what-may-come.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/what-may-come-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/what-may-come.html (add `?state=scenario`, `?state=wrong-before`, `?state=too-short`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/what-may-come.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/what-may-come-phone.jpg)
 
 ## Anatomy
 
@@ -74,20 +74,20 @@ Rebuild it with the product's own components.
 
 ## The same job elsewhere
 
-- phone: The idea on a map: the forecast strip follows the spot under the crosshair. See [Crosshair Forecast Map](https://mj1618.github.io/handfeel-ux-library/components/phone/crosshair-forecast-map/component.json): Slide a weather map under a fixed crosshair and the reading and forecast strip follow the spot beneath. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/crosshair-forecast-map/)
-- tablet: Draw your own expectation first, then compare it with the forecast. See [Draw Your Guess Chart](https://mj1618.github.io/handfeel-ux-library/components/tablet/draw-your-guess-chart/component.json): Sketch the line you think is true, then watch the real one draw itself and see where you were wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/draw-your-guess-chart/)
-- watch: Turn the crown to move ahead in time and read the expected value there. See [Solar Crown Time Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/solar-crown-time-scrubber/component.json): Turn the crown to roll the sun through the day and read when dawn, sunset and dusk happen. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/solar-crown-time-scrubber/)
+- phone: The idea on a map: the forecast strip follows the spot under the crosshair. See [Crosshair Forecast Map](https://mj1618.github.io/handfeel-ux-atlas/components/phone/crosshair-forecast-map/component.json): Slide a weather map under a fixed crosshair and the reading and forecast strip follow the spot beneath. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/crosshair-forecast-map/)
+- tablet: Draw your own expectation first, then compare it with the forecast. See [Draw Your Guess Chart](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/draw-your-guess-chart/component.json): Sketch the line you think is true, then watch the real one draw itself and see where you were wrong. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/draw-your-guess-chart/)
+- watch: Turn the crown to move ahead in time and read the expected value there. See [Solar Crown Time Scrubber](https://mj1618.github.io/handfeel-ux-atlas/components/watch/solar-crown-time-scrubber/component.json): Turn the crown to roll the sun through the day and read when dawn, sunset and dusk happen. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/solar-crown-time-scrubber/)
 - voice: Gives the range, not one number: between three hundred and seventy and four hundred and fifteen thousand dollars.
 - email: A weekly line: expected, range, and how last week came out.
-- Equivalent to [Cash flow overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
+- Equivalent to [Cash flow overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
 
 ## Also consider
 
-- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
-- Alternative to [Cash flow forecast](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
-- Alternative to [Year-by-year projection](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/year-by-year-projection.md) in Checkers and calculators: A chart and a table spread the sum over years; pick a year to read where you stand.
+- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
+- Alternative to [Cash flow forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- Alternative to [Year-by-year projection](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/year-by-year-projection.md) in Checkers and calculators: A chart and a table spread the sum over years; pick a year to read where you stand.
 
 ## Tested by agents, not by people
 

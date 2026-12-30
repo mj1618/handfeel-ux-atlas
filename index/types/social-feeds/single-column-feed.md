@@ -3,7 +3,7 @@
 
 One post under another, newest first, with a clear end after the new ones.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and middle-sized communities, team news, and anything mostly read on a phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn: everybody has used one; Each post gets the whole width, so text and pictures read well; The phone version is the same page
 - Costs: Only one or two posts are in sight at a time; One person who posts a lot fills it; Everything beside the feed (groups, events) needs a place elsewhere
 - Seen in: Instagram (with a message when you are caught up), Mastodon (default layout), LinkedIn (Top or Recent)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/single-column-feed.html (add `?state=new-waiting`, `?state=caught-up`, `?state=many-new`, `?state=empty`, `?state=offline`, `?state=deleted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/single-column-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/single-column-feed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/single-column-feed.html (add `?state=new-waiting`, `?state=caught-up`, `?state=many-new`, `?state=empty`, `?state=offline`, `?state=deleted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/single-column-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/single-column-feed-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ Posts run from edge to edge with 8 px of page colour between them. The order and
 
 ## The same job elsewhere
 
-- phone: For films: one post fills the screen and a swipe brings the next. See [Full-screen one-at-a-time feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/full-screen-one-at-a-time-feed.md): One post or film fills the screen; swipe up for the next.
+- phone: For films: one post fills the screen and a swipe brings the next. See [Full-screen one-at-a-time feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/full-screen-one-at-a-time-feed.md): One post or film fills the screen; swipe up for the next.
 - watch: Only answers to your own posts, one at a time, with short ready replies.
 - voice: "Three new posts": the titles are read out, then you say which one to hear.
 
 ## Also consider
 
-- [Three-column social layout](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/three-column-social-layout.md): Groups at the left, the feed in the middle, events and people at the right.
-- [Compact headline feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
-- [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
-- Alternative to [Profile sidebar with activity](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/profile-sidebar-with-activity.md) in Public profile pages: Who they are in a left column, what they did lately beside it, month by month.
-- Alternative to [Feed with topic chips](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/topic-chips.md): A row of topics on top; press one and the feed shows only that.
-- Alternative to [Masonry picture feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/masonry-picture-feed.md): A wall of pictures in columns; press one to read it, or save it for later.
+- [Three-column social layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/three-column-social-layout.md): Groups at the left, the feed in the middle, events and people at the right.
+- [Compact headline feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
+- [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+- Alternative to [Profile sidebar with activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/profile-sidebar-with-activity.md) in Public profile pages: Who they are in a left column, what they did lately beside it, month by month.
+- Alternative to [Feed with topic chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/topic-chips.md): A row of topics on top; press one and the feed shows only that.
+- Alternative to [Masonry picture feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/masonry-picture-feed.md): A wall of pictures in columns; press one to read it, or save it for later.
 
 ## Tested by agents, not by people
 

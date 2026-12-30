@@ -3,7 +3,7 @@
 
 A few ready amounts to press, and Other to type your own.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Credit, donations, tips and deposits, where most people take one of a few amounts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press for most people; Shows which amounts are normal; Very easy on a phone
 - Costs: The amounts on offer steer people, so choose them honestly; Needs to know what people usually take; Takes more room than a box
 - Seen in: Stripe Checkout (a suggested amount the customer can change, with limits)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/common-amounts.html (add `?state=other`, `?state=too-much`, `?state=blank`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/common-amounts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/common-amounts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/common-amounts.html (add `?state=other`, `?state=too-much`, `?state=blank`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/common-amounts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/common-amounts-phone.jpg)
 
 ## Anatomy
 
@@ -71,19 +71,19 @@ Two amounts per row, Other across the full width below them.
 ## The same job elsewhere
 
 - phone: The same boxes, two per row.
-- kiosk: Large buttons for the usual amounts, then the notes the sum is made of. See [Banknote Mix Picker](https://mj1618.github.io/handfeel-ux-library/components/kiosk/banknote-mix-picker/component.json): Choose how a cash withdrawal is made up: tap a note to break it into smaller ones, or count notes up and down. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/banknote-mix-picker/)
+- kiosk: Large buttons for the usual amounts, then the notes the sum is made of. See [Banknote Mix Picker](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/banknote-mix-picker/component.json): Choose how a cash withdrawal is made up: tap a note to break it into smaller ones, or count notes up and down. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/banknote-mix-picker/)
 - watch: Three amounts on one screen, the crown for anything else.
 - voice: "Fifty dollars as usual, or how much?".
 
 ## Also consider
 
-- [Currency input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
-- [Number stepper](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
-- [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
-- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
-- Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
-- Alternative to [Amount or percent field](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/amount-or-percent.md): One field with a $ and % switch that always shows the other value.
-- Alternative to [Slider with stops](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/slider-with-marked-steps.md): Drag along a line with marked values; the handle settles on a mark.
+- [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
+- [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
+- [Radio cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+- Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
+- Alternative to [Amount or percent field](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/amount-or-percent.md): One field with a $ and % switch that always shows the other value.
+- Alternative to [Slider with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-marked-steps.md): Drag along a line with marked values; the handle settles on a mark.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Set where you deliver by distance, by district or by drawing, and test an address.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/maps.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md
 Rebuild it with the product's own components. 
 
 - Best for: Local delivery, home visits, sales territories and fees that depend on place.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Three ways from quick to exact, on one map; Past orders show what an edge costs before it is saved; One address is enough to test it
 - Costs: Drawing needs a mouse or patience on a phone; A circle ignores rivers and roads; Drawn shapes must be checked for crossing lines
 - Seen in: Toast, Per Diem
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/service-area.html (add `?state=districts`, `?state=draw`, `?state=from-scratch`, `?state=outside`, `?state=crossing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/previews/service-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/previews/service-area-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/maps/service-area.html (add `?state=districts`, `?state=draw`, `?state=from-scratch`, `?state=outside`, `?state=crossing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/maps/previews/service-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/maps/previews/service-area-phone.jpg)
 
 ## Anatomy
 
@@ -85,14 +85,14 @@ The map stays on top at 42% of the height while the settings scroll below, and S
 
 - phone: Distance and districts in one column with the map on top. Drawing by tapping corners.
 - tablet: Best for drawing: a pen or finger sets corners on a large map, two fingers move it.
-- desktop: The area as minutes of travel instead of kilometres. See [Transit Reach and Meet-up Map](https://mj1618.github.io/handfeel-ux-library/components/desktop/transit-reach-meetup-map/component.json): Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/transit-reach-meetup-map/)
+- desktop: The area as minutes of travel instead of kilometres. See [Transit Reach and Meet-up Map](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/transit-reach-meetup-map/component.json): Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/transit-reach-meetup-map/)
 - voice: Only the check: “Do we deliver to 13 Granary Avenue?” “No, it is 2.9 kilometres too far.”.
 
 ## Also consider
 
-- [Zones with rates](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/places-with-rates.md) in Shipping zones and tax rates: Countries are grouped into zones, each with its prices; places in no zone are listed last.
-- [Choropleth map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/areas-by-value.md): Districts are shaded by a figure, and a ranking beside the map says the same.
-- [Map pin picker](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/point-on-the-map.md) in Address and place fields: Drag the map under a pin to show the exact gate or door.
+- [Zones with rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/places-with-rates.md) in Shipping zones and tax rates: Countries are grouped into zones, each with its prices; places in no zone are listed last.
+- [Choropleth map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/areas-by-value.md): Districts are shaded by a figure, and a ranking beside the map says the same.
+- [Map pin picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/point-on-the-map.md) in Address and place fields: Drag the map under a pin to show the exact gate or door.
 
 ## Tested by agents, not by people
 

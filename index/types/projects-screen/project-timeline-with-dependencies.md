@@ -3,7 +3,7 @@
 
 Tasks as bars on a calendar; move one and see what else moves before you save.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Leads with a promised date and tasks that wait for each other: websites, events, building, launches
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what a delay does to the end date, before it is saved; “Can slip” says for each task how late it may be; Several people see why their dates move
 - Costs: The most work to build and to keep true; Hard to read for people who look at it once a month; Links and bars need a wide screen; Says nothing about hours: a task can go to somebody who is already full
 - Seen in: Asana timeline (links between bars, later tasks are pushed), GitHub Projects roadmap (items dragged along dates, lines for milestones), Microsoft Planner (timeline view)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/project-timeline-with-dependencies.html (add `?state=unsaved-move`, `?state=launch-moved`, `?state=tight`, `?state=view-only`, `?state=loading`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/previews/project-timeline-with-dependencies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/previews/project-timeline-with-dependencies-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/projects-screen/project-timeline-with-dependencies.html (add `?state=unsaved-move`, `?state=launch-moved`, `?state=tight`, `?state=view-only`, `?state=loading`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/projects-screen/previews/project-timeline-with-dependencies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/projects-screen/previews/project-timeline-with-dependencies-phone.jpg)
 
 ## Anatomy
 
@@ -88,19 +88,19 @@ No bars. The same tasks as a list by week, “Late or stuck” first. Each row h
 
 ## The same job elsewhere
 
-- phone: A list by week, dates in a sheet, and the effect on the end date before saving. See [Task dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
-- tablet: The same chart; bars move after a short hold, so that a swipe still scrolls. See [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
+- phone: A list by week, dates in a sheet, and the effect on the end date before saving. See [Task dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
+- tablet: The same chart; bars move after a short hold, so that a swipe still scrolls. See [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
 - tv: The next four weeks without lines: phases as bars, the launch date and the days left in large type.
 
 ## Also consider
 
-- [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
-- [Task dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
-- [Now, next, later roadmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
-- [Team workload by week](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/team-workload-by-week.md): People down, weeks across: planned hours against the hours each person has.
-- [Project timeline](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
-- Alternative to [Deal page with closing plan](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/deal-page-with-closing-plan.md) in CRM screens: Dated steps to the start, in two columns: what we do and what the customer does.
-- Alternative to [Project timeline by team](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/bars-by-team.md) in Gantt charts, roadmaps and goals: One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
+- [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
+- [Task dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
+- [Now, next, later roadmap](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
+- [Team workload by week](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/team-workload-by-week.md): People down, weeks across: planned hours against the hours each person has.
+- [Project timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
+- Alternative to [Deal page with closing plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/deal-page-with-closing-plan.md) in CRM screens: Dated steps to the start, in two columns: what we do and what the customer does.
+- Alternative to [Project timeline by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/bars-by-team.md) in Gantt charts, roadmaps and goals: One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
 
 ## Tested by agents, not by people
 

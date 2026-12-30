@@ -3,7 +3,7 @@
 
 Type a sum such as 12*45+20 and the field works it out.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Invoices, expenses and quotes, where people reach for a calculator.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No second window and no copying; The sum stays with the amount, so it can be checked; Works like a normal field for everybody else
 - Costs: Nobody finds it unless it is mentioned; Phone keypads have no signs, so it needs its own keys; Percent has two meanings, and one must be picked
 - Seen in: Xero (quantity, price and discount in classic invoicing, debit and credit in journals), QuickBooks Online (amount field)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/sums-in-the-field.html (add `?state=unfinished`, `?state=invalid`, `?state=rounded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/sums-in-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/sums-in-the-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/sums-in-the-field.html (add `?state=unfinished`, `?state=invalid`, `?state=rounded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/sums-in-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/sums-in-the-field-phone.jpg)
 
 ## Anatomy
 
@@ -80,11 +80,11 @@ The decimal keypad opens, and the row of signs appears under the field in use. P
 
 ## Also consider
 
-- [Currency input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
-- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- Alternative to [Measurement with its unit](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/measure-with-its-unit.md): A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
-- Alternative to [Amount keypad](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/amount-keypad.md) in Point of sale and till screens: Type each price on a large number pad and charge the sum; no product list needed.
-- Alternative to [Calculation with working](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/calculation-with-working.md) in Checkers and calculators: The answer is a sum you can read; press a line to see its source or change it.
+- [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- Alternative to [Measurement with its unit](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/measure-with-its-unit.md): A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
+- Alternative to [Amount keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/amount-keypad.md) in Point of sale and till screens: Type each price on a large number pad and charge the sum; no product list needed.
+- Alternative to [Calculation with working](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculation-with-working.md) in Checkers and calculators: The answer is a sum you can read; press a line to see its source or change it.
 
 ## Tested by agents, not by people
 

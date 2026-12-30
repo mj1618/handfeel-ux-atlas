@@ -3,7 +3,7 @@
 
 People enter a code on their phone and vote. The bars grow on the big screen.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/polls.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks, lessons, all-hands meetings and webinars: 10 people to several thousand looking at one screen.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody takes part, also the quiet ones; No account and no app; The presenter decides when the result shows
 - Costs: Needs a connection in the room; Early bars steer late voters unless hidden
 - Seen in: Slido, Mentimeter
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/live-on-a-big-screen.html (add `?state=first-vote`, `?state=hidden`, `?state=offline`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/live-on-a-big-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/live-on-a-big-screen-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/live-on-a-big-screen.html (add `?state=first-vote`, `?state=hidden`, `?state=offline`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/live-on-a-big-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/live-on-a-big-screen-phone.jpg)
 
 ## Anatomy
 
@@ -80,5 +80,5 @@ The phone page is the voter’s side and fills the screen, with buttons 60 px hi
 
 ## Also consider
 
-- [Poll with result bars](https://mj1618.github.io/handfeel-ux-library/index/types/polls/vote-then-bars.md): Press an answer, then see the bars. Press another answer to change your vote.
-- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
+- [Poll with result bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/vote-then-bars.md): Press an answer, then see the bars. Press another answer to change your vote.
+- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.

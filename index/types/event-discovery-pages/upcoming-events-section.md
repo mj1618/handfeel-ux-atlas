@@ -3,7 +3,7 @@
 
 The next three events as rows on your home page, with place, ticket button and a link to all.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The home page of a venue, club, school, shop or company that has something on now and then.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows that the place is alive, without a click; Keeps itself up to date: what is over goes, the next one moves up; One more press leads to a ticket
 - Costs: No searching or filtering; A busy day fills all three rows; Looks sad when nothing is planned, so that state needs its own words
 - Seen in: Angelo State University (Events 3 Up), Eventonomy for WordPress, Arlo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/upcoming-events-section.html (add `?state=on-now`, `?state=only-one`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/previews/upcoming-events-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/previews/upcoming-events-section-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/upcoming-events-section.html (add `?state=on-now`, `?state=only-one`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/upcoming-events-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/upcoming-events-section-phone.jpg)
 
 ## Anatomy
 
@@ -77,13 +77,13 @@ One column. The date block stays at the left; title, time, place and button stan
 ## The same job elsewhere
 
 - phone: The same rows, or a widget with the next event on the home screen.
-- watch: Only the next event that you have a ticket for. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
+- watch: Only the next event that you have a ticket for. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/)
 - tv: A slide on the screen in the foyer: tonight and the next two.
 - voice: "What is on next?", answered with one event and "Do you want more?".
 
 ## Also consider
 
-- [Event list by day](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
-- [Event cards by category](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/event-cards-by-category.md): Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
-- [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.
-- [Landing pages](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
+- [Event list by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
+- [Event cards by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/event-cards-by-category.md): Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
+- [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.
+- [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.

@@ -3,7 +3,7 @@
 
 Ideas, plans, current work and shipped items stand side by side, and people vote.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Products made close to their customers, where the same wishes arrive every week
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "is this coming?" with one link; Votes show how many people share a wish; Voters hear by themselves when it ships; Saying no in public, with a reason, ends the asking
 - Costs: Rough times are still read as promises; Competitors read it too; Votes favour loud groups and many small customers; Only the last months of changes: it does not replace a changelog; Lists what is going away without saying how to deal with it
 - Seen in: GitHub, Level, Products that use Canny
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/public-roadmap-with-shipped-items.html (add `?state=voted`, `?state=suggest`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/previews/public-roadmap-with-shipped-items.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/previews/public-roadmap-with-shipped-items-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/changelog-pages/public-roadmap-with-shipped-items.html (add `?state=voted`, `?state=suggest`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/changelog-pages/previews/public-roadmap-with-shipped-items.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/changelog-pages/previews/public-roadmap-with-shipped-items-phone.jpg)
 
 ## Anatomy
 
@@ -80,18 +80,18 @@ One stage at a time, chosen in tabs with numbers that stay under the header. It 
 
 ## The same job elsewhere
 
-- phone: One stage at a time, with the number of items in each. See [Board on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/)
-- tablet: Two or three stages in view, the rest by swiping. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
-- tv: On the office wall: being built and shipped, without votes. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
+- phone: One stage at a time, with the number of items in each. See [Board on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/kanban-on-phone/)
+- tablet: Two or three stages in view, the rest by swiping. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/)
+- tv: On the office wall: being built and shipped, without votes. See [Board on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/)
 
 ## Also consider
 
-- [Changelog stream by date](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
-- [Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
-- [Ranked list by votes](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/ranked-list-by-votes.md) in Directory pages: Entries are numbered by votes, for the week, the month or the year.
-- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
-- Alternative to [Feature request board with votes](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/feature-request-board.md) in Feedback widgets and forms: Type what you miss and see who asked before. Vote for it, or post it as a new idea.
-- Alternative to [Now, next, later roadmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
+- [Changelog stream by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
+- [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- [Ranked list by votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/ranked-list-by-votes.md) in Directory pages: Entries are numbered by votes, for the week, the month or the year.
+- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
+- Alternative to [Feature request board with votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/feature-request-board.md) in Feedback widgets and forms: Type what you miss and see who asked before. Vote for it, or post it as a new idea.
+- Alternative to [Now, next, later roadmap](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
 
 ## Tested by agents, not by people
 

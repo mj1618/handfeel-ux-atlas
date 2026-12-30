@@ -3,7 +3,7 @@
 
 Choose a new time or cancel, and see beside it who is affected, the fee and the message.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Appointments, classes and visits with clients, where a change costs money or trust.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No surprise: people, money and message are seen first; Offers times that are free for staff and room; The message is written and can be changed
 - Costs: Slower than dragging; Needs price, terms and contact details in one system; A lot on the screen for one small move; Only for a booking that exists
 - Seen in: Square Appointments, Cliniko, Outlook
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/move-or-cancel.html (add `?state=this-and-later`, `?state=cancel`, `?state=late-fee`, `?state=did-not-arrive`, `?state=clash`, `?state=choose-time`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/previews/move-or-cancel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/previews/move-or-cancel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/move-or-cancel.html (add `?state=this-and-later`, `?state=cancel`, `?state=late-fee`, `?state=did-not-arrive`, `?state=clash`, `?state=choose-time`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/move-or-cancel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/move-or-cancel-phone.jpg)
 
 ## Anatomy
 
@@ -88,21 +88,21 @@ The bookings are a screen of their own with a way back. Then one column: the cho
 ## The same job elsewhere
 
 - phone: The same as three short steps: new time, what happens, message.
-- tablet: Drag in the week, and the consequences open beside it before anything is sent. See [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
+- tablet: Drag in the week, and the consequences open beside it before anything is sent. See [Week time grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
 - watch: A client is late: Move by 15 minutes, or Did not arrive.
 - email: The message itself, with links to accept, choose another time or cancel.
 - voice: Move Ruth to four. Says fee and message, and waits for yes.
 
 ## Also consider
 
-- [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/repeats-as-dates.md): Set how often it repeats and see every real date beside it. Fix the odd one right there.
-- [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
-- [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
-- Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
-- Alternative to [Card on file, charged only for a no-show](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/card-on-file.md) in Booking payment, extras and rules: Pay nothing today. A bar with real dates shows what a late cancel costs, then you leave a card.
-- Alternative to [Appointment page before a visit](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/before-your-visit-page.md) in Reminders and appointment reminders: The link in a reminder opens one page: confirm, move or cancel, what to bring, how to get there.
+- [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/repeats-as-dates.md): Set how often it repeats and see every real date beside it. Fix the odd one right there.
+- [Week time grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
+- [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
+- Alternative to [Card on file, charged only for a no-show](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/card-on-file.md) in Booking payment, extras and rules: Pay nothing today. A bar with real dates shows what a late cancel costs, then you leave a card.
+- Alternative to [Appointment page before a visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/before-your-visit-page.md) in Reminders and appointment reminders: The link in a reminder opens one page: confirm, move or cancel, what to bring, how to get there.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 You hand in one secret bid. All are opened together, and the highest wins.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Property, tenders, whole lots and buyers who know the value
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to watch it; No race in the last minute; Others do not push the price
 - Costs: One chance only; People may pay far more than needed; No feeling for the price without help
 - Seen in: Property sales, Public tenders
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/sealed-bid.html (add `?state=check`, `?state=bid-placed`, `?state=opened-won`, `?state=opened-lost`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/sealed-bid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/sealed-bid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/sealed-bid.html (add `?state=check`, `?state=bid-placed`, `?state=opened-won`, `?state=opened-lost`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/sealed-bid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/sealed-bid-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The same steps, one column.
 
 ## Also consider
 
-- [Auction page](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/auction-page.md): Write the most you would pay. The page bids for you in small steps until time runs out.
-- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
-- [Make an offer](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/make-an-offer.md): Press an amount below the price, send it, and the seller says yes, no, or names another.
+- [Auction page](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/auction-page.md): Write the most you would pay. The page bids for you in small steps until time runs out.
+- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
+- [Make an offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/make-an-offer.md): Press an amount below the price, send it, and the seller says yes, no, or names another.

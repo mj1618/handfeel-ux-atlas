@@ -3,7 +3,7 @@
 
 Shows people who stopped buying their last order, with money off and one button to repeat it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and services people use again and again: supplies, food, bookings, plans. Also the goodbye after somebody cancels.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Sent by itself, to people who know you already; Repeating the last order takes two presses; The answers to “why” are worth more than the orders
 - Costs: Money off for some who would have come back anyway; People learn to wait for the offer; Silence is not always leaving: too early is annoying
 - Seen in: Klaviyo: win-back flow, a series that starts after a long time without an order, Really Good Emails: 210 examples, most with “we miss you” and money off
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/win-back-email.html (add `?state=ask-why`, `?state=last-email`, `?state=goodbye`, `?state=order-again-page`, `?state=answer-page`, `?state=offer-over`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/win-back-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/win-back-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/win-back-email.html (add `?state=ask-why`, `?state=last-email`, `?state=goodbye`, `?state=order-again-page`, `?state=answer-page`, `?state=offer-over`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/win-back-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/win-back-email-phone.jpg)
 
 ## Anatomy
 
@@ -83,15 +83,15 @@ One column. The small pictures stay beside the names, prices at the right edge. 
 
 ## The same job elsewhere
 
-- phone: Only for people who still have the app and allow it. One, not a series. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
-- web page: What is still there from last time, when they come back. See [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Shows what is still there from last time, then what it costs to start again.
-- watch: The first line only. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- phone: Only for people who still have the app and allow it. One, not a series. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
+- web page: What is still there from last time, when they come back. See [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Shows what is still there from last time, then what it costs to start again.
+- watch: The first line only. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/)
 - post: A card with the offer, for good customers who read no email.
 
 ## Also consider
 
-- [Abandoned cart email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/left-cart-reminder.md): Shows the things left in the cart with the total, and one button back to it.
-- [Promotion with an end date](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/promotion-with-an-end.md): A large headline with the offer, the last day right below it, one button and the terms.
-- [Letter-style newsletter](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/letter-newsletter.md): Plain text from one person, without logo or pictures. One link, and you can reply.
-- [Renewal or cancelled email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/renewal-email.md) in Transactional emails: Says what renews or ends, on which day and for how much, with one button to change it.
-- [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Shows what is still there from last time, then what it costs to start again.
+- [Abandoned cart email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/left-cart-reminder.md): Shows the things left in the cart with the total, and one button back to it.
+- [Promotion with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/promotion-with-an-end.md): A large headline with the offer, the last day right below it, one button and the terms.
+- [Letter-style newsletter](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/letter-newsletter.md): Plain text from one person, without logo or pictures. One link, and you can reply.
+- [Renewal or cancelled email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/renewal-email.md) in Transactional emails: Says what renews or ends, on which day and for how much, with one button to change it.
+- [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Shows what is still there from last time, then what it costs to start again.

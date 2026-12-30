@@ -3,7 +3,7 @@
 
 Two to four orders stand above the list as tabs or chips. One press changes the order.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sorting.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Feeds, communities, product lists and anything where people switch between a few orders often.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: All orders are in sight, so people find ones they did not think of; One press, and one press back
 - Costs: Takes a line of its own; Easily taken for a filter: people think the other rows are hidden; No room for a fifth order without a More menu
 - Seen in: Discourse (Latest and Top above the topics)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/sort-tabs.html (add `?state=highest-total`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/sort-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/sort-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/sort-tabs.html (add `?state=highest-total`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/previews/sort-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/previews/sort-tabs-phone.jpg)
 
 ## Anatomy
 
@@ -68,8 +68,8 @@ Up to four stand in two rows of two. Chips wrap, or become a strip that scrolls 
 
 ## Also consider
 
-- [Sort menu](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-menu.md): One button names the order, such as Newest first, and opens a short list of others.
-- [Tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md): Switch between sections of the same page or record.
-- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
-- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- Alternative to [Best match, with the reason](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/best-first-with-reason.md): The product puts the best first and each row says why. A plain order is one menu away.
+- [Sort menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/sort-menu.md): One button names the order, such as Newest first, and opens a short list of others.
+- [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md): Switch between sections of the same page or record.
+- [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- Alternative to [Best match, with the reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/best-first-with-reason.md): The product puts the best first and each row says why. A plain order is one menu away.

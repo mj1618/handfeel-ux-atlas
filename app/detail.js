@@ -193,7 +193,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     const target = refocus && dialog.querySelector(`[data-nav=${refocus}]:not(:disabled)`);
     (target || dialog.querySelector('#d-name')).focus({ preventScroll: true });
     dialog.querySelector('.d-scroll').scrollTop = 0; // showModal() may have scrolled to whatever it focused first
-    document.title = `${c.name} | handfeel-ux-library`;
+    document.title = `${c.name} | handfeel-ux-atlas`;
 
     if (c.web) { loadNotes(c.web.id).then((full) => { if (mine === token) fillNotes(c, full); }); return; }
     webLinks(c.id).then((links) => {

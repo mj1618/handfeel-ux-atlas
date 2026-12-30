@@ -3,7 +3,7 @@
 
 One payout opened as a sum: sales, minus refunds and fees, equals what the bank gets.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Explaining why the bank got less than was sold, and handing the numbers to a bookkeeper.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows where every dollar went; Each line opens to the orders behind it; The same page explains planned and negative payouts
 - Costs: Needs every fee and correction stored with its payout; Long when a payout holds hundreds of sales
 - Seen in: Shopify, Stripe, Etsy
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/payout-breakdown.html (add `?state=sales-open`, `?state=dispute-open`, `?state=not-final`, `?state=below-zero`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/payout-breakdown.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/payout-breakdown-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/payout-breakdown.html (add `?state=sales-open`, `?state=dispute-open`, `?state=not-final`, `?state=below-zero`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/previews/payout-breakdown.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/previews/payout-breakdown-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The same ladder in one column. The order table turns into cards: number and amou
 
 ## Also consider
 
-- [Payout history list](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payout-history-list.md): All payouts in one table with status and bank reference; search by the amount you see.
-- [Earnings by order](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/earnings-by-order.md): Every sale as a row, grouped by the day its money reaches your bank.
-- [Expandable financial statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
+- [Payout history list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/payout-history-list.md): All payouts in one table with status and bank reference; search by the amount you see.
+- [Earnings by order](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/earnings-by-order.md): Every sale as a row, grouped by the day its money reaches your bank.
+- [Expandable financial statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.

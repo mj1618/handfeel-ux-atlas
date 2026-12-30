@@ -3,7 +3,7 @@
 
 One field with a $ and % switch that always shows the other value.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Discounts, deposits, tips and commission.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No mental arithmetic; Typing 15% or $50 sets the switch by itself; A percentage can follow the order when it changes
 - Costs: A wrong switch gives a very different result; Small sums do not convert exactly; Both forms have to be stored
 - Seen in: Square (discounts as a percentage or an amount)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/amount-or-percent.html (add `?state=amount`, `?state=over-hundred`, `?state=free`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/amount-or-percent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/amount-or-percent-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/amount-or-percent.html (add `?state=amount`, `?state=over-hundred`, `?state=free`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/amount-or-percent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/amount-or-percent-phone.jpg)
 
 ## Anatomy
 
@@ -80,12 +80,12 @@ Each half of the switch is 44 px wide. The decimal keypad has no $ or %, so the 
 
 ## Also consider
 
-- [Currency input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
-- [Preset amounts](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
-- [Preset values with custom option](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/with-own-value.md) in Segmented controls and toggles: Usual values are one click; “Custom” turns into a field for any other.
-- Alternative to [Percentages that add up to 100](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/split-to-100.md): Give each row a share; the total says what is left until it is exactly 100%.
-- Alternative to [Measurement with its unit](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/measure-with-its-unit.md): A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
-- Alternative to [Calculation breakdown with override](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/breakdown-with-override.md) in Fields that depend on other fields: Open a figure to see how it was worked out, and change it by hand with a reason.
+- [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
+- [Preset amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
+- [Preset values with custom option](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls/with-own-value.md) in Segmented controls and toggles: Usual values are one click; “Custom” turns into a field for any other.
+- Alternative to [Percentages that add up to 100](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/split-to-100.md): Give each row a share; the total says what is left until it is exactly 100%.
+- Alternative to [Measurement with its unit](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/measure-with-its-unit.md): A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
+- Alternative to [Calculation breakdown with override](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/breakdown-with-override.md) in Fields that depend on other fields: Open a figure to see how it was worked out, and change it by hand with a reason.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Nothing in this list, but it says where matches are: archive, trash, another account.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/empty-states.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists with an archive or trash, and people who work in more than one account
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Finds things that were archived, deleted or added in another account; The place, number and date are known before the press; People restore the old one instead of adding it twice; The search is kept on the way there and back
 - Costs: Extra searches on the server, which may arrive late; Rights must be checked for every place; One more place to be in, so the way back must be clear
 - Seen in: Gmail points to matches in Trash or Spam under its search results, Outlook says that the current folder has no results, and shows those from all folders
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/found-elsewhere.html (add `?state=checking`, `?state=nowhere`, `?state=one-failed`, `?state=opened`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/previews/found-elsewhere.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/previews/found-elsewhere-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/found-elsewhere.html (add `?state=checking`, `?state=nowhere`, `?state=one-failed`, `?state=opened`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/found-elsewhere.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/found-elsewhere-phone.jpg)
 
 ## Anatomy
 
@@ -89,10 +89,10 @@ The rows take the full width and are at least 56 px high. The way back stays und
 
 ## Also consider
 
-- [No results state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/nothing-matches.md): Says what was not found and offers to remove one filter at a time.
-- [Grouped global search](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
-- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
-- Alternative to [Hidden by filters count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/hidden-by-filters.md) in Filters: The end of the list says how many rows each filter hides, and one press shows them.
+- [No results state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/nothing-matches.md): Says what was not found and offers to remove one filter at a time.
+- [Grouped global search](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
+- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
+- Alternative to [Hidden by filters count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/hidden-by-filters.md) in Filters: The end of the list says how many rows each filter hides, and one press shows them.
 
 ## Tested by agents, not by people
 

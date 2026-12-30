@@ -3,7 +3,7 @@
 
 You see the finished email or change, edit it in place, then send it or not.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Emails, quotes, posts, refunds and changes to records that somebody else will notice.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You approve what the customer will read, not a description of it; A wrong word is fixed in place, without a new request; The reasons stand beside it, so nothing must be looked up
 - Costs: A full page per action, and the question can never be switched off; Every kind of action needs its own preview; Easy to skim a text that sounds right
 - Seen in: QuickBooks (AI-written invoice reminders), Zapier Human in the Loop, LangChain
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/this-act-this-effect.html (add `?state=edited`, `?state=sending`, `?state=done`, `?state=too-late`, `?state=record`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/previews/this-act-this-effect.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/previews/this-act-this-effect-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/this-act-this-effect.html (add `?state=edited`, `?state=sending`, `?state=done`, `?state=too-late`, `?state=record`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/this-act-this-effect.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/this-act-this-effect-phone.jpg)
 
 ## Anatomy
 
@@ -82,20 +82,20 @@ One column: email, then the reasons. Send email and Don’t send stay at the bot
 
 - phone: A notification opens the email at full height, with Send and Don’t send under the thumb.
 - tablet: Email left, reasons right, as on the desktop. Corrections by pencil turn into text.
-- watch: Only the first two lines and the amount, with Send or Later. Changing it is left to the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- watch: Only the first two lines and the amount, with Send or Later. Changing it is left to the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 - voice: It reads the email aloud and asks “Send it, or change something?”.
-- desktop: Shows for good which words came from the assistant and which from you. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/)
+- desktop: Shows for good which words came from the assistant and which from you. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ink-authorship-notes/)
 
 ## Also consider
 
-- [Allow once or always](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/allow-once-or-always.md): A small question in the chat: allow this action once, always, or not at all.
-- [Batch approval list](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/batch-approval.md): All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
-- [AI-drafted reply](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
-- [Track changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- Alternative to [Made with AI label](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/made-with-ai-label.md) in AI answers and sources: A small label says what AI made. Press it for what it used, when, and who checked it.
-- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/estimate-before-run.md) in Usage and limits: Beside the button stands what this run will cost, and it changes with every setting.
-- Alternative to [Tool call card](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/tool-call-card.md) in Agents at work: One line in the chat for each tool the AI used. Open it to see what it sent and what came back.
+- [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md): A small question in the chat: allow this action once, always, or not at all.
+- [Batch approval list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/batch-approval.md): All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
+- [AI-drafted reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
+- [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- Alternative to [Made with AI label](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/made-with-ai-label.md) in AI answers and sources: A small label says what AI made. Press it for what it used, when, and who checked it.
+- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/estimate-before-run.md) in Usage and limits: Beside the button stands what this run will cost, and it changes with every setting.
+- Alternative to [Tool call card](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/tool-call-card.md) in Agents at work: One line in the chat for each tool the AI used. Open it to see what it sent and what came back.
 
 ## Tested by agents, not by people
 

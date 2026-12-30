@@ -3,7 +3,7 @@
 
 Offers the page closest to the address you typed, then a search box.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Old links, typing errors and deleted items
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The right page was 1 press away; from the simple page it was 3; A deleted item says who deleted it and what replaced it; Old bookmarks open the new page without an error
 - Costs: Needs a lookup over real addresses, filtered by what the person may open; A wrong guess is worse than none, so it needs a limit; Somebody has to keep a record of deleted and moved pages; Reporting the link brings no answer; add support contacts if people need one
 - Seen in: GOV.UK (plain not-found pattern), GitHub (404 for private things), Advice by Nielsen Norman Group (near matches and search)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/not-found-with-ways-on.html (add `?state=deleted`, `?state=moved`, `?state=no-guess`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/not-found-with-ways-on.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/not-found-with-ways-on-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/not-found-with-ways-on.html (add `?state=deleted`, `?state=moved`, `?state=no-guess`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/not-found-with-ways-on.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/not-found-with-ways-on-phone.jpg)
 
 ## Anatomy
 
@@ -90,13 +90,13 @@ One column with 16 px edges. The header becomes a bar with a menu button. The bu
 
 ## Also consider
 
-- [Simple error page](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
-- [No-access page with request](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
-- [No results state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/nothing-matches.md) in Empty states: Says what was not found and offers to remove one filter at a time.
-- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
-- Alternative to [Link expired or already used](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/link-expired.md) in Sign-in messages: link sent, expired, locked, failed: Says why the link does not work, and one press sends a new one.
-- Alternative to [Expired or removed link page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/link-expired-page.md) in Shared link and password pages: Says why the link no longer works and lets you ask the sender for a new one.
-- Alternative to [Removed content page](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/page-gone.md): Says what was here, who removed it, when and why, and opens what replaced it.
+- [Simple error page](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
+- [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
+- [No results state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/nothing-matches.md) in Empty states: Says what was not found and offers to remove one filter at a time.
+- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
+- Alternative to [Link expired or already used](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/link-expired.md) in Sign-in messages: link sent, expired, locked, failed: Says why the link does not work, and one press sends a new one.
+- Alternative to [Expired or removed link page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/link-expired-page.md) in Shared link and password pages: Says why the link no longer works and lets you ask the sender for a new one.
+- Alternative to [Removed content page](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/page-gone.md): Says what was here, who removed it, when and why, and opens what replaced it.
 
 ## Tested by agents, not by people
 

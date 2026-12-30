@@ -3,7 +3,7 @@
 
 The address writes itself from the title until you change it (also called a slug).
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages, posts, products, events, workspaces and booking pages with a link people share.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nearly nobody has to type an address; The fixed part shows the whole address in place; A published link does not break by accident
 - Costs: Two fields are linked, and it has to be plain when they are not any more; Needs a check for doubles; Keeping old addresses means storing them for ever; Titles in other alphabets need a rule for their letters
 - Seen in: WordPress (slug from the title, fixed after publishing), Sanity (slug field with a source field), Shop and event builders
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/short-address-field.html (add `?state=try-it`, `?state=already-used`, `?state=published`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/short-address-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/short-address-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/personal-details-fields/short-address-field.html (add `?state=try-it`, `?state=already-used`, `?state=published`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/personal-details-fields/previews/short-address-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/personal-details-fields/previews/short-address-field-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ Only the last fixed part shows: "…/events/". The full address is in the messag
 
 ## Also consider
 
-- [Username field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/username-field.md): It suggests a username from your name, checks it and offers free ones.
-- [Live availability check](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/checks-while-you-type.md) in Text fields: Pause typing and the field says "free" or "taken", and offers free ones.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
-- [Web address field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/web-address-field.md): Type or paste a link in any form. It adds https:// and shows the page it found.
+- [Username field](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/username-field.md): It suggests a username from your name, checks it and offers free ones.
+- [Live availability check](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/checks-while-you-type.md) in Text fields: Pause typing and the field says "free" or "taken", and offers free ones.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- [Web address field](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/web-address-field.md): Type or paste a link in any form. It adds https:// and shows the page it found.

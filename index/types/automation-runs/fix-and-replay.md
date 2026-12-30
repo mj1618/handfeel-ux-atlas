@@ -3,7 +3,7 @@
 
 Repair the shared cause once, then all runs it stopped go on from the step they had reached.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Connections that broke, a password that expired, a field that was renamed: one cause, many runs.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One repair instead of eleven; Leaves out what was cancelled or done by hand meanwhile; A trial run first, before customers are emailed
 - Costs: Runs must be able to go on from the middle; Every run has to be checked against today’s data; Late emails can puzzle customers
 - Seen in: Zapier (replay failed steps), Make (incomplete executions), Shopify Flow (bulk retry), Power Automate (resubmit)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/fix-and-replay.html (add `?state=ready-to-replay`, `?state=replaying`, `?state=one-still-stopped`, `?state=caught-up`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/previews/fix-and-replay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/previews/fix-and-replay-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/fix-and-replay.html (add `?state=ready-to-replay`, `?state=replaying`, `?state=one-still-stopped`, `?state=caught-up`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/fix-and-replay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/fix-and-replay-phone.jpg)
 
 ## Anatomy
 
@@ -81,16 +81,16 @@ The two parts follow each other without numbers, buttons have the full width. Ea
 
 ## The same job elsewhere
 
-- phone: The notification leads to the sign-in; replay offers all or later, the choice of single runs waits for a larger screen. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- phone: The notification leads to the sign-in; replay offers all or later, the choice of single runs waits for a larger screen. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
 - terminal: A command that lists the stopped runs with a mark for each that is left out, asks once, then prints a line per run.
-- watch: Only the end: “9 invoices sent, 1 needs you”. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- watch: Only the end: “9 invoices sent, 1 needs you”. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
 
 ## Also consider
 
-- [Run detail by step](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/run-detail.md): One run from top to bottom, opened at the step that failed, with the field to repair it.
-- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
-- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- [Test run first](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/try-a-few-first.md) in Progress and long jobs: Run 10 first, look at the results, then run the other 1,240 or change something.
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- Alternative to [Fix from a wrong answer](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/fix-from-wrong-answer.md) in AI assistant setup: Open a bad answer, see which text or rule caused it, and repair that.
-- Alternative to [Backfill past records](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/backfill.md): After a rule changes, see every older record it got wrong, before and after, and correct them.
+- [Run detail by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-detail.md): One run from top to bottom, opened at the step that failed, with the field to repair it.
+- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- [Test run first](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/try-a-few-first.md) in Progress and long jobs: Run 10 first, look at the results, then run the other 1,240 or change something.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- Alternative to [Fix from a wrong answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/fix-from-wrong-answer.md) in AI assistant setup: Open a bad answer, see which text or rule caused it, and repair that.
+- Alternative to [Backfill past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/backfill.md): After a rule changes, see every older record it got wrong, before and after, and correct them.

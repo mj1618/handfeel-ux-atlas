@@ -3,7 +3,7 @@
 
 Says what renews or ends, on which day and for how much, with one button to change it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Yearly plans and rentals that renew, price rises, cancellations, and contracts that end by themselves.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise on the card, so fewer refunds, complaints and disputes; Keeping it takes no press at all; A cancellation leaves a proof with a date, which ends most worries
 - Costs: Reminds people that they can leave, and some do; The price and the day must be right weeks ahead; Useless if the button leads to a page where cancelling is hidden
 - Seen in: Stripe: reminder of a coming renewal, with a link to manage or cancel
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/renewal-email.html (add `?state=price-goes-up`, `?state=cancelled`, `?state=ends-by-itself`, `?state=page`, `?state=old-email-opened`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/renewal-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/renewal-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/renewal-email.html (add `?state=price-goes-up`, `?state=cancelled`, `?state=ends-by-itself`, `?state=page`, `?state=old-email-opened`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/previews/renewal-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/previews/renewal-email-phone.jpg)
 
 ## Anatomy
 
@@ -85,17 +85,17 @@ The headline takes two or three lines. The table keeps two columns. The button g
 
 ## The same job elsewhere
 
-- phone: One notification with the day and the sum. It opens the same page. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
-- web page: The page behind the button: plan, next payment, change or cancel. See [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
+- phone: One notification with the day and the sum. It opens the same page. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
+- web page: The page behind the button: plan, next payment, change or cancel. See [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
 - calendar: The last day to cancel as an entry, for contracts that are dear.
 - post: A letter where the contract or the law asks for it.
 
 ## Also consider
 
-- [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/deadline-warning-email.md): Says what stops and on which day, what keeps working, and the one way to fix it.
-- [Receipt email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/receipt-email.md): The whole receipt is in the email: items, total, tax and address. No click needed.
-- [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
-- [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
-- Alternative to [Win-back email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/win-back-email.md) in Newsletters and promotion emails: Shows people who stopped buying their last order, with money off and one button to repeat it.
-- Alternative to [Price change email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/price-change-email.md): Old and new price side by side, from which day, why, and what you can do about it.
-- Alternative to [Renewal reminder](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
+- [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/deadline-warning-email.md): Says what stops and on which day, what keeps working, and the one way to fix it.
+- [Receipt email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/receipt-email.md): The whole receipt is in the email: items, total, tax and address. No click needed.
+- [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
+- [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
+- Alternative to [Win-back email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/win-back-email.md) in Newsletters and promotion emails: Shows people who stopped buying their last order, with money off and one button to repeat it.
+- Alternative to [Price change email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/price-change-email.md): Old and new price side by side, from which day, why, and what you can do about it.
+- Alternative to [Renewal reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.

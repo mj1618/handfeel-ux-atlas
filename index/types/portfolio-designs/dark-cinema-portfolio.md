@@ -3,7 +3,7 @@
 
 Wide film stills glow on a black page, and a bar you drag shows each one before and after.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People whose work is a picture on a screen: colourists, cinematographers, directors, retouchers, lighting and visual effects.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The work is the only bright thing, so it gets all the attention; Before and after proves what the person did, which a finished still cannot; Each film keeps its own shape, lettering and black, so five jobs feel like five worlds
 - Costs: Every still has to be excellent at full width; Needs the untouched version of each picture, and the right to show it; Long: about ten desktop screens, eleven on a phone; Light text on black tires the eye, so notes must stay short
 - Seen in: Projectionist template: one lit screen in a dark room carries the first view, SMUGGLER: one moving picture fills the page and the menu is only words, Company 3: black ground, a thin line of links and nothing else beside the picture
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/dark-cinema-portfolio.html (add `?state=graded`, `?state=taken`, `?state=held`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/dark-cinema-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/dark-cinema-portfolio-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-designs/dark-cinema-portfolio.html (add `?state=graded`, `?state=taken`, `?state=held`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-designs/previews/dark-cinema-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-designs/previews/dark-cinema-portfolio-phone.jpg)
 
 ## Anatomy
 
@@ -88,6 +88,6 @@ Wide stills become 4:5 crops around their subject, the split headline breaks int
 
 ## Also consider
 
-- [Gallery wall portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/gallery-wall-portfolio.md): Paintings hang at true scale in rooms with floors, visitors and wall labels.
-- [Typographic index portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/index-list-portfolio.md): The work is a list of large titles; pointing at one shows it and colours the page.
-- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
+- [Gallery wall portfolio](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs/gallery-wall-portfolio.md): Paintings hang at true scale in rooms with floors, visitors and wall labels.
+- [Typographic index portfolio](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs/index-list-portfolio.md): The work is a list of large titles; pointing at one shows it and colours the page.
+- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.

@@ -3,7 +3,7 @@
 
 Each failed try is a mark on a line. A person is called only after the last one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Connections, emails, payments and imports that often work a few minutes later
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most trouble ends without anybody being called; Shows that something is being done, and when the next try is; Says at once when trying again is useless
 - Costs: People hear later about real failures; Only safe for actions that may be repeated; A countdown invites watching it
 - Seen in: Stripe, Zapier
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/mends-itself-then-calls.html (add `?state=needs-you`, `?state=paused`, `?state=mended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/mends-itself-then-calls.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/mends-itself-then-calls-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/mends-itself-then-calls.html (add `?state=needs-you`, `?state=paused`, `?state=mended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/mends-itself-then-calls.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/mends-itself-then-calls-phone.jpg)
 
 ## Anatomy
 
@@ -73,12 +73,12 @@ The line of tries stands upright: one below the other, with the time beside each
 ## The same job elsewhere
 
 - phone: The row as here. The person at the end gets a call, not one more push message.
-- watch: Only the last step: “Order emails failed five times”, with Try now. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- watch: Only the last step: “Order emails failed five times”, with Try now. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
 - car: Nothing while it is being tried. The call at the end comes as a normal phone call.
 
 ## Also consider
 
-- [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
-- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
-- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- [Offline queue indicator](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
+- [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- [Offline queue indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.

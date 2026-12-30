@@ -3,7 +3,7 @@
 
 A table with services down and regions across; only cells with trouble have colour.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Services that run separately in 3 to 10 regions, sites or data centres.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows at once whether one service or one region is the trouble; Forty states in one screen without reading; People find their own cell from the two edges
 - Costs: Visitors must know which region they belong to; Does not fit on a phone: it becomes one region at a time; Forty states to keep right during an incident; On quiet days it is a table of ticks
 - Seen in: Azure status, Google Cloud Service Health
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/service-by-region-grid.html (add `?state=region-down`, `?state=all-fine`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/service-by-region-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/service-by-region-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/service-by-region-grid.html (add `?state=region-down`, `?state=all-fine`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/service-by-region-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/service-by-region-grid-phone.jpg)
 
 ## Anatomy
 
@@ -74,15 +74,15 @@ No table. The region select stays on top with the time of the last check, below 
 - phone: One region at a time with the others as lines below.
 - tablet: The table fits from 860 px; upright, one region at a time.
 - tv: The best home for the full table: an operations room, with cells large enough to read from across the room.
-- tv: The same idea in a browser on a wall screen. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: The same idea in a browser on a wall screen. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - terminal: A plain table with one letter for each state, refreshed in place.
 
 ## Also consider
 
-- [Overall status with component list](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
-- [Personal service status](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/personal-service-status.md): Signed in, it says whether you are affected, and shows only the services you use.
-- [Table of all locations](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/table-of-all-locations.md) in Dashboards: One row per site or client with the same figures. A press opens its dashboard.
-- Alternative to [Health status board](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/health-board.md) in Alerts and monitoring: A tile for every check, always in the same place. Only the ones with trouble have colour.
+- [Overall status with component list](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
+- [Personal service status](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/personal-service-status.md): Signed in, it says whether you are affected, and shows only the services you use.
+- [Table of all locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/table-of-all-locations.md) in Dashboards: One row per site or client with the same figures. A press opens its dashboard.
+- Alternative to [Health status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/health-board.md) in Alerts and monitoring: A tile for every check, always in the same place. Only the ones with trouble have colour.
 
 ## Tested by agents, not by people
 

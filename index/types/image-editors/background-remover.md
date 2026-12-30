@@ -3,7 +3,7 @@
 
 One press cuts the product out. Brush what went wrong, then choose a new background.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/image-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, marketplaces, catalogues, team photos
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A clean product photo without a studio; All products can stand on the same colour; The brush repairs mistakes in place
 - Costs: Glass, hair and thin wires go wrong; Needs a service, with a price per photo; Cut-outs without a shadow look pasted
 - Seen in: Shopify, Photoroom, Apple Preview
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/background-remover.html (add `?state=original`, `?state=room`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/previews/background-remover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/previews/background-remover-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/background-remover.html (add `?state=original`, `?state=room`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/background-remover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/background-remover-phone.jpg)
 
 ## Anatomy
 
@@ -80,5 +80,5 @@ The photo stays at the top while tools scroll below. A finger paints; the brush 
 
 ## Also consider
 
-- [Edit with a prompt](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/ai-edit-prompt.md): Write what should change. Three new versions appear beside the original.
-- [Batch edit photos](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/batch-edit.md): Set shape, background and light once for all photos, and check only the doubtful ones.
+- [Edit with a prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/ai-edit-prompt.md): Write what should change. Three new versions appear beside the original.
+- [Batch edit photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/batch-edit.md): Set shape, background and light once for all photos, and check only the doubtful ones.

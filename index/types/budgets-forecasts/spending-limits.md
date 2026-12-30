@@ -3,7 +3,7 @@
 
 One card per budget: who looks after it, what is left, and a button to ask for more.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where several people order, pay by card or run a project
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read before spending, not after; What is ordered counts already; Asking and answering for more happens on the budget itself
 - Costs: Orders have to be recorded, or the figure is wrong; Shows no total for the business; Cards take room: a table suits more than 30
 - Seen in: Brex, Ramp
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/spending-limits.html (add `?state=budget-open`, `?state=approved`, `?state=my-budgets`, `?state=ask-for-more`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/spending-limits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/spending-limits-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/spending-limits.html (add `?state=budget-open`, `?state=approved`, `?state=my-budgets`, `?state=ask-for-more`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/spending-limits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/spending-limits-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ One card per row in the same order, the question first. The dialogs come up from
 ## The same job elsewhere
 
 - phone: The same cards; the question comes as a notification with both answers.
-- watch: The question with amount and reason, and two buttons. See [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- watch: The question with amount and reason, and two buttons. See [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - kiosk: At the till or in the store room: what is left, before an order is placed.
 - chat: The question as a message to the owner, answered with a button.
 
 ## Also consider
 
-- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- [Spending limit](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/your-own-ceiling.md) in Usage and limits: You type the most you want to spend a month, when to be told, and what stops at the limit.
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- [Budget vs actual table](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/plan-and-real.md): Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
-- [Envelope budgeting](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/envelope-budgeting.md): Share out the money you have into named envelopes; cover one that is over from another.
-- Alternative to [Company card list](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/company-card-list.md) in Company cards: All cards in one table with spent and limit. Pick one to freeze it or change its limit.
-- Alternative to [Project budget: spent, promised and left](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/project-budget-page.md) in Goals and project progress: One bar for spent, promised and still to come, then every phase or person as a row.
-- Alternative to [Affordability check](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/affordability-check.md): Type what something costs; it says yes, no, or the first day you can pay for it.
+- [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [Spending limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/your-own-ceiling.md) in Usage and limits: You type the most you want to spend a month, when to be told, and what stops at the limit.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- [Budget vs actual table](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/plan-and-real.md): Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
+- [Envelope budgeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/envelope-budgeting.md): Share out the money you have into named envelopes; cover one that is over from another.
+- Alternative to [Company card list](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/company-card-list.md) in Company cards: All cards in one table with spent and limit. Pick one to freeze it or change its limit.
+- Alternative to [Project budget: spent, promised and left](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/project-budget-page.md) in Goals and project progress: One bar for spent, promised and still to come, then every phase or person as a row.
+- Alternative to [Affordability check](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/affordability-check.md): Type what something costs; it says yes, no, or the first day you can pay for it.

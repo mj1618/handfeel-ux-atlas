@@ -3,7 +3,7 @@
 
 A button shows the value; press it for a small panel with a search box and the list.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Toolbars, filters, table cells and side panels, where a text field is too wide
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: As small as its value: fits a toolbar or a table cell; The current choice stays in sight while you look for another; One panel can serve every row of a table
 - Costs: Looks like a menu, so nobody sees that they can type until it is open; The closed button has no room for a phone number or city, and no cross: swapping or emptying takes two presses, one in a text field; The panel covers what is below it, such as the next rows of a table
 - Seen in: GitHub Primer select panel, shadcn/ui Combobox, popup form, Base UI Select with a filter, Notion relation cells
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/button-with-search-panel.html (add `?state=empty`, `?state=recent`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=chosen`, `?state=filtered`, `?state=in-a-cell`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/button-with-search-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/button-with-search-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/comboboxes/button-with-search-panel.html (add `?state=empty`, `?state=recent`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=chosen`, `?state=filtered`, `?state=in-a-cell`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/comboboxes/previews/button-with-search-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/comboboxes/previews/button-with-search-panel-phone.jpg)
 
 ## Anatomy
 
@@ -98,11 +98,11 @@ The button stays as it is. It opens a full screen: back arrow, search box, one l
 
 ## Also consider
 
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Searchable menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
-- [Inline select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/quiet-in-the-sentence.md) in Selects: Looks like text; click it, pick another value, and it is saved.
-- [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/who-is-free.md): People listed with status and workload, best choice suggested first.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Searchable menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+- [Inline select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/quiet-in-the-sentence.md) in Selects: Looks like text; click it, pick another value, and it is saved.
+- [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/who-is-free.md): People listed with status and workload, best choice suggested first.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The delete button stays locked until you type the name.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Whole projects, workspaces and accounts: rare, large and impossible to repair.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Cannot be done by reflex or in the wrong tab: you have to read the name; Clear to everybody that this is the serious one
 - Costs: Slow, and slower on a phone; Hard for people who spell, type or see with difficulty; One at a time only
 - Seen in: GitHub asks for the repository’s name before it deletes it, GitLab asks for the project’s name, IBM Carbon asks for the name when the impact is high, WorkOS asks for a typed phrase before a connection is deleted
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/type-its-name.html (add `?state=typing`, `?state=wrong`, `?state=unlocked`, `?state=long-name`, `?state=working`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/type-its-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/type-its-name-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/type-its-name.html (add `?state=typing`, `?state=wrong`, `?state=unlocked`, `?state=long-name`, `?state=working`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/previews/type-its-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/previews/type-its-name-phone.jpg)
 
 ## Anatomy
 
@@ -86,10 +86,10 @@ A sheet from the bottom. The focus starts on Keep the project, not in the field,
 
 ## Also consider
 
-- [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/wait-then-gone.md): It is erased on a set date, and anyone can stop it until then.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
-- [Delete account flow](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
-- Alternative to [Danger zone panel](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/danger-zone-panel.md) in Action panels (single settings): A red-edged box at the end with transfer, archive and delete.
+- [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/wait-then-gone.md): It is erased on a set date, and anyone can stop it until then.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
+- [Delete account flow](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
+- Alternative to [Danger zone panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels/danger-zone-panel.md) in Action panels (single settings): A red-edged box at the end with transfer, archive and delete.
 
 ## Tested by agents, not by people
 

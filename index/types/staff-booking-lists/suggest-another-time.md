@@ -3,7 +3,7 @@
 
 Answer a request with up to three free times; the customer confirms one with a press.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Requests for times that are taken, when the customer should not be lost.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Saves calls back and forth; The customer does not start again; You see the message before it goes
 - Costs: Times are held while nobody uses them; One more thing to wait for
 - Seen in: Wix Bookings, Cal.com, Microsoft Outlook
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/suggest-another-time.html (add `?state=sent`, `?state=customer-chose`, `?state=none-fit`, `?state=taken`, `?state=full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/previews/suggest-another-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/previews/suggest-another-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/staff-booking-lists/suggest-another-time.html (add `?state=sent`, `?state=customer-chose`, `?state=none-fit`, `?state=taken`, `?state=full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/staff-booking-lists/previews/suggest-another-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/staff-booking-lists/previews/suggest-another-time-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Days one under the other with three times in a row; the message below; Send stay
 
 ## Also consider
 
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- [Meeting time finder](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
-- [Request with day calendar](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/request-beside-the-calendar.md): The wanted time is drawn into that day, with what is in the way and who else is free.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- [Meeting time finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
+- [Request with day calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists/request-beside-the-calendar.md): The wanted time is drawn into that day, with what is in the way and who else is free.

@@ -3,7 +3,7 @@
 
 Filter a grid of products. Add one, and the basket slides in with the total.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with a range that people choose from by eye and by a few facts: food, home, clothes, gifts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Browsing, basket and payment without a page change; Total with delivery and the arrival day show after the first thing added; Works for ten products and for thousands
 - Costs: The drawer interrupts somebody who adds ten things in a row; A card has room for one size only; others are chosen in the basket; The checkout is narrow, so long addresses and gift options need a full page
 - Seen in: Shops built with GemPages and Shopify themes
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/product-listing-with-cart-drawer.html (add `?state=filtered`, `?state=nothing-found`, `?state=checkout`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/previews/product-listing-with-cart-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/previews/product-listing-with-cart-drawer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/storefront-screen/product-listing-with-cart-drawer.html (add `?state=filtered`, `?state=nothing-found`, `?state=checkout`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/storefront-screen/previews/product-listing-with-cart-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/storefront-screen/previews/product-listing-with-cart-drawer-phone.jpg)
 
 ## Anatomy
 
@@ -93,19 +93,19 @@ Two columns. Filters open as a sheet from the bottom with "Show 6 products" as i
 ## The same job elsewhere
 
 - phone: The same page with a filter sheet and a basket that fills the screen.
-- tv: Rows of products moved through with the remote; paying happens on the phone. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: Rows of products moved through with the remote; paying happens on the phone. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - kiosk: Large pictures by department, the basket always open at the side, pay with a card on the reader.
 - voice: Ask for a product, hear the usual one and its price, say yes; the basket is read back before paying.
 
 ## Also consider
 
-- [Product detail page](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/product-detail-page.md): One product in full: pictures and choices first, then every question answered in order.
-- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
-- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
-- [Added-to-cart popup](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/added-popup.md) in Shopping carts: A small note under the cart button shows what was added, then goes away.
-- Alternative to [Cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
-- Alternative to [One-page shop with checkout](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/one-page-shop-with-checkout.md): Products, delivery day, address and card are on one page. No basket, one Pay button.
-- Alternative to [Build your own box](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/build-your-own-box.md): Choose a box size and fill its places. The price is fixed from the start.
+- [Product detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/product-detail-page.md): One product in full: pictures and choices first, then every question answered in order.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+- [Added-to-cart popup](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/added-popup.md) in Shopping carts: A small note under the cart button shows what was added, then goes away.
+- Alternative to [Cart drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
+- Alternative to [One-page shop with checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/one-page-shop-with-checkout.md): Products, delivery day, address and card are on one page. No basket, one Pay button.
+- Alternative to [Build your own box](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/build-your-own-box.md): Choose a box size and fill its places. The price is fixed from the start.
 
 ## Tested by agents, not by people
 

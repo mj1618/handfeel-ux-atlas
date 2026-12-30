@@ -3,7 +3,7 @@
 
 A row of the products you opened before, newest first, with the full list in a drawer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/related-products.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops where people look at many near things over days: tools, furniture, clothes, electronics.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds again what had no bookmark and no basket; Never wrong: it shows only what the person chose to open; Works from the second product on, without data on anybody else
 - Costs: Nothing to show on a first visit; Shows what others on the same device should not see, so it needs a way to clear it; Low on the page: a person has to remember that it is there
 - Seen in: Shopify themes (Recently viewed), WooCommerce and Adobe Commerce (recently viewed products)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/recently-viewed.html (add `?state=all-open`, `?state=coming-back`, `?state=few`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/recently-viewed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/recently-viewed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/related-products/recently-viewed.html (add `?state=all-open`, `?state=coming-back`, `?state=few`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/related-products/previews/recently-viewed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/related-products/previews/recently-viewed-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ The row moves with the finger, 2.3 cards wide, so a cut card shows that there is
 
 ## Also consider
 
-- [Recommendation row](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/recommendation-row.md): A row of product cards under the page, with a heading that says why they are there.
-- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
-- [Recently viewed menu](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/recently-viewed-menu.md) in Breadcrumbs and page contents: A clock button on every page lists the last ten records you opened.
-- [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- [Recommendation row](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/recommendation-row.md): A row of product cards under the page, with a heading that says why they are there.
+- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
+- [Recently viewed menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/recently-viewed-menu.md) in Breadcrumbs and page contents: A clock button on every page lists the last ten records you opened.
+- [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.

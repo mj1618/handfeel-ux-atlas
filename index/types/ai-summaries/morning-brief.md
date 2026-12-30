@@ -3,7 +3,7 @@
 
 What needs you today, gathered from mail, calendar and orders, and a short brief for each meeting.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with customers and meetings whose work is spread over mail, calendar and one main system
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Three things to do instead of 43 mails to sort; A meeting starts with who it is, what is open and what to say; Things can be answered right there
 - Costs: Needs access to mail and calendar, which not everybody will give; What it missed is not seen, unless the rest can be looked through; Old by the afternoon if it is not updated
 - Seen in: Gemini (daily brief from mail, calendar and tasks), Microsoft Copilot for Sales (meeting preparation card), Gong (meeting prep page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/morning-brief.html (add `?state=first-meeting`, `?state=before-a-meeting`, `?state=being-written`, `?state=quiet-day`, `?state=all-done`, `?state=calendar-missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/previews/morning-brief.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/previews/morning-brief-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-summaries/morning-brief.html (add `?state=first-meeting`, `?state=before-a-meeting`, `?state=being-written`, `?state=quiet-day`, `?state=all-done`, `?state=calendar-missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-summaries/previews/morning-brief.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-summaries/previews/morning-brief-phone.jpg)
 
 ## Anatomy
 
@@ -90,8 +90,8 @@ One column: things, facts, meetings. The quote and the Later menu come up from t
 
 ## Also consider
 
-- [AI summary inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- [What changed since your last visit](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/what-changed-summary.md): Shows only what is new or different since you last looked, with the old value crossed out.
-- [Recurring meeting notes](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/recurring-meeting-notes.md) in Meeting notes and action items: One page for a meeting that repeats. What is still open from earlier dates stands on top.
+- [AI summary inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- [My work today](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- [What changed since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/what-changed-summary.md): Shows only what is new or different since you last looked, with the old value crossed out.
+- [Recurring meeting notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/recurring-meeting-notes.md) in Meeting notes and action items: One page for a meeting that repeats. What is still open from earlier dates stands on top.

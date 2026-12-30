@@ -3,7 +3,7 @@
 
 All pictures in the order they were taken, day by day, with a year rail to jump along.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Pictures that belong to a day: building progress, events, field reports, insurance claims, personal photos
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No upkeep at all: the camera has written the date; Ten years are one drag, and any month is two presses; A whole shoot is chosen with one press on its day
 - Costs: You must know roughly when it was; Ten nearly equal pictures of one morning stand side by side; Wrong camera dates and scans end up in the wrong place
 - Seen in: Google Photos, Apple Photos, Immich
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/photo-timeline-by-date.html (add `?state=jumped`, `?state=day-selected`, `?state=no-match`, `?state=first-use`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/previews/photo-timeline-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/previews/photo-timeline-by-date-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-library-pages/photo-timeline-by-date.html (add `?state=jumped`, `?state=day-selected`, `?state=no-match`, `?state=first-use`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-library-pages/previews/photo-timeline-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-library-pages/previews/photo-timeline-by-date-phone.jpg)
 
 ## Anatomy
 
@@ -103,16 +103,16 @@ The head has two lines: month and count, then search and the menu. The rail is o
 
 - phone: The usual photo app: rows of small pictures and a handle at the edge to drag through the years.
 - tablet: As on a desk, with two fingers to go from days to months to years.
-- watch: Turn the crown from day to day, one picture each. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
-- tv: Hold right on the remote to run through the months as a strip, let go to stop. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
+- watch: Turn the crown from day to day, one picture each. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/)
+- tv: Hold right on the remote to run through the months as a strip, let go to stop. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/)
 - voice: "Photos from the house in March 2023".
 
 ## Also consider
 
-- [Albums and collections](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/albums-and-collections.md): You see named sets with a cover first; open one to see, add and share its pictures.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- [Date ranges and periods](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
-- [Masonry grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+- [Albums and collections](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/albums-and-collections.md): You see named sets with a cover first; open one to see, add and share its pictures.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
+- [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+- [Masonry grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
 
 ## Tested by agents, not by people
 

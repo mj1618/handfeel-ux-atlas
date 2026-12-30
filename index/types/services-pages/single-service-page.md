@@ -3,7 +3,7 @@
 
 One service in full: cost, what is in it, steps, who does it, with the enquiry beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/services-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Your main services, search visitors, adverts and links from a quote or email
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers the questions people would ring about; Says what is not included before the first talk; Enquiries arrive with the right expectation
 - Costs: Long, and needs an owner who keeps it true; A page per service is a lot of writing; A person on the page has to be replaced when they leave
 - Seen in: The Accountancy (sole trader page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/single-service-page.html (add `?state=no-free-place`, `?state=invalid`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/single-service-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/single-service-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/services-pages/single-service-page.html (add `?state=no-free-place`, `?state=invalid`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/services-pages/previews/single-service-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/services-pages/previews/single-service-page-phone.jpg)
 
 ## Anatomy
 
@@ -74,14 +74,14 @@ One column with the form at the end. A bar at the bottom shows the price and “
 
 ## The same job elsewhere
 
-- phone: The same order as one screen, with the enquiry in a bar at the bottom. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/)
+- phone: The same order as one screen, with the enquiry in a bar at the bottom. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/)
 - email: The page as a reply to “what does it cost?”: facts, steps, one link.
 - print: One sheet to leave after a visit: what is in it, steps, price, name and number.
 - voice: “Bookkeeping starts at 260 dollars a month. Shall Priya call you?”.
 
 ## Also consider
 
-- [Services with prices](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/services-with-prices.md): Each service with what is in it, what is not and its price; add some and see the total.
-- [Lead capture page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
-- [Request a quote page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
-- Alternative to [Service in one town page](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/local-landing-page.md) in Solution pages: One service in one town: price, next free time, jobs done there and who comes.
+- [Services with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/services-with-prices.md): Each service with what is in it, what is not and its price; add some and see the total.
+- [Lead capture page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+- Alternative to [Service in one town page](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/local-landing-page.md) in Solution pages: One service in one town: price, next free time, jobs done there and who comes.

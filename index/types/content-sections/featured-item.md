@@ -3,7 +3,7 @@
 
 One story, event or product stands large with a picture, one line and one link.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pointing at the one thing that matters this week, above a list of others
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seen first, and understood in three seconds; The whole block can be pressed, so it is easy on a phone; Takes a story, an event or a product without a new layout
 - Costs: Needs one strong picture each time; Goes stale: somebody has to change it; What it is chosen over gets little attention
 - Seen in: IBM.com feature section (Carbon), Shopify Dawn theme (featured product section)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/featured-item.html (add `?state=event`, `?state=product`, `?state=no-picture`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/featured-item.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/featured-item-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/featured-item.html (add `?state=event`, `?state=product`, `?state=no-picture`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/previews/featured-item.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/previews/featured-item-phone.jpg)
 
 ## Anatomy
 
@@ -76,10 +76,10 @@ Picture on top at 4:3, words below in the same block. Heading 26 px. The others 
 
 ## Also consider
 
-- [Sale banner](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/sale-banner.md) in Promotion and sale sections: One wide band says the offer in a sentence, with a picture and one button.
-- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- [Alternating feature rows](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/alternating-feature-rows.md) in Feature sections: Text and picture side by side, one feature per row, changing sides.
-- [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
-- [Text broken up by a quote](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-quote.md): A large quote interrupts long text halfway, with the name of who said it.
-- Alternative to [Featured product](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/one-featured-product.md) in Related products and add-ons: One product inside another page, with a large picture, its choices, price and buy button.
-- Alternative to [Resources section](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/resources-to-go-on-with.md): Three to eight guides, films and files, each with its kind, length and one press.
+- [Sale banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/sale-banner.md) in Promotion and sale sections: One wide band says the offer in a sentence, with a picture and one button.
+- [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- [Alternating feature rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/alternating-feature-rows.md) in Feature sections: Text and picture side by side, one feature per row, changing sides.
+- [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
+- [Text broken up by a quote](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/text-with-quote.md): A large quote interrupts long text halfway, with the name of who said it.
+- Alternative to [Featured product](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/one-featured-product.md) in Related products and add-ons: One product inside another page, with a large picture, its choices, price and buy button.
+- Alternative to [Resources section](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/resources-to-go-on-with.md): Three to eight guides, films and files, each with its kind, length and one press.

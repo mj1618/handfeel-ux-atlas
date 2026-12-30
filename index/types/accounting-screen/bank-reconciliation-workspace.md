@@ -3,7 +3,7 @@
 
 Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Bookkeepers who clear a month of bank lines in one sitting
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: About twelve lines in view, one key for most of them; Sure matches go in one press, the rest are apart; What is left and the difference never leave the screen
 - Costs: Assumes the person knows the accounts; Reasons are short, and long ones are cut on narrow screens; Sixty lines are a long scroll on a phone; No search: one payment among sixty is found by its date
 - Seen in: Xero
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/bank-reconciliation-workspace.html (add `?state=two-fit`, `?state=split-line`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/previews/bank-reconciliation-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/previews/bank-reconciliation-workspace-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/bank-reconciliation-workspace.html (add `?state=two-fit`, `?state=split-line`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/previews/bank-reconciliation-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/previews/bank-reconciliation-workspace-phone.jpg)
 
 ## Anatomy
 
@@ -85,16 +85,16 @@ Each line is a block: payee and amount with its sign, date, what it is in the bo
 
 ## The same job elsewhere
 
-- phone: One payment per screen with answers to tap. Best for the lines the owner has to explain. See [One transaction at a time](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/one-transaction-at-a-time.md) in Bank reconciliation: One payment fills the screen: what was this? Tap an answer and the next one comes.
+- phone: One payment per screen with answers to tap. Best for the lines the owner has to explain. See [One transaction at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/one-transaction-at-a-time.md) in Bank reconciliation: One payment fills the screen: what was this? Tap an answer and the next one comes.
 - tablet: The same table with 52 px rows. Swipe is not needed, OK is at the thumb of the right hand.
 - desktop: In a native app the same keys, and the difference in the title bar.
 
 ## Also consider
 
-- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
-- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
-- [Spreadsheet coding view](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/spreadsheet-coding.md) in Bank reconciliation: Bank lines as a spreadsheet: type an account once and fill it down.
-- [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/bookkeeping-to-do-list.md): Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
+- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
+- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
+- [Spreadsheet coding view](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/spreadsheet-coding.md) in Bank reconciliation: Bank lines as a spreadsheet: type an account once and fill it down.
+- [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/bookkeeping-to-do-list.md): Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
 
 ## Tested by agents, not by people
 

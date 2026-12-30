@@ -5,7 +5,7 @@ Set how everyone signs in, see who did, and fix the weakest point first.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: security settings, password policy, authentication settings, require two-step, two-factor policy, session timeout, login methods, login activity, sign-in log, security score, security checkup, safety check, account lockdown.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Sign-in and security policy page (`sign-in-policy-page`)
 
 One page of rules, each saying how many people it touches before you change it. Best for: Every product that companies use together. The version an owner expects under Settings, Security. Avoid when: Groups need different rules: then add a policy per group.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/sign-in-policy-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/sign-in-policy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/sign-in-policy-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/sign-in-policy-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/sign-in-policy-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/sign-in-policy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/sign-in-policy-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/sign-in-policy-page.html)
 
 ### 2. Sign-in history for one person (`sign-in-history`)
 
 Your own sign-ins by day. Say “This was not me” and it helps you lock them out. Best for: Every product with accounts that hold money, customers or messages. Avoid when: You only need to sign out a lost phone: the list of devices does that faster.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/sign-in-history.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/sign-in-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/sign-in-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/sign-in-history.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/sign-in-history.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/sign-in-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/sign-in-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/sign-in-history.html)
 
 ### 3. Sign-in log with risk (`sign-in-log-with-risk`)
 
 Everyone’s sign-ins in a table. Odd ones are marked, and open with the reasons. Best for: Admins who watch over accounts, or must answer an auditor or an insurer. Avoid when: A company of five: the history of each person and a message are enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/sign-in-log-with-risk.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/sign-in-log-with-risk.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/sign-in-log-with-risk-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/sign-in-log-with-risk.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/sign-in-log-with-risk.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/sign-in-log-with-risk.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/sign-in-log-with-risk-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/sign-in-log-with-risk.html)
 
 ### 4. Security score with next step (`security-score`)
 
 One figure for how safe the company is, and the most useful fix with its button. Best for: Owners who are not security people and want to know what to do next. Avoid when: You have fewer than five things to check: a plain list with states is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/security-score.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/security-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/security-score-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/security-score.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/security-score.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/security-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/security-score-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/security-score.html)
 
 ### 5. Security check-up step by step (`security-check-up-steps`)
 
 Four short questions about your account, one per page, with a summary at the end. Best for: Every person, twice a year or after a scare. Also as the first page after a break-in. Avoid when: An admin has to fix the whole company: a ranked list is quicker.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/security-check-up-steps.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/security-check-up-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/security-check-up-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/security-check-up-steps.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/security-check-up-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/security-check-up-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/security-check-up-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/security-check-up-steps.html)
 
 ### 6. Policy per group (`policy-per-group`)
 
 A table of rules by group. Each follows the company until it gets its own rule. Best for: Companies from about 30 people with contractors, finance staff and admins. Avoid when: Everybody has the same rules: the plain policy page is easier to read.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/policy-per-group.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/policy-per-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/policy-per-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/policy-per-group.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/policy-per-group.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/policy-per-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/policy-per-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/policy-per-group.html)
 
 ### 7. Emergency lock-down (`emergency-lock-down`)
 
 One red button cuts a person’s devices, links, apps and keys at once. Best for: Products where a stolen login does real harm: money, customer data, publishing. Avoid when: Somebody leaves in good order: use the leaving steps, which hand over their work.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/emergency-lock-down.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/emergency-lock-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/emergency-lock-down-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/emergency-lock-down.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/emergency-lock-down.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/emergency-lock-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/emergency-lock-down-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/emergency-lock-down.html)
 
 ## Pitfalls
 
@@ -81,6 +81,6 @@ One red button cuts a person’s devices, links, apps and keys at once. Best for
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=security-settings. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/security-settings.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=security-settings. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.json

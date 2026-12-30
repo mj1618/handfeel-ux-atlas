@@ -3,7 +3,7 @@
 
 Tick what you want, see the size and the time, and get an email when the file is ready.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product with accounts. It answers most requests for a copy without a person in between.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No waiting for a reply from support; Size and time are known before asking; One file for reading, another for moving away
 - Costs: The file holds everything about somebody, so it needs protection; Files must be made in the background and removed again; Big files are hard to open on a phone
 - Seen in: Google Takeout, LinkedIn (download your data), Uber (request your data)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/download-your-data.html (add `?state=some`, `?state=nothing-ready`, `?state=preparing`, `?state=ready`, `?state=part-missing`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/download-your-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/download-your-data-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/download-your-data.html (add `?state=some`, `?state=nothing-ready`, `?state=preparing`, `?state=ready`, `?state=part-missing`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/download-your-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/download-your-data-phone.jpg)
 
 ## Anatomy
 
@@ -86,11 +86,11 @@ One column, with the box “Your copy” after the two questions. The ready card
 
 ## Also consider
 
-- [Export dialog](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/take-it-out.md) in Imports and exports: Choose which rows, columns and file type, and see the first lines of the file.
-- [Scheduled export](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/scheduled-export.md) in Imports and exports: Set the days, time and people once; the file is sent by itself.
-- [Notify when ready](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
-- [Delete account flow](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
-- Alternative to [Delete all data of a workspace](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.
+- [Export dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/take-it-out.md) in Imports and exports: Choose which rows, columns and file type, and see the first lines of the file.
+- [Scheduled export](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/scheduled-export.md) in Imports and exports: Set the days, time and people once; the file is sent by itself.
+- [Notify when ready](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
+- [Delete account flow](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
+- Alternative to [Delete all data of a workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.
 
 ## Tested by agents, not by people
 

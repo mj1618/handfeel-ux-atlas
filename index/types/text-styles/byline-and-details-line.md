@@ -3,7 +3,7 @@
 
 Who, when, how long and how big in one quiet line that drops its last facts first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-styles.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, files, comments, calls and search results
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers who and when without a label; Takes one line; Stays tidy at any width
 - Costs: Facts do not line up between rows; What is dropped is not seen on a phone
 - Seen in: GOV.UK shows from, published and last updated on every publication
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/byline-and-details-line.html (add `?state=narrow`, `?state=facts-missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/byline-and-details-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/byline-and-details-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/byline-and-details-line.html (add `?state=narrow`, `?state=facts-missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/byline-and-details-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/byline-and-details-line-phone.jpg)
 
 ## Anatomy
 
@@ -76,9 +76,9 @@ The same line with two or three facts. The byline puts date and reading time on 
 
 ## Also consider
 
-- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
-- [Relative, then the date](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/relative-then-exact.md) in Dates and times as text: New things say “3 minutes ago”. After a set age, such as 7 days, they show the date.
-- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- Alternative to [Reading time](https://mj1618.github.io/handfeel-ux-library/index/types/article-parts/reading-time.md) in Parts of an article: “4 min read” beside the date, and what is left while you scroll.
-- Alternative to [Author box](https://mj1618.github.io/handfeel-ux-library/index/types/article-parts/author-box.md) in Parts of an article: Picture, name, two sentences on why they know, and more from them, after the text.
+- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
+- [Relative, then the date](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/relative-then-exact.md) in Dates and times as text: New things say “3 minutes ago”. After a set age, such as 7 days, they show the date.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Reading time](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/reading-time.md) in Parts of an article: “4 min read” beside the date, and what is left while you scroll.
+- Alternative to [Author box](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/author-box.md) in Parts of an article: Picture, name, two sentences on why they know, and more from them, after the text.

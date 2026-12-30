@@ -3,7 +3,7 @@
 
 Give each company directory group a role. People come, change and go with the group.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: Products sold to companies with a few hundred staff and an IT team that runs a directory.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People who leave the company lose access without anybody here doing a thing; A few rows rule hundreds of people; The same rules hold for everybody
 - Costs: One wrong row changes many people at once; Roles can no longer be changed for one person here; Set-up needs somebody from IT
 - Seen in: Vercel, Microsoft Entra
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/directory-groups.html (add `?state=changed`, `?state=held`, `?state=no-answer`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/directory-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/directory-groups-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/directory-groups.html (add `?state=changed`, `?state=held`, `?state=no-answer`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/directory-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/directory-groups-phone.jpg)
 
 ## Anatomy
 
@@ -80,13 +80,13 @@ Each group is a row with its number of people below the name, which opens their 
 
 ## Also consider
 
-- [Members table with roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
-- [Member page with access by location](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
-- [Predefined roles](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/ready-roles.md) in Roles and permissions: Pick a role by reading what it can and cannot do, then give it to someone.
-- [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
-- Alternative to [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/invite-many.md): Paste a list of addresses, check who it found, and send all invitations at once.
-- Alternative to [User groups](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/user-groups.md): Choose a group, set what its members may do, and see who is in by hand or by a rule.
-- Alternative to [Offboard a member](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/someone-is-leaving.md): Choose who takes over the work and when access ends, then remove the person.
+- [Members table with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
+- [Member page with access by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
+- [Predefined roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/ready-roles.md) in Roles and permissions: Pick a role by reading what it can and cannot do, then give it to someone.
+- [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
+- Alternative to [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/invite-many.md): Paste a list of addresses, check who it found, and send all invitations at once.
+- Alternative to [User groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/user-groups.md): Choose a group, set what its members may do, and see who is in by hand or by a rule.
+- Alternative to [Offboard a member](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/someone-is-leaving.md): Choose who takes over the work and when access ends, then remove the person.
 
 ## Tested by agents, not by people
 

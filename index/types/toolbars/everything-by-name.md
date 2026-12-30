@@ -3,7 +3,7 @@
 
 A row of words such as File, Edit and View, each opening a menu of commands.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/toolbars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Large tools with thirty or more commands: editors, spreadsheets, report builders, accounting on a desktop.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Holds hundreds of commands in one slim row; Everything has a name and can be searched; Teaches the shortcuts
 - Costs: Every command takes two presses or more; Hidden until a menu is opened; Looks like desktop software, which newcomers may not expect in a browser
 - Seen in: Google Docs, Sheets and Slides
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/everything-by-name.html (add `?state=open`, `?state=submenu`, `?state=rows-that-are-off`, `?state=find-a-command`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/previews/everything-by-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/previews/everything-by-name-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/everything-by-name.html (add `?state=open`, `?state=submenu`, `?state=rows-that-are-off`, `?state=find-a-command`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/everything-by-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/everything-by-name-phone.jpg)
 
 ## Anatomy
 
@@ -83,16 +83,16 @@ One button, Menu, opens a sheet with the seven names. Each opens its list in the
 
 - phone: One Menu button and a sheet, one level at a time.
 - tablet: The same row with 44 px high rows, if a keyboard is attached. Otherwise the sheet.
-- desktop: A command panel over the whole app, for people who type. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
+- desktop: A command panel over the whole app, for people who type. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/)
 - terminal: A top line of words, each with an underlined letter that opens it.
 
 ## Also consider
 
-- [Ribbon (tabbed toolbar)](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/ribbon.md): Tabs such as Home and Insert, each showing large named tools in labelled groups.
-- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
-- [Nested submenus](https://mj1618.github.io/handfeel-ux-library/index/types/menus/submenus-you-can-reach.md) in Menus: Some rows open a second menu to the side, such as Move to or Export as.
-- [Overflow toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
-- Alternative to [Key tips on the controls](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/keys-shown-in-place.md) in Tooltips and popovers: Hold Alt and every button shows its letter. Press the letter to use the button.
+- [Ribbon (tabbed toolbar)](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/ribbon.md): Tabs such as Home and Insert, each showing large named tools in labelled groups.
+- [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- [Nested submenus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/submenus-you-can-reach.md) in Menus: Some rows open a second menu to the side, such as Move to or Export as.
+- [Overflow toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
+- Alternative to [Key tips on the controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/keys-shown-in-place.md) in Tooltips and popovers: Hold Alt and every button shows its letter. Press the letter to use the button.
 
 ## Tested by agents, not by people
 

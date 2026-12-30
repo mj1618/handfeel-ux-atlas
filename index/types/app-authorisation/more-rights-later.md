@@ -3,7 +3,7 @@
 
 Switch on a feature, and a small window asks only for the one right it needs.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps that grow, and first connections that should ask for little
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The reason is on the screen when the question comes; The first yes is easier, because it asks for less; A no costs one feature, not the connection
 - Costs: Interrupts somebody in the middle of something; Apps have to handle a no at each feature; Several questions over time can wear people down
 - Seen in: Google (incremental authorization), GitHub (shows what is new when an app asks for more)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/more-rights-later.html (add `?state=before`, `?state=allowed`, `?state=not-now`, `?state=taken-away`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/more-rights-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/more-rights-later-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/more-rights-later.html (add `?state=before`, `?state=allowed`, `?state=not-now`, `?state=taken-away`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/more-rights-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/more-rights-later-phone.jpg)
 
 ## Anatomy
 
@@ -77,13 +77,13 @@ A sheet from below, with the address of your product at the top. In a real app t
 
 ## The same job elsewhere
 
-- phone: The system's own prompt at the moment a feature needs the camera or the place. See [Permission on click](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
+- phone: The system's own prompt at the moment a feature needs the camera or the place. See [Permission on click](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
 - desktop: The same, in the browser window that opens.
 - voice: "I need your permission for that. I have sent a card to your phone.".
 
 ## Also consider
 
-- [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/choose-the-rights.md): Needed rights are fixed; each extra is a switch that says what stops without it.
-- [Allow once or always](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
-- [Permission on click](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
-- Alternative to [Connect an app in the chat](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/connect-in-chat.md) in AI settings: When a question needs an app, a card in the chat asks to connect it, then answers.
+- [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/choose-the-rights.md): Needed rights are fixed; each extra is a switch that says what stops without it.
+- [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
+- [Permission on click](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
+- Alternative to [Connect an app in the chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/connect-in-chat.md) in AI settings: When a question needs an app, a card in the chat asks to connect it, then answers.

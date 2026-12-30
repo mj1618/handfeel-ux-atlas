@@ -3,7 +3,7 @@
 
 Enter bank details, have the name checked, then allow clearly written terms.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Regular bills: memberships, rent, cleaning, school fees, business subscriptions.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Bank accounts do not expire like cards; Low fees for the business; People see who may collect, how much and how to stop
 - Costs: Numbers must be looked up; It takes days to know that a payment worked; Legal text and notices differ by country
 - Seen in: Stripe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/bank-account-mandate.html (add `?state=close-match`, `?state=no-match`, `?state=closed`, `?state=permission`, `?state=allowed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/bank-account-mandate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/bank-account-mandate-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/bank-account-mandate.html (add `?state=close-match`, `?state=no-match`, `?state=closed`, `?state=permission`, `?state=allowed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/bank-account-mandate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/bank-account-mandate-phone.jpg)
 
 ## Anatomy
 
@@ -82,15 +82,15 @@ BSB and account number stay side by side with a number keypad. The permission st
 
 ## The same job elsewhere
 
-- phone: The permission on one screen, confirmed with a slide or a finger. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
+- phone: The permission on one screen, confirmed with a slide or a finger. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/)
 - voice: An agent reads the terms, and the recording of the yes is the permission.
 
 ## Also consider
 
-- [Approve in bank app](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/approve-in-bank-app.md): Enter your mobile number, then approve the payment in your own bank app.
-- [Payment method list](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
-- [Bank transfer with details to copy](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/bank-transfer-first.md) in Pay an invoice online: Amount, account and reference, each with a Copy button, and a code for the bank app.
-- Alternative to [Micro-deposit verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/small-deposit-proof.md) in Connecting and verifying domains, banks and email: We send 1 cent with a code to your bank account, and you type the code here.
+- [Approve in bank app](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/approve-in-bank-app.md): Enter your mobile number, then approve the payment in your own bank app.
+- [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
+- [Bank transfer with details to copy](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/bank-transfer-first.md) in Pay an invoice online: Amount, account and reference, each with a Copy button, and a code for the bank app.
+- Alternative to [Micro-deposit verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/small-deposit-proof.md) in Connecting and verifying domains, banks and email: We send 1 cent with a code to your bank account, and you type the code here.
 
 ## Tested by agents, not by people
 

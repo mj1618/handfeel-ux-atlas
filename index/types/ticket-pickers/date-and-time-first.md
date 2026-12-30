@@ -3,7 +3,7 @@
 
 Choose the day, then an entry time with places left, then how many people.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Museums, exhibitions, pools, zoos, tours and escape rooms with a limit for each time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody chooses tickets for a time that is full; Quiet times are easy to spot; The visit stays in view with day and time
 - Costs: One more thing to decide before seeing a total; A long page on a phone; Places can go while people choose
 - Seen in: Ticket Fairy
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/date-and-time-first.html (add `?state=time-chosen`, `?state=busy-day`, `?state=not-enough-places`, `?state=held`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/previews/date-and-time-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/previews/date-and-time-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/date-and-time-first.html (add `?state=time-chosen`, `?state=busy-day`, `?state=not-enough-places`, `?state=held`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/previews/date-and-time-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/previews/date-and-time-first-phone.jpg)
 
 ## Anatomy
 
@@ -70,12 +70,12 @@ The three questions stand under each other and the page moves to the next one af
 ## The same job elsewhere
 
 - phone: The same three questions under each other, with the visit at the bottom.
-- kiosk: At the door: the next three entry times, how many, pay. See [Cancel an order at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/confirmations-on-kiosk/component.json): Cancel, or walk away: the kiosk asks once, counts down and clears the order for the next customer. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/confirmations-on-kiosk/)
+- kiosk: At the door: the next three entry times, how many, pay. See [Cancel an order at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/confirmations-on-kiosk/component.json): Cancel, or walk away: the kiosk asks once, counts down and clears the order for the next customer. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/confirmations-on-kiosk/)
 - tv: At the entrance: a board with the next times and the places left.
 
 ## Also consider
 
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
-- [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/rows-with-counters.md): One row for each kind: who it is for, the price, and minus and plus. The total follows.
-- [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.
-- [Seat map picker](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/place-on-a-plan.md) in Booking pages and time slots: Pick a numbered seat, table or desk on a plan of the room, or from a list.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/rows-with-counters.md): One row for each kind: who it is for, the price, and minus and plus. The total follows.
+- [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.
+- [Seat map picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/place-on-a-plan.md) in Booking pages and time slots: Pick a numbered seat, table or desk on a plan of the room, or from a list.

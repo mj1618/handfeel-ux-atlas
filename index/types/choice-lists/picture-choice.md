@@ -3,7 +3,7 @@
 
 Each answer is a picture with its name below. Select one, or several.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places, products, styles, rooms, faults: things people know when they see them
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People recognise it before they have read it; Works across languages, and for people who do not know the right word; Large areas to press
 - Costs: Every answer needs a good picture in the same style and shape; Takes much more room than a list; A picture shows one example, and people may take it literally
 - Seen in: SurveyMonkey, IBM Carbon (tiles)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/picture-choice.html (add `?state=empty`, `?state=none-of-these`, `?state=one-unavailable`, `?state=pictures-missing`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/picture-choice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/picture-choice-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/picture-choice.html (add `?state=empty`, `?state=none-of-these`, `?state=one-unavailable`, `?state=pictures-missing`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/previews/picture-choice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/previews/picture-choice-phone.jpg)
 
 ## Anatomy
 
@@ -85,8 +85,8 @@ Two cards in a row with 10 px between them. Long names wrap under each other, be
 
 ## Also consider
 
-- [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md): Each option is a card with its price and details, side by side.
-- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/see-it-as-you-choose.md): Click a colour and a preview of the real thing changes at once.
-- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
-- [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
-- Alternative to [Picture swatches](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/picture-per-version.md) in Size, colour and option pickers: Every design is a small picture with its name; choosing it changes the large picture.
+- [Radio cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/cards-with-facts.md): Each option is a card with its price and details, side by side.
+- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/see-it-as-you-choose.md): Click a colour and a preview of the real thing changes at once.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
+- [Product finder quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- Alternative to [Picture swatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/picture-per-version.md) in Size, colour and option pickers: Every design is a small picture with its name; choosing it changes the large picture.

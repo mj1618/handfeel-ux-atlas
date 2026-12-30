@@ -3,7 +3,7 @@
 
 Two sources disagree: pick the right value for each fact that differs.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Supplier data against your own, imports, duplicates, a bill against an order, two systems that are kept in step
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Only the few lines that need a person; Origin and date of each value stand beside it; Says what an answer causes before saving; Can be done in part and finished later
 - Costs: Needs to know who changed what and when; Slow for hundreds of records; Nobody sees whether the equal values are wrong too
 - Seen in: Microsoft Business Central (merge duplicates: only fields that differ, override for each), HubSpot (merge records: press the value to keep)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/which-one-is-right.html (add `?state=chosen`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/which-one-is-right.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/which-one-is-right-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/which-one-is-right.html (add `?state=chosen`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/which-one-is-right.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/which-one-is-right-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ The name of the fact stands above, both cards stay next to each other below it, 
 
 ## Also consider
 
-- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
-- [Merge duplicate contacts](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/merge-duplicate-contacts.md) in Customer profiles and duplicates: Two contacts side by side: choose between what differs and see the result.
-- [Side-by-side diff](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
-- [Before and after comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/before-and-after.md): One place at two moments; drag the divider or read the list of changes.
-- Alternative to [Field mapping](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/match-the-fields.md) in Integrations, API keys and webhooks: Say which field goes where, and see a real record change as you choose.
-- Alternative to [Duplicate review list](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/duplicate-review-list.md) in Customer profiles and duplicates: All suspected duplicates in one list: merge the certain ones together, check the rest.
-- Alternative to [Compare both systems](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/compare-both-sides.md) in Integrations, API keys and webhooks: Put both systems side by side and see which records are missing or different.
+- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- [Merge duplicate contacts](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/merge-duplicate-contacts.md) in Customer profiles and duplicates: Two contacts side by side: choose between what differs and see the result.
+- [Side-by-side diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
+- [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md): One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Field mapping](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/match-the-fields.md) in Integrations, API keys and webhooks: Say which field goes where, and see a real record change as you choose.
+- Alternative to [Duplicate review list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/duplicate-review-list.md) in Customer profiles and duplicates: All suspected duplicates in one list: merge the certain ones together, check the rest.
+- Alternative to [Compare both systems](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/compare-both-sides.md) in Integrations, API keys and webhooks: Put both systems side by side and see which records are missing or different.
 
 ## Tested by agents, not by people
 

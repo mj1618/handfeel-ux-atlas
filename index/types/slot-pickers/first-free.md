@@ -3,7 +3,7 @@
 
 The next few free times as large buttons, with no calendar to search.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: When soon matters most: repairs, urgent care, support calls, first contact.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press from opening the page to a held time; Best on a phone and in a small widget; Nobody has to look for a day that is free
 - Costs: No overview of other days; A date further away has to be typed, and says nothing about the days around it; Fills the near days first and leaves later ones empty
 - Seen in: Simply Schedule Appointments
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/first-free.html (add `?state=later`, `?state=evenings`, `?state=none`, `?state=details`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/first-free.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/first-free-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/first-free.html (add `?state=later`, `?state=evenings`, `?state=none`, `?state=details`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/first-free.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/first-free-phone.jpg)
 
 ## Anatomy
 
@@ -83,17 +83,17 @@ The same list. Rows are 64 px high, the four choices take the full width, and "S
 - car: One time read out, with yes, next and stop as large buttons.
 - phone: The same list in a sheet from a Book button.
 - kiosk: Walk-in: the next free time today, and take a number.
-- Equivalent to [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
+- Equivalent to [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
 
 ## Also consider
 
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
-- [Preferred time calendar](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/nearest-time-calendar.md): Set the time that suits you; every day shows its free time closest to it.
-- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
-- [Waitlist for an earlier time](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/earlier-time-waitlist.md): Book a time now; when an earlier one opens, see both and choose to move or keep.
-- [Preferred days and times first](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
-- Alternative to [Inline booking widget](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/widget-in-the-page.md) in Booking details forms and widgets: The whole booking sits inside a page of the firm’s own website, and never changes its height.
-- Alternative to [Public booking page](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
+- [Preferred time calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/nearest-time-calendar.md): Set the time that suits you; every day shows its free time closest to it.
+- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
+- [Waitlist for an earlier time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/earlier-time-waitlist.md): Book a time now; when an earlier one opens, see both and choose to move or keep.
+- [Preferred days and times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
+- Alternative to [Inline booking widget](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/widget-in-the-page.md) in Booking details forms and widgets: The whole booking sits inside a page of the firm’s own website, and never changes its height.
+- Alternative to [Public booking page](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
 
 ## Tested by agents, not by people
 

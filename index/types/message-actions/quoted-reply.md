@@ -3,7 +3,7 @@
 
 The message you answer stands above your reply. Press it to jump to the original and back.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Busy group chats, and answering something that was said a while ago.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Clear what an answer is about; Everything stays in one conversation; One press to the full original and one back
 - Costs: Repeats text and makes the chat longer; Long discussions still get mixed up
 - Seen in: Zulip, WhatsApp
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/quoted-reply.html (add `?state=jumped`, `?state=older`, `?state=deleted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/previews/quoted-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/previews/quoted-reply-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-actions/quoted-reply.html (add `?state=jumped`, `?state=older`, `?state=deleted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-actions/previews/quoted-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-actions/previews/quoted-reply-phone.jpg)
 
 ## Anatomy
 
@@ -73,9 +73,9 @@ Swipe a message to the right, about 60 px, or press the arrow at its right. The 
 
 ## The same job elsewhere
 
-- phone: Swipe the message to the right. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
+- phone: Swipe the message to the right. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/)
 - tablet: Swipe, or the reply button.
-- watch: Answers always go to the message that is open. See [Chat on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/)
+- watch: Answers always go to the message that is open. See [Chat on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/message-threads-on-watch/)
 - tv: Shown, not written.
 - desktop: The same, with R.
 - voice: "Reply to the message about Thursday".
@@ -83,8 +83,8 @@ Swipe a message to the right, about 60 px, or press the arrow at its right. The 
 
 ## Also consider
 
-- [Thread side panel](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
-- [Channel with topics](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/topics-in-a-channel.md) in Conversations and threads: Every message belongs to a named topic; read one topic at a time.
-- [Message actions bar](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/actions-on-hover.md): Point at a message and a small bar offers react, reply, copy and more. On a phone, hold it.
-- Alternative to [Link preview and quoted post](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/link-or-quoted-post.md) in Social posts and likes: A page, or another person's post, stands as a card inside the post.
-- Alternative to [Forward a message](https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds/forward-message.md) in Special messages in a chat: Choose people or channels, see what is sent, add a line, with or without the writer.
+- [Thread side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
+- [Channel with topics](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/topics-in-a-channel.md) in Conversations and threads: Every message belongs to a named topic; read one topic at a time.
+- [Message actions bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions/actions-on-hover.md): Point at a message and a small bar offers react, reply, copy and more. On a phone, hold it.
+- Alternative to [Link preview and quoted post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/link-or-quoted-post.md) in Social posts and likes: A page, or another person's post, stands as a card inside the post.
+- Alternative to [Forward a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/forward-message.md) in Special messages in a chat: Choose people or channels, see what is sent, add a line, with or without the writer.

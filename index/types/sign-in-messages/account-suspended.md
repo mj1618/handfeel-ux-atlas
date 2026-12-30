@@ -3,7 +3,7 @@
 
 Says which bill or rule is behind it, what still works, until when, and how to object.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Subscriptions with unpaid bills, and platforms with rules on what people may send, sell or post.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People can settle it on the spot; Fewer angry calls: reason, date and rule are there; Their own data stays within reach
 - Costs: Needs a person who reads objections in time; Telling the exact reason helps real abusers a little
 - Seen in: Kajabi: invoices, paying and sign-in settings still work, and a table says what stops, Zendesk: warnings to owner and admins before the suspension
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/account-suspended.html (add `?state=member`, `?state=paid`, `?state=rule`, `?state=objection`, `?state=under-review`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/account-suspended.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/account-suspended-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/account-suspended.html (add `?state=member`, `?state=paid`, `?state=rule`, `?state=objection`, `?state=under-review`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/account-suspended.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/account-suspended-phone.jpg)
 
 ## Anatomy
 
@@ -76,10 +76,10 @@ The same card, edge to edge with 16 px of air. Buttons fill the width and stand 
 ## The same job elsewhere
 
 - phone: The same page. In an app store app, paying opens the browser where the store asks for that.
-- email: The warning before it, with the date and the amount. See [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
+- email: The warning before it, with the date and the amount. See [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
 
 ## Also consider
 
-- [Failed payment recovery](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
-- [Account locked (too many tries)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/account-locked.md): Says until when it is locked, and offers a link by email instead of waiting.
-- [No-access page with request](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- [Failed payment recovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
+- [Account locked (too many tries)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/account-locked.md): Says until when it is locked, and offers a link by email instead of waiting.
+- [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.

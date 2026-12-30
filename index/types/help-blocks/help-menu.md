@@ -3,7 +3,7 @@
 
 A question mark in the bar opens guides, shortcuts, what is new and contact.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps that people sign in to and use for months
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One icon in the same place on every page; Room for guides, shortcuts, news and contact without a page; The first entries fit the page you are on
 - Costs: Closed until somebody thinks of it; Contact is one press further away; Becomes a store room if every team adds a link
 - Seen in: Dynatrace apps, Microsoft Dynamics 365 Business Central
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/help-menu.html (add `?state=menu-closed`, `?state=trouble`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/previews/help-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/previews/help-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-blocks/help-menu.html (add `?state=menu-closed`, `?state=trouble`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-blocks/previews/help-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-blocks/previews/help-menu-phone.jpg)
 
 ## Anatomy
 
@@ -80,8 +80,8 @@ The menu comes up from the bottom, full width, rows of 44px. Leave out the keybo
 
 ## Also consider
 
-- [Help widget](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
-- [Help widget with search first](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/help-first-widget.md) in Chat widgets and live chat: Opens on a search and articles for this page. A person is one press below.
-- [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md): Let people see what they can do with something, and do it.
-- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
-- Alternative to [Help for this page](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-for-this-page.md): A panel opens beside the page with the questions people have there, then a person.
+- [Help widget](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
+- [Help widget with search first](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/help-first-widget.md) in Chat widgets and live chat: Opens on a search and articles for this page. A person is one press below.
+- [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md): Let people see what they can do with something, and do it.
+- [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- Alternative to [Help for this page](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-for-this-page.md): A panel opens beside the page with the questions people have there, then a person.

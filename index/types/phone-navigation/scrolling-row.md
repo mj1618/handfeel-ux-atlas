@@ -3,7 +3,7 @@
 
 All places in one row at the top. Scroll the row or swipe the page to the next.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md
 Rebuild it with the product's own components. 
 
 - Best for: Equal places that people look through one after the other: news sections, categories, days, accounts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One swipe to the neighbour, anywhere on the page; Holds more places than a bottom bar, all as words; The row is also the page title, which saves height
 - Costs: Places past the edge are easily missed; An open order is closed before you can change place. The list keeps its height, so the order is one press away again; Far from the thumb; Swipes can clash with maps, sliders and the browser's own Back
 - Seen in: Android apps with scrollable tabs and swipe views
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/scrolling-row.html (add `?state=further-along`, `?state=all-places`, `?state=deep-page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/previews/scrolling-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/previews/scrolling-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-navigation/scrolling-row.html (add `?state=further-along`, `?state=all-places`, `?state=deep-page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-navigation/previews/scrolling-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-navigation/previews/scrolling-row-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ This is the phone form. Sideways the row is 44 px high. When all words fit, the 
 
 ## The same job elsewhere
 
-- tablet: All words fit, so it is a normal row of tabs. Swiping can stay. See [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- desktop: Areas in one row, pages of the area in a second. No swiping. See [Two-row navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/two-rows.md) in Navbars: Areas of the product in the top row, pages of the chosen area below it.
+- tablet: All words fit, so it is a normal row of tabs. Swiping can stay. See [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- desktop: Areas in one row, pages of the area in a second. No swiping. See [Two-row navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/two-rows.md) in Navbars: Areas of the product in the top row, pages of the chosen area below it.
 - watch: Pages turned sideways or with the crown, with dots instead of words.
-- tv: A row at the top that moves with the remote and changes what is below. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: A row at the top that moves with the remote and changes what is below. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - eink: Pressing the word only; no sliding, because each change redraws the screen.
-- Equivalent to [Feed with topic chips](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/topic-chips.md) in Feed pages: A row of topics on top; press one and the feed shows only that.
-- Equivalent to [Multi-column deck](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/multi-column-deck.md) in Feed pages: Several feeds side by side, each scrolling on its own; you choose the columns.
+- Equivalent to [Feed with topic chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/topic-chips.md) in Feed pages: A row of topics on top; press one and the feed shows only that.
+- Equivalent to [Multi-column deck](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/multi-column-deck.md) in Feed pages: Several feeds side by side, each scrolling on its own; you choose the columns.
 
 ## Also consider
 
-- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bar-with-more.md): Four places in the bar, the rest in a sheet under More. You choose which four.
+- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bar-with-more.md): Four places in the bar, the rest in a sheet under More. You choose which four.
 
 ## Tested by agents, not by people
 

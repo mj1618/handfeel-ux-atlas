@@ -3,7 +3,7 @@
 
 Add your CV, check the details read from it, and answer a few questions for this job.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page behind every Apply button, for jobs where people have a CV
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody types what is already in the CV; The whole form is in view from the start, so people see that it is short; Every applicant answers the same few questions, which makes comparing fair
 - Costs: Reading CVs goes wrong sometimes, so checking is part of the job; Somebody has to write good questions for each job; One long page: with more than ten questions use steps
 - Seen in: Lever, Workable, Greenhouse
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/job-application-form.html (add `?state=cv-read`, `?state=cv-not-readable`, `?state=missing`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/job-application-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/job-application-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/job-application-form.html (add `?state=cv-read`, `?state=cv-not-readable`, `?state=missing`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/job-application-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/job-application-form-phone.jpg)
 
 ## Anatomy
 
@@ -84,15 +84,15 @@ One column. The facts about the job fold into one line under the title, “38 ho
 
 ## The same job elsewhere
 
-- phone: For jobs without a CV: name, number and three questions, one on each screen. See [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- phone: For jobs without a CV: name, number and three questions, one on each screen. See [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - tablet: On a hiring day in the shop: the same form handed over, cleared after each person.
 - kiosk: A code to scan, so the CV comes from the applicant’s own phone.
 - email: The confirmation: what was sent, the date of the answer, and a link to change it or take it back.
 
 ## Also consider
 
-- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- [File upload button](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
-- [Open roles by department](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
-- Alternative to [Job advert page](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-advert.md): One job on its own page: pay, hours and place on top, the text below, Apply always in reach.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- [File upload button](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
+- [Open roles by department](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
+- Alternative to [Job advert page](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-advert.md): One job on its own page: pay, hours and place on top, the text below, Apply always in reach.

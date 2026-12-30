@@ -3,7 +3,7 @@
 
 One run from top to bottom, opened at the step that failed, with the field to repair it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding out why one run failed or did something odd, and mending a single wrong value.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Cause, value and repair are in one place; Goes on from the failed step, so nothing is sent twice; Also explains runs that ended on purpose
 - Costs: Needs what went in and came out of every step, stored; Shows customer data, so it needs permissions and an end date; One at a time: slow for many
 - Seen in: Shopify Flow (run details), Zapier (data in and data out), Make (resolve a stopped run), GitHub Actions (attempts)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/run-detail.html (add `?state=carried-on`, `?state=finished`, `?state=nothing-to-do`, `?state=steps-changed-since`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/previews/run-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/previews/run-detail-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/run-detail.html (add `?state=carried-on`, `?state=finished`, `?state=nothing-to-do`, `?state=steps-changed-since`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/run-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/run-detail-phone.jpg)
 
 ## Anatomy
 
@@ -83,15 +83,15 @@ One column: steps first, facts last. The time stands under the result. The repai
 
 ## The same job elsewhere
 
-- phone: The same line of steps, with the repair as a field under the failed one. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/)
-- terminal: Steps with marks and times; the failed one prints its last lines, and a command goes on from there. See [Deploy progress in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/status-trackers-on-terminal/component.json): Steps with their time and usual time, how long is left, and what stays live. Leave it running and come back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/status-trackers-on-terminal/)
-- watch: Only the step it stopped at and why; the repair waits for a larger screen. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/)
+- phone: The same line of steps, with the repair as a field under the failed one. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/status-trackers-on-phone/)
+- terminal: Steps with marks and times; the failed one prints its last lines, and a command goes on from there. See [Deploy progress in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/status-trackers-on-terminal/component.json): Steps with their time and usual time, how long is left, and what stays live. Leave it running and come back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/status-trackers-on-terminal/)
+- watch: Only the step it stopped at and why; the repair waits for a larger screen. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/status-trackers-on-watch/)
 
 ## Also consider
 
-- [Fix and replay failed runs](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/fix-and-replay.md): Repair the shared cause once, then all runs it stopped go on from the step they had reached.
-- [Automation test run](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
-- [Progress and status trackers](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
-- [Staged progress steps](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
-- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
-- Alternative to [Job log with folding steps](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/step-log.md) in Logs, errors and traces: The output of one run, folded into its steps. The step that failed is already open.
+- [Fix and replay failed runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/fix-and-replay.md): Repair the shared cause once, then all runs it stopped go on from the step they had reached.
+- [Automation test run](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
+- [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- [Staged progress steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
+- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+- Alternative to [Job log with folding steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/step-log.md) in Logs, errors and traces: The output of one run, folded into its steps. The step that failed is already open.

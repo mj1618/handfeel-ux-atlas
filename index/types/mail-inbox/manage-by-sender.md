@@ -3,7 +3,7 @@
 
 One row per sender with how much they send. Unsubscribe or clear all their mail in one press.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: Mail products whose people get many newsletters and offers, as a second page beside the inbox.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One decision removes hundreds of messages, past and future; The numbers show who fills the inbox and who is never read; Receipts, bookings and people stand apart, out of reach of a wrong press
 - Costs: No help with today's messages: it needs an inbox beside it; Unsubscribing is a request, some senders ignore it; Has to tell offers from receipts, also when one shop sends both; Slow for one clear-out: 12 presses for six newsletters, against 2 with tabs
 - Seen in: Gmail (Manage subscriptions), Outlook (Subscriptions, Sweep), Clean Email (Unsubscriber)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/manage-by-sender.html (add `?state=messages`, `?state=never-opened`, `?state=last-three`, `?state=asked`, `?state=refused`, `?state=not-subscriptions`, `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/manage-by-sender.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/manage-by-sender-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/manage-by-sender.html (add `?state=messages`, `?state=never-opened`, `?state=last-three`, `?state=asked`, `?state=refused`, `?state=not-subscriptions`, `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/manage-by-sender.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/manage-by-sender-phone.jpg)
 
 ## Anatomy
 
@@ -97,11 +97,11 @@ One row per sender with "23 in 30 days, opened 1". A press opens a sheet with th
 
 ## Also consider
 
-- [Split inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
-- [Unsubscribe page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
-- [Notification volume review](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/volume-review.md) in Notification preferences: See which kinds sent the most last week, how many you opened, and turn those down.
-- Alternative to [Spam folder with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/spam-folder-with-reasons.md) in Mail rules, spam and away replies: Messages that may be real stand on top, each with why it is here and a Not spam button.
-- Alternative to [Rule from a message](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/rule-from-a-message.md) in Mail rules, spam and away replies: Open a mail, press Make a rule, and pick which others like it should go the same way.
+- [Split inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
+- [Unsubscribe page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
+- [Notification volume review](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/volume-review.md) in Notification preferences: See which kinds sent the most last week, how many you opened, and turn those down.
+- Alternative to [Spam folder with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/spam-folder-with-reasons.md) in Mail rules, spam and away replies: Messages that may be real stand on top, each with why it is here and a Not spam button.
+- Alternative to [Rule from a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/rule-from-a-message.md) in Mail rules, spam and away replies: Open a mail, press Make a rule, and pick which others like it should go the same way.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 One button, then your fingerprint, face or screen lock.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: People who return on their own phone or laptop: shops, banking, health.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The shortest real way in: one press and a touch; Nothing that can be given away in a phishing mail; No codes on top, it already counts as two proofs
 - Costs: Another way is still needed for a new device; The window belongs to the device, so you cannot word it; Many people do not know the word, so explain the act and not the technology
 - Seen in: Slack (as one of its ways), Google guidance for the web
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/passkey-first.html (add `?state=no-passkey`, `?state=cancelled`, `?state=offer`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/passkey-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/passkey-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/passkey-first.html (add `?state=no-passkey`, `?state=cancelled`, `?state=offer`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/passkey-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/passkey-first-phone.jpg)
 
 ## Anatomy
 
@@ -82,17 +82,17 @@ The best place for it: the finger is already on the sensor. The code to scan is 
 - watch: Unlocked on the wrist counts as proof, so there is no step.
 - spatial: Looking at the button and the eye check are one act.
 - kiosk: Hold the phone or a card to the reader.
-- phone: Where there is no sensor: a pattern drawn over dots. See [Pattern Unlock Grid](https://mj1618.github.io/handfeel-ux-library/components/phone/pattern-unlock-grid/component.json): Draw one line through nine dots to open a photo vault, or set a new pattern while the dots you can reach light up. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/pattern-unlock-grid/)
+- phone: Where there is no sensor: a pattern drawn over dots. See [Pattern Unlock Grid](https://mj1618.github.io/handfeel-ux-atlas/components/phone/pattern-unlock-grid/component.json): Draw one line through nine dots to open a photo vault, or set a new pattern while the dots you can reach light up. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/pattern-unlock-grid/)
 
 ## Also consider
 
-- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
-- [Account chooser](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
-- [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
-- [Alternative verification methods](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/choose-another-way.md) in Second factor and extra checks: A list of every way to sign in, with what you need and how long each takes.
-- Alternative to [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
-- Alternative to [Keep me signed in on this device](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/remember-this-device.md): After sign-in it asks: stay signed in here for 30 days, or only this time?
-- Alternative to [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
+- [Account chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
+- [QR code sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
+- [Alternative verification methods](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/choose-another-way.md) in Second factor and extra checks: A list of every way to sign in, with what you need and how long each takes.
+- Alternative to [Single-page sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- Alternative to [Keep me signed in on this device](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/remember-this-device.md): After sign-in it asks: stay signed in here for 30 days, or only this time?
+- Alternative to [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 
 ## Tested by agents, not by people
 

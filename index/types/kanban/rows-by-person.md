@@ -3,7 +3,7 @@
 
 Statuses across, people down. Drop a card in another row to give it to them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md
 Rebuild it with the product's own components. 
 
 - Best for: Sharing work out and daily meetings: who has too much, who has nothing, what nobody has taken.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Load, gaps and late work per person at a glance; Handing a task over is one drag, and can change its status too; Unassigned work has its own row on top
 - Costs: Half the people are below the fold on a laptop; No single next task: each row has its own order; Can feel like a league table of people
 - Seen in: Jira, GitHub Projects, Linear
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/rows-by-person.html (add `?state=folded`, `?state=by-priority`, `?state=all-assigned`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/previews/rows-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/previews/rows-by-person-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/rows-by-person.html (add `?state=folded`, `?state=by-priority`, `?state=all-assigned`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/previews/rows-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/previews/rows-by-person-phone.jpg)
 
 ## Anatomy
 
@@ -79,21 +79,21 @@ The table turns into one list of people. Unassigned is open and everybody else i
 
 ## The same job elsewhere
 
-- phone: One list with a heading per person, folded to their numbers. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- tv: One person at a time during the daily round. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
-- kiosk: Rows per station or person on a wall screen, with fewer facts. See [Board on a shared wall screen](https://mj1618.github.io/handfeel-ux-library/components/kiosk/kanban-on-kiosk/component.json): A board nobody signs in to: tap an order, tap your name, and it moves with your name on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/kanban-on-kiosk/)
-- tablet: The same grid in landscape, with the names pinned. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
+- phone: One list with a heading per person, folded to their numbers. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- tv: One person at a time during the daily round. See [Board on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/)
+- kiosk: Rows per station or person on a wall screen, with fewer facts. See [Board on a shared wall screen](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/kanban-on-kiosk/component.json): A board nobody signs in to: tap an order, tap your name, and it moves with your name on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/kanban-on-kiosk/)
+- tablet: The same grid in landscape, with the names pinned. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/)
 
 ## Also consider
 
-- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
-- [Workload heatmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
-- [Staff day timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
-- [People and avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md): Show who somebody is, and let people get to them.
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
-- Alternative to [Ticket table for managers](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/ticket-table-for-managers.md) in Support inboxes and tickets: All open tickets in a table, with each person’s load beside it, to share out the work.
-- Alternative to [Board column with menu](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/column-with-its-own-menu.md): The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.
-- Alternative to [Team board with task panel](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
+- [Workload heatmap](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
+- [Staff day timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
+- [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md): Show who somebody is, and let people get to them.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- Alternative to [Ticket table for managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/ticket-table-for-managers.md) in Support inboxes and tickets: All open tickets in a table, with each person’s load beside it, to share out the work.
+- Alternative to [Board column with menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/column-with-its-own-menu.md): The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.
+- Alternative to [Team board with task panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
 
 ## Tested by agents, not by people
 

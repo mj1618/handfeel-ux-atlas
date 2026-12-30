@@ -3,7 +3,7 @@
 
 A large search, categories with pictures, what just came in, and the top sellers.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces with many kinds of goods from many sellers, new and used, sent by post.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Three ways in: words, categories, sellers; New and used are apart by one press; Shows that sellers are checked and money is held
 - Costs: Looks empty with few goods; Says little about what is near
 - Seen in: eBay: categories, new and used goods from many sellers
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/marketplace-home.html (add `?state=used-only`, `?state=one-category`, `?state=nothing-in-it`, `?state=back-again`, `?state=searching`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/marketplace-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/marketplace-home-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/selling-forms/marketplace-home.html (add `?state=used-only`, `?state=one-category`, `?state=nothing-in-it`, `?state=back-again`, `?state=searching`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/selling-forms/previews/marketplace-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/selling-forms/previews/marketplace-home-phone.jpg)
 
 ## Anatomy
 
@@ -72,13 +72,13 @@ The search goes under the name, over the full width. Categories and top sellers 
 
 ## The same job elsewhere
 
-- phone: The same in one column, with Home, Search, Sell, Messages and Me at the bottom. See [App layout on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/app-shells-on-phone/component.json): Four places at the thumb and the running job above them. Both fold into one line while you read down a page. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/app-shells-on-phone/)
-- tv: Rows of goods to move through, with a code to buy on the phone. See [App layout on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/app-shells-on-tv/component.json): A strip of icons at the left opens into a menu when you press left. Back always leads one step nearer to it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/app-shells-on-tv/)
+- phone: The same in one column, with Home, Search, Sell, Messages and Me at the bottom. See [App layout on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/app-shells-on-phone/component.json): Four places at the thumb and the running job above them. Both fold into one line while you read down a page. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/app-shells-on-phone/)
+- tv: Rows of goods to move through, with a code to buy on the phone. See [App layout on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/app-shells-on-tv/component.json): A strip of icons at the left opens into a menu when you press left. Back always leads one step nearer to it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/app-shells-on-tv/)
 - tablet: Goods in three columns, with categories in one row.
 
 ## Also consider
 
-- [Marketplace feed near you](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/nearby-feed.md): The newest things within a few kilometres, with distance on each and no search needed.
-- [Shop by category tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
-- [Search and product finder](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
-- [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
+- [Marketplace feed near you](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/nearby-feed.md): The newest things within a few kilometres, with distance on each and no search needed.
+- [Shop by category tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
+- [Search and product finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
+- [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.

@@ -3,7 +3,7 @@
 
 A box with a magnifier: type, press Enter, get results.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Any app or site, as the starting point
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known to everybody; Simple to build: one request per search; Fits a header, a toolbar or a page
 - Costs: A spelling slip shows only after Enter; No hint of what can be found; No filters: a long result needs more words
 - Seen in: Slack, Google Drive
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/search-field.html
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/search-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/search-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/search-field.html
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/search-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/search-field-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ The same field at full width, 44 px high with 16 px text so the browser does not
 ## The same job elsewhere
 
 - phone: A search tab or a field at the top of a list that scrolls away and comes back when you pull down.
-- tv: Letters picked with a remote or gamepad; offer voice and results from the second letter. See [Daisywheel Text Entry](https://mj1618.github.io/handfeel-ux-library/components/console/daisywheel-text-entry/component.json): Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/daisywheel-text-entry/)
+- tv: Letters picked with a remote or gamepad; offer voice and results from the second letter. See [Daisywheel Text Entry](https://mj1618.github.io/handfeel-ux-atlas/components/console/daisywheel-text-entry/component.json): Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/console/daisywheel-text-entry/)
 - car: Voice first; the keyboard works only when parked.
 - voice: "Search for staplers", answered with the number and the top three.
 - watch: Dictate or scribble one or two words, then a list of five.
 
 ## Also consider
 
-- [Live list filter](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
-- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/suggests-as-you-type.md): A panel under the field suggests searches and shows top products as you type.
-- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- Alternative to [Expanding search button](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/expanding-search.md): Only a magnifier shows; press it and a search field opens over the bar.
+- [Live list filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
+- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/suggests-as-you-type.md): A panel under the field suggests searches and shows top products as you type.
+- [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- Alternative to [Expanding search button](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/expanding-search.md): Only a magnifier shows; press it and a search field opens over the bar.
 
 ## Tested by agents, not by people
 

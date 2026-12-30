@@ -3,7 +3,7 @@
 
 Set None, View, Edit or Full for each area of the product.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and medium teams where access differs from person to person, and products with 5 to 12 clear areas.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Eight decisions in place of fifty; The same four words everywhere, so it is learned once; Works well on a phone
 - Costs: A level brings more than you asked for: Full on Stock also gave cost prices and price changes; Set per person, it has to be repeated and drifts apart; Shows one person, never who else has the same access
 - Seen in: Jobber, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/access-levels-by-area.html (add `?state=raised`, `?state=new-person`, `?state=owner`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/access-levels-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/access-levels-by-area-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/access-levels-by-area.html (add `?state=raised`, `?state=new-person`, `?state=owner`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/access-levels-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/access-levels-by-area-phone.jpg)
 
 ## Anatomy
 
@@ -74,19 +74,19 @@ Each row stacks: name, sentence, then four choices across the full width, 42 px 
 
 ## The same job elsewhere
 
-- phone: A page per person with four wide choices per area. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
-- tablet: People at the left, the levels of the chosen person at the right. See [Member page with access by location](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
+- phone: A page per person with four wide choices per area. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
+- tablet: People at the left, the levels of the chosen person at the right. See [Member page with access by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
 - voice: Ask what somebody can do and hear the sentences. Changes are left to the screen.
 
 ## Also consider
 
-- [Predefined roles](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
-- [Custom role editor](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/custom-role-editor.md): Copy a role, tick and untick permissions by area, and see what differs.
-- [Member page with access by location](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
-- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
-- Alternative to [User groups](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/user-groups.md) in Team members and invitations: Choose a group, set what its members may do, and see who is in by hand or by a rule.
-- Alternative to [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/choose-the-rights.md) in Allow an app to use your account (OAuth consent): Needed rights are fixed; each extra is a switch that says what stops without it.
-- Alternative to [Three-state switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/yes-no-or-inherited.md) in Checkboxes and switches: Three positions: On, Off, or Default, which follows the company’s setting.
+- [Predefined roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
+- [Custom role editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/custom-role-editor.md): Copy a role, tick and untick permissions by area, and see what differs.
+- [Member page with access by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
+- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- Alternative to [User groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/user-groups.md) in Team members and invitations: Choose a group, set what its members may do, and see who is in by hand or by a rule.
+- Alternative to [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/choose-the-rights.md) in Allow an app to use your account (OAuth consent): Needed rights are fixed; each extra is a switch that says what stops without it.
+- Alternative to [Three-state switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/yes-no-or-inherited.md) in Checkboxes and switches: Three positions: On, Off, or Default, which follows the company’s setting.
 
 ## Tested by agents, not by people
 

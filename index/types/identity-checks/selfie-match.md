@@ -3,7 +3,7 @@
 
 Look into an oval and turn your head once. It compares you with your ID photo.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payouts, bank accounts, rentals: where a stolen ID would do harm.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A photo of somebody else's ID is not enough any more; Takes about ten seconds; A person can be offered as an equal choice
 - Costs: Some people cannot or will not do it; Can fail with old photos, bad light and some faces; Strict rules for consent and storage
 - Seen in: Airbnb, Stripe, GOV.UK One Login
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/selfie-match.html (add `?state=camera`, `?state=match`, `?state=no-match`, `?state=person-instead`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/selfie-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/selfie-match-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/selfie-match.html (add `?state=camera`, `?state=match`, `?state=no-match`, `?state=person-instead`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/selfie-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/selfie-match-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ Made for it, with the front camera. The oval fills the width. Say to hold the ph
 ## The same job elsewhere
 
 - phone: The same with the front camera.
-- kiosk: A camera at standing and at sitting height, with a member of staff nearby. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
+- kiosk: A camera at standing and at sitting height, with a member of staff nearby. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/)
 
 ## Also consider
 
-- [ID photo capture](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-photo-capture.md): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
-- [Share from a digital ID](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/digital-id-wallet.md): Your ID app sends only the facts asked for, after you agree with face or PIN.
-- [Alternative verification methods](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/choose-another-way.md) in Second factor and extra checks: A list of every way to sign in, with what you need and how long each takes.
-- Alternative to [Open an account: one question per screen](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/open-account-one-question.md) in Sending and asking for money: Seven short screens, one question each, from phone number to a working account number.
-- Alternative to [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/age-by-face-or-id.md) in Choices before you enter: Prove your age with a look at the camera, a photo of your ID or an ID app.
+- [ID photo capture](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-photo-capture.md): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
+- [Share from a digital ID](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/digital-id-wallet.md): Your ID app sends only the facts asked for, after you agree with face or PIN.
+- [Alternative verification methods](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/choose-another-way.md) in Second factor and extra checks: A list of every way to sign in, with what you need and how long each takes.
+- Alternative to [Open an account: one question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/open-account-one-question.md) in Sending and asking for money: Seven short screens, one question each, from phone number to a working account number.
+- Alternative to [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/age-by-face-or-id.md) in Choices before you enter: Prove your age with a look at the camera, a photo of your ID or an ID app.

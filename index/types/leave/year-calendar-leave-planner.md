@@ -3,7 +3,7 @@
 
 The whole year on one page: drag over days, add several leaves, request them together.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/leave.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Planning the year in January, families with school holidays, and teams that must hand in all leave at once.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Several leaves at once, each with what is left after it; Full days are marked before you choose them; Holidays and weekends in view, so long stretches are easy to find; Dates are pointed at, not typed
 - Costs: The button sends the whole plan, so a single leave means removing the others first; 365 days are a lot to look at for one day off; Twelve months of scrolling on a phone; Marked days show that it is full, not who is away
 - Seen in: Timetastic (a person's calendar), Annual Leave (iOS app)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/year-calendar-leave-planner.html (add `?state=nothing-planned`, `?state=choosing-last-day`, `?state=not-enough-leave`, `?state=too-few-people`, `?state=requested`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/previews/year-calendar-leave-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/previews/year-calendar-leave-planner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/year-calendar-leave-planner.html (add `?state=nothing-planned`, `?state=choosing-last-day`, `?state=not-enough-leave`, `?state=too-few-people`, `?state=requested`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/year-calendar-leave-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/year-calendar-leave-planner-phone.jpg)
 
 ## Anatomy
 
@@ -79,14 +79,14 @@ One month under another with 44 px days. The line on top stays while you scroll 
 ## The same job elsewhere
 
 - phone: Months under each other, two taps, plan in a sheet.
-- tablet: The year on one page. Drag with a finger after holding a day. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
+- tablet: The year on one page. Drag with a finger after holding a day. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/)
 - paper: The wall planner in the staff room, printed from the same data with names instead of balances.
 
 ## Also consider
 
-- [Suggested leave dates](https://mj1618.github.io/handfeel-ux-library/index/types/leave/suggested-leave-dates.md): Say how long you want to be away; get dates that use the fewest leave days and fit the team.
-- [Year planner](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
-- [Leave request with balance](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-request-with-balance.md): A short form; beside it the days it costs, what is left, and who else is away.
+- [Suggested leave dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/suggested-leave-dates.md): Say how long you want to be away; get dates that use the fewest leave days and fit the team.
+- [Year planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
+- [Leave request with balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-request-with-balance.md): A short form; beside it the days it costs, what is left, and who else is away.
 
 ## Tested by agents, not by people
 

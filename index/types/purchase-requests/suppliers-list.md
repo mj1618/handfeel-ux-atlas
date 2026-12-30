@@ -3,7 +3,7 @@
 
 A table of who you buy from, with spending, open orders and share on time.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any business with more than a dozen suppliers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds a supplier by what it sells; Weak suppliers stand out; Contact and terms are one press away
 - Costs: Figures are only as good as the recorded deliveries; Needs care against double entries
 - Seen in: Shopify, Procurify, ERPNext
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/suppliers-list.html (add `?state=by-item`, `?state=supplier-open`, `?state=nothing-found`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/suppliers-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/suppliers-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/suppliers-list.html (add `?state=by-item`, `?state=supplier-open`, `?state=nothing-found`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/suppliers-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/suppliers-list-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Each supplier is a card: name, spending, kind, on time and open orders. Phone nu
 
 ## Also consider
 
-- [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists.md): Find a customer, company or lead, or pick the group you want to work with.
-- [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
-- [Aged payables](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/owed-by-age.md) in Bills, receipts and expense claims: The weeks ahead with what falls due in each, and a table of what you owe per supplier by age.
+- [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md): Find a customer, company or lead, or pick the group you want to work with.
+- [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
+- [Aged payables](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/owed-by-age.md) in Bills, receipts and expense claims: The weeks ahead with what falls due in each, and a table of what you owe per supplier by age.

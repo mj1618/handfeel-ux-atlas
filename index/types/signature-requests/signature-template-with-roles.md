@@ -3,7 +3,7 @@
 
 Fields belong to roles such as Customer. Each time you only fill in names and amounts.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leases, service agreements, employment papers and anything sent every week
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A new agreement in under a minute; Nobody forgets a field; A role that is not needed goes away with its fields
 - Costs: Somebody has to build the template and keep it right; A change in the template does not reach what was sent
 - Seen in: Dropbox Sign, Docusign
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/signature-template-with-roles.html (add `?state=empty`, `?state=no-approver`, `?state=missing`, `?state=show-roles`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/signature-template-with-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/signature-template-with-roles-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/signature-template-with-roles.html (add `?state=empty`, `?state=no-approver`, `?state=missing`, `?state=show-roles`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/signature-template-with-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/signature-template-with-roles-phone.jpg)
 
 ## Anatomy
 
@@ -77,8 +77,8 @@ Switch between "Fill in" and "See document". Send stays at the bottom. Gaps brin
 
 ## Also consider
 
-- [Bulk send for signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/bulk-send-for-signature.md): Upload a list. Each person gets their own copy, and one page shows who has signed.
-- [Drag and drop signature fields](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/place-signature-fields.md): Choose a signer, then drag signature, date and text onto the page.
-- [Template preview and use](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
-- Alternative to [Signers and signing order](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/signing-order.md): List who approves, signs or gets a copy, in steps. Fields come afterwards.
-- Alternative to [Auto-detected signature fields](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/auto-detected-fields.md): The places to sign are found for you. Go through them and say yes or no.
+- [Bulk send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/bulk-send-for-signature.md): Upload a list. Each person gets their own copy, and one page shows who has signed.
+- [Drag and drop signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/place-signature-fields.md): Choose a signer, then drag signature, date and text onto the page.
+- [Template preview and use](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
+- Alternative to [Signers and signing order](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signing-order.md): List who approves, signs or gets a copy, in steps. Fields come afterwards.
+- Alternative to [Auto-detected signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/auto-detected-fields.md): The places to sign are found for you. Go through them and say yes or no.

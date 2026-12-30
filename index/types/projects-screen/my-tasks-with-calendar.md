@@ -3,7 +3,7 @@
 
 Your tasks from every project, next to today’s calendar, with the free hours added up.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: People who get tasks from several projects and have meetings in between
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One list instead of a look into every project; What to do first is on top when the page opens: nothing to press; Says early that the day is too short, and which task can wait; A task on the calendar has a time, and others see that you are busy
 - Costs: Every task needs a guess of its length; Needs access to the calendar; Shows nothing of what the others do, so a team problem goes unseen here; Work can only be given away by asking the lead
 - Seen in: Sunsama (tasks beside the calendar, drag to a time), Microsoft Planner (My Tasks and My Day), Asana (My tasks), Motion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/my-tasks-with-calendar.html (add `?state=overloaded`, `?state=day-done`, `?state=nothing-yet`, `?state=no-calendar`, `?state=loading`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/previews/my-tasks-with-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/previews/my-tasks-with-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/projects-screen/my-tasks-with-calendar.html (add `?state=overloaded`, `?state=day-done`, `?state=nothing-yet`, `?state=no-calendar`, `?state=loading`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/projects-screen/previews/my-tasks-with-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/projects-screen/previews/my-tasks-with-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -91,17 +91,17 @@ A switch Tasks or Calendar under the title. The sentence and the box stay above 
 
 ## The same job elsewhere
 
-- phone: The list alone, by day. Swipe or a menu moves a task to tomorrow. See [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- tablet: List and day side by side in landscape, tasks dragged across with a finger. See [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- phone: The list alone, by day. Swipe or a menu moves a task to tomorrow. See [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- tablet: List and day side by side in landscape, tasks dragged across with a finger. See [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
 - watch: The next block of the day with its end time, and one button for done.
 - voice: “What is next?” reads the next task and how much time is left before the next meeting.
 
 ## Also consider
 
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
-- [App home pages](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
-- [Team board with task panel](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/team-board-with-task-panel.md): Tasks as cards in status columns; the one you press opens beside the board.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
+- [Team board with task panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/team-board-with-task-panel.md): Tasks as cards in status columns; the one you press opens beside the board.
 
 ## Tested by agents, not by people
 

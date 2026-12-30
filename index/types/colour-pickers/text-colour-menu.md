@@ -3,7 +3,7 @@
 
 A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Editors for text, emails, tables and slides, where people apply colour many times in a row
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The same colour again is one press; Brand colours come first, so documents stay on brand; Small: one button in a toolbar
 - Costs: The two halves of the button have to be learned; The open menu covers part of the page; Selection, focus and undo are hard to get right; A colour of your own can be hard to read: the menu says so, but does not stop it
 - Seen in: Google Docs (preset, custom and eyedropper in the toolbar), Canva (document, brand and default colours in one flyout)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/text-colour-menu.html (add `?state=menu-closed`, `?state=nothing-selected`, `?state=other-colour`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/previews/text-colour-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/previews/text-colour-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/text-colour-menu.html (add `?state=menu-closed`, `?state=nothing-selected`, `?state=other-colour`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/text-colour-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/text-colour-menu-phone.jpg)
 
 ## Anatomy
 
@@ -76,14 +76,14 @@ The menu is a sheet from the bottom, below the text, so the selected words stay 
 ## The same job elsewhere
 
 - phone: A sheet under the text, with the keyboard put away while it is open.
-- tablet: Pen and colour on one dial beside the page. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/)
+- tablet: Pen and colour on one dial beside the page. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/canvas-tool-wheel/)
 - desktop: The same menu in the menu bar, with a key that repeats the last colour.
 
 ## Also consider
 
-- [Swatch palette](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/preset-swatches.md): A small grid of ready colours. Press one and it is chosen.
-- [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
-- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
+- [Swatch palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/preset-swatches.md): A small grid of ready colours. Press one and it is chosen.
+- [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
+- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
 
 ## Tested by agents, not by people
 

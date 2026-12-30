@@ -3,7 +3,7 @@
 
 Orders are sorted by what they need next, with one button per row for that step.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-handling.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 - Best for: The first screen of any shop back office with more than a handful of orders a day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The day's work is visible in five figures; Problem orders cannot hide among the good ones; Most orders need one press and no detail page
 - Costs: One order can fit two steps, so the rules must be fixed; Says how much is left, but not whether it will be done in time; Each new kind of problem needs its own wording and buttons
 - Seen in: Shopify, Square, DoorDash
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/by-next-step.html (add `?state=needs-you`, `?state=to-collect`, `?state=sent`, `?state=all`, `?state=selected`, `?state=empty`, `?state=not-up-to-date`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/previews/by-next-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/previews/by-next-step-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/by-next-step.html (add `?state=needs-you`, `?state=to-collect`, `?state=sent`, `?state=all`, `?state=selected`, `?state=empty`, `?state=not-up-to-date`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/by-next-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/by-next-step-phone.jpg)
 
 ## Anatomy
 
@@ -80,21 +80,21 @@ The figures scroll sideways. Every order is two or three lines with its button a
 
 ## The same job elsewhere
 
-- phone: One step at a time, chosen with tabs, for somebody who walks around. See [Live order board](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/live-order-board.md): Orders move across four columns as the team packs them, live on every screen.
-- watch: Only the count per step and the late ones, to look at in passing. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
-- tablet: The list of one step, with the open order beside it. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- tv: The five figures on a screen in the stock room. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
+- phone: One step at a time, chosen with tabs, for somebody who walks around. See [Live order board](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/live-order-board.md): Orders move across four columns as the team packs them, live on every screen.
+- watch: Only the count per step and the late ones, to look at in passing. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
+- tablet: The list of one step, with the open order beside it. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- tv: The five figures on a screen in the stock room. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
 
 ## Also consider
 
-- [Live order board](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/live-order-board.md): Orders move across four columns as the team packs them, live on every screen.
-- [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/courier-cut-off-line.md): A line in the packing queue shows which orders will still make today's van.
-- [Stat tiles as filters](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Order table with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/order-table-with-detail-panel.md) in Shop admin order pages: A table of orders by step, with the chosen order open beside it.
-- Alternative to [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- Alternative to [Sections by status](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
-- Alternative to [Order detail page](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/order-detail-page.md): One order on one page, with the next step in a box on top.
+- [Live order board](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/live-order-board.md): Orders move across four columns as the team packs them, live on every screen.
+- [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/courier-cut-off-line.md): A line in the packing queue shows which orders will still make today's van.
+- [Stat tiles as filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Order table with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/order-table-with-detail-panel.md) in Shop admin order pages: A table of orders by step, with the chosen order open beside it.
+- Alternative to [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- Alternative to [Sections by status](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
+- Alternative to [Order detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/order-detail-page.md): One order on one page, with the next step in a box on top.
 
 ## Tested by agents, not by people
 

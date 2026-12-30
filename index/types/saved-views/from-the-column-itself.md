@@ -3,7 +3,7 @@
 
 Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: People who know spreadsheets and change one column at a time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You act on what you are looking at; No panel, no extra button; The only one with column widths
 - Costs: Arranging many columns takes many presses; Columns that were never shown are two menus deep; A press on a heading opens a menu instead of sorting, so sorting takes two
 - Seen in: AG Grid, Google Sheets, Notion, Attio
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/from-the-column-itself.html (add `?state=add`, `?state=hidden`, `?state=wide`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/from-the-column-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/from-the-column-itself-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/from-the-column-itself.html (add `?state=add`, `?state=hidden`, `?state=wide`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/from-the-column-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/from-the-column-itself-phone.jpg)
 
 ## Anatomy
 
@@ -74,17 +74,17 @@ The table stays a table: the first column is fixed and the rest scrolls sideways
 
 ## The same job elsewhere
 
-- phone: A table with a fixed first column; the heading opens a sheet. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
+- phone: A table with a fixed first column; the heading opens a sheet. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - tablet: Tap a heading for the menu, hold and drag to move it, pull its edge for the width.
-- desktop: Widen the one column under the pointer while the others stay thin. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/)
+- desktop: Widen the one column under the pointer while the others stay thin. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/table-lens-grid/)
 
 ## Also consider
 
-- [Column chooser panel](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/pick-and-order-columns.md): A panel beside the table lists every column: tick, drag into order, pin to the left.
-- [Column header filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/in-the-column-heads.md) in Filters: Press a column heading to sort or filter that column, as in a spreadsheet.
-- [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
-- Alternative to [Sortable column headings](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/click-the-column-heading.md) in Sorting a list: Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
-- Alternative to [Display options menu](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/display-options.md): One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
+- [Column chooser panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/pick-and-order-columns.md): A panel beside the table lists every column: tick, drag into order, pin to the left.
+- [Column header filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/in-the-column-heads.md) in Filters: Press a column heading to sort or filter that column, as in a spreadsheet.
+- [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
+- Alternative to [Sortable column headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/click-the-column-heading.md) in Sorting a list: Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
+- Alternative to [Display options menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/display-options.md): One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
 
 ## Tested by agents, not by people
 

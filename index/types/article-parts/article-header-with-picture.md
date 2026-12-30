@@ -3,7 +3,7 @@
 
 Topic, title, short summary, author and date, then one large picture before the text.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blog posts, guides, news and case studies
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Topic, answer, author and age are known before the first scroll; The same picture serves the list, the share card and the page
 - Costs: Every piece needs a picture that says something; A tall header pushes the text down
 - Seen in: NewsKit has the short summary under the title as a part of its own, the standfirst, WordPress has a featured image block and an excerpt block
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/article-header-with-picture.html (add `?state=picture-beside`, `?state=no-picture`, `?state=picture-not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/article-header-with-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/article-header-with-picture-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/article-header-with-picture.html (add `?state=picture-beside`, `?state=no-picture`, `?state=picture-not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/article-header-with-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/article-header-with-picture-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ One column in every layout. Title 30 px, summary 19 px, author and date on two l
 
 ## Also consider
 
-- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
-- [Eyebrow and lead paragraph](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/eyebrow-and-lead-paragraph.md) in Names, IDs and terms in text: A few words above the title say what it is; a larger first paragraph gives the answer.
-- [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- [Eyebrow and lead paragraph](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/eyebrow-and-lead-paragraph.md) in Names, IDs and terms in text: A few words above the title say what it is; a larger first paragraph gives the answer.
+- [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.

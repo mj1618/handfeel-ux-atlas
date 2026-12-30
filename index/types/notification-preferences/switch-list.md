@@ -3,7 +3,7 @@
 
 One switch for each kind of notification, and all go to the same places.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with up to about 15 kinds and one or two channels
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn: on or off; The same on a phone and on a computer; Each change is saved at once, one failure affects one row
 - Costs: No choice of channel per kind; Turning ten things off takes ten presses; A long list once there are more than about 15
 - Seen in: Linear (switches per group of kinds, inside a channel), Notion (switches per channel)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/switch-list.html (add `?state=all-off`, `?state=save-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/switch-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/switch-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/switch-list.html (add `?state=all-off`, `?state=save-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/switch-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/switch-list-phone.jpg)
 
 ## Anatomy
 
@@ -64,19 +64,19 @@ The same list, edge to edge with 16 px margins. Examples may take two lines. “
 
 ## The same job elsewhere
 
-- phone: The same list is the usual form there. The system’s own notification switch comes first: if it is off, say so at the top. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
-- watch: One switch: same as the phone, or off. Kinds are chosen on the phone. See [Settings on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/)
+- phone: The same list is the usual form there. The system’s own notification switch comes first: if it is off, say so at the top. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
+- watch: One switch: same as the phone, or off. Kinds are chosen on the phone. See [Settings on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/settings-pages-on-watch/)
 - voice: “Stop telling me about comments.” One kind at a time, confirmed by repeating it.
 
 ## Also consider
 
-- [Notification matrix](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/grid-of-kinds.md): A table: kinds of notifications down, channels across, a box where they meet.
-- [Notification level presets](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
-- [Toggle switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- Alternative to [List of automatic messages](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/list-by-event.md) in Message and email templates: All messages in the order a customer gets them, each with a switch, last sent and edited.
-- Alternative to [Unsubscribe page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/from-the-message.md): A link in the email opens a page to stop that kind, or get it less often.
-- Alternative to [Consent settings page](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
+- [Notification matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/grid-of-kinds.md): A table: kinds of notifications down, channels across, a box where they meet.
+- [Notification level presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
+- [Toggle switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- Alternative to [List of automatic messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/list-by-event.md) in Message and email templates: All messages in the order a customer gets them, each with a switch, last sent and edited.
+- Alternative to [Unsubscribe page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/from-the-message.md): A link in the email opens a page to stop that kind, or get it less often.
+- Alternative to [Consent settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
 
 ## Tested by agents, not by people
 

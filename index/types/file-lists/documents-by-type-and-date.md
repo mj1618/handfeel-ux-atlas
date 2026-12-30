@@ -3,7 +3,7 @@
 
 Statements, contracts and letters under their year, with tabs per type and new ones marked.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, insurers, landlords, employers and suppliers who give customers their papers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Found by month and kind, no search needed; New papers stand out until they are opened; A whole year for the accountant in one press
 - Costs: Every document needs a kind and a clear title; Older years are one press away
 - Seen in: GOV.UK document list with kind and date, Wise statements by period
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/documents-by-type-and-date.html (add `?state=all-read`, `?state=first-weeks`, `?state=no-documents`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/previews/documents-by-type-and-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/previews/documents-by-type-and-date-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/file-lists/documents-by-type-and-date.html (add `?state=all-read`, `?state=first-weeks`, `?state=no-documents`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/file-lists/previews/documents-by-type-and-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/file-lists/previews/documents-by-type-and-date-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ Day at the left, title and kind below each other, Download at the right. The siz
 
 ## Also consider
 
-- [Client portal pages](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- [Recent files with search](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/recent-and-search.md) in File managers: One search field and the files you are likely to want now, whatever folder they are in.
-- [File list](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-rows.md): One row per file: icon, full name, type and size, date, Download and a menu.
+- [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Recent files with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/recent-and-search.md) in File managers: One search field and the files you are likely to want now, whatever folder they are in.
+- [File list](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists/file-rows.md): One row per file: icon, full name, type and size, date, Download and a menu.

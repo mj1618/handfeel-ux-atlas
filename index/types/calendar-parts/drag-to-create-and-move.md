@@ -3,7 +3,7 @@
 
 Drag free time to create an event, drag an event to move it, drag its edge to stretch it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planners who change times all day: receptions, dispatch, their own week.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The fastest way to a new time; Clashes and gaps are seen while moving; No form for the usual change
 - Costs: Nobody sees that it exists until told; Slips happen, so Undo is a must; Needs a second way for keys and touch
 - Seen in: Fresha, FullCalendar, MUI X Event Calendar, Schedule-X
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/drag-to-create-and-move.html (add `?state=moving`, `?state=clash`, `?state=creating`, `?state=lifted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/drag-to-create-and-move.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/drag-to-create-and-move-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-parts/drag-to-create-and-move.html (add `?state=moving`, `?state=clash`, `?state=creating`, `?state=lifted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-parts/previews/drag-to-create-and-move.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-parts/previews/drag-to-create-and-move-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ Two days across. Hold, then drag. The edges can be dragged on events of 45 minut
 
 ## The same job elsewhere
 
-- phone: Hold, then drag, or change the time in the form. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
-- tablet: Hold to lift with one finger and turn the week with the other hand. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
-- kiosk: Press a free time only; nothing is dragged on a shared screen. See [Calendar on a room door](https://mj1618.github.io/handfeel-ux-library/components/kiosk/calendars-on-kiosk/component.json): One word in colour says if the room is free, and until when. Tap how long you need and it is yours. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/calendars-on-kiosk/)
+- phone: Hold, then drag, or change the time in the form. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/)
+- tablet: Hold to lift with one finger and turn the week with the other hand. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/)
+- kiosk: Press a free time only; nothing is dragged on a shared screen. See [Calendar on a room door](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/calendars-on-kiosk/component.json): One word in colour says if the room is free, and until when. Tap how long you need and it is yours. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/calendars-on-kiosk/)
 
 ## Also consider
 
-- [Quick event popover](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
-- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
-- [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
+- [Quick event popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.

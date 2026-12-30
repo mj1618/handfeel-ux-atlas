@@ -3,7 +3,7 @@
 
 One conversation fills the page. All earlier ones are in a list at the side.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A general assistant, asked about many different things in a day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody has used one: nothing to explain; Going back to an earlier question is one press, and search reads the messages too; One column, so it is the easiest to build and to fit on a phone
 - Costs: The result sinks into the talk: the newest version is somewhere up the page; Every new chat starts from nothing; files and wishes are repeated; The list fills with near-identical titles within weeks
 - Seen in: ChatGPT, Claude
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/chat-with-history-sidebar.html (add `?state=new`, `?state=answering`, `?state=stopped`, `?state=searching`, `?state=limit`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/previews/chat-with-history-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/previews/chat-with-history-sidebar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/chat-with-history-sidebar.html (add `?state=new`, `?state=answering`, `?state=stopped`, `?state=searching`, `?state=limit`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/chat-with-history-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/chat-with-history-sidebar-phone.jpg)
 
 ## Anatomy
 
@@ -87,22 +87,22 @@ Only the conversation is on the page. A menu button at the top left opens the wh
 
 ## The same job elsewhere
 
-- phone: The same conversation spoken: you can cut in at any time, and the text is there afterwards in the same list. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
-- tablet: Held wide, the list and the chat stand side by side; held upright, the list slides in over the chat. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- home: No list and no page: a light shows that it listens, and the talk turns up in the history on the phone. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/)
+- phone: The same conversation spoken: you can cut in at any time, and the text is there afterwards in the same list. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/)
+- tablet: Held wide, the list and the chat stand side by side; held upright, the list slides in over the chat. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- home: No list and no page: a light shows that it listens, and the talk turns up in the history on the phone. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/)
 - watch: One spoken question and an answer of two lines. "Open on phone" for the rest; earlier chats are not shown.
 - terminal: The conversation is the scrollback. A resume command lists earlier ones, newest first, filtered as you type.
-- Equivalent to [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
+- Equivalent to [AI chat answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
 
 ## Also consider
 
-- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-document-canvas.md): The text it writes opens beside the chat, and you can edit it there yourself.
-- [Prompt home with templates](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/prompt-home-with-templates.md): A start page with one large question box and ready-made examples to fill in.
-- [AI project workspace](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
-- [AI answers and sources](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
-- [App shells](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md): Move around the product and still have room for the work.
-- Alternative to [Assistant side panel](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/assistant-side-panel.md): A chat panel beside your app knows the open record and can change it.
-- Alternative to [Batch prompt table](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/batch-prompt-table.md): A table where the AI fills a whole column, one answer for each row.
+- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-document-canvas.md): The text it writes opens beside the chat, and you can edit it there yourself.
+- [Prompt home with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/prompt-home-with-templates.md): A start page with one large question box and ready-made examples to fill in.
+- [AI project workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
+- [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
+- [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md): Move around the product and still have room for the work.
+- Alternative to [Assistant side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/assistant-side-panel.md): A chat panel beside your app knows the open record and can change it.
+- Alternative to [Batch prompt table](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/batch-prompt-table.md): A table where the AI fills a whole column, one answer for each row.
 
 ## Tested by agents, not by people
 

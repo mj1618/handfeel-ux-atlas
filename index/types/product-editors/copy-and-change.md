@@ -3,17 +3,17 @@
 
 Copy a similar product, then see what must differ and what still fits the old one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Shop systems copy nearly every field and open the copy as an ordinary form, so old names, codes and hidden data go on sale unnoticed. Here the copy opens as a comparison sorted by risk. Words of the old name that are left in the new text are shown in their sentence with one press to replace them, and a detail that contradicts the new name is pointed out. In our search we found no product that does this.
+A new idea of this atlas, not seen in a product yet. Shop systems copy nearly every field and open the copy as an ordinary form, so old names, codes and hidden data go on sale unnoticed. Here the copy opens as a comparison sorted by risk. Words of the old name that are left in the new text are shown in their sentence with one press to replace them, and a detail that contradicts the new name is pointed out. In our search we found no product that does this.
 
 - Best for: Ranges: the same shirt with long sleeves, next season, another flavour or pack size.
 - Avoid when: Only the colour or size differs. Then it is a version of the same product, not a new one.
 - Gains: Finds the old name in the new text before a customer does; Name, pictures and stock to fill in, instead of forty fields; The original stays in view to compare with
 - Costs: Finds words, not meaning: "short sleeves" in a sentence can slip through; Needs a good product to copy from; Slower than a plain Duplicate for people who check everything anyway
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/copy-and-change.html (add `?state=just-copied`, `?state=ready`, `?state=on-sale`, `?state=choose-product`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/copy-and-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/copy-and-change-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/copy-and-change.html (add `?state=just-copied`, `?state=ready`, `?state=on-sale`, `?state=choose-product`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/copy-and-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/copy-and-change-phone.jpg)
 
 ## Anatomy
 
@@ -86,12 +86,12 @@ One column. The original value stands small above each field, and long texts of 
 
 ## Also consider
 
-- [Two-column product editor](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
-- [Quick add product](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/quick-add-row.md): A row above the product list. Type a name and a price, press Enter, type the next.
-- [Variant matrix editor](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/options-make-a-grid.md): Sizes across, colours down. Type one number in every version you selected.
-- Alternative to [Sell an item form](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/sell-an-item-form.md) in Selling something: One page with photos, title, condition, price and delivery, and the buyer's view beside it.
-- Alternative to [Duplicate with leftover check](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/duplicate-with-leftover-check.md) in Template gallery pages: Copy your last project and get a list of what still belongs to the old customer.
-- Alternative to [Step-by-step product form](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/category-first-steps.md): Choose the category first. It decides which details the next steps ask for.
+- [Two-column product editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
+- [Quick add product](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/quick-add-row.md): A row above the product list. Type a name and a price, press Enter, type the next.
+- [Variant matrix editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/options-make-a-grid.md): Sizes across, colours down. Type one number in every version you selected.
+- Alternative to [Sell an item form](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/sell-an-item-form.md) in Selling something: One page with photos, title, condition, price and delivery, and the buyer's view beside it.
+- Alternative to [Duplicate with leftover check](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/duplicate-with-leftover-check.md) in Template gallery pages: Copy your last project and get a list of what still belongs to the old customer.
+- Alternative to [Step-by-step product form](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/category-first-steps.md): Choose the category first. It decides which details the next steps ask for.
 
 ## Tested by agents, not by people
 

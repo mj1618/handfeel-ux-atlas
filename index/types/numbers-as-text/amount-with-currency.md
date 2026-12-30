@@ -3,7 +3,7 @@
 
 The amount as it was paid, and below it the value in your currency with the day of the rate.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bills, payouts, expenses and bank lines from more than one country.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The first line matches the bill and the bank; The second line can be compared and added up; The day of the rate explains why two systems differ by a few cents
 - Costs: Two amounts per row to read; Needs a rate source and rules for the day; Rows are taller
 - Seen in: Stripe (currency charged and currency settled), Shopify (rate at the time of the transaction, with a breakdown)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/amount-with-currency.html (add `?state=own-currency-first`, `?state=no-rate-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/previews/amount-with-currency.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/previews/amount-with-currency-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/amount-with-currency.html (add `?state=own-currency-first`, `?state=no-rate-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/amount-with-currency.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/amount-with-currency-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The same two lines on the right, the name wraps on the left. The calculation is 
 
 ## Also consider
 
-- [Full numbers, lined up](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/full-and-lined-up.md): Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
-- [Two lines in one cell](https://mj1618.github.io/handfeel-ux-library/index/types/table-cells/two-facts-in-one-cell.md) in Table cells: The main fact on top, a quieter second fact below, so half as many columns are needed.
-- [Currency input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
+- [Full numbers, lined up](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/full-and-lined-up.md): Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
+- [Two lines in one cell](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/two-facts-in-one-cell.md) in Table cells: The main fact on top, a quieter second fact below, so half as many columns are needed.
+- [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.

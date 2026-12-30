@@ -3,7 +3,7 @@
 
 Start from what people should be able to do. Each needs a lesson and a check.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/course-builders.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Schools, compliance and staff training, and courses that lead to a certificate.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what is taught but never checked; Finds lessons that lead nowhere; A good basis for talks with a client or an examiner
 - Costs: Slower to start than a list of lessons; Writing good outcomes takes practice; Does not show the order
 - Seen in: Blackboard
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/course-map-by-outcomes.html (add `?state=never-checked`, `?state=complete`, `?state=no-outcomes-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/course-map-by-outcomes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/course-map-by-outcomes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/course-map-by-outcomes.html (add `?state=never-checked`, `?state=complete`, `?state=no-outcomes-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/course-map-by-outcomes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/course-map-by-outcomes-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ Each outcome is a card: sentence, lessons, checks. The figures scroll sideways.
 
 ## Also consider
 
-- [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/course-outline.md): Sections and lessons in one list. Type to add, drag to move, publish what is ready.
-- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
-- [Checklist grid](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
+- [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-outline.md): Sections and lessons in one list. Type to add, drag to move, publish what is ready.
+- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
+- [Checklist grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.

@@ -3,7 +3,7 @@
 
 Shows who can let you in, and lets you ask or switch account right there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Team products where links get passed around
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The wrong account is visible at once: 2 presses to the right one; A request takes 1 press, or 2 with a note, and goes to a named person; The answer finds the person on any page of the app
 - Costs: Tells that the page exists; Somebody gets the requests and has to answer; Needs a named owner for each closed area
 - Seen in: Google Docs and Drive, Slack canvases, Carbon for IBM Products (403)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/not-allowed-ask.html (add `?state=asked`, `?state=granted`, `?state=declined`, `?state=wrong-account`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/not-allowed-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/not-allowed-ask-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/not-allowed-ask.html (add `?state=asked`, `?state=granted`, `?state=declined`, `?state=wrong-account`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/not-allowed-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/not-allowed-ask-phone.jpg)
 
 ## Anatomy
 
@@ -84,20 +84,20 @@ One column. The account row keeps its button on a second line if the email is lo
 
 ## The same job elsewhere
 
-- phone: The owner gets a notification with the name, the reason, Yes and No, and answers without opening the app. See [Request access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
+- phone: The owner gets a notification with the name, the reason, Yes and No, and answers without opening the app. See [Request access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
 - email: The request as a message with the person, the page, the note, and two buttons that work from the message.
 - kiosk: "Staff only" with a call button, and back to the start after 10 seconds.
 - tv: "Not in your plan" or "Ask the account holder", with a PIN entered on the remote.
 
 ## Also consider
 
-- [Simple error page](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
-- [404 page with suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-found-with-ways-on.md): Offers the page closest to the address you typed, then a search box.
-- [Request access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
-- [Account chooser](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
-- Alternative to [First-use empty state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
-- Alternative to [Login wall (message in place of the content)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/message-in-place-of-content.md) in Sign in to continue and guest access: The page says what is behind it and why, with sign in and join beside it.
-- Alternative to [Expired or removed link page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/link-expired-page.md) in Shared link and password pages: Says why the link no longer works and lets you ask the sender for a new one.
+- [Simple error page](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
+- [404 page with suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-found-with-ways-on.md): Offers the page closest to the address you typed, then a search box.
+- [Request access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
+- [Account chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
+- Alternative to [First-use empty state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+- Alternative to [Login wall (message in place of the content)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/message-in-place-of-content.md) in Sign in to continue and guest access: The page says what is behind it and why, with sign in and join beside it.
+- Alternative to [Expired or removed link page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/link-expired-page.md) in Shared link and password pages: Says why the link no longer works and lets you ask the sender for a new one.
 
 ## Tested by agents, not by people
 

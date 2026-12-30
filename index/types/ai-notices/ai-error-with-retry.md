@@ -3,7 +3,7 @@
 
 Says in the chat why no full answer came, keeps what is there, and offers the step that helps.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every chat, draft or summary that can fail.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Question and half answer are never lost; Four causes, four ways on; Slow work can be left alone
 - Costs: Needs the real cause from the AI service; Keeping half answers takes work; More texts to write than one general error
 - Seen in: UX Patterns for Devs (pattern)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/ai-error-with-retry.html (add `?state=failed-twice`, `?state=half-an-answer`, `?state=too-slow`, `?state=stopped`, `?state=too-long`, `?state=recovered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-error-with-retry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-error-with-retry-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/ai-error-with-retry.html (add `?state=failed-twice`, `?state=half-an-answer`, `?state=too-slow`, `?state=stopped`, `?state=too-long`, `?state=recovered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/ai-error-with-retry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/ai-error-with-retry-phone.jpg)
 
 ## Anatomy
 
@@ -79,8 +79,8 @@ Same text, buttons wrap to a second line.
 
 ## Also consider
 
-- [AI limit: wait or use another model](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-limit-or-other-model.md): Says when the model is back, and offers another one now or your question sent then.
-- [Thinking indicator](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
-- [Section error with retry](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
-- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
-- [AI refusal message](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-refusal-message.md): Says what it will not do and why in one sentence, then offers what works or a person.
+- [AI limit: wait or use another model](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-limit-or-other-model.md): Says when the model is back, and offers another one now or your question sent then.
+- [Thinking indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
+- [Section error with retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
+- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
+- [AI refusal message](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-refusal-message.md): Says what it will not do and why in one sentence, then offers what works or a person.

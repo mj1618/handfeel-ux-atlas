@@ -3,7 +3,7 @@
 
 A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Due dates, reminders and follow-ups, changed often and from a list.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses for most answers; Names and dates side by side, so "next Monday" is never a guess; No date is an honest choice and not an empty field
 - Costs: A day outside the list costs one step more; Somebody has to decide which days are likely; Labels like Tomorrow grow old: they must be drawn again each day
 - Seen in: Todoist
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/quick-days.html (add `?state=closed`, `?state=custom`, `?state=day-has-passed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/quick-days.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/quick-days-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/quick-days.html (add `?state=closed`, `?state=custom`, `?state=day-has-passed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/quick-days.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/quick-days-phone.jpg)
 
 ## Anatomy
 
@@ -72,19 +72,19 @@ The panel is a sheet at the bottom with the task as its title, a close button an
 
 ## The same job elsewhere
 
-- phone: The same list as a sheet at the thumb. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- phone: The same list as a sheet at the thumb. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
 - watch: Four big rows under a reminder: Later today, Tomorrow, Friday, No date.
-- desktop: In a command menu: write "due fri" on the selected task. See [Launchers and command menus](https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
+- desktop: In a command menu: write "due fri" on the selected task. See [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
 - email: Three links under a reminder that move it to tomorrow, Friday or next week.
 
 ## Also consider
 
-- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- [Relative date](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/relative-date.md): Set 3 days before Launch, and the date moves when Launch moves.
-- Alternative to [Due date chip and menu](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/due-date-chip.md) in Task cards, due dates and priority: A small date button that says Tomorrow, Friday or 5 days late; press it to move the date.
-- Alternative to [Date typed in words](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-it-in-words.md): Type next friday or in 3 weeks; each suggestion shows the date it means.
-- Alternative to [Send later and undo send](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/when-and-how.md) in Message composers: An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Relative date](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/relative-date.md): Set 3 days before Launch, and the date moves when Launch moves.
+- Alternative to [Due date chip and menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/due-date-chip.md) in Task cards, due dates and priority: A small date button that says Tomorrow, Friday or 5 days late; press it to move the date.
+- Alternative to [Date typed in words](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-it-in-words.md): Type next friday or in 3 weeks; each suggestion shows the date it means.
+- Alternative to [Send later and undo send](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/when-and-how.md) in Message composers: An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
 
 ## Tested by agents, not by people
 

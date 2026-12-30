@@ -3,7 +3,7 @@
 
 Products, delivery day, address and card are on one page. No basket, one Pay button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Small sellers with one to about six products: a roaster, a book, tickets for one event, a seasonal sale.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Fewest steps to a paid order for a new customer: choose and pay; The total is in view from the first press; Simple to build and to link to from a message
 - Costs: The form can put off people who only want to look; No room for more than a few products; Nothing is kept for later unless you build it
 - Seen in: WooCommerce One Page Checkout
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/one-page-shop-with-checkout.html (add `?state=empty`, `?state=errors`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/previews/one-page-shop-with-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/previews/one-page-shop-with-checkout-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/storefront-screen/one-page-shop-with-checkout.html (add `?state=empty`, `?state=errors`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/storefront-screen/previews/one-page-shop-with-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/storefront-screen/previews/one-page-shop-with-checkout-phone.jpg)
 
 ## Anatomy
 
@@ -83,10 +83,10 @@ One column in the order of the steps, then the order. A bar at the bottom always
 
 ## Also consider
 
-- [Product listing with cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/product-listing-with-cart-drawer.md): Filter a grid of products. Add one, and the basket slides in with the total.
-- [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
-- [Express wallet checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
-- [Menu with sticky categories](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
+- [Product listing with cart drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/product-listing-with-cart-drawer.md): Filter a grid of products. Add one, and the basket slides in with the total.
+- [One-page checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- [Express wallet checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
+- [Menu with sticky categories](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
 
 ## Tested by agents, not by people
 

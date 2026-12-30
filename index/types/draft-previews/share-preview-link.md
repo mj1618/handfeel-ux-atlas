@@ -3,7 +3,7 @@
 
 Make a link that shows the draft to anybody who has it, until a day you choose.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clients, lawyers, guest authors and managers without an account
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No account and no attachment; Always shows the newest draft; Ends by itself
 - Costs: Whoever has the link can pass it on; You do not know who opened it
 - Seen in: WordPress (Public Post Preview), Silverstripe (share draft content), Contentful (copy the preview address)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/share-preview-link.html (add `?state=no-link`, `?state=password`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/share-preview-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/share-preview-link-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/draft-previews/share-preview-link.html (add `?state=no-link`, `?state=password`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/draft-previews/previews/share-preview-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/draft-previews/previews/share-preview-link-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ One column: settings first, the guest view below. In a product this is a sheet, 
 
 ## Also consider
 
-- [Preview with a draft bar](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/draft-bar-preview.md): The real page at full size, with a bar that says Draft and lets you edit or publish.
-- [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Preview with a draft bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/draft-bar-preview.md): The real page at full size, with a bar that says Draft and lets you edit or publish.
+- [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.

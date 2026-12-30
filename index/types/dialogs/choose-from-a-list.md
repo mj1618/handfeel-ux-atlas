@@ -3,7 +3,7 @@
 
 Search a long list, tick what you want and add it all at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Adding existing people, products or files to something, a few or many at a time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Adds many at once from a list of any length; Shows enough to tell two people with the same name apart; Shows who is already added
 - Costs: Covers much of the page; A search can hide what is already ticked, so the count matters; Heavy for picking one or two
 - Seen in: Shopify (resource picker), SAP Fiori (select dialog), Carbon for IBM Products (add select)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/choose-from-a-list.html (add `?state=searching`, `?state=several`, `?state=full`, `?state=none`, `?state=loading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/previews/choose-from-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/previews/choose-from-a-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/choose-from-a-list.html (add `?state=searching`, `?state=several`, `?state=full`, `?state=none`, `?state=loading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/choose-from-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/choose-from-a-list-phone.jpg)
 
 ## Anatomy
 
@@ -81,14 +81,14 @@ Fills the screen. The count stands above a full-width button. Cancel is left out
 ## The same job elsewhere
 
 - phone: The same list on a full screen. For photos and contacts, use the picker of the system.
-- terminal: Type letters to narrow the lines, Tab to tick several, Enter to take them. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- terminal: Type letters to narrow the lines, Tab to tick several, Enter to take them. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 - tv: One column of large rows, OK to tick, count and button fixed on the right, search by voice.
 - tablet: The same dialog, or a panel beside the list.
 
 ## Also consider
 
-- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
-- [Small form dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
+- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- [Small form dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
 
 ## Tested by agents, not by people
 

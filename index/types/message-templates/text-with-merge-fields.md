@@ -3,7 +3,7 @@
 
 Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-templates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and office staff who write the words themselves, and need names, days and sums in the right places.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A field cannot be misspelled or half deleted; Shows how many customers have an empty field, before they get “Hi ,”; The whole text is free
 - Costs: You imagine the result; only the empty case is shown; People can delete what the customer needs; An editor with tiles is more work to build than a plain text box
 - Seen in: HubSpot personalisation tokens with a default value, Cliniko placeholders for patient, appointment and practice, Square Appointments: variables such as client name, copied into the text
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/text-with-merge-fields.html (add `?state=typing-a-field`, `?state=unknown-field`, `?state=no-words-for-empty`, `?state=no-fields`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/previews/text-with-merge-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/previews/text-with-merge-fields-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/message-templates/text-with-merge-fields.html (add `?state=typing-a-field`, `?state=unknown-field`, `?state=no-words-for-empty`, `?state=no-fields`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/message-templates/previews/text-with-merge-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/message-templates/previews/text-with-merge-fields-phone.jpg)
 
 ## Anatomy
 
@@ -82,6 +82,6 @@ The same page in one column. The list of fields is at most four rows high, below
 
 ## Also consider
 
-- [Live preview with a real customer](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/edit-beside-a-real-record.md): Write on the left, and see on the right what one chosen customer gets, as you type.
-- [Saved replies](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
-- [Placeholder check before publishing](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/placeholder-check.md) in Text and block editors: Mark what is still missing while you write. Publish then names every gap that is left.
+- [Live preview with a real customer](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/edit-beside-a-real-record.md): Write on the left, and see on the right what one chosen customer gets, as you type.
+- [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
+- [Placeholder check before publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/placeholder-check.md) in Text and block editors: Mark what is still missing while you write. Publish then names every gap that is left.

@@ -3,7 +3,7 @@
 
 Bands with their own background run edge to edge, the content keeps one width.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public pages: product, prices, about, help, and long overviews with clearly different parts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says where a new subject starts without boxes; Parts can be added, moved and reused; Uses a wide screen without long lines
 - Costs: Long pages, few facts per screen; Loud when each band has its own colour; Sameness: every site is built like this
 - Seen in: Marketing pages of most software products, Atlassian describes a centred block over 8, 10 or 12 columns inside a full-width page
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/full-width-sections.html (add `?state=form-sent`, `?state=layout-shown`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/full-width-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/full-width-sections-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/full-width-sections.html (add `?state=form-sent`, `?state=layout-shown`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/full-width-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/full-width-sections-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Also consider
 
-- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
-- [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md): Explain or point out one thing on a marketing page and keep it readable.
-- [Feature sections](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
-- [Hero sections](https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
+- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md): Explain or point out one thing on a marketing page and keep it readable.
+- [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
+- [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.

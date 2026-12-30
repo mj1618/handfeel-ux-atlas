@@ -3,7 +3,7 @@
 
 “Your post was removed”: which words, which rule, who decided, fix it or object.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every removal, by people or by a program.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most people can repair the post themselves; An objection has a place, so it does not come by email; A second person looks at it
 - Costs: Second looks take time; Some object to everything; Needs the exact rule for each removal
 - Seen in: Mastodon, Discourse
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/removal-notice-and-appeal.html (add `?state=edit`, `?state=object`, `?state=asked`, `?state=upheld`, `?state=restored`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/removal-notice-and-appeal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/removal-notice-and-appeal-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/removal-notice-and-appeal.html (add `?state=edit`, `?state=object`, `?state=asked`, `?state=upheld`, `?state=restored`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/removal-notice-and-appeal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/removal-notice-and-appeal-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The two ways stand below each other with wide buttons. The rest is the same.
 
 ## Also consider
 
-- [Transactional emails](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
-- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
-- [Moderation case page](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/moderation-case-page.md): One reported post with its thread, all reports, the person’s past and the rule beside it.
-- Alternative to [Dispute a review](https://mj1618.github.io/handfeel-ux-library/index/types/review-management/dispute-a-review.md) in Answering the reviews you receive: Choose the rule the review breaks, add proof, and follow the decision.
+- [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- [Moderation case page](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-case-page.md): One reported post with its thread, all reports, the person’s past and the rule beside it.
+- Alternative to [Dispute a review](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/dispute-a-review.md) in Answering the reviews you receive: Choose the rule the review breaks, add proof, and follow the decision.

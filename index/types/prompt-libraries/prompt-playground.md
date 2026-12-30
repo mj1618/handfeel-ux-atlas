@@ -3,7 +3,7 @@
 
 Write a prompt, fill its blanks, set the model and run it; every run is kept.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whoever writes the prompt behind a feature, and wants to see what each change does.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Prompt, input, settings and answer are seen together; Every run can be opened again; Ends with a saved version and the code
 - Costs: Settings need an explanation; One answer says little about the next hundred; Each run costs money
 - Seen in: Langfuse
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/prompt-playground.html (add `?state=not-run`, `?state=unsaved`, `?state=long-answer`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-playground.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-playground-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/prompt-playground.html (add `?state=not-run`, `?state=unsaved`, `?state=long-answer`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-playground.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-playground-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ One column: prompt, blanks, Run, answer. Settings and runs open in a sheet.
 
 ## Also consider
 
-- [Side-by-side prompt comparison](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-side-by-side.md): The same input goes to two to four prompts or models; the answers stand beside each other.
-- [Prompt test table](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-test-table.md): Rows are cases, columns are versions; every answer passes or fails, and the total is on top.
-- [Settings with a test chat](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
-- [Prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- [Side-by-side prompt comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-side-by-side.md): The same input goes to two to four prompts or models; the answers stand beside each other.
+- [Prompt test table](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-test-table.md): Rows are cases, columns are versions; every answer passes or fails, and the total is on top.
+- [Settings with a test chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
+- [Prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.

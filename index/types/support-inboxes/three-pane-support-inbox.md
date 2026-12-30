@@ -3,7 +3,7 @@
 
 Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of 2 to 30 who answer email, forms and chat for most of the day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The next ticket, the conversation and the order are on one screen; The list by time left shows who has waited longest; Everybody who has used email understands it; A second answer to the same customer is stopped before it goes out
 - Costs: People can still pick the easy tickets first; Three columns need about 1,160 px; One conversation at a time: a lookup elsewhere means leaving it; A manager cannot see how the work is spread; Many tickets about one fault are found by search, but answered one by one
 - Seen in: Intercom (Inbox), HubSpot (help desk, split layout), Help Scout (folder and conversation)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/three-pane-support-inbox.html (add `?state=note`, `?state=new-reply`, `?state=empty`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/three-pane-support-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/three-pane-support-inbox-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/support-inboxes/three-pane-support-inbox.html (add `?state=note`, `?state=new-reply`, `?state=empty`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/support-inboxes/previews/three-pane-support-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/support-inboxes/previews/three-pane-support-inbox-phone.jpg)
 
 ## Anatomy
 
@@ -82,18 +82,18 @@ One pane at a time: list, then conversation with a back arrow. Customer and orde
 ## The same job elsewhere
 
 - phone: List and conversation as two screens, a swipe on a row to assign or solve, saved replies above the keyboard.
-- tablet: Two panes lying down, details in a panel that slides in. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
+- tablet: Two panes lying down, details in a panel that slides in. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/)
 - watch: Only what is about to be late, with "Take it" and "Pass on".
 
 ## Also consider
 
-- [Ticket workspace with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/tickets-in-tabs.md): Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
-- [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/auto-assigned-next-ticket.md): No list to choose from: the most urgent ticket opens by itself, then the next one.
-- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
-- [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
-- Alternative to [Ticket table for managers](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
-- Alternative to [Collapsed email thread](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/collapsed-email-thread.md) in Conversations and threads: Older emails fold to one line each; the newest is open to read.
-- Alternative to [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
+- [Ticket workspace with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/tickets-in-tabs.md): Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
+- [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/auto-assigned-next-ticket.md): No list to choose from: the most urgent ticket opens by itself, then the next one.
+- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
+- [Three-pane layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+- Alternative to [Ticket table for managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
+- Alternative to [Collapsed email thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/collapsed-email-thread.md) in Conversations and threads: Older emails fold to one line each; the newest is open to read.
+- Alternative to [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
 
 ## Tested by agents, not by people
 

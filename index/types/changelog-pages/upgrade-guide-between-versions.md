@@ -3,7 +3,7 @@
 
 Pick the version you have and the one you want, and get one checklist for the jump.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Installed software and developer platforms, where people skip versions
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Seven sets of notes become one list; Leaves out steps for things you do not use; Knows when a stop in between is needed; The list can be ticked, copied and printed
 - Costs: Every step needs a version and a condition, and somebody has to test the jumps; People must know their version; Made for the day of the update. To see only what is new you open part after part
 - Seen in: Angular, React Native
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/upgrade-guide-between-versions.html (add `?state=two-hops`, `?state=already-latest`, `?state=withdrawn-version`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/previews/upgrade-guide-between-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/previews/upgrade-guide-between-versions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/changelog-pages/upgrade-guide-between-versions.html (add `?state=two-hops`, `?state=already-latest`, `?state=withdrawn-version`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/changelog-pages/previews/upgrade-guide-between-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/changelog-pages/previews/upgrade-guide-between-versions-phone.jpg)
 
 ## Anatomy
 
@@ -80,15 +80,15 @@ The two menus stay side by side, what you use stands under them in two columns. 
 
 ## The same job elsewhere
 
-- terminal: The updater reads both versions itself, lists the steps and asks before it starts. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- terminal: The updater reads both versions itself, lists the steps and asks before it starts. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 - phone: Not needed: phone apps update by themselves. The page itself still works for looking something up.
 
 ## Also consider
 
-- [Version list by change type](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/version-list-with-change-types.md): Every version has its number, with changes under Added, Changed, Removed and Fixed.
-- [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/upcoming-changes-by-deadline.md): Only changes you must act on, sorted by the day they stop working, with a checklist.
-- [How-to page (task recipe)](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/task-recipe-page.md) in Documentation pages: One question per page: the working answer first, the explanation below it.
-- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Version list by change type](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/version-list-with-change-types.md): Every version has its number, with changes under Added, Changed, Removed and Fixed.
+- [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upcoming-changes-by-deadline.md): Only changes you must act on, sorted by the day they stop working, with a checklist.
+- [How-to page (task recipe)](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/task-recipe-page.md) in Documentation pages: One question per page: the working answer first, the explanation below it.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 
 ## Tested by agents, not by people
 

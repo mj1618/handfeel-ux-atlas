@@ -3,7 +3,7 @@
 
 The words light up as they are spoken; press a word to hear it, search to jump there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: Phone calls, meetings and interviews without a picture, where somebody looks for one thing that was said.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One sentence in a long call is found in seconds; You see who spoke and when before you listen; Can be read without sound, in an open office or by people who do not hear
 - Costs: The text has mistakes, and somebody has to correct names and numbers; Recording and writing down a call needs consent and care with private details; Needs a time for every word, not only for every paragraph
 - Seen in: Gong, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/sound-with-its-words.html (add `?state=playing`, `?state=search`, `?state=questions`, `?state=correcting`, `?state=no-transcript`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/sound-with-its-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/sound-with-its-words-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/sound-with-its-words.html (add `?state=playing`, `?state=search`, `?state=questions`, `?state=correcting`, `?state=no-transcript`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/sound-with-its-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/sound-with-its-words-phone.jpg)
 
 ## Anatomy
 
@@ -81,20 +81,20 @@ The lanes and the player stay at the bottom, under the thumb. Find and the four 
 ## The same job elsewhere
 
 - phone: Player at the bottom, words above it.
-- desktop: Meeting notes in which each line leads back to what was said. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/)
+- desktop: Meeting notes in which each line leads back to what was said. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ink-authorship-notes/)
 - watch: Play, pause and 10 seconds back; the crown moves along the parts.
 - car: Plays, and reads out the list of parts. No text while driving.
 - voice: Ask "what did he say about the rent" and it plays from there.
-- tv: The same jump by sight, for recordings with a picture. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
+- tv: The same jump by sight, for recordings with a picture. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/)
 
 ## Also consider
 
-- [Player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
-- [Series page with episodes](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
-- [File preview with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/file-preview-with-details.md): Opens any kind of file over the list, with the next file one arrow away and comments beside it.
-- Alternative to [Media list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
-- Alternative to [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
-- Alternative to [Audio player](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.
+- [Player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- [Series page with episodes](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
+- [File preview with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/file-preview-with-details.md): Opens any kind of file over the list, with the next file one arrow away and comments beside it.
+- Alternative to [Media list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
+- Alternative to [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
+- Alternative to [Audio player](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.
 
 ## Tested by agents, not by people
 

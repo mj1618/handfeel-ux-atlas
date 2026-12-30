@@ -3,7 +3,7 @@
 
 Call, message and directions stay at the bottom of the phone while you scroll.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades, clinics, restaurants and shops whose visitors are on a phone and want to reach somebody
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Always under the thumb, no scrolling back; One press to a real call; Changes to Message when you are closed
 - Costs: Takes 78 px of every screen; Fights with cookie notices and chat buttons for the same place
 - Seen in: Molly Maid (call and quote on every page), Click to call widgets (Elfsight)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/sticky-call-bar.html (add `?state=closed`, `?state=end-of-page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/sticky-call-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/sticky-call-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/sticky-call-bar.html (add `?state=closed`, `?state=end-of-page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/sticky-call-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/sticky-call-bar-phone.jpg)
 
 ## Anatomy
 
@@ -64,13 +64,13 @@ This is the phone form. Fixed to the bottom, 52 px buttons, safe area below. In 
 
 ## The same job elsewhere
 
-- desktop: The number in the header as text, with the opening time. See [Navbars](https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md): See where you are and get to the main pages, search and your account.
+- desktop: The number in the header as text, with the opening time. See [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md): See where you are and get to the main pages, search and your account.
 - tablet: The same bar under 860 px, otherwise the header.
 - car: Call and Directions as two large buttons on the place card.
-- Equivalent to [Service in one town page](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/local-landing-page.md) in Solution pages: One service in one town: price, next free time, jobs done there and who comes.
+- Equivalent to [Service in one town page](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/local-landing-page.md) in Solution pages: One service in one town: price, next free time, jobs done there and who comes.
 
 ## Also consider
 
-- [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/sticky-bottom-bar.md) in Main action on a phone: A bar fixed at the bottom with one wide button, and room for the amount beside it.
-- [Sticky CTA bar](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/sticky-cta-bar.md) in Calls to action, newsletter and contact: A slim bar with the button stays at the bottom while you scroll, until the real button is in sight.
-- [Message us button](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/message-us-button.md): Press it and your own chat app opens with the first sentence already written.
+- [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/sticky-bottom-bar.md) in Main action on a phone: A bar fixed at the bottom with one wide button, and room for the amount beside it.
+- [Sticky CTA bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/sticky-cta-bar.md) in Calls to action, newsletter and contact: A slim bar with the button stays at the bottom while you scroll, until the real button is in sight.
+- [Message us button](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/message-us-button.md): Press it and your own chat app opens with the first sentence already written.

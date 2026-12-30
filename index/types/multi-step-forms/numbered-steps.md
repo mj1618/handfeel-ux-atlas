@@ -3,7 +3,7 @@
 
 Named steps in a line on top; you fill in one step at a time and press Next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: 4 to 7 parts that build on one another and are finished in one sitting: applications, set-ups, imports, new accounts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The length is clear from the first screen; Related questions stand together, so it takes few pages; A problem in another step shows without going there; A step that only some people need can appear in the line
 - Costs: Answers from earlier steps are out of sight until the review; Past about 7 steps the names do not fit across the top; Needs its own form on a phone; People skim the line and may overlook that a step was added
 - Seen in: SAP Fiori and UI5 (Wizard), Adobe React Aria (Wizard), Tax and account-opening forms described by Nielsen Norman Group
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/numbered-steps.html (add `?state=first`, `?state=error-behind`, `?state=review`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/numbered-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/numbered-steps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/multi-step-forms/numbered-steps.html (add `?state=first`, `?state=error-behind`, `?state=review`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/multi-step-forms/previews/numbered-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/multi-step-forms/previews/numbered-steps-phone.jpg)
 
 ## Anatomy
 
@@ -84,7 +84,7 @@ The line becomes one row under the header, 48 px: “Step 4 of 7 Payments”, mi
 
 ## The same job elsewhere
 
-- phone: Same steps, with one row for the step name and a sheet for the list. With many choices, one question per screen is easier still. See [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md): Each page asks one question, and your answer decides the next one.
+- phone: Same steps, with one row for the step name and a sheet for the list. With many choices, one question per screen is easier still. See [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md): Each page asks one question, and your answer decides the next one.
 - tablet: Steps down the left third as a list with states, the form on the right. In portrait, the line on top as on a desktop.
 - desktop: A native set-up assistant in one window: step list at the left, Back and Continue at the bottom right, the window never changes size.
 - kiosk: One decision per screen with 60 px buttons, steps as 3 to 5 dots, and a start again that clears everything after 60 seconds without a touch.
@@ -92,12 +92,12 @@ The line becomes one row under the header, 48 px: “Step 4 of 7 Payments”, mi
 
 ## Also consider
 
-- [Accordion form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/folds-as-you-go.md): All steps on one page; a finished one folds to a summary and the next one opens.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md): Each page asks one question, and your answer decides the next one.
-- [Long form with section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
-- Alternative to [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
-- Alternative to [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- Alternative to [Numbered stepper](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/numbered-steps.md) in Step indicators and steppers: Numbered circles in a row, joined by a line: done, current and still to come.
+- [Accordion form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/folds-as-you-go.md): All steps on one page; a finished one folds to a summary and the next one opens.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md): Each page asks one question, and your answer decides the next one.
+- [Long form with section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
+- Alternative to [Single-column form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- Alternative to [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- Alternative to [Numbered stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators/numbered-steps.md) in Step indicators and steppers: Numbered circles in a row, joined by a line: done, current and still to come.
 
 ## Tested by agents, not by people
 

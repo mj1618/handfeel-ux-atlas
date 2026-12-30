@@ -3,7 +3,7 @@
 
 Drop a folder. Each file becomes a draft lesson with a clean name, in the right order.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/course-builders.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Moving an existing course over: recorded videos, slides, handbooks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A whole course is in place within minutes; Order, names and doubles are sorted out before anything is created; Names can be corrected while files still upload
 - Costs: One file, one lesson is not always the best cut; Depends on how tidy the folder is
 - Seen in: Teachable
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/bulk-upload-lessons.html (add `?state=nothing-chosen`, `?state=uploading`, `?state=upload-failed`, `?state=created`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/bulk-upload-lessons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/bulk-upload-lessons-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/bulk-upload-lessons.html (add `?state=nothing-chosen`, `?state=uploading`, `?state=upload-failed`, `?state=created`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/bulk-upload-lessons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/bulk-upload-lessons-phone.jpg)
 
 ## Anatomy
 
@@ -70,11 +70,11 @@ Name, file name, kind and size below each other. Choosing files works; folders d
 
 ## The same job elsewhere
 
-- phone: Choose videos from the phone, then the same list. See [File upload button](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
+- phone: Choose videos from the phone, then the same list. See [File upload button](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
 - tablet: Drag files in from another app beside it.
 
 ## Also consider
 
-- [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/bulk-upload-sorted-into-checklist.md) in File uploads: Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
-- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
-- [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/course-outline.md): Sections and lessons in one list. Type to add, drag to move, publish what is ready.
+- [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/bulk-upload-sorted-into-checklist.md) in File uploads: Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
+- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
+- [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-outline.md): Sections and lessons in one list. Type to add, drag to move, publish what is ready.

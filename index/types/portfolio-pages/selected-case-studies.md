@@ -3,7 +3,7 @@
 
 Three to five projects told in full on the page, each beside a large picture.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Agencies, consultants, product designers and architects, where one client is worth weeks of writing.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows how you think, not only what it looks like; Convinces without a single press; The result is a number people repeat to others; Search engines have something to read
 - Costs: Much writing, and clients must agree to it; Shows little range; Long, above all on a phone; Visitors with another kind of project may leave
 - Seen in: Clearleft (large cases that open with the problem), Nielsen Norman Group advice (three to five cases)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/selected-case-studies.html (add `?state=case-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/previews/selected-case-studies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/previews/selected-case-studies-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/selected-case-studies.html (add `?state=case-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/selected-case-studies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/selected-case-studies-phone.jpg)
 
 ## Anatomy
 
@@ -77,17 +77,17 @@ The picture runs from edge to edge, then name, figure, the three texts and the b
 
 ## The same job elsewhere
 
-- phone: The same cases in one column, with the figure under the picture. See [Results-first case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
+- phone: The same cases in one column, with the figure under the picture. See [Results-first case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
 - desktop: A slide deck for a pitch: one slide for each of the three texts, the picture on all of them.
 - email: One case that fits the enquiry: picture, figure, two sentences and a link.
 - eink: Printed or saved as a PDF: one case on each page, contact in the footer.
 
 ## Also consider
 
-- [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
-- [Before and after gallery](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/before-and-after-gallery.md): Each project is one picture with a handle; drag it to see the old state.
-- [Problem, solution, result case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/problem-solution-result-story.md) in Case study and customer story pages: Tells one customer’s story in three parts, with a box of facts at the side.
-- [Customer story index with filters](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
+- [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
+- [Before and after gallery](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/before-and-after-gallery.md): Each project is one picture with a handle; drag it to see the old state.
+- [Problem, solution, result case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/problem-solution-result-story.md) in Case study and customer story pages: Tells one customer’s story in three parts, with a box of facts at the side.
+- [Customer story index with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
 
 ## Tested by agents, not by people
 

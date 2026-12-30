@@ -3,7 +3,7 @@
 
 The next free times are on the first screen. Press one, add name and mobile, done.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Places with many regulars and links from a text, a profile or a card
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses and two fields to a confirmed booking in the next five days; Shows how busy you are without a word; Takes work off the phone at night
 - Costs: Newcomers meet a calendar before they know what the place is; Needs a diary that is always right; A week without free times makes a poor front page; Says at once that nothing is free this hour, and hides that you could walk in
 - Seen in: Square Appointments (booking built into the site), HubSpot scheduling pages
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/booking-first-page.html (add `?state=nothing-soon`, `?state=just-taken`, `?state=booked`, `?state=returning`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/previews/booking-first-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/previews/booking-first-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/booking-first-page.html (add `?state=nothing-soon`, `?state=just-taken`, `?state=booked`, `?state=returning`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/previews/booking-first-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/previews/booking-first-page-phone.jpg)
 
 ## Anatomy
 
@@ -76,21 +76,21 @@ The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote
 
 ## The same job elsewhere
 
-- phone: Days in a row, times below, name and mobile filled by the phone. See [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- phone: Days in a row, times below, name and mobile filled by the phone. See [Calendar then time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
 - watch: "Same again, Thursday 9:30 am?" with Yes and Other times.
 - voice: "The next free time is tomorrow at nine. Shall I take it?".
-- tablet: At reception: the same columns turned towards the customer. See [Date and time on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/date-time-fields-on-tablet/component.json): Drag the booking up and down the day beside the form; the start and end fields follow, and you can type in them too. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/date-time-fields-on-tablet/)
+- tablet: At reception: the same columns turned towards the customer. See [Date and time on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/date-time-fields-on-tablet/component.json): Drag the booking up and down the day beside the form; the start and end fields follow, and you can type in them too. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/date-time-fields-on-tablet/)
 - email: A reminder with three free times as links.
 
 ## Also consider
 
-- [Week availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
-- [Public booking page](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
-- [Book a call page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
-- [Service and price list page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
-- Alternative to [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
-- Alternative to [Profile with next free times](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/profile-with-free-times.md) in Staff profile pages: Who she is on the left, her next free times on the right; book without leaving the page.
-- Alternative to [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/walk-in-wait-times-page.md): Shows the wait at each branch now, and lets you join the queue from home.
+- [Week availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
+- [Public booking page](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
+- [Book a call page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
+- [Service and price list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
+- Alternative to [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- Alternative to [Profile with next free times](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/profile-with-free-times.md) in Staff profile pages: Who she is on the left, her next free times on the right; book without leaving the page.
+- Alternative to [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/walk-in-wait-times-page.md): Shows the wait at each branch now, and lets you join the queue from home.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Press or draw on a picture of the page to show what is wrong, and cover what is private.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports about how something looks or a wrong figure, trial versions, and work with agencies
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows the exact part, even if the person cannot name it; Far fewer questions back; Private fields are covered before anything is sent
 - Costs: More to look at than one text field; A picture can show more than the person noticed; Needs work to take the picture well in every browser
 - Seen in: Usersnap, Sentry user feedback widget
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/marked-screenshot.html (add `?state=covering`, `?state=closed`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/previews/marked-screenshot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/previews/marked-screenshot-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/marked-screenshot.html (add `?state=covering`, `?state=closed`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/marked-screenshot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/marked-screenshot-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ The picture on top, the form under it. One tap marks a part; there is no drawing
 
 ## Also consider
 
-- [Pinned annotations](https://mj1618.github.io/handfeel-ux-library/index/types/comments/on-the-exact-spot.md) in Comments and mentions: Click a spot on a picture or page to leave a numbered pin with a comment.
-- [Image annotation](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
-- [Feedback button with a small panel](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/feedback-button-with-panel.md): A button on every page opens a small panel with one text field. The page address goes along.
+- [Pinned annotations](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/on-the-exact-spot.md) in Comments and mentions: Click a spot on a picture or page to leave a numbered pin with a comment.
+- [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
+- [Feedback button with a small panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/feedback-button-with-panel.md): A button on every page opens a small panel with one text field. The page address goes along.

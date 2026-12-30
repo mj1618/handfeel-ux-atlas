@@ -3,7 +3,7 @@
 
 Change the text yourself. The owner accepts or declines each change.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Texts with one owner and several people who know better: prices, dates, legal lines, translations.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The better wording is there, ready to take; One press for each decision, or one for all; You see exactly which words change
 - Costs: Heavy rewriting turns into a patchwork of crossed-out words; No room for "I am not sure about this", and no way to bring in a colleague; Accept all is quickly pressed without reading
 - Seen in: Google Docs (suggesting), GitHub (suggested changes in a review), Notion (suggested edits)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/suggested-edits.html (add `?state=writing`, `?state=decided`, `?state=final`, `?state=out-of-date`, `?state=suggest-only`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/suggested-edits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/suggested-edits-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/suggested-edits.html (add `?state=writing`, `?state=decided`, `?state=final`, `?state=out-of-date`, `?state=suggest-only`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/suggested-edits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/suggested-edits-phone.jpg)
 
 ## Anatomy
 
@@ -81,11 +81,11 @@ The card stands under its paragraph, full width, with Accept and Decline side by
 
 ## Also consider
 
-- [Comments beside the text](https://mj1618.github.io/handfeel-ux-library/index/types/comments/margin-comments.md): Select words and comment. The comment stands beside them in the margin.
-- [Visible corrections](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/visible-corrections.md) in Change history and audit logs: The wrong figure stays, struck through, beside the new one, with the reason under it.
-- [Before and after for each comment](https://mj1618.github.io/handfeel-ux-library/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
-- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
-- [Track changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- [Comments beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/margin-comments.md): Select words and comment. The comment stands beside them in the margin.
+- [Visible corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/visible-corrections.md) in Change history and audit logs: The wrong figure stays, struck through, beside the new one, with the reason under it.
+- [Before and after for each comment](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
+- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
+- [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 
 ## Tested by agents, not by people
 

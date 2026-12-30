@@ -3,7 +3,7 @@
 
 Patient facts on the left, today’s note in the middle, tests and next visits on the right.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/health-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Doctors, nurses, therapists and vets who see a patient and write at the same time, on a computer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The allergy cannot be scrolled away; What was ordered writes the plan, so nothing is typed twice; Nothing without a date gets signed
 - Costs: Needs about 1,000 px to show all three columns; A lot on one screen for new staff; Each specialty wants other fields
 - Seen in: Elation, Cliniko
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/clinical-visit-workspace.html (add `?state=before`, `?state=allergy-warning`, `?state=medicines-not-loaded`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/previews/clinical-visit-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/previews/clinical-visit-workspace-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/clinical-visit-workspace.html (add `?state=before`, `?state=allergy-warning`, `?state=medicines-not-loaded`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/clinical-visit-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/clinical-visit-workspace-phone.jpg)
 
 ## Anatomy
 
@@ -85,17 +85,17 @@ Patient bar and allergy stay on top. Under them three buttons: Patient, Note, Ne
 
 ## The same job elsewhere
 
-- tablet: In portrait the note fills the width and the patient column opens over it. Good for home visits and ward rounds. See [Record page on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/record-pages-on-tablet/component.json): Mark the fault on the photo with the pencil, then hand the tablet over: the customer sees the price and signs. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/record-pages-on-tablet/)
-- phone: One part at a time, for a quick look or a phone consultation. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/)
+- tablet: In portrait the note fills the width and the patient column opens over it. Good for home visits and ward rounds. See [Record page on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/record-pages-on-tablet/component.json): Mark the fault on the photo with the pencil, then hand the tablet over: the customer sees the price and signs. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/record-pages-on-tablet/)
+- phone: One part at a time, for a quick look or a phone consultation. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/)
 - voice: “What is she allergic to?” is answered at once. Text can be dictated into the field that has the focus.
 - print: Note, plan and signature on one page, with the name and birthday on every sheet.
-- Equivalent to [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/sectioned-visit-note.md) in Patient records and visit notes: Four fixed parts: what the patient says, what you find, what you think, the plan.
+- Equivalent to [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/sectioned-visit-note.md) in Patient records and visit notes: Four fixed parts: what the patient says, what you find, what you think, the plan.
 
 ## Also consider
 
-- [AI visit note review](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/ai-visit-note-review.md): An AI drafts the note from the recording; press a sentence to see the words it came from.
-- [Three-column record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/three-column-record-page.md) in Record pages and their headers: Details at the left, activity in the middle, related records at the right.
-- [Health summary by topic](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/record-by-topic.md) in Health record and test result pages: Allergies on top, then a block each for medicines, conditions, results and more.
-- [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
-- [Account record page](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
-- Alternative to [Video visit with notes beside](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/video-visit-with-notes.md) in Patient registration and requests: The patient on the left, your note, the record and messages on the right.
+- [AI visit note review](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/ai-visit-note-review.md): An AI drafts the note from the recording; press a sentence to see the words it came from.
+- [Three-column record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/three-column-record-page.md) in Record pages and their headers: Details at the left, activity in the middle, related records at the right.
+- [Health summary by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/record-by-topic.md) in Health record and test result pages: Allergies on top, then a block each for medicines, conditions, results and more.
+- [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
+- [Account record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
+- Alternative to [Video visit with notes beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-with-notes.md) in Patient registration and requests: The patient on the left, your note, the record and messages on the right.

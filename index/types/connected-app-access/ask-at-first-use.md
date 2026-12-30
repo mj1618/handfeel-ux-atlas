@@ -3,7 +3,7 @@
 
 The add-on asks at the moment it needs something: only this time, always, or not.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Add-ons with several functions, of which most people use one or two.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The reason is on the screen; People give only what they use; A no costs one function, not the add-on
 - Costs: Interrupts the first press; Every action needs a version for “no”
 - Seen in: Google Chrome, Google Android
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/ask-at-first-use.html (add `?state=asking`, `?state=allowed`, `?state=refused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/ask-at-first-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/ask-at-first-use-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/connected-app-access/ask-at-first-use.html (add `?state=asking`, `?state=allowed`, `?state=refused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connected-app-access/previews/ask-at-first-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connected-app-access/previews/ask-at-first-use-phone.jpg)
 
 ## Anatomy
 
@@ -68,13 +68,13 @@ The panel comes under the task, the question opens in place under its button.
 
 ## The same job elsewhere
 
-- phone: The question of the system. Show your own line of reason first. See [Pre-permission prompt](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-permission-prompt.md) in Device permission prompts: Your own panel says what for, with Not now. Only a yes brings the browser’s question.
+- phone: The question of the system. Show your own line of reason first. See [Pre-permission prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/pre-permission-prompt.md) in Device permission prompts: Your own panel says what for, with Not now. Only a yes brings the browser’s question.
 - voice: “Hourglass wants to see your calendar. Once, always or no?”.
 - car: Not while driving: refuse, and ask later on the phone.
 
 ## Also consider
 
-- [Permission on click](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
-- [Allow once or always](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
-- [Permission list before adding](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/permissions-before-install.md): Before an add-on is added, read what it can see and change, and tick the extras you want.
-- Alternative to [Access per project](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/access-per-project.md): Choose where an add-on may work: on press, in chosen projects, or everywhere.
+- [Permission on click](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
+- [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
+- [Permission list before adding](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/permissions-before-install.md): Before an add-on is added, read what it can see and change, and tick the extras you want.
+- Alternative to [Access per project](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/access-per-project.md): Choose where an add-on may work: on press, in chosen projects, or everywhere.

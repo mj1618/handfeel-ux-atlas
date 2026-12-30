@@ -3,7 +3,7 @@
 
 Pick a numbered seat, table or desk on a plan of the room, or from a list.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Places that differ: classes, theatres, restaurants, desks, trains.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People see what they get: window, aisle, front; Groups find places together; Fewer requests to change on arrival
 - Costs: A plan must be drawn for every room and kept true; Needs a list that does the same; Large halls need zooming on a phone
 - Seen in: Ticketmaster, Mindbody
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/place-on-a-plan.html (add `?state=chosen`, `?state=two-together`, `?state=list`, `?state=taken-meanwhile`, `?state=full`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/place-on-a-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/place-on-a-plan-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/place-on-a-plan.html (add `?state=chosen`, `?state=two-together`, `?state=list`, `?state=taken-meanwhile`, `?state=full`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/place-on-a-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/place-on-a-plan-phone.jpg)
 
 ## Anatomy
 
@@ -80,18 +80,18 @@ The plan fills the width, with places at least 60 px. The number of people, the 
 
 ## The same job elsewhere
 
-- phone: The plan fills the screen, and the chosen places sit in a sheet that is pulled up. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- phone: The plan fills the screen, and the chosen places sit in a sheet that is pulled up. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
 - kiosk: The same plan at arm’s length, with the number of people as the first question.
 - voice: Ask: front or back, window or aisle. Then offer one pair.
 - tablet: Staff turn the tablet round and the guest points at a table.
 
 ## Also consider
 
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
-- [Map and list search pages](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
-- Alternative to [Timed entry tickets](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/date-and-time-first.md) in Ticket type and quantity pickers: Choose the day, then an entry time with places left, then how many people.
-- Alternative to [Seat map](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/seat-map.md) in Seat, desk and room finders: All seats on one plan; press the free ones you want.
-- Alternative to [Guest list by table, with plus ones](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/guests-by-table.md) in Classes and guest lists: Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+- [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
+- Alternative to [Timed entry tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/date-and-time-first.md) in Ticket type and quantity pickers: Choose the day, then an entry time with places left, then how many people.
+- Alternative to [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md) in Seat, desk and room finders: All seats on one plan; press the free ones you want.
+- Alternative to [Guest list by table, with plus ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guests-by-table.md) in Classes and guest lists: Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
 
 ## Tested by agents, not by people
 

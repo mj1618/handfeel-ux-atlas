@@ -3,7 +3,7 @@
 
 One short reason under each field: why the phone, who sees the card, what you can undo.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any checkout that asks for a phone number or a card.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers the worry at the field that causes it; Fewer false phone numbers; Costs a line of text
 - Costs: More to read in a form; Must be true: privacy rules apply to it
 - Seen in: Checkouts of large shops, Hosted card forms
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/reassurance-at-checkout-fields.html (add `?state=errors`, `?state=card-refused`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/reassurance-at-checkout-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/reassurance-at-checkout-fields-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/reassurance-at-checkout-fields.html (add `?state=errors`, `?state=card-refused`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/reassurance-at-checkout-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/reassurance-at-checkout-fields-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ Total and arrival day move to the top. Fields are 48 px high with number pads.
 
 ## Also consider
 
-- [Payment fields](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.
-- [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
-- [Promises at the cart total](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promises-in-cart.md): What is missing for free delivery above the total, arrival and return days below the button.
-- Alternative to [Ways to pay strip](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/ways-to-pay-strip.md): A row of small marks for card, wallet, bank, instalments and invoice; press one for its terms.
+- [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.
+- [One-page checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- [Promises at the cart total](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promises-in-cart.md): What is missing for free delivery above the total, arrival and return days below the button.
+- Alternative to [Ways to pay strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/ways-to-pay-strip.md): A row of small marks for card, wallet, bank, instalments and invoice; press one for its terms.

@@ -3,7 +3,7 @@
 
 One order in several parcels: each has its own date, progress and contents.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders that leave from different places or on different days: furniture, groceries, wholesale, spare parts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody thinks that half the order is lost; Every item can be found in a parcel; Problems are reported for the right box
 - Costs: Needs to know which item is in which parcel; More to read than one line; Above five parcels it becomes a list
 - Seen in: Shopify order status pages, parcelLab
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/parts-travel-apart.html (add `?state=one-late`, `?state=all-arrived`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/previews/parts-travel-apart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/previews/parts-travel-apart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/parts-travel-apart.html (add `?state=one-late`, `?state=all-arrived`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/parts-travel-apart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/parts-travel-apart-phone.jpg)
 
 ## Anatomy
 
@@ -84,12 +84,12 @@ Cards take the full width and the tracker in an open card runs down. The item li
 
 ## Also consider
 
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
-- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/it-is-late.md): The new date is on top, with the reason, and you choose to wait, move or cancel.
-- [Combined status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/worst-one-speaks.md) in Status badges and tags: One badge for a whole group: the worst status inside it, and how many have it.
-- [Two-part status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/several-parts-of-one-state.md) in Status badges and tags: Two statuses in one badge: payment on the left, delivery on the right.
-- [Shared event across timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/one-thing-many-histories.md) in Activity and timelines: One email or call shows on several records, with links to each of them.
-- Alternative to [Order grouped by parcel](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-by-parcel.md) in Order detail pages: Each parcel is a block with its own arrival day, steps, items and tracking number.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
+- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md): The new date is on top, with the reason, and you choose to wait, move or cancel.
+- [Combined status badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/worst-one-speaks.md) in Status badges and tags: One badge for a whole group: the worst status inside it, and how many have it.
+- [Two-part status badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/several-parts-of-one-state.md) in Status badges and tags: Two statuses in one badge: payment on the left, delivery on the right.
+- [Shared event across timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/one-thing-many-histories.md) in Activity and timelines: One email or call shows on several records, with links to each of them.
+- Alternative to [Order grouped by parcel](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/order-by-parcel.md) in Order detail pages: Each parcel is a block with its own arrival day, steps, items and tracking number.
 
 ## Tested by agents, not by people
 

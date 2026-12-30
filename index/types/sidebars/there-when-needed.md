@@ -3,7 +3,7 @@
 
 An item appears in the menu only while something is waiting in it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
 - Best for: Rare things that must be noticed, such as failed payments, and tasks people snoozed.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: An ordinary day has a very short menu; A new row says more than a number that changed from 0 to 2; What you snooze has a visible home, and leaves by itself
 - Costs: Most pages are not in view: Stock, Refunds and Payouts take a search, and people ask where a page went when it is empty; The menu is different from day to day; A row that slides in is easy to miss when you look at the page: it is not an alarm
 - Seen in: Gmail (labels that come out from More when something is unread)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/there-when-needed.html (add `?state=appeared`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/there-when-needed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/there-when-needed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/sidebars/there-when-needed.html (add `?state=appeared`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/sidebars/previews/there-when-needed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/sidebars/previews/there-when-needed-phone.jpg)
 
 ## Anatomy
 
@@ -75,19 +75,19 @@ The menu is a drawer, so a new row would not be seen. What is urgent therefore a
 
 ## The same job elsewhere
 
-- phone: A button in the top bar for what is urgent; the rest as a badge on More. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
-- phone: Snoozing is a longer swipe on its row. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: A button in the top bar for what is urgent; the rest as a badge on More. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
+- phone: Snoozing is a longer swipe on its row. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - watch: Nothing to open: the failed payment arrives as a notification with one answer, "Send payment link".
 - car: Only what is urgent is read out, and once.
 
 ## Also consider
 
-- [Customizable sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/your-own-order.md): Pin, reorder and hide items. Hidden ones move under More.
-- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
-- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
-- [Mute until threshold](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
-- Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/card-in-the-menu.md): One small card above your name shows plan use, trial days, set-up steps or news.
-- Alternative to [Saved views sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-the-sidebar.md) in Saved views and columns: All views are listed on the left with live counts: favourites, mine and shared.
+- [Customizable sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/your-own-order.md): Pin, reorder and hide items. Hidden ones move under More.
+- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
+- [Mute until threshold](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
+- Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/card-in-the-menu.md): One small card above your name shows plan use, trial days, set-up steps or news.
+- Alternative to [Saved views sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-in-the-sidebar.md) in Saved views and columns: All views are listed on the left with live counts: favourites, mine and shared.
 
 ## Tested by agents, not by people
 

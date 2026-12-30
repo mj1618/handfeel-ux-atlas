@@ -3,7 +3,7 @@
 
 One large search field on top; the best answer appears in full while you type.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Thirty articles or more, and visitors who arrive with a problem in mind.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The shortest way for people who can name the problem: two words, then read; Many questions end in the results, without opening an article; Works the same with 40 articles and with 4,000; The searches that find nothing tell you what to write next
 - Costs: People who lack the word are left with the topics below; Poor without synonyms: whole sentences find nothing if every word has to match; Shows little of what help exists
 - Seen in: Slack, Airbnb
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/ask-first.html (add `?state=results`, `?state=nothing-found`, `?state=known-problem`, `?state=article`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/ask-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/ask-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/ask-first.html (add `?state=results`, `?state=nothing-found`, `?state=known-problem`, `?state=article`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/ask-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/ask-first-phone.jpg)
 
 ## Anatomy
 
@@ -88,13 +88,13 @@ One column. The field stays at the top of the page and its text is 16 px, so the
 
 ## Also consider
 
-- [Help topics grid](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-topics-grid.md): Eight topics as cards, each with the three articles people read most.
-- [Help widget](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/in-the-corner.md): A Help button in the corner opens answers for this page, and a person if they fail.
-- [Searchable FAQ](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
-- [Team wiki pages](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
-- Alternative to [Contact by topic](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
-- Alternative to [Contact form with topic routing](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
-- Alternative to [Help with an order](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
+- [Help topics grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/help-topics-grid.md): Eight topics as cards, each with the three articles people read most.
+- [Help widget](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/in-the-corner.md): A Help button in the corner opens answers for this page, and a person if they fail.
+- [Searchable FAQ](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
+- [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+- Alternative to [Contact by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- Alternative to [Contact form with topic routing](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
+- Alternative to [Help with an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
 
 ## Tested by agents, not by people
 

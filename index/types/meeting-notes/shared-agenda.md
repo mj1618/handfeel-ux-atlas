@@ -3,7 +3,7 @@
 
 The agenda is the page. Everybody writes notes, decisions and tasks under the topic at hand.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team meetings with several topics, and companies where recording is not allowed.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works without a recording; Everybody sees and corrects the notes while it is fresh; Time per topic is in view, and nothing left over is lost
 - Costs: Somebody has to type; Needs an agenda before the meeting; Shows what was written, not everything that was said
 - Seen in: Microsoft Teams, Fellow
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/shared-agenda.html (add `?state=planning`, `?state=over-time`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/shared-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/shared-agenda-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/shared-agenda.html (add `?state=planning`, `?state=over-time`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/shared-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/shared-agenda-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ One column. The writing box stays at the bottom of the screen above the keyboard
 
 ## Also consider
 
-- [Recurring meeting notes](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/recurring-meeting-notes.md): One page for a meeting that repeats. What is still open from earlier dates stands on top.
-- [Action items and decisions list](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/action-items-and-decisions.md): Two short lists: what was decided, and who does what by when. One press sends the tasks on.
-- [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
+- [Recurring meeting notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/recurring-meeting-notes.md): One page for a meeting that repeats. What is still open from earlier dates stands on top.
+- [Action items and decisions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/action-items-and-decisions.md): Two short lists: what was decided, and who does what by when. One press sends the tasks on.
+- [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.

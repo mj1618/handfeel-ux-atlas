@@ -3,7 +3,7 @@
 
 Words in place of dots: every slide has a name you can read and press.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/carousels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: 3 to 6 things with short, clear names: product areas, kinds of customers, steps, plans.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: All topics are read without a single turn; People go straight to theirs; Works by swipe as well as by name
 - Costs: The names need a row of their own; Long names push others out of view on a phone; Looks like tabs, so people do not expect to swipe
 - Seen in: Company and product home pages, John Deere, in the Nielsen Norman Group article
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/named-slides.html (add `?state=last`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/previews/named-slides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/previews/named-slides-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/carousels/named-slides.html (add `?state=last`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/carousels/previews/named-slides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/carousels/previews/named-slides-phone.jpg)
 
 ## Anatomy
 
@@ -70,6 +70,6 @@ Two names and a piece of the third; the row scrolls. The slide can be swiped, an
 
 ## Also consider
 
-- [Tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md): Switch between sections of the same page or record.
-- [Carousel with arrows and dots](https://mj1618.github.io/handfeel-ux-library/index/types/carousels/one-slide-with-arrows.md): One large slide; arrows, dots or a swipe bring the next, and a count says how many.
-- [Feature sections](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
+- [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md): Switch between sections of the same page or record.
+- [Carousel with arrows and dots](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels/one-slide-with-arrows.md): One large slide; arrows, dots or a swipe bring the next, and a count says how many.
+- [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.

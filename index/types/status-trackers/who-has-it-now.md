@@ -3,7 +3,7 @@
 
 The steps are people: who said yes, whose turn it is and how long they have had it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
 Rebuild it with the product's own components. 
 
 - Best for: Purchase orders, expenses, leave, contracts and content that need a yes from several people in turn.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Says whom to ask, by name; Reminding takes one press; Shows why each person is in the chain
 - Costs: Waiting times are visible, which some teams dislike; Needs stand-ins, limits and usual answer times kept up to date; Long chains look like bureaucracy, because they are
 - Seen in: Dynamics 365, Beanworks
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/who-has-it-now.html (add `?state=away`, `?state=refused`, `?state=approved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/previews/who-has-it-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/previews/who-has-it-now-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/who-has-it-now.html (add `?state=away`, `?state=refused`, `?state=approved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/who-has-it-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/who-has-it-now-phone.jpg)
 
 ## Anatomy
 
@@ -87,14 +87,14 @@ The header comes first with both buttons under it at full width. In the chain, w
 
 ## Also consider
 
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
-- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- [Status badge with reason](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/state-with-reason.md) in Status badges and tags: Shows why and since when under the badge. Press it for details and the next step.
-- [Application with approval](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- Alternative to [Request page with status](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/request-page.md) in Form sent and thank-you pages: You land on the page of your new request, where the status and all messages will stand.
-- Alternative to [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- Alternative to [Timeline with waiting times](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/waiting-times.md) in Activity and timelines: Between events it says how long nothing happened, and who it was waiting for.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
+- [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [Status badge with reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/state-with-reason.md) in Status badges and tags: Shows why and since when under the badge. Press it for details and the next step.
+- [Application with approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Request page with status](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/request-page.md) in Form sent and thank-you pages: You land on the page of your new request, where the status and all messages will stand.
+- Alternative to [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- Alternative to [Timeline with waiting times](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/waiting-times.md) in Activity and timelines: Between events it says how long nothing happened, and who it was waiting for.
 
 ## Tested by agents, not by people
 

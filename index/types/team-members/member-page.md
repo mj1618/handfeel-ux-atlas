@@ -3,7 +3,7 @@
 
 Open one person, set what they may do in each location, then save.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, clinics, agencies and accountants, where a person works in some places or for some clients only.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "what can Tom do here?" on one page; Several changes are checked and saved together; Access can be copied from somebody with the same job
 - Costs: Nobody sees the access of the whole team at once; Setting up ten people means ten pages; More settings to understand and keep tidy; "Everywhere" can also open places that were closed before
 - Seen in: Shopify, Cloudflare
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/member-page.html (add `?state=changed`, `?state=new-person`, `?state=owner`, `?state=list`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/member-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/member-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/member-page.html (add `?state=changed`, `?state=new-person`, `?state=owner`, `?state=list`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/member-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/member-page-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ The list first, with the search always in view, then the person as a page of its
 ## The same job elsewhere
 
 - phone: The list, then a page per person with the same rows and a bar at the bottom.
-- tablet: List and person side by side, as on a desktop. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- tablet: List and person side by side, as on a desktop. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 
 ## Also consider
 
-- [Members table with roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
-- [Permission matrix](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
-- [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
-- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- [Access level per area](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
-- Alternative to [User groups](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/user-groups.md): Choose a group, set what its members may do, and see who is in by hand or by a rule.
-- Alternative to [Employee profile](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/everything-about-one.md) in Staff directories and org charts: One page per person; every group of facts says who can see it.
-- Alternative to [Access by source](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/where-access-comes-from.md) in Sharing and access: Shows how each person gets in: added, through the project, or by working here.
+- [Members table with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
+- [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
+- [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Access level per area](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
+- Alternative to [User groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/user-groups.md): Choose a group, set what its members may do, and see who is in by hand or by a rule.
+- Alternative to [Employee profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/everything-about-one.md) in Staff directories and org charts: One page per person; every group of facts says who can see it.
+- Alternative to [Access by source](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/where-access-comes-from.md) in Sharing and access: Shows how each person gets in: added, through the project, or by working here.
 
 ## Tested by agents, not by people
 

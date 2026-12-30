@@ -3,7 +3,7 @@
 
 First pick your product or your role; then you see only the articles that fit.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Several products that differ a lot, or groups with other needs, such as guests and hosts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No steps for somebody else’s model; The list gets short enough to show every article; Manual, supplies and warranty of that product stand beside it
 - Costs: One step before any help, and some people do not know their model; Every article needs the right labels; Links from outside can land on the wrong product
 - Seen in: Sonos, Apple, Airbnb (by audience)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/help-centre-by-product-or-audience.html (add `?state=chosen`, `?state=wrong-product`, `?state=audience`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/help-centre-by-product-or-audience.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/help-centre-by-product-or-audience-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/help-centre-by-product-or-audience.html (add `?state=chosen`, `?state=wrong-product`, `?state=audience`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/help-centre-by-product-or-audience.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/help-centre-by-product-or-audience-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ Products are lines with a small drawing. The topics of the chosen product fold, 
 
 ## Also consider
 
-- [Help topics grid](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-topics-grid.md): Eight topics as cards, each with the three articles people read most.
-- [Search-first help centre](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
-- [Help with an order](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
+- [Help topics grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/help-topics-grid.md): Eight topics as cards, each with the three articles people read most.
+- [Search-first help centre](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- [Help with an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
 
 ## Tested by agents, not by people
 

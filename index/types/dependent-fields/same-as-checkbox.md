@@ -3,7 +3,7 @@
 
 One tick takes over a whole group of answers, such as the delivery address for billing.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Billing and delivery address, contact on site and buyer, postal and home address.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Four to eight fields become one tick; Everybody knows it; Ticked from the start, most people do nothing at all
 - Costs: A tick that is overlooked sends the invoice to the wrong place; All or nothing: one different line means the whole group again
 - Seen in: Online checkouts (billing same as shipping), Named as an accepted way in WCAG 2.2, 3.3.7, Insurance, tax and enrolment forms
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/same-as-checkbox.html (add `?state=different-address`, `?state=delivery-incomplete`, `?state=pick-up`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/same-as-checkbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/same-as-checkbox-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/same-as-checkbox.html (add `?state=different-address`, `?state=delivery-incomplete`, `?state=pick-up`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/previews/same-as-checkbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/previews/same-as-checkbox-phone.jpg)
 
 ## Anatomy
 
@@ -70,13 +70,13 @@ The groups stand one below the other. The summary matters more here, because the
 
 ## The same job elsewhere
 
-- phone: The same tick, with a summary under it. See [Form fields on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/text-fields-on-phone/component.json): Each field brings the keyboard it needs, Next goes on to the next one, and the field you type in stays in view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/text-fields-on-phone/)
+- phone: The same tick, with a summary under it. See [Form fields on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/text-fields-on-phone/component.json): Each field brings the keyboard it needs, Next goes on to the next one, and the field you type in stays in view. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/text-fields-on-phone/)
 - voice: "Send the invoice to the same address?" Yes ends the topic.
 - kiosk: Two large buttons: Same address, Other address.
 - tablet: Both groups side by side.
 
 ## Also consider
 
-- [Saved address picker](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
-- [Autofill from a chosen record](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/autofill-from-record.md): Choose a customer and their email, terms and address fill in, each still open to change.
-- [Copies another field until you edit it](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/copies-until-changed.md): Writes itself from another field as you type there, and stops as soon as you edit it.
+- [Saved address picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
+- [Autofill from a chosen record](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/autofill-from-record.md): Choose a customer and their email, terms and address fill in, each still open to change.
+- [Copies another field until you edit it](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/copies-until-changed.md): Writes itself from another field as you type there, and stops as soon as you edit it.

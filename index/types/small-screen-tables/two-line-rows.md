@@ -3,7 +3,7 @@
 
 Each row becomes a two-line list item. Press it to see every field.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Finding one record among many and opening it: orders, invoices, contacts, bookings
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: About nine records on a screen, read at a glance; Feels like any list on a phone, so nothing has to be learned; Selecting and acting on many rows still works
 - Costs: Half the columns are a press away; Values have no labels, so the row must explain itself; Only one figure can be compared at a time: the shipping on one customer’s five invoices took four presses, against one in the frozen table
 - Seen in: Shopify Polaris (condensed index table)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/two-line-rows.html (add `?state=sorted-by-owing`, `?state=open`, `?state=selected`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/previews/two-line-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/previews/two-line-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/small-screen-tables/two-line-rows.html (add `?state=sorted-by-owing`, `?state=open`, `?state=selected`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/small-screen-tables/previews/two-line-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/small-screen-tables/previews/two-line-rows-phone.jpg)
 
 ## Anatomy
 
@@ -85,20 +85,20 @@ This is the phone form. Rows are at least 64 px high and the whole row is the ta
 
 ## The same job elsewhere
 
-- tablet: The list keeps its two lines at the left and the record opens beside it instead of over it. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- desktop: The two lines unfold into columns again, and a press on the row still opens the record. See [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- phone: When rows need one quick action each, a swipe can do it without opening them. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- tablet: The list keeps its two lines at the left and the record opens beside it instead of over it. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- desktop: The two lines unfold into columns again, and a press on the row still opens the record. See [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- phone: When rows need one quick action each, a swipe can do it without opening them. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - watch: Name and one figure on a row, the next five by date only. No search, no totals.
 - voice: Ask for one record by name and hear its first line; “more” reads the other facts in the order of the record.
-- Equivalent to [Plain table](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/plain-table.md) in Data tables: A few rows of facts under headings, with lines, stripes or borders. Nothing to press.
-- Equivalent to [Members table with roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
+- Equivalent to [Plain table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/plain-table.md) in Data tables: A few rows of facts under headings, with lines, stripes or borders. Nothing to press.
+- Equivalent to [Members table with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
 
 ## Also consider
 
-- [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/priority-columns.md): The table keeps the columns that fit. Press a row to unfold the others.
-- [Table as stacked cards](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/labelled-cards.md): Each row becomes a card that lists every field with its label.
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- Alternative to [Two lines in one cell](https://mj1618.github.io/handfeel-ux-library/index/types/table-cells/two-facts-in-one-cell.md) in Table cells: The main fact on top, a quieter second fact below, so half as many columns are needed.
+- [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/priority-columns.md): The table keeps the columns that fit. Press a row to unfold the others.
+- [Table as stacked cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/labelled-cards.md): Each row becomes a card that lists every field with its label.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Two lines in one cell](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/two-facts-in-one-cell.md) in Table cells: The main fact on top, a quieter second fact below, so half as many columns are needed.
 
 ## Tested by agents, not by people
 

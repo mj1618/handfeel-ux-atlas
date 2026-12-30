@@ -3,7 +3,7 @@
 
 What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Open days, trainings, customer evenings, online talks and anything with a day and a number of places.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You know early how many come; A no is as easy as a yes, so more people answer; The calendar entry does more than any reminder
 - Costs: People say yes and do not come, more so when it is free; Needs a page for the answers, places and changes; Useless when the day or the place is not fixed yet
 - Seen in: Google Calendar: Yes, No and Maybe at the top of the invitation email, Zoho Calendar: an answer in the email opens the page of the event, Really Good Emails: 56 examples, from invitation to the reminder on the day
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/event-invitation-email.html (add `?state=online-talk`, `?state=reminder-to-answer`, `?state=answer-page`, `?state=you-are-coming`, `?state=day-before`, `?state=full`, `?state=event-over`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/event-invitation-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/event-invitation-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/event-invitation-email.html (add `?state=online-talk`, `?state=reminder-to-answer`, `?state=answer-page`, `?state=you-are-coming`, `?state=day-before`, `?state=full`, `?state=event-over`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/event-invitation-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/event-invitation-email-phone.jpg)
 
 ## Anatomy
 
@@ -86,14 +86,14 @@ Yes goes across, Maybe and No share the line below. All three are in reach of th
 
 ## The same job elsewhere
 
-- phone: The entry in the calendar with the same three answers. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
-- watch: Next event with the time and the place. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
-- web page: The page behind the buttons, also for people without the email. See [Event invitation page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-invitation-page.md) in Event pages: Somebody invites you by name; answer Yes, Maybe or No with one press.
+- phone: The entry in the calendar with the same three answers. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/)
+- watch: Next event with the time and the place. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/)
+- web page: The page behind the buttons, also for people without the email. See [Event invitation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-invitation-page.md) in Event pages: Somebody invites you by name; answer Yes, Maybe or No with one press.
 - post: A printed card with the day, and a short address or code for the answer.
 
 ## Also consider
 
-- [Event invitation page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-invitation-page.md) in Event pages: Somebody invites you by name; answer Yes, Maybe or No with one press.
-- [Meeting invitation in the inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/invitation-with-answers.md) in Inbox pages: The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash.
-- [Webinar registration page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
-- [Promotion with an end date](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/promotion-with-an-end.md): A large headline with the offer, the last day right below it, one button and the terms.
+- [Event invitation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-invitation-page.md) in Event pages: Somebody invites you by name; answer Yes, Maybe or No with one press.
+- [Meeting invitation in the inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/invitation-with-answers.md) in Inbox pages: The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash.
+- [Webinar registration page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
+- [Promotion with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/promotion-with-an-end.md): A large headline with the offer, the last day right below it, one button and the terms.

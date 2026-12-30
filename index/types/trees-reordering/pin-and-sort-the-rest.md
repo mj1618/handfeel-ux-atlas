@@ -3,7 +3,7 @@
 
 Pin a few items at the top in your own order. A rule sorts everything below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md
 Rebuild it with the product's own components. 
 
 - Best for: Shop categories, help topics, project lists and dashboards where new items arrive and only the first few matter
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Stays right without work: new and sold-out items find their place; Four decisions instead of 148; One press puts something in the pinned block from anywhere
 - Costs: No say over the order below the pins; Old pins stay until somebody looks: show when they no longer make sense; Two lists to explain; A new pin goes last among the pins, so the very first place takes a second move
 - Seen in: SortLock for Shopify, Lineup for Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/pin-and-sort-the-rest.html (add `?state=nothing-pinned`, `?state=sorted-by-price`, `?state=new-product`, `?state=pin-sold-out`, `?state=full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/pin-and-sort-the-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/pin-and-sort-the-rest-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/pin-and-sort-the-rest.html (add `?state=nothing-pinned`, `?state=sorted-by-price`, `?state=new-product`, `?state=pin-sold-out`, `?state=full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/previews/pin-and-sort-the-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/previews/pin-and-sort-the-rest-phone.jpg)
 
 ## Anatomy
 
@@ -80,14 +80,14 @@ The same two lists, no pictures. The arrows are in a menu: Move to top, up, down
 
 - phone: Swipe right or hold to pin; pins stand above the list, as in message apps.
 - watch: Pins only: the first four, then "All" on the phone.
-- tv: A first row "Pinned", then rows by rule. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
-- car: Pinned favourites on top, the rest cut short while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- tv: A first row "Pinned", then rows by rule. See [List on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/)
+- car: Pinned favourites on top, the rest cut short while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
 
 ## Also consider
 
-- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
-- [Saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
-- [Customizable sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
+- [Saved view tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
+- [Customizable sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
 
 ## Tested by agents, not by people
 

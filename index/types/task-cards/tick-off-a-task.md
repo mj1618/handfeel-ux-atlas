@@ -3,7 +3,7 @@
 
 Press the circle: the line is crossed out, waits a moment with Undo, then joins the finished ones.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Personal lists and shared lists where several tasks are finished in a row.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press, no question; Undo is in the row, where the eye is; Nothing moves while you tick several
 - Costs: For four seconds the list shows done tasks among the open ones; Timing, undo, repeats and subtasks have to be thought through; The swipe is invisible: the circle must stay
 - Seen in: Trello
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/tick-off-a-task.html (add `?state=just-ticked`, `?state=all-done`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/tick-off-a-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/tick-off-a-task-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/tick-off-a-task.html (add `?state=just-ticked`, `?state=all-done`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/tick-off-a-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/tick-off-a-task-phone.jpg)
 
 ## Anatomy
 
@@ -72,13 +72,13 @@ Tap the circle or swipe the row to the right; a green ground with “Done” sho
 
 ## The same job elsewhere
 
-- phone: Swipe right for done, left for another day. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
-- watch: One tap ticks, the row stays, the same place takes it back. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
+- phone: Swipe right for done, left for another day. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/)
+- watch: One tap ticks, the row stays, the same place takes it back. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/)
 - voice: “Tick off the proposal.” It repeats the name and waits two seconds for “no”.
 
 ## Also consider
 
-- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/type-and-tick.md) in Task lists and task pages: Type a task with its date in one line, press Enter, tick it when done.
-- [Live shared checklist](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/shared-list-that-holds-still.md) in Task lists and task pages: Several people tick one list at once; rows never move, each tick shows who.
-- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
-- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
+- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/type-and-tick.md) in Task lists and task pages: Type a task with its date in one line, press Enter, tick it when done.
+- [Live shared checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/shared-list-that-holds-still.md) in Task lists and task pages: Several people tick one list at once; rows never move, each tick shows who.
+- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
+- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.

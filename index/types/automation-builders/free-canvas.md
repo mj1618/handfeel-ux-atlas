@@ -3,7 +3,7 @@
 
 Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Flows with many paths that split and meet again, built by specialists at a desk.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the whole and where paths join; Any order can be drawn, also a way back; People can group boxes in a way that means something
 - Costs: Every loose end has to be linked or ended by hand; Large maps need panning, zooming and searching; Hard with a keyboard or a screen reader unless there is a list too
 - Seen in: Shopify Flow, Intercom, n8n
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/free-canvas.html (add `?state=step-open`, `?state=add-step`, `?state=fit`, `?state=list`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/previews/free-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/previews/free-canvas-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/free-canvas.html (add `?state=step-open`, `?state=add-step`, `?state=fit`, `?state=list`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/free-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/free-canvas-phone.jpg)
 
 ## Anatomy
 
@@ -96,12 +96,12 @@ Opens as the list, with settings in a sheet, where steps can be added, changed a
 
 ## Also consider
 
-- [Vertical step builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/steps-downwards.md): Steps in one line from top to bottom; press a plus to add one, press a step to change it.
-- [Nested AND/OR groups](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/nested-groups.md) in Rule and condition builders: Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
-- [Decision table](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/decision-table.md) in Rule and condition builders: Every rule is a table row; the first row that fits decides what happens.
-- Alternative to [Journey builder canvas](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/journey-canvas.md) in Customer journey builders: Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.
-- Alternative to [Whiteboard](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/whiteboard.md) in Canvas, whiteboard and drawing editors: An open surface for sticky notes, boxes and arrows that several people move at once.
-- Alternative to [Code editor](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/code-editor.md) in Code, query and formula editors: A script in your product, with suggestions, marked problems and a safe test run beside it.
+- [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md): Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- [Nested AND/OR groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/nested-groups.md) in Rule and condition builders: Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
+- [Decision table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/decision-table.md) in Rule and condition builders: Every rule is a table row; the first row that fits decides what happens.
+- Alternative to [Journey builder canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/journey-canvas.md) in Customer journey builders: Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.
+- Alternative to [Whiteboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/whiteboard.md) in Canvas, whiteboard and drawing editors: An open surface for sticky notes, boxes and arrows that several people move at once.
+- Alternative to [Code editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/code-editor.md) in Code, query and formula editors: A script in your product, with suggestions, marked problems and a safe test run beside it.
 
 ## Tested by agents, not by people
 

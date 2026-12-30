@@ -3,7 +3,7 @@
 
 Press the choices in your order. If your first cannot win, your vote goes to your second.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/polls.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One winner out of three to six similar choices: a name, a place, a board seat, what to build first.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Similar choices do not split the vote; The winner has more than half behind it
 - Costs: More work for each voter; The count has to be explained
 - Seen in: RankedVote, OpaVote
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/put-in-order.html (add `?state=empty`, `?state=result`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/put-in-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/put-in-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/put-in-order.html (add `?state=empty`, `?state=result`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/put-in-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/put-in-order-phone.jpg)
 
 ## Anatomy
 
@@ -76,5 +76,5 @@ The same. The handle is 32 px wide and drags with a finger; the three buttons on
 
 ## Also consider
 
-- [Poll with result bars](https://mj1618.github.io/handfeel-ux-library/index/types/polls/vote-then-bars.md): Press an answer, then see the bars. Press another answer to change your vote.
-- [Dot voting](https://mj1618.github.io/handfeel-ux-library/index/types/polls/dot-voting.md): You get five votes to spread. Put more than one on what you want most.
+- [Poll with result bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/vote-then-bars.md): Press an answer, then see the bars. Press another answer to change your vote.
+- [Dot voting](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/dot-voting.md): You get five votes to spread. Put more than one on what you want most.

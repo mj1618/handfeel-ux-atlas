@@ -3,7 +3,7 @@
 
 Many updates in one email: what waits for you on top, the rest grouped by topic.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that produce several events a day per person: projects, orders, comments, monitoring, courses.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One email instead of twenty, at a time people expect; What waits is found without signing in; Brings back people who have not been there for a week
 - Costs: Part of it is out of date when it is read; Skipped easily if the subject is the same every week; Hard to get right: a list of everything is as bad as twenty emails; Clearing it takes a trip per task: each opens its own page
 - Seen in: Sentry: a first alert at once, then summaries, ServiceNow: digests every hour, day or week, Postmark guide: several comments in one email
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/digest-email.html (add `?state=quiet-week`, `?state=busy-week`, `?state=how-often`, `?state=already-done`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/digest-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/digest-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/digest-email.html (add `?state=quiet-week`, `?state=busy-week`, `?state=how-often`, `?state=already-done`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/previews/digest-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/previews/digest-email-phone.jpg)
 
 ## Anatomy
 
@@ -82,18 +82,18 @@ Same order in one column. Each link has at least 44 px with its line, and the bo
 
 ## The same job elsewhere
 
-- phone: One quiet summary in the morning instead of single notifications. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
-- web page: The same summary at the top of the product after some days away. See [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- phone: One quiet summary in the morning instead of single notifications. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
+- web page: The same summary at the top of the product after some days away. See [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - voice: Reads what waits, then asks whether to go on with the news.
 
 ## Also consider
 
-- [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
-- [Grouped notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
-- [Unsubscribe page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
-- [Comment email you can reply to](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
-- Alternative to [Newsletter with several stories](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/newsletter-with-stories.md) in Newsletters and promotion emails: One large story on top, then three short ones with a small picture and a link each.
-- Alternative to [Task assigned email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/task-assigned-email.md): Says who gave you which task and until when, shows its text, and has one button to open it.
+- [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- [Grouped notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- [Unsubscribe page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
+- [Comment email you can reply to](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+- Alternative to [Newsletter with several stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/newsletter-with-stories.md) in Newsletters and promotion emails: One large story on top, then three short ones with a small picture and a link each.
+- Alternative to [Task assigned email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/task-assigned-email.md): Says who gave you which task and until when, shows its text, and has one button to open it.
 
 ## Tested by agents, not by people
 

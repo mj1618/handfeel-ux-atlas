@@ -3,7 +3,7 @@
 
 A board that leads a group: write alone, sort together, vote, then decide who does what.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Looking back at a project, choosing ideas and planning, with four to twelve people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody writes before anybody is influenced; No one has to explain the method; Ends with named tasks, not with a picture
 - Costs: Only one way of working; Somebody has to press on to the next step
 - Seen in: Metro Retro, Parabol
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/workshop-board.html (add `?state=group`, `?state=vote`, `?state=decide`, `?state=time-is-up`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/workshop-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/workshop-board-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/workshop-board.html (add `?state=group`, `?state=vote`, `?state=decide`, `?state=time-is-up`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/workshop-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/workshop-board-phone.jpg)
 
 ## Anatomy
 
@@ -70,10 +70,10 @@ Two notes beside each other, and groups under each other in one column. The step
 
 ## The same job elsewhere
 
-- phone: Only the voting, as a list. See [Dot voting](https://mj1618.github.io/handfeel-ux-library/index/types/polls/dot-voting.md) in Polls and date polls: You get five votes to spread. Put more than one on what you want most.
+- phone: Only the voting, as a list. See [Dot voting](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/dot-voting.md) in Polls and date polls: You get five votes to spread. Put more than one on what you want most.
 
 ## Also consider
 
-- [Whiteboard](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/whiteboard.md): An open surface for sticky notes, boxes and arrows that several people move at once.
-- [Dot voting](https://mj1618.github.io/handfeel-ux-library/index/types/polls/dot-voting.md) in Polls and date polls: You get five votes to spread. Put more than one on what you want most.
-- [Select rows, then click where they go](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-up-and-place.md) in Trees and reordering: Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
+- [Whiteboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/whiteboard.md): An open surface for sticky notes, boxes and arrows that several people move at once.
+- [Dot voting](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/dot-voting.md) in Polls and date polls: You get five votes to spread. Put more than one on what you want most.
+- [Select rows, then click where they go](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pick-up-and-place.md) in Trees and reordering: Tick rows, press Move, then click the gap where they should go. Nothing is dragged.

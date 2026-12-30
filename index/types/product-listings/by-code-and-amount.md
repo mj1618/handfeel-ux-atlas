@@ -3,7 +3,7 @@
 
 Type a code and a quantity per line, paste a list, or load an earlier order.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Wholesale and trade customers who order often and know the codes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Forty lines in a few minutes, hands on the keys; Mistakes are found per line, before the basket; Last month’s order is two presses away
 - Costs: Useless to somebody who does not know the range; Hardly any pictures, so nothing new is discovered; Poor on a phone for more than ten lines
 - Seen in: Adobe Commerce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/by-code-and-amount.html (add `?state=empty`, `?state=unknown`, `?state=order-again`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/by-code-and-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/by-code-and-amount-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/by-code-and-amount.html (add `?state=empty`, `?state=unknown`, `?state=order-again`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/by-code-and-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/by-code-and-amount-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ Each line is a small block, with the names "Code or name" and "Qty" inside the e
 ## The same job elsewhere
 
 - phone: Scan the shelf label with the camera, set the quantity, scan the next.
-- desktop: The same lines as a grid with arrow keys between all cells. See [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- desktop: The same lines as a grid with arrow keys between all cells. See [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - voice: "Twelve Alder lamps in brass", repeated back with the price.
 - terminal: One command that takes codes and quantities, or a file.
-- Equivalent to [Variant order table](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
+- Equivalent to [Variant order table](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
 
 ## Also consider
 
-- [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
-- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md): Choose version, pack and quantity on the card. The basket stays open beside it.
-- [Orders table for business buyers](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
-- Alternative to [Quantity discount](https://mj1618.github.io/handfeel-ux-library/index/types/price-displays/cheaper-by-quantity.md) in Prices and sale badges: A small table of prices by quantity; your step is marked, the next one is named.
-- Alternative to [Reorder home page](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/reorder-home-page.md) in Storefront: finding and buying: The shop opens with your last order filled in. Change the numbers and send it.
+- [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md): Choose version, pack and quantity on the card. The basket stays open beside it.
+- [Orders table for business buyers](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
+- Alternative to [Quantity discount](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/cheaper-by-quantity.md) in Prices and sale badges: A small table of prices by quantity; your step is marked, the next one is named.
+- Alternative to [Reorder home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/reorder-home-page.md) in Storefront: finding and buying: The shop opens with your last order filled in. Change the numbers and send it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Pick your face at the start. Some ask for a PIN, and a child’s cannot be left.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Video, music, games and learning at home, and shared tablets at work.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press, no password; Lists, limits and history stay apart; A child’s profile keeps its limits
 - Costs: One more screen at each start; Without a PIN anybody can be anybody; Somebody has to keep the list tidy
 - Seen in: Netflix, Plex, Roku (kid mode with a PIN), YouTube Kids
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/profile-picker.html (add `?state=pin`, `?state=child`, `?state=manage-profiles`, `?state=full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/profile-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/profile-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/profile-picker.html (add `?state=pin`, `?state=child`, `?state=manage-profiles`, `?state=full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/profile-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/profile-picker-phone.jpg)
 
 ## Anatomy
 
@@ -80,16 +80,16 @@ Two faces in a row. The PIN field brings up the number keyboard.
 
 ## The same job elsewhere
 
-- tv: A row of large faces, moved with the arrows of the remote. The PIN is a row of digits. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/)
-- tablet: Names of the shift, then a PIN. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/)
-- console: The controller that presses the button decides who plays. See [Sign-in on a game console](https://mj1618.github.io/handfeel-ux-library/components/console/sign-in-on-console/component.json): Pick your picture, press your four buttons, play. Children and guests go straight in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/sign-in-on-console/)
+- tv: A row of large faces, moved with the arrows of the remote. The PIN is a row of digits. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/)
+- tablet: Names of the shift, then a PIN. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/)
+- console: The controller that presses the button decides who plays. See [Sign-in on a game console](https://mj1618.github.io/handfeel-ux-atlas/components/console/sign-in-on-console/component.json): Pick your picture, press your four buttons, play. Children and guests go straight in. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/console/sign-in-on-console/)
 - phone: Two in a row, and the phone remembers its owner.
 - voice: The voice itself tells who is speaking.
-- car: The key or phone in the car picks the driver. See [Sign-in in a car](https://mj1618.github.io/handfeel-ux-library/components/car/sign-in-on-car/component.json): Parked: scan a code with your phone. Driving: the code is gone, and you listen without an account. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/sign-in-on-car/)
+- car: The key or phone in the car picks the driver. See [Sign-in in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/sign-in-on-car/component.json): Parked: scan a code with your phone. Driving: the code is gone, and you listen without an account. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/sign-in-on-car/)
 
 ## Also consider
 
-- [Account chooser](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
-- [PIN keypad](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/pin-keypad.md) in ID, tax, PIN and expiry date fields: Press four digits on a keypad, or touch the fingerprint sensor.
-- [Workspace picker page](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/picker-page.md) in Account and workspace switchers: After sign-in, a full page asks which company to open.
+- [Account chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- [PIN keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/pin-keypad.md) in ID, tax, PIN and expiry date fields: Press four digits on a keypad, or touch the fingerprint sensor.
+- [Workspace picker page](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/picker-page.md) in Account and workspace switchers: After sign-in, a full page asks which company to open.

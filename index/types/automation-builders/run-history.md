@@ -3,7 +3,7 @@
 
 One row per person, one column per step: see who got what, who is stuck, and carry on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that rely on automations with customers, and support staff who are asked why somebody got no answer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers why somebody did not get it in one search; One cause is repaired once, for everybody it stopped; Shows where people wait now, not only what failed
 - Costs: Each step needs its state stored for every person; Long automations have more steps than columns fit; Going on from the middle is hard to build safely
 - Seen in: Zapier, Shopify Flow, Airtable, Jira
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/run-history.html (add `?state=stopped-run`, `?state=did-not-start`, `?state=all-well`, `?state=no-runs`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/previews/run-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/previews/run-history-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/run-history.html (add `?state=stopped-run`, `?state=did-not-start`, `?state=all-well`, `?state=no-runs`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/run-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/run-history-phone.jpg)
 
 ## Anatomy
 
@@ -80,21 +80,21 @@ Each person is one row with the name at the left and only the step they are at n
 ## The same job elsewhere
 
 - phone: The list with the current step only, and a notice when somebody is stopped.
-- watch: Only the notice: 3 people stopped. Carry on, or later at the desk. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- watch: Only the notice: 3 people stopped. Carry on, or later at the desk. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
 - terminal: A list of runs with a state each, and a command that resumes one from its failed step.
 - tablet: The table with the drawer over its right half.
 
 ## Also consider
 
-- [Automation test run](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/try-it-first.md): Choose a real person and see every email and task they would get, with nothing sent.
-- [Searchable audit log](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
-- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
-- [Webhook delivery log](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/what-was-sent.md) in Integrations, API keys and webhooks: Every message sent to another system: open it, read the answer, send it again.
-- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- [Run log with filters](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
-- [Automation history on a record](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/record-activity.md) in Automation overviews and runs: On the order itself: what automations will send, what they sent, and why some did not run.
-- Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
-- Alternative to [Journey report with people per step](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/journey-people-report.md) in Customer journey builders: A table of steps with who waits, who went on and who left; open a step to see the people.
+- [Automation test run](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/try-it-first.md): Choose a real person and see every email and task they would get, with nothing sent.
+- [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
+- [Webhook delivery log](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/what-was-sent.md) in Integrations, API keys and webhooks: Every message sent to another system: open it, read the answer, send it again.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- [Run log with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
+- [Automation history on a record](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/record-activity.md) in Automation overviews and runs: On the order itself: what automations will send, what they sent, and why some did not run.
+- Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
+- Alternative to [Journey report with people per step](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/journey-people-report.md) in Customer journey builders: A table of steps with who waits, who went on and who left; open a step to see the people.
 
 ## Tested by agents, not by people
 

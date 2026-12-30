@@ -3,7 +3,7 @@
 
 Record yourself or the screen in the chat, look at it, send it; it plays in place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small teams, coaching, sales and families: showing how, or a personal answer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Quicker than writing it down; Voice and face carry the tone; Stays in the chat
 - Costs: Slow to go through again; Needs camera, sound and quiet
 - Seen in: Telegram, Slack
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/video-message.html (add `?state=playing`, `?state=with-text`, `?state=ready`, `?state=screen`, `?state=recording`, `?state=review`, `?state=camera-blocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/video-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/video-message-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/video-message.html (add `?state=playing`, `?state=with-text`, `?state=ready`, `?state=screen`, `?state=recording`, `?state=review`, `?state=camera-blocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/video-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/video-message-phone.jpg)
 
 ## Anatomy
 
@@ -73,7 +73,7 @@ Opens with the front camera, full width. Hold to record and let go to stop is a 
 
 ## The same job elsewhere
 
-- phone: Hold the button to record, slide up to keep recording. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/)
+- phone: Hold the button to record, slide up to keep recording. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-atlas/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/hold-slide-lock-voice-note/)
 - watch: Plays small, or only the sound and the text.
 - tv: Plays full screen, answer from the phone.
 - car: Only the sound, or the text read aloud.
@@ -81,6 +81,6 @@ Opens with the front camera, full width. Hold to record and let go to stop is a 
 
 ## Also consider
 
-- [Video link with its own page](https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds/video-link-page.md): Share one link; the page plays the video, shows its text and takes comments at a moment.
-- [Chat message with files and photos](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
-- [Video and audio pages](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.
+- [Video link with its own page](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/video-link-page.md): Share one link; the page plays the video, shows its text and takes comments at a moment.
+- [Chat message with files and photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
+- [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.

@@ -3,7 +3,7 @@
 
 A few tiles of different sizes; the biggest one matters most.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Overviews, feature sections and front pages with four to nine different things
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what matters before reading; Picture, figure, chart and quote fit together; Fills one screen with clean edges
 - Costs: Must be planned by hand for every width; Breaks when a tile is added or taken away; Hard to scan for one fact
 - Seen in: Apple product summaries, Tabler
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/planned-mosaic.html (add `?state=middle`, `?state=narrow`, `?state=missing`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/planned-mosaic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/planned-mosaic-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/planned-mosaic.html (add `?state=middle`, `?state=narrow`, `?state=missing`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/previews/planned-mosaic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/previews/planned-mosaic-phone.jpg)
 
 ## Anatomy
 
@@ -73,20 +73,20 @@ Two columns. The large and wide tiles take the full width, the two number tiles 
 
 ## The same job elsewhere
 
-- phone: Home screen widgets: the same tile in small, wide and large, each with its own content. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/)
+- phone: Home screen widgets: the same tile in small, wide and large, each with its own content. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ux-atlas/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/breakpoint-widget-resizer/)
 - tablet: Three or four columns, planned separately for upright and sideways.
 - tv: Six tiles at most, moved through with the arrows, large text.
 - watch: One tile per screen, in order of importance.
-- Equivalent to [Portfolio grid profile](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/portfolio-grid-profile.md) in Public profile pages: A page full of work pictures, with the person in one slim line on top.
+- Equivalent to [Portfolio grid profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/portfolio-grid-profile.md) in Public profile pages: A page full of work pictures, with the person in one slim line on top.
 
 ## Also consider
 
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
-- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
-- [Bento feature grid](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/bento-feature-grid.md) in Feature sections: Tiles of different sizes, each with a cropped picture; the biggest matters most.
-- Alternative to [Featured post with card grid](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
-- Alternative to [Large lead article](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/large-lead-article.md) in Article cards, lists and related articles: One article large, three small ones beside it; the size says which matters most.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
+- [Bento feature grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/bento-feature-grid.md) in Feature sections: Tiles of different sizes, each with a cropped picture; the biggest matters most.
+- Alternative to [Featured post with card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
+- Alternative to [Large lead article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/large-lead-article.md) in Article cards, lists and related articles: One article large, three small ones beside it; the size says which matters most.
 
 ## Tested by agents, not by people
 

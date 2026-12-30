@@ -3,7 +3,7 @@
 
 Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/image-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sellers, hosts and authors who take photos with a phone in poor light
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press repairs most dark photos; The line shows before and after on the same spot; Sliders say in numbers what the filter did
 - Costs: Easy to overdo; Photos of one shop start to differ from each other; People without practice do not know which slider to move
 - Seen in: Google Photos, Google Docs
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/filters-adjustments.html (add `?state=mono`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/previews/filters-adjustments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/previews/filters-adjustments-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/filters-adjustments.html (add `?state=mono`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/filters-adjustments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/filters-adjustments-phone.jpg)
 
 ## Anatomy
 
@@ -71,9 +71,9 @@ The photo stays at the top while the tools scroll under it. Filters are one row 
 
 - phone: Swipe over the photo to go through the filters, hold it to see the original.
 - tablet: Same, tools at the side.
-- desktop: Colour wheels for experts. See [Tonal Range Colour Wheels](https://mj1618.github.io/handfeel-ux-library/components/desktop/tonal-range-colour-wheels/component.json): Push shadows, midtones and highlights toward any hue on three trackballs while a live scope proves what you did. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/tonal-range-colour-wheels/)
+- desktop: Colour wheels for experts. See [Tonal Range Colour Wheels](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/tonal-range-colour-wheels/component.json): Push shadows, midtones and highlights toward any hue on three trackballs while a live scope proves what you did. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/tonal-range-colour-wheels/)
 
 ## Also consider
 
-- [Edit with a prompt](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/ai-edit-prompt.md): Write what should change. Three new versions appear beside the original.
-- [Batch edit photos](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/batch-edit.md): Set shape, background and light once for all photos, and check only the doubtful ones.
+- [Edit with a prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/ai-edit-prompt.md): Write what should change. Three new versions appear beside the original.
+- [Batch edit photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/batch-edit.md): Set shape, background and light once for all photos, and check only the doubtful ones.

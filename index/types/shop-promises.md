@@ -5,7 +5,7 @@ Take away the last doubts before paying.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: trust badges, trust signals, guarantee icons, USP bar, benefits bar, free shipping bar, icons with text, delivery and returns information, shipping policy, return policy, money-back guarantee, service promises, reassurance, payment icons, accepted payment methods, we accept, payment logos in footer, ways to pay, buy now pay later message, instalment message.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Trust badge strip (`promise-strip`)
 
 A row of icons with short promises: free delivery, returns, warranty, payment. Best for: The home page and category pages of nearly every shop, for visitors who do not know it yet. Avoid when: It would be the only place that says what delivery costs.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promise-strip.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promise-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promise-strip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/promise-strip.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promise-strip.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promise-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promise-strip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/promise-strip.html)
 
 ### 2. Delivery and returns beside the buy button (`promises-beside-buy-button`)
 
 Under Add to cart: the arrival day for your postcode, the last return day, the warranty. Best for: Every product page. This is where people decide. Avoid when: You cannot say a day you will keep. Then give a range.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promises-beside-buy-button.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promises-beside-buy-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promises-beside-buy-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/promises-beside-buy-button.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promises-beside-buy-button.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promises-beside-buy-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promises-beside-buy-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/promises-beside-buy-button.html)
 
 ### 3. Promises at the cart total (`promises-in-cart`)
 
 What is missing for free delivery above the total, arrival and return days below the button. Best for: Shops with free delivery from an amount, and carts people leave when they see the total. Avoid when: Delivery is always free or always the same. Then the lines under the button are enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promises-in-cart.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promises-in-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promises-in-cart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/promises-in-cart.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promises-in-cart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promises-in-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promises-in-cart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/promises-in-cart.html)
 
 ### 4. Delivery and returns accordion (`delivery-returns-accordion`)
 
 Four questions about this product. The short answer shows even while they are closed. Best for: Furniture, large or dear goods, and anything people ask support about before buying. Avoid when: The answer is one line. Then put it beside the buy button and stop.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/delivery-returns-accordion.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/delivery-returns-accordion.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/delivery-returns-accordion-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/delivery-returns-accordion.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/delivery-returns-accordion.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/delivery-returns-accordion.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/delivery-returns-accordion-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/delivery-returns-accordion.html)
 
 ### 5. Reassurance beside checkout fields (`reassurance-at-checkout-fields`)
 
 One short reason under each field: why the phone, who sees the card, what you can undo. Best for: Any checkout that asks for a phone number or a card. Avoid when: You cannot keep what the line says, such as "no newsletter".
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/reassurance-at-checkout-fields.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/reassurance-at-checkout-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/reassurance-at-checkout-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/reassurance-at-checkout-fields.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/reassurance-at-checkout-fields.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/reassurance-at-checkout-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/reassurance-at-checkout-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/reassurance-at-checkout-fields.html)
 
 ### 6. Ways to pay strip (`ways-to-pay-strip`)
 
 A row of small marks for card, wallet, bank, instalments and invoice; press one for its terms. Best for: Shops with more than the usual card: instalments, invoice, bank transfer, or visitors from several countries. Avoid when: You take only cards. One line, "Pay by card, no fee", says it.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/ways-to-pay-strip.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/ways-to-pay-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/ways-to-pay-strip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/ways-to-pay-strip.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/ways-to-pay-strip.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/ways-to-pay-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/ways-to-pay-strip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/ways-to-pay-strip.html)
 
 ### 7. Promise grid section (`promise-grid-section`)
 
 A home page section: six promises with icon, heading, two sentences and a figure as proof. Best for: Shops that win by service, and dear goods from a shop nobody knows. Avoid when: The home page is mainly for people who know you and want products.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promise-grid-section.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promise-grid-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promise-grid-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/promise-grid-section.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promise-grid-section.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promise-grid-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promise-grid-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/promise-grid-section.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ A home page section: six promises with icon, heading, two sentences and a figure
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages.md), [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md), [Footers](https://mj1618.github.io/handfeel-ux-library/index/types/footers.md), [Payment fields](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=shop-promises. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=shop-promises. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises.json

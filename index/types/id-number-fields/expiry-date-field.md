@@ -3,7 +3,7 @@
 
 Month and year in one box, as printed, read back in words.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bank cards, IDs, certificates, medicine and food packs.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Four digits, no lists; Any way of writing it works; Reading it back shows a mistake at once; Autofill can fill it
 - Costs: The slash that appears surprises some people; Month and year can be swapped: 09 and 10 look alike
 - Seen in: Card forms nearly everywhere, GOV.UK (follow the order on the card), web.dev (cc-exp)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/expiry-date-field.html (add `?state=try-it`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/previews/expiry-date-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/previews/expiry-date-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/id-number-fields/expiry-date-field.html (add `?state=try-it`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/id-number-fields/previews/expiry-date-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/id-number-fields/previews/expiry-date-field-phone.jpg)
 
 ## Anatomy
 
@@ -72,13 +72,13 @@ Number keyboard. On a phone the card number and the date stand under each other,
 
 ## The same job elsewhere
 
-- phone: In one line with number and code, moving on by itself. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/)
-- desktop: The whole card form around this field. See [Card details form](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/stacked-card-form.md) in Payment fields: Number, expiry, security code and name, each in its own labelled field.
-- kiosk: Month and year as large buttons. See [Date of birth at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/date-time-fields-on-kiosk/component.json): Asks for the day, then the month, then the year, one big pad at a time, and reads the date back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/date-time-fields-on-kiosk/)
+- phone: In one line with number and code, moving on by itself. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-atlas/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/single-line-card-field/)
+- desktop: The whole card form around this field. See [Card details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/stacked-card-form.md) in Payment fields: Number, expiry, security code and name, each in its own labelled field.
+- kiosk: Month and year as large buttons. See [Date of birth at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/date-time-fields-on-kiosk/component.json): Asks for the day, then the month, then the year, one big pad at a time, and reads the date back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/date-time-fields-on-kiosk/)
 
 ## Also consider
 
-- [Card details form](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/stacked-card-form.md) in Payment fields: Number, expiry, security code and name, each in its own labelled field.
-- [Single-line card field](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/single-line-card-field.md) in Payment fields: Number, expiry and code in one box that moves on by itself.
-- [Date and time fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
-- [Fill from a photo](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/fill-from-photo.md): Take a photo of the paper, then check each number beside its cut-out.
+- [Card details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/stacked-card-form.md) in Payment fields: Number, expiry, security code and name, each in its own labelled field.
+- [Single-line card field](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/single-line-card-field.md) in Payment fields: Number, expiry and code in one box that moves on by itself.
+- [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md): Take a photo of the paper, then check each number beside its cut-out.

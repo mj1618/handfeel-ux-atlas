@@ -3,7 +3,7 @@
 
 All jobs on one page: those that need you on top, then those at work, then the finished ones.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/agent-work.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who hand over three or more jobs a day, and teams that share one assistant.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: What waits for a person is found at once; Questions are answered without opening the job; Finished, failed and stopped jobs can be found again
 - Costs: Another page to visit, so it needs notifications; One line per job hides a wrong path; Short questions only, others need the job itself
 - Seen in: Claude Code (agent view: needs input, working, completed), Zapier Agents (activity with Needs action), GitHub Copilot (agent sessions)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/all-that-is-running.html (add `?state=task-open`, `?state=nothing-waiting`, `?state=everyone`, `?state=limit`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/all-that-is-running.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/all-that-is-running-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/all-that-is-running.html (add `?state=task-open`, `?state=nothing-waiting`, `?state=everyone`, `?state=limit`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/all-that-is-running.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/all-that-is-running-phone.jpg)
 
 ## Anatomy
 
@@ -81,14 +81,14 @@ The same three groups, edge to edge. Bars and times go away, the count stays in 
 
 - phone: A notification with the question and up to 3 answers. The list opens behind it.
 - watch: Only the jobs that need you: the question and 2 answers.
-- desktop: For one long job with many open questions: which one has the most work resting on it. See [Ripening Question Tray](https://mj1618.github.io/handfeel-ux-library/components/desktop/ripening-question-tray/component.json): See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/ripening-question-tray/)
+- desktop: For one long job with many open questions: which one has the most work resting on it. See [Ripening Question Tray](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ripening-question-tray/component.json): See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ripening-question-tray/)
 - terminal: One line per job, grouped the same way. Space to look in, a number key to answer.
 
 ## Also consider
 
-- [Background task tray](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
-- [Agent step log](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/steps-in-plain-words.md): A list of steps in plain words: done, running now and still to come. Open one to see the work.
-- [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
-- [Task assigned to an agent](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/agent-as-assignee.md): Pick the assistant as the assignee of a task. It reports and asks in the task’s comments.
-- [Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
-- [Agent task dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/agent-task-dashboard.md) in AI product pages: All tasks you handed over in one list, the ones that wait for you on top, with proof beside each question.
+- [Background task tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
+- [Agent step log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/steps-in-plain-words.md): A list of steps in plain words: done, running now and still to come. Open one to see the work.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- [Task assigned to an agent](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/agent-as-assignee.md): Pick the assistant as the assignee of a task. It reports and asks in the task’s comments.
+- [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- [Agent task dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/agent-task-dashboard.md) in AI product pages: All tasks you handed over in one list, the ones that wait for you on top, with proof beside each question.

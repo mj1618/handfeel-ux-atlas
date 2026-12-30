@@ -3,7 +3,7 @@
 
 A narrow panel beside the message shows who is writing and what is open.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Shared inboxes, help desks, chat and phone teams that answer many people a day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No searching: the customer is found by address or number; Facts go into the reply with one press; Unknown and shared addresses are handled openly
 - Costs: Takes a quarter of the window; A wrong match looks as sure as a right one, unless you say how it was made; Only a few facts fit, and every team wants others
 - Seen in: Zendesk, Front, Intercom
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/customer-context-panel.html (add `?state=unknown`, `?state=several-found`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/customer-context-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/customer-context-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/customer-context-panel.html (add `?state=unknown`, `?state=several-found`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/customer-context-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/customer-context-panel-phone.jpg)
 
 ## Anatomy
 
@@ -73,19 +73,19 @@ The panel becomes one line under the subject: name, the most pressing news (“N
 
 ## The same job elsewhere
 
-- phone: A line under the subject that pulls up into a sheet with the same parts. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
-- watch: Name and one open matter while it rings. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/)
+- phone: A line under the subject that pulls up into a sheet with the same parts. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
+- watch: Name and one open matter while it rings. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/)
 - car: The name and one open matter are spoken before the call connects.
-- tablet: Beside the message when held wide, a sheet when held tall. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- tablet: Beside the message when held wide, a sheet when held tall. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 
 ## Also consider
 
-- [Profile hover card](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.
-- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
-- [Inbox pages](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
-- Alternative to [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- Alternative to [Three-column record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/three-column-record-page.md) in Record pages and their headers: Details at the left, activity in the middle, related records at the right.
-- Alternative to [Record page with highlights strip](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
+- [Profile hover card](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.
+- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
+- [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
+- Alternative to [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- Alternative to [Three-column record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/three-column-record-page.md) in Record pages and their headers: Details at the left, activity in the middle, related records at the right.
+- Alternative to [Record page with highlights strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Write the form like a page of text; type / to turn a line into a question.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short forms written by people who live in documents and notes, and products that already have a block editor.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fastest way to write a new form from the keyboard; The page is the form, with no panels around it; Text, headings and questions mix freely
 - Costs: The / has to be discovered; Settings hide behind a small handle; Hard to build well: cursor, Enter, Backspace and undo must feel like text
 - Seen in: Tally
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/document-style-builder.html (add `?state=blank`, `?state=slash-menu`, `?state=condition`, `?state=errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/document-style-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/document-style-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/document-style-builder.html (add `?state=blank`, `?state=slash-menu`, `?state=condition`, `?state=errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/previews/document-style-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/previews/document-style-builder-phone.jpg)
 
 ## Anatomy
 
@@ -86,7 +86,7 @@ One column. The handle stands at the right and is always visible. A button above
 
 ## Also consider
 
-- [Block editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.
-- [Slash menu](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
-- [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/paste-or-describe.md): Paste your questions, or describe the form, and check the form it makes beside it.
-- [Inline question cards](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/inline-question-cards.md): Press a question and it opens as a card where you edit everything about it.
+- [Block editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.
+- [Slash menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+- [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/paste-or-describe.md): Paste your questions, or describe the form, and check the form it makes beside it.
+- [Inline question cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/inline-question-cards.md): Press a question and it opens as a card where you edit everything about it.

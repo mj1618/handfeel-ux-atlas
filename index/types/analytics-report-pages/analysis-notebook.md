@@ -3,7 +3,7 @@
 
 A document of text and live charts that explains one question from top to bottom.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Reviews, one-time investigations and results that others have to believe
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The reasoning is kept, not only the chart; Readers need no training: it reads like an article; Charts and numbers in the text are live and can be run again later
 - Costs: Somebody has to write it; Words go out of date when the period moves; No good for a daily look
 - Seen in: Datadog, PostHog
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/analysis-notebook.html (add `?state=editing`, `?state=period-changed`, `?state=new`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/analysis-notebook.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/analysis-notebook-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/analysis-notebook.html (add `?state=editing`, `?state=period-changed`, `?state=new`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/analysis-notebook.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/analysis-notebook-phone.jpg)
 
 ## Anatomy
 
@@ -78,12 +78,12 @@ One column, no contents list. Edit stands beside the way back. While editing, th
 
 ## Also consider
 
-- [Written daily summary](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
-- [Metric tree](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
-- [Metric explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
-- [Article and blog post pages](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
-- Alternative to [Single report explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
-- Alternative to [Step-by-step query builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/step-by-step-query-builder.md) in Report builders: Stack steps such as keep, summarise and sort; each one shows how many rows are left.
+- [Written daily summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
+- [Metric tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
+- [Metric explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
+- [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
+- Alternative to [Single report explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
+- Alternative to [Step-by-step query builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/step-by-step-query-builder.md) in Report builders: Stack steps such as keep, summarise and sort; each one shows how many rows are left.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Only the failed block shows an error and Try again; the rest still works.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Dashboards and record pages that draw on several sources
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One weak source does not take the page; On a wide screen nothing moves when the part comes back; Yesterday's figures are one press away
 - Costs: Each block needs its own loading, failed and old state; Figures that depend on the block have to say so too; A block has little room: support is offered only after the second failure
 - Seen in: GitHub (Primer guidance on degraded pages), Products built with React error boundaries
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/one-part-failed.html (add `?state=still-failing`, `?state=stale`, `?state=many`, `?state=loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/one-part-failed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/one-part-failed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/one-part-failed.html (add `?state=still-failing`, `?state=stale`, `?state=many`, `?state=loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/one-part-failed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/one-part-failed-phone.jpg)
 
 ## Anatomy
 
@@ -74,18 +74,18 @@ Blocks stand one under the other in the usual order. A failed block shrinks to i
 
 ## The same job elsewhere
 
-- phone: The same card with the same message; pulling the page down tries every failed part at once. See [Progressive loading](https://mj1618.github.io/handfeel-ux-library/index/types/loading/piece-by-piece.md) in Loading states: Each part of the page appears as soon as it is ready, without waiting for the rest.
+- phone: The same card with the same message; pulling the page down tries every failed part at once. See [Progressive loading](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/piece-by-piece.md) in Loading states: Each part of the page appears as soon as it is ready, without waiting for the rest.
 - watch: The last value stays with its time, "$14.20, yesterday". No message, no button.
 - panel: The value is crossed out or shown as dashes with "No signal since 14:32", never as the last number without a time.
 
 ## Also consider
 
-- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/broken-try-again.md): Shows your unsaved work, keeps it, and tries again by itself.
-- [Progressive loading](https://mj1618.github.io/handfeel-ux-library/index/types/loading/piece-by-piece.md) in Loading states: Each part of the page appears as soon as it is ready, without waiting for the rest.
-- [Alert box](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
-- Alternative to [First-use empty state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
-- Alternative to [AI error message with retry](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-error-with-retry.md) in AI warnings and limits: Says in the chat why no full answer came, keeps what is there, and offers the step that helps.
-- Alternative to [Technical details of an error](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/error-details.md) in Results, celebrations and error details: Plain words first. The code, time and version are folded below, with one button to copy them.
+- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/broken-try-again.md): Shows your unsaved work, keeps it, and tries again by itself.
+- [Progressive loading](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/piece-by-piece.md) in Loading states: Each part of the page appears as soon as it is ready, without waiting for the rest.
+- [Alert box](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
+- Alternative to [First-use empty state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+- Alternative to [AI error message with retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-error-with-retry.md) in AI warnings and limits: Says in the chat why no full answer came, keeps what is there, and offers the step that helps.
+- Alternative to [Technical details of an error](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/error-details.md) in Results, celebrations and error details: Plain words first. The code, time and version are folded below, with one button to copy them.
 
 ## Tested by agents, not by people
 

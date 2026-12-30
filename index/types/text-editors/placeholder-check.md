@@ -3,7 +3,7 @@
 
 Mark what is still missing while you write. Publish then names every gap that is left.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Articles, newsletters, offers and product texts where a price, date or name comes later from somebody else.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Writing goes on when a fact is missing; No "TK" or "[name]" goes out by accident; The note says what is missing and who has it
 - Costs: False alarms on real brackets, though "This is meant" settles each once; Typing ??, then Tab for the note, has to be learned; Finds marked gaps, not facts that are wrong
 - Seen in: Ghost, Buttondown, PandaDoc, Contract & Proposal Preflight for Google Docs
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/placeholder-check.html (add `?state=none`, `?state=new-gap`, `?state=leftover`, `?state=publish`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/placeholder-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/placeholder-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/placeholder-check.html (add `?state=none`, `?state=new-gap`, `?state=leftover`, `?state=publish`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/placeholder-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/placeholder-check-phone.jpg)
 
 ## Anatomy
 
@@ -91,18 +91,18 @@ The foot sits above the keyboard with the count at the left and Fill in later at
 ## The same job elsewhere
 
 - phone: Count and Fill in later on the bar above the keyboard; a gap can be filled by dictating or from the share sheet.
-- email: The same moment in a mail: pressing Send names what does not add up before it goes out. See [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
+- email: The same moment in a mail: pressing Send names what does not add up before it goes out. See [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
 - watch: Not for writing: a colleague gets "Price for New Zealand returns?" and answers with one number, which fills the gap.
 - terminal: A check before the text is merged: lists file, line and sentence for every TK, XXX and [name], and stops.
 - voice: While dictating, say "fill in later, price from Noor" and go on with the sentence.
 
 ## Also consider
 
-- [Guided template editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/guided-template.md): The headings are there; each asks a question, and your answer becomes the text.
-- [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
-- [Publish checklist](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
-- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
-- Alternative to [Text with merge fields](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/text-with-merge-fields.md) in Message and email templates: Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
+- [Guided template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/guided-template.md): The headings are there; each asks a question, and your answer becomes the text.
+- [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
+- [Publish checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
+- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
+- Alternative to [Text with merge fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/text-with-merge-fields.md) in Message and email templates: Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
 
 ## Tested by agents, not by people
 

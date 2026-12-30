@@ -3,7 +3,7 @@
 
 Four fixed parts: what the patient says, what you find, what you think, the plan.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-records.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics where colleagues read each other’s notes, and visits that are billed or audited
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Same place for the same thing in every note; What is still empty is named before signing; Last visit is one press away, per part
 - Costs: More boxes to move through; Some facts fit two parts; Copied text can pile up
 - Seen in: OpenEMR, Open Dental
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/sectioned-visit-note.html (add `?state=empty`, `?state=missing`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/sectioned-visit-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/sectioned-visit-note-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/sectioned-visit-note.html (add `?state=empty`, `?state=missing`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/sectioned-visit-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/sectioned-visit-note-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ One column. Measurements two in a row. The banner takes three short lines, the f
 
 - phone: Same parts in one column, with dictation as the main way to write.
 - tablet: Two columns: the note at the left, last visit at the right.
-- desktop: The note in the middle of a three-column visit page. See [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
+- desktop: The note in the middle of a three-column visit page. See [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
 
 ## Also consider
 
-- [Free text note with shortcuts](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/note-with-shortcuts.md): Type .back and a paragraph appears. Tab jumps from blank to blank.
-- [AI visit note review](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
-- [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
-- [Live dictation](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/live-dictation.md) in Speaking instead of typing: Talk and watch the text appear. Grey words are still a guess, black ones have settled.
-- Alternative to [Video visit with notes beside](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/video-visit-with-notes.md) in Patient registration and requests: The patient on the left, your note, the record and messages on the right.
+- [Free text note with shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/note-with-shortcuts.md): Type .back and a paragraph appears. Tab jumps from blank to blank.
+- [AI visit note review](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
+- [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
+- [Live dictation](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/live-dictation.md) in Speaking instead of typing: Talk and watch the text appear. Grey words are still a guess, black ones have settled.
+- Alternative to [Video visit with notes beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-with-notes.md) in Patient registration and requests: The patient on the left, your note, the record and messages on the right.

@@ -3,7 +3,7 @@
 
 One press to like, one to take it back. The number changes at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-posts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Posts, comments, articles, products, answers: a light yes from many people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press, no words, no fear; The number tells others what is worth reading; Fits anywhere, down to a single heart
 - Costs: Says little: seen, liked and agreed look the same; Low numbers can discourage; Popular things get more popular
 - Seen in: LinkedIn, Mastodon
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/like-button.html (add `?state=liked`, `?state=who-likes-it`, `?state=signed-out`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/like-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/like-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/like-button.html (add `?state=liked`, `?state=who-likes-it`, `?state=signed-out`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/like-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/like-button-phone.jpg)
 
 ## Anatomy
 
@@ -73,7 +73,7 @@ At least 44 by 44 px, also for the heart alone. The list of people comes up from
 
 ## Also consider
 
-- [Up and down votes](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/up-and-down-votes.md): Two arrows and one score. The score decides the order of the answers.
-- [Reactions and quick poll](https://mj1618.github.io/handfeel-ux-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
-- [Ratings and reviews](https://mj1618.github.io/handfeel-ux-library/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.
-- [Message actions bar](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/actions-on-hover.md) in Message actions, replies and read receipts: Point at a message and a small bar offers react, reply, copy and more. On a phone, hold it.
+- [Up and down votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/up-and-down-votes.md): Two arrows and one score. The score decides the order of the answers.
+- [Reactions and quick poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
+- [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.
+- [Message actions bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions/actions-on-hover.md) in Message actions, replies and read receipts: Point at a message and a small bar offers react, reply, copy and more. On a phone, hold it.

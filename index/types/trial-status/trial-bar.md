@@ -3,7 +3,7 @@
 
 A line across the top says how many days are left, with a button to choose a plan.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trial-status.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with a time-limited trial. Build this first.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seen on every page without a visit to billing; One line answers how long, what then, and whether it costs; Gets louder only when it matters
 - Costs: Takes a line from every page; After a week it is easy to overlook; No room for comparing plans
 - Seen in: HEY, Specify, Tona, Dust
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/trial-bar.html (add `?state=last-day`, `?state=ended`, `?state=plan-chosen`, `?state=member`, `?state=hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/trial-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/trial-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/trial-status/trial-bar.html (add `?state=last-day`, `?state=ended`, `?state=plan-chosen`, `?state=member`, `?state=hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/trial-status/previews/trial-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/trial-status/previews/trial-bar-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ The text wraps to two or three lines with the button below it. The cross stays i
 
 ## Also consider
 
-- [Trial status in the sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/sidebar-trial-status.md): A small card in the menu shows the days left; press it to compare your use with the plans.
-- [Required action banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
-- [Deadline as text](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/deadline-as-text.md) in Countdowns and time left: A sentence with the day and the time left: Due Friday 8 January, in 11 days.
-- Alternative to [Trial ending notice](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-ending-notice.md): Three days before the end, one notice says what is charged and when, or that nothing is.
+- [Trial status in the sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/sidebar-trial-status.md): A small card in the menu shows the days left; press it to compare your use with the plans.
+- [Required action banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
+- [Deadline as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/deadline-as-text.md) in Countdowns and time left: A sentence with the day and the time left: Due Friday 8 January, in 11 days.
+- Alternative to [Trial ending notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-ending-notice.md): Three days before the end, one notice says what is charged and when, or that nothing is.

@@ -3,7 +3,7 @@
 
 A 2 px ring around the control you are on, only for the keyboard.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product, on every control
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One rule for all controls; Understood at once; Stays away from people who use a mouse
 - Costs: One colour is not seen on every background; Needs room around the control, or it is cut off
 - Seen in: Browsers show it by themselves and hide it after a mouse click, GOV.UK uses one focus style for links and one for fields everywhere
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/focus-ring.html (add `?state=walk`, `?state=mistakes`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/focus-ring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/focus-ring-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/focus-ring.html (add `?state=walk`, `?state=mistakes`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/focus-ring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/focus-ring-phone.jpg)
 
 ## Anatomy
 
@@ -67,13 +67,13 @@ Fingers do not need it, but keyboards on phones and tablets do. Keep the same ri
 ## The same job elsewhere
 
 - tablet: Same ring when a keyboard is attached.
-- tv: Far larger: size, frame and shadow. See [App layout on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/app-shells-on-tv/component.json): A strip of icons at the left opens into a menu when you press left. Back always leads one step nearer to it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/app-shells-on-tv/)
-- console: The chosen thing is framed at all times. See [App layout on a console](https://mj1618.github.io/handfeel-ux-library/components/console/app-shells-on-console/component.json): The shoulder buttons change the page from anywhere, and the search for players goes on at the top meanwhile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/app-shells-on-console/)
-- terminal: The line is shown in reverse. See [List in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/)
+- tv: Far larger: size, frame and shadow. See [App layout on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/app-shells-on-tv/component.json): A strip of icons at the left opens into a menu when you press left. Back always leads one step nearer to it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/app-shells-on-tv/)
+- console: The chosen thing is framed at all times. See [App layout on a console](https://mj1618.github.io/handfeel-ux-atlas/components/console/app-shells-on-console/component.json): The shoulder buttons change the page from anywhere, and the search for players goes on at the top meanwhile. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/console/app-shells-on-console/)
+- terminal: The line is shown in reverse. See [List in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/stacked-lists-on-terminal/)
 
 ## Also consider
 
-- [Two-colour ring](https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus/two-colour-ring.md): A light and a dark line together, seen on any colour or picture.
-- [Focused row or cell](https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus/focus-on-a-row.md): One Tab stop for the whole list. Arrow keys move a tinted row or cell.
-- [Buttons](https://mj1618.github.io/handfeel-ux-library/index/types/buttons.md): Let someone press to do something, and see that it worked.
-- Alternative to [TV focus](https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus/tv-focus.md): The tile you are on grows, lifts and gets a thick frame.
+- [Two-colour ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/two-colour-ring.md): A light and a dark line together, seen on any colour or picture.
+- [Focused row or cell](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/focus-on-a-row.md): One Tab stop for the whole list. Arrow keys move a tinted row or cell.
+- [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md): Let someone press to do something, and see that it worked.
+- Alternative to [TV focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/tv-focus.md): The tile you are on grows, lifts and gets a thick frame.

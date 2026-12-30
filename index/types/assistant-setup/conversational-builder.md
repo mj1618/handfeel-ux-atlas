@@ -3,7 +3,7 @@
 
 Say what it should do. It drafts every part, and you accept or correct each one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First-time makers, and products where each team member may make an assistant.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No empty form and no prompt writing; Each part says why it was chosen; A correction in one sentence shows as before and after
 - Costs: Two places to look, talk and draft; A vague wish such as "make it better" gets a question back; The product must place each sentence in the right part
 - Seen in: ChatGPT, Microsoft Copilot Studio
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/conversational-builder.html (add `?state=start`, `?state=unclear`, `?state=all-checked`, `?state=created`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/conversational-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/conversational-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/conversational-builder.html (add `?state=start`, `?state=unclear`, `?state=all-checked`, `?state=created`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/previews/conversational-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/previews/conversational-builder-phone.jpg)
 
 ## Anatomy
 
@@ -73,12 +73,12 @@ The draft comes first. The last reply and the input stay in a bar at the bottom 
 ## The same job elsewhere
 
 - phone: The same, with the bar at the bottom. Dictating the description works well.
-- voice: Describe it aloud. It reads one part at a time and waits for yes or a correction. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
-- terminal: The draft as a numbered plan: accept all, edit one, or say what to change. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- voice: Describe it aloud. It reads one part at a time and waits for yes or a correction. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/)
+- terminal: The draft as a numbered plan: accept all, edit one, or say what to change. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 
 ## Also consider
 
-- [Settings with a test chat](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/settings-with-test-chat.md): Settings on the left, a chat on the right that already uses them.
-- [Describe it, get a draft](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/describe-it.md) in First-run questions and templates: Write what your business does in a sentence, then correct the draft set-up.
-- [AI automation builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/describe-and-check.md) in Automation builders: Write what should happen in your own words, then answer questions about the drafted steps.
-- [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/paste-or-describe.md) in Form and field builders: Paste your questions, or describe the form, and check the form it makes beside it.
+- [Settings with a test chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/settings-with-test-chat.md): Settings on the left, a chat on the right that already uses them.
+- [Describe it, get a draft](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/describe-it.md) in First-run questions and templates: Write what your business does in a sentence, then correct the draft set-up.
+- [AI automation builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/describe-and-check.md) in Automation builders: Write what should happen in your own words, then answer questions about the drafted steps.
+- [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/paste-or-describe.md) in Form and field builders: Paste your questions, or describe the form, and check the form it makes beside it.

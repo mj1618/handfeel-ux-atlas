@@ -3,7 +3,7 @@
 
 Up to five links on top, the page in a centred column below.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Small products, customer portals and personal tools with three to five places
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The page has the full width and very little around it; Few choices, so nothing has to be learned; Forces the team to decide what matters; Feels light, close to a website
 - Costs: No room to grow. A sixth or seventh place breaks it; Lesser places are one step deeper; Long names or translations fill the line quickly; Wide screens stay partly empty
 - Seen in: Catalyst stacked layout, Windows apps with top navigation, HyperUI app shells
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/top-bar-only.html (add `?state=scrolled`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/top-bar-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/top-bar-only-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/app-shells/top-bar-only.html (add `?state=scrolled`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/app-shells/previews/top-bar-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/app-shells/previews/top-bar-only-phone.jpg)
 
 ## Anatomy
 
@@ -73,16 +73,16 @@ A 56 px bar with Menu, name and search. Menu lets a panel down from the bar, as 
 
 ## The same job elsewhere
 
-- phone: Five places fit a bar at the bottom, which saves the menu. Use it when people come back daily. See [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
-- tablet: Same bar with 44 px targets. See [Simple navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
+- phone: Five places fit a bar at the bottom, which saves the menu. Use it when people come back daily. See [Bottom tab bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- tablet: Same bar with 44 px targets. See [Simple navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
 - tv: The line of places on top works with left and right on a remote. Down goes into the page.
 - watch: Drop the bar. The places become a list that is the first screen.
 
 ## Also consider
 
-- [Sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
-- [Header and sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sections-on-top-pages-at-side.md): The top bar picks an area, the sidebar shows the pages of that area.
-- [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/tabs-below-on-phone.md): A sidebar on a computer, a bar with four places at the bottom of a phone.
+- [Sidebar layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
+- [Header and sidebar layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/sections-on-top-pages-at-side.md): The top bar picks an area, the sidebar shows the pages of that area.
+- [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/tabs-below-on-phone.md): A sidebar on a computer, a bar with four places at the bottom of a phone.
 
 ## Tested by agents, not by people
 

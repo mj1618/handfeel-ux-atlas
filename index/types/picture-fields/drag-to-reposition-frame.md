@@ -3,7 +3,7 @@
 
 The empty frame has the real shape; drop a picture in and drag it until it sits right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Covers, logos, product and page pictures: anything with a fixed shape on a page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The result is seen in its real place and size; No dialog and no second preview; Shows the right shape before anybody looks for a photo
 - Costs: Large frames take a lot of a form; Small frames are too small to position in; One crop only: other sizes need their own
 - Seen in: Notion (cover at the top of a page), Social networks (cover photo), Website builders (picture blocks)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/drag-to-reposition-frame.html (add `?state=empty`, `?state=repositioning`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/previews/drag-to-reposition-frame.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/previews/drag-to-reposition-frame-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/drag-to-reposition-frame.html (add `?state=empty`, `?state=repositioning`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/drag-to-reposition-frame.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/drag-to-reposition-frame-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ A press opens the photos of the phone. Dragging works with one finger inside the
 
 ## Also consider
 
-- [Image slots with crop](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
-- [Focal point with previews](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/focal-point.md) in Image editors: Put one point on what matters. Every shape of the photo is shown beside it.
-- [Profile picture upload](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/profile-picture-upload.md): The round picture with Change and Remove; a chosen photo is positioned in a circle.
+- [Image slots with crop](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
+- [Focal point with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/focal-point.md) in Image editors: Put one point on what matters. Every shape of the photo is shown beside it.
+- [Profile picture upload](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/profile-picture-upload.md): The round picture with Change and Remove; a chosen photo is positioned in a circle.

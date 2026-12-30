@@ -3,7 +3,7 @@
 
 Says why the sign-in did not work and whose turn it is, with one button that helps.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-in through a company or provider, invited workspaces, and a "Trouble signing in?" link under every form.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People know if they, their company or the provider must act; Every cause has a way on; Support gets a code instead of a photo of the screen
 - Costs: Each cause needs its own words and has to be recognised; Shows a stranger a little: a company name, who manages it
 - Seen in: Microsoft Entra: separate causes for not assigned, not in the directory and wrong kind of account
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/could-not-sign-you-in.html (add `?state=asked`, `?state=wrong-account`, `?state=cancelled`, `?state=provider-down`, `?state=blocked`, `?state=help`, `?state=support`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/could-not-sign-you-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/could-not-sign-you-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/could-not-sign-you-in.html (add `?state=asked`, `?state=wrong-account`, `?state=cancelled`, `?state=provider-down`, `?state=blocked`, `?state=help`, `?state=support`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/could-not-sign-you-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/could-not-sign-you-in-phone.jpg)
 
 ## Anatomy
 
@@ -81,13 +81,13 @@ The same card with less air. Facts put the value under its name. In an app the p
 
 ## The same job elsewhere
 
-- phone: The app says the same in a sheet and opens the settings of the browser or the provider app. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
-- terminal: One sentence, the code, and the address of the page that solves it. See [Sign-in on the command line](https://mj1618.github.io/handfeel-ux-library/components/terminal/sign-in-on-terminal/component.json): Run login, say yes in the browser and carry on. A code for servers, and a token for scripts. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/sign-in-on-terminal/)
+- phone: The app says the same in a sheet and opens the settings of the browser or the provider app. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/sign-in-on-phone/)
+- terminal: One sentence, the code, and the address of the page that solves it. See [Sign-in on the command line](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/sign-in-on-terminal/component.json): Run login, say yes in the browser and carry on. A code for servers, and a token for scripts. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/sign-in-on-terminal/)
 - voice: The help line asks for the short code first, then for proof.
 
 ## Also consider
 
-- [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
-- [Account locked (too many tries)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/account-locked.md): Says until when it is locked, and offers a link by email instead of waiting.
-- [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery.md): Get back in after forgetting your password or being signed out.
-- [Error and no-access pages](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md): See why a page did not open, and carry on.
+- [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
+- [Account locked (too many tries)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/account-locked.md): Says until when it is locked, and offers a link by email instead of waiting.
+- [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md): Get back in after forgetting your password or being signed out.
+- [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md): See why a page did not open, and carry on.

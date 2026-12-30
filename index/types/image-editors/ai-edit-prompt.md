@@ -3,7 +3,7 @@
 
 Write what should change. Three new versions appear beside the original.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/image-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketing pictures, listings with clutter, trying another colour or mood
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No tools to learn; Does what no slider can: takes things away, changes light; Three to choose from make a bad one harmless
 - Costs: Each try costs time and money; Small details change without being asked; May promise a product that does not look like that
 - Seen in: Photoroom
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/ai-edit-prompt.html (add `?state=working`, `?state=second-change`, `?state=not-understood`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/previews/ai-edit-prompt.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/previews/ai-edit-prompt-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/ai-edit-prompt.html (add `?state=working`, `?state=second-change`, `?state=not-understood`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/ai-edit-prompt.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/ai-edit-prompt-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Two by two below the field. Buttons stand in a bar at the bottom.
 
 ## Also consider
 
-- [Background remover](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/background-remover.md): One press cuts the product out. Brush what went wrong, then choose a new background.
-- [Filters and adjustments](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/filters-adjustments.md): Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
-- [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- [Background remover](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/background-remover.md): One press cuts the product out. Brush what went wrong, then choose a new background.
+- [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md): Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
+- [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.

@@ -3,7 +3,7 @@
 
 Late orders grouped by supplier, with one ready message about all of them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A buyer who goes through late orders once or twice a week.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One message per supplier; Shows what waits for the goods; New dates are typed where the order stands
 - Costs: Somebody has to open it; Answers still arrive by email or phone
 - Seen in: Koha
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/late-orders-by-supplier.html (add `?state=no-email`, `?state=sent`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/late-orders-by-supplier.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/late-orders-by-supplier-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/late-orders-by-supplier.html (add `?state=no-email`, `?state=sent`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/late-orders-by-supplier.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/late-orders-by-supplier-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ Cards below each other. Write to them goes to the message under the list. The ne
 
 ## Also consider
 
-- [Supplier reminder log](https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests/reminder-log.md): Each late order shows the reminders sent, the answers, and what happens next.
-- [Supplier confirmation page](https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests/supplier-confirmation-page.md): The supplier opens a link and confirms the day, gives another one, or says no.
-- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
-- [Reorder suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/order-before-it-runs-out.md) in Stock and receiving: See when each product runs out and send a ready-made order to each supplier.
+- [Supplier reminder log](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/reminder-log.md): Each late order shows the reminders sent, the answers, and what happens next.
+- [Supplier confirmation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/supplier-confirmation-page.md): The supplier opens a link and confirms the day, gives another one, or says no.
+- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
+- [Reorder suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/order-before-it-runs-out.md) in Stock and receiving: See when each product runs out and send a ready-made order to each supplier.

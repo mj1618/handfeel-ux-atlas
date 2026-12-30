@@ -3,7 +3,7 @@
 
 Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Welcome series, left carts, win-back and follow-ups with two or more paths.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody sees who gets what, and when; Paths split and meet again, so nothing is repeated; The same picture shows people while it runs
 - Costs: Wide journeys need zoom and scrolling; A phone shows a list instead of the canvas; Much to build: placing, lines, undo, keyboard
 - Seen in: Customer.io, Klaviyo, Braze, Odoo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/journey-canvas.html (add `?state=people-now`, `?state=step-open`, `?state=missing`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/previews/journey-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/previews/journey-canvas-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/journey-canvas.html (add `?state=people-now`, `?state=step-open`, `?state=missing`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/previews/journey-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/previews/journey-canvas-phone.jpg)
 
 ## Anatomy
 
@@ -85,8 +85,8 @@ The canvas becomes a list. The paths of a check stand below each other with a li
 
 ## Also consider
 
-- [Vertical step builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
-- [Workflow canvas](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
-- [Drip sequence builder](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
-- [Journey report with people per step](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/journey-people-report.md): A table of steps with who waits, who went on and who left; open a step to see the people.
-- Alternative to [Ad campaign on one page](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/ad-campaign-one-page.md): Goal, people, budget and ad on one page, with the ad and an estimate beside them.
+- [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- [Workflow canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+- [Drip sequence builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
+- [Journey report with people per step](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/journey-people-report.md): A table of steps with who waits, who went on and who left; open a step to see the people.
+- Alternative to [Ad campaign on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/ad-campaign-one-page.md): Goal, people, budget and ad on one page, with the ad and an estimate beside them.

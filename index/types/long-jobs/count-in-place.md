@@ -3,7 +3,7 @@
 
 A bar where you pressed the button, with "340 of 1,250" and the time left.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: One kind of work that takes 10 seconds to about 10 minutes and that people like to watch.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn and nothing to look for; The count can be checked; Little to build
 - Costs: Out of sight on every other page; Problems are only a number at the end; Several at once fill the page
 - Seen in: Shopify bulk actions, Jira bulk changes
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/count-in-place.html (add `?state=start`, `?state=unknown`, `?state=stuck`, `?state=stopped`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/count-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/count-in-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/count-in-place.html (add `?state=start`, `?state=unknown`, `?state=stuck`, `?state=stopped`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/count-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/count-in-place-phone.jpg)
 
 ## Anatomy
 
@@ -79,21 +79,21 @@ The same. Count and time left wrap to two lines when they do not fit. Buttons ar
 
 ## The same job elsewhere
 
-- phone: A running job at the top of the screen, with count and time left, while other apps are open. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- phone: A running job at the top of the screen, with count and time left, while other apps are open. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/)
 - watch: A ring with the count in the middle, and one tap on the wrist at the end.
 - terminal: One line that rewrites itself: bar, 340/1,250, speed, time left. Ctrl+C stops and prints what was done.
 - voice: Asked how far it is: "340 of 1,250, about 4 minutes left". It speaks by itself only at the end.
 
 ## Also consider
 
-- [Background task tray](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/goes-to-the-tray.md): A button in the top bar lists every running job, on whichever page you are.
-- [Staged progress steps](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/stages-with-names.md): Named steps, one below the other: done, running now, still to come.
-- [Progress toast](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
-- [Long-wait loading message](https://mj1618.github.io/handfeel-ux-library/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
-- [Loading button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
-- Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/state-on-each-row.md): Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
-- Alternative to [Test run first](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/try-a-few-first.md): Run 10 first, look at the results, then run the other 1,240 or change something.
-- Alternative to [Fix problems while it runs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/fix-while-it-runs.md): Failed ones show under the bar at once. Fix one and it goes back into the queue.
+- [Background task tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/goes-to-the-tray.md): A button in the top bar lists every running job, on whichever page you are.
+- [Staged progress steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/stages-with-names.md): Named steps, one below the other: done, running now, still to come.
+- [Progress toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
+- [Long-wait loading message](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
+- [Loading button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
+- Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/state-on-each-row.md): Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
+- Alternative to [Test run first](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/try-a-few-first.md): Run 10 first, look at the results, then run the other 1,240 or change something.
+- Alternative to [Fix problems while it runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/fix-while-it-runs.md): Failed ones show under the bar at once. Fix one and it goes back into the queue.
 
 ## Tested by agents, not by people
 

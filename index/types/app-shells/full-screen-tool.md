@@ -3,7 +3,7 @@
 
 The document fills the screen, with tools around it that you can hide.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Editors, page and form builders, planners, maps: long sessions on one document
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The largest possible picture of the result; Every tool is one press away and always in the same spot; Changes show at once where they apply; The tools can go away for a clean look
 - Costs: Three areas to learn before the first change; Needs undo, saving and a zoom of its own; Fair at best on a phone; The rest of the product is out of sight
 - Seen in: WordPress block editor, Shopify app window
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/full-screen-tool.html (add `?state=tools-hidden`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/full-screen-tool.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/full-screen-tool-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/app-shells/full-screen-tool.html (add `?state=tools-hidden`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/app-shells/previews/full-screen-tool.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/app-shells/previews/full-screen-tool-phone.jpg)
 
 ## Anatomy
 
@@ -83,17 +83,17 @@ The page fits the width. Below it two buttons, Sections and Settings, each open 
 
 ## The same job elsewhere
 
-- tablet: Tools gather around the pen or finger instead of at the edges. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/)
+- tablet: Tools gather around the pen or finger instead of at the edges. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/canvas-tool-wheel/)
 - phone: Look and correct: one panel at a time from below. Leave building to larger screens.
 - desktop: The same frame in a window, with the commands in the menu bar as well.
 - spatial: The document in the middle, the panels as separate plates at both sides.
 
 ## Also consider
 
-- [Focus mode layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/one-task-no-distraction.md): The menu disappears until one task is finished or left.
-- [Layout with right side panel](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/with-a-side-helper.md): Notes, customer and history beside the page, in a panel you open and close.
-- Alternative to [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
-- Alternative to [Full-width page](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/full-width-work-area.md) in Page layouts, grids and sections: A table or board takes all the room, with title and tools in one slim line.
+- [Focus mode layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/one-task-no-distraction.md): The menu disappears until one task is finished or left.
+- [Layout with right side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/with-a-side-helper.md): Notes, customer and history beside the page, in a panel you open and close.
+- Alternative to [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
+- Alternative to [Full-width page](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/full-width-work-area.md) in Page layouts, grids and sections: A table or board takes all the room, with title and tools in one slim line.
 
 ## Tested by agents, not by people
 

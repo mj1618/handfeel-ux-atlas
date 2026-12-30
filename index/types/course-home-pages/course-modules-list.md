@@ -3,7 +3,7 @@
 
 All modules in order; the current one is open and every lesson shows done, next or locked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most courses, and the default when lessons, live classes and tasks are mixed.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The whole course in one look; Any earlier lesson is two presses away; Later classes stand between the lessons they need
 - Costs: Long on a phone: next class and messages come last; An outline to read before the first lesson
 - Seen in: Canvas, Open edX, Moodle, Google Classroom
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/course-modules-list.html (add `?state=behind`, `?state=joined-late`, `?state=teacher`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/previews/course-modules-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/previews/course-modules-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/course-modules-list.html (add `?state=behind`, `?state=joined-late`, `?state=teacher`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/previews/course-modules-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/previews/course-modules-list-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 ## The same job elsewhere
 
 - phone: The same list in one column, with Carry on at the top.
-- tablet: In landscape the list stays at the left and the lesson opens beside it. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- tv: Modules as rows, lessons as tiles in each row. The app opens on the next lesson. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
+- tablet: In landscape the list stays at the left and the lesson opens beside it. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- tv: Modules as rows, lessons as tiles in each row. The app opens on the next lesson. See [List on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/)
 - voice: "Carry on with bookkeeping" plays the next lesson. "What is left in module 3?" reads the open ones.
 
 ## Also consider
 
-- [Week-by-week course plan](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/week-by-week-course-plan.md): Pick a week and see what to do before class, in class and after. It opens on this week.
-- [Continue where you left off](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/continue-where-you-left-off.md): The next lesson fills the top with one large button. Everything else is short below it.
-- [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.
-- [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
-- Alternative to [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/course-outline.md) in Course builders: Sections and lessons in one list. Type to add, drag to move, publish what is ready.
-- Alternative to [Course player with outline](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/course-player-with-outline.md) in Education screens: The course at the left, one step in the middle, and one button that finishes it and opens the next.
-- Alternative to [Series page with episodes](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
+- [Week-by-week course plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/week-by-week-course-plan.md): Pick a week and see what to do before class, in class and after. It opens on this week.
+- [Continue where you left off](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/continue-where-you-left-off.md): The next lesson fills the top with one large button. Everything else is short below it.
+- [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md): Let people skim what there is and open only what they need.
+- [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-outline.md) in Course builders: Sections and lessons in one list. Type to add, drag to move, publish what is ready.
+- Alternative to [Course player with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/course-player-with-outline.md) in Education screens: The course at the left, one step in the middle, and one button that finishes it and opens the next.
+- Alternative to [Series page with episodes](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
 
 ## Tested by agents, not by people
 

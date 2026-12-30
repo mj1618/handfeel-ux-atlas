@@ -3,7 +3,7 @@
 
 Every agreed order with how much is delivered, how much is invoiced, and the next step.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-entry.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wholesale, trade and service businesses that agree an order first and deliver and invoice it later.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing delivered is left without an invoice; Part deliveries are visible without opening the order; One button per order does the missing step
 - Costs: Someone or something must record deliveries; Two shares per order take room
 - Seen in: ERPNext, Odoo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/sales-orders-list.html (add `?state=ready-to-invoice`, `?state=order-open`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/sales-orders-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/sales-orders-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/sales-orders-list.html (add `?state=ready-to-invoice`, `?state=order-open`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/sales-orders-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/sales-orders-list-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ Each order is a card: customer and total, promised day and button, then Delivere
 
 ## The same job elsewhere
 
-- phone: Cards with the next step, for a look on the road. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- phone: Cards with the next step, for a look on the road. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
 - tablet: The driver ticks what was handed over, which fills the Delivered column.
 - watch: Tells the owner when an order is late or ready to invoice.
 
 ## Also consider
 
-- [Order list by next action](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
-- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
-- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
+- [Order list by next action](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
+- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
+- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.

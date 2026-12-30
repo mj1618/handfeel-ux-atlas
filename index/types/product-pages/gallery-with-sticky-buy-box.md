@@ -3,7 +3,7 @@
 
 Pictures at the left. Price, choices and button stay in view at the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most shops: clothing, furniture, electronics, food, gifts. A handful of pictures and up to three choices.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known to everybody, no explaining; Price, version, arrival day and button are read in one look; Cheap to run: the same template for every product
 - Costs: Does not say whether it suits this buyer: they work it out from measurements and reviews; Needs good pictures, at least four; Slow for ordering several versions
 - Seen in: Microsoft Dynamics 365 Commerce, Shopify themes
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/gallery-with-sticky-buy-box.html (add `?state=sold-out`, `?state=added`, `?state=no-pictures`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/gallery-with-sticky-buy-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/gallery-with-sticky-buy-box-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/gallery-with-sticky-buy-box.html (add `?state=sold-out`, `?state=added`, `?state=no-pictures`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/gallery-with-sticky-buy-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/gallery-with-sticky-buy-box-phone.jpg)
 
 ## Anatomy
 
@@ -88,21 +88,21 @@ One column: pictures to swipe from edge to edge with "1 of 6", name, price, choi
 - phone: The same page as one column, with swiped pictures and a slim buy bar.
 - tablet: Two columns when held sideways, one when upright. The buy box is at the side of the thumb.
 - watch: Only "It is back in stock": picture, name, price, and Open on phone.
-- tv: Large pictures to step through with the remote, and a code to buy on the phone. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: Large pictures to step through with the remote, and a code to buy on the phone. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - kiosk: In a store: large picture, size and colour with stock on this shelf, and "Bring it to me".
 - voice: Says name, price and arrival day, asks for the size, reads all back and waits for a yes.
 - email: "Back in stock" with picture, version, price and one button to exactly that version.
 
 ## Also consider
 
-- [Specification-first product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/specification-first-product-page.md): Measurements, a fit check and documents come first. The picture is small.
-- [Scrolling story product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/scrolling-story-product-page.md): Scroll through one reason at a time. The price and buy button stay on top.
-- [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md): Find a home, room, vehicle or thing to hire, judge it from its page, then ask for it, book it or go and see it.
-- [Seller panel on the product page](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/seller-panel-on-product-page.md) in Seller pages in a marketplace: Press "Sold by" and the seller opens beside the product, not on a new page.
-- [Product detail page](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
-- Alternative to [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promises-beside-buy-button.md) in Shop promises: delivery, returns, warranty: Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
-- Alternative to [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/sticky-side-part.md) in Scroll areas, sticky parts and back to top: The summary, bar or heading stays in place while the rest scrolls past.
-- Alternative to [Product description and details](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/description-and-details.md): Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
+- [Specification-first product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/specification-first-product-page.md): Measurements, a fit check and documents come first. The picture is small.
+- [Scrolling story product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/scrolling-story-product-page.md): Scroll through one reason at a time. The price and buy button stay on top.
+- [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md): Find a home, room, vehicle or thing to hire, judge it from its page, then ask for it, book it or go and see it.
+- [Seller panel on the product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-panel-on-product-page.md) in Seller pages in a marketplace: Press "Sold by" and the seller opens beside the product, not on a new page.
+- [Product detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
+- Alternative to [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promises-beside-buy-button.md) in Shop promises: delivery, returns, warranty: Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
+- Alternative to [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/sticky-side-part.md) in Scroll areas, sticky parts and back to top: The summary, bar or heading stays in place while the rest scrolls past.
+- Alternative to [Product description and details](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/description-and-details.md): Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
 
 ## Tested by agents, not by people
 

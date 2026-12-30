@@ -3,7 +3,7 @@
 
 Your level and its last day, what is missing for the next one, and all levels side by side.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Travel, beauty, fashion, banking and B2B, where good customers get better treatment for a year.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see what they would lose, not only what they could win; The end of the year is explained before it happens; Perks can cost less than discounts
 - Costs: Yearly rules are hard to explain; Losing a level hurts, and people leave over it; Useless for people who are far from the first level
 - Seen in: Google Play Points: levels kept to the end of the next year, Marriott Bonvoy: levels by nights in a year, with a perks table
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/membership-tiers.html (add `?state=level-at-risk`, `?state=top-level`, `?state=just-reached`, `?state=just-joined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/membership-tiers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/membership-tiers-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/rewards-referrals/membership-tiers.html (add `?state=level-at-risk`, `?state=top-level`, `?state=just-reached`, `?state=just-joined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/rewards-referrals/previews/membership-tiers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/rewards-referrals/previews/membership-tiers-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ The table becomes one level at a time: a switch with the levels on top, your own
 
 ## Also consider
 
-- [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
-- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- Alternative to [Member price](https://mj1618.github.io/handfeel-ux-library/index/types/price-displays/member-and-guest-price.md) in Prices and sale badges: Two prices side by side: yours today, and what members pay.
+- [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
+- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- Alternative to [Member price](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/member-and-guest-price.md) in Prices and sale badges: Two prices side by side: yours today, and what members pay.

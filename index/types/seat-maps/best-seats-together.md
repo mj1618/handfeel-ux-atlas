@@ -3,7 +3,7 @@
 
 Say how many people and what you pay; get three groups of seats to choose from.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups, phones, and everybody who does not care for a plan.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two questions in place of a search; No single seats left over; Works without a plan, also by voice
 - Costs: People must trust “best”; Three offers hide other good seats; The rules need tuning for each hall
 - Seen in: Seats.io
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/best-seats-together.html (add `?state=split`, `?state=none`, `?state=held`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/best-seats-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/best-seats-together-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/best-seats-together.html (add `?state=split`, `?state=none`, `?state=held`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/best-seats-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/best-seats-together-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ Questions, offers, then the hall as a small picture. The button stays at the bot
 
 ## Also consider
 
-- [Seat map](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
-- [Cheapest tickets for your group](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/cheapest-for-your-group.md) in Ticket type and quantity pickers: Say who is coming, their ages and how many days. It finds the cheapest set of tickets.
-- Alternative to [Seats first, then pay on one page](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/seats-first-then-pay.md) in Traveller details and places: The seating plan is the page. Set your highest price, press seats, then pay in one sheet.
-- Alternative to [Area first, then seats](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/area-then-seats.md): Pick a part of the venue by price and view, then seats or a table in it.
+- [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
+- [Cheapest tickets for your group](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/cheapest-for-your-group.md) in Ticket type and quantity pickers: Say who is coming, their ages and how many days. It finds the cheapest set of tickets.
+- Alternative to [Seats first, then pay on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/seats-first-then-pay.md) in Traveller details and places: The seating plan is the page. Set your highest price, press seats, then pay in one sheet.
+- Alternative to [Area first, then seats](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/area-then-seats.md): Pick a part of the venue by price and view, then seats or a table in it.

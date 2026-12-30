@@ -3,7 +3,7 @@
 
 A short list of things to do, each with its button. Figures come after.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: People who run the work: managers, coordinators, front desks, shop owners
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Most visits end with something done, without opening another page; The day’s risk is on top, with a time; Says plainly when nothing is wrong
 - Costs: Every task needs a rule, a reason and an action built for it; Trends stand last: on a phone, more than two screens down; No way to compare locations or find what caused a number
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/what-needs-you.html (add `?state=none`, `?state=urgent`, `?state=many`, `?state=check-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/what-needs-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/what-needs-you-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/what-needs-you.html (add `?state=none`, `?state=urgent`, `?state=many`, `?state=check-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/previews/what-needs-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/previews/what-needs-you-phone.jpg)
 
 ## Anatomy
 
@@ -71,20 +71,20 @@ One column. Time above the title, button full width under the text, menu beside 
 ## The same job elsewhere
 
 - phone: The same list. A single urgent item also comes as a notification with its button.
-- watch: One thing at a time with two answers, on the wrist. See [Heard-There Flick](https://mj1618.github.io/handfeel-ux-library/components/watch/heard-there-flick/component.json): Flick from the middle of the watch toward a birdsong to log where it was, then turn the crown to say what it was. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/heard-there-flick/)
+- watch: One thing at a time with two answers, on the wrist. See [Heard-There Flick](https://mj1618.github.io/handfeel-ux-atlas/components/watch/heard-there-flick/component.json): Flick from the middle of the watch toward a birdsong to log where it was, then turn the crown to say what it was. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/heard-there-flick/)
 - voice: "Two classes have no teacher tonight. Shall I ask Rosamund for the first?" One item, one question, then the next.
 - email: A morning message with the same rows. Each button opens the page at that row.
-- phone: An urgent thing with a time stays on the lock screen until it is settled. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- phone: An urgent thing with a time stays on the lock screen until it is settled. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/)
 
 ## Also consider
 
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Next best action cards](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
-- [Notification inbox page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
-- Alternative to [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- Alternative to [Next step first](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
-- Alternative to [Greeting with today’s agenda](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/greeting-and-agenda.md) in App home pages: Says good morning, gives the day in three figures, then your hours and tasks.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Next best action cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
+- [Notification inbox page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
+- Alternative to [My work today](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- Alternative to [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
+- Alternative to [Greeting with today’s agenda](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/greeting-and-agenda.md) in App home pages: Says good morning, gives the day in three figures, then your hours and tasks.
 
 ## Tested by agents, not by people
 

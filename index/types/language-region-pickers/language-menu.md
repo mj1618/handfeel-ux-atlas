@@ -3,7 +3,7 @@
 
 A button with the current language opens a short list, each written in its own words.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to ten languages, where country and currency do not change with them. With a search box it holds about thirty
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses, on the same page, without a form; Found by people who cannot read the page: a globe, and their own language in the list; Easy to add to any header or footer
 - Costs: Says nothing about price or delivery; Past about ten names it needs a search box; Every page needs an answer for text that is not translated
 - Seen in: European Commission, Wise, Monday.com
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/language-region-pickers/language-menu.html (add `?state=switched`, `?state=right-to-left`, `?state=many`, `?state=no-match`, `?state=not-translated`, `?state=failed`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/language-region-pickers/previews/language-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/language-region-pickers/previews/language-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/language-menu.html (add `?state=switched`, `?state=right-to-left`, `?state=many`, `?state=no-match`, `?state=not-translated`, `?state=failed`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/previews/language-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/previews/language-menu-phone.jpg)
 
 ## Anatomy
 
@@ -81,19 +81,19 @@ The list comes up from the bottom, with rows of 48 px. The button keeps the full
 ## The same job elsewhere
 
 - phone: A sheet from the bottom. In a native app, follow the phone’s own language setting for the app and link to it.
-- kiosk: Languages as big buttons on the first screen, in their own words, and reset after each visitor. See [Settings on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/settings-pages-on-kiosk/component.json): Language, text size, contrast and sound for this visit only, low on the screen, gone for the next person. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/settings-pages-on-kiosk/)
+- kiosk: Languages as big buttons on the first screen, in their own words, and reset after each visitor. See [Settings on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/settings-pages-on-kiosk/component.json): Language, text size, contrast and sound for this visit only, low on the screen, gone for the next person. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/settings-pages-on-kiosk/)
 - tv: A column of names in the settings, moved through with the remote. The interface changes on OK, with a way back for 15 seconds.
 - watch: No picker: it follows the phone.
 - voice: The assistant answers in the language it is spoken to, and asks before it keeps it.
-- Equivalent to [Language choice as the first screen](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/language-first-screen.md) in Choices before you enter: Before anything else, pick your language from a list written in its own words.
+- Equivalent to [Language choice as the first screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/language-first-screen.md) in Choices before you enter: Before anything else, pick your language from a list written in its own words.
 
 ## Also consider
 
-- [Country, language and currency dialog](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/region-language-currency-dialog.md): Three choices in one dialog, with a real price and delivery date before you save.
-- [Country and region page](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/country-region-page.md): One page lists every country site by continent, with its languages as links.
-- [Native select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
-- [Searchable menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
-- Alternative to [Template in several languages](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/several-languages.md) in Message and email templates: Original and translation side by side, with missing and out-of-date languages marked.
+- [Country, language and currency dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/region-language-currency-dialog.md): Three choices in one dialog, with a real price and delivery date before you save.
+- [Country and region page](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/country-region-page.md): One page lists every country site by continent, with its languages as links.
+- [Native select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
+- [Searchable menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
+- Alternative to [Template in several languages](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/several-languages.md) in Message and email templates: Original and translation side by side, with missing and out-of-date languages marked.
 
 ## Tested by agents, not by people
 

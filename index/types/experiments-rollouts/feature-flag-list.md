@@ -3,7 +3,7 @@
 
 Every flag with who gets it, its owner and a switch, and old ones to clean up on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with more than about ten flags and tests, and anybody asking "what is on right now?".
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows in one look what is on and for whom; Old flags come up by themselves; A broken feature can be switched off from here
 - Costs: A switch in a list is easy to press, so it has to ask; Needs an owner and a review day for each flag; Says nothing about how a test is going
 - Seen in: Unleash, LaunchDarkly, PostHog
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/feature-flag-list.html (add `?state=many`, `?state=nothing-found`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/previews/feature-flag-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/previews/feature-flag-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/feature-flag-list.html (add `?state=many`, `?state=nothing-found`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/feature-flag-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/feature-flag-list-phone.jpg)
 
 ## Anatomy
 
@@ -71,13 +71,13 @@ Each row is a card: name, key and switch on top, who gets it with the bar, then 
 
 ## The same job elsewhere
 
-- phone: Rows become cards with the switch at the right. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- phone: Rows become cards with the switch at the right. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
 - watch: Only the emergency switches, each with a second press.
 - terminal: A table with name, share and owner that can be filtered, and one command to switch a flag off.
 
 ## Also consider
 
-- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
-- [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
-- Alternative to [Feature cards with switches](https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers/feature-switch-cards.md) in Plugins, modules and beta features: One card per part of the product with a switch. The menu at the side changes as you press.
+- [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
+- Alternative to [Feature cards with switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/feature-switch-cards.md) in Plugins, modules and beta features: One card per part of the product with a switch. The menu at the side changes as you press.

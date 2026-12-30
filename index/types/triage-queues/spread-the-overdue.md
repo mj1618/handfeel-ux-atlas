@@ -3,7 +3,7 @@
 
 Late work is laid over the coming days that have room. You see every new date first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 - Best for: The first morning after a holiday or an illness, or after a week that went wrong.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Fourteen dates in one press; Fits the hours that are really free; What cannot wait stays visible on today
 - Costs: Needs to know how full the days are; Can hide that there is simply too much; People who were promised a date must be told; It plans the work, it does not do it: cards have no answer
 - Seen in: Todoist
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/spread-the-overdue.html (add `?state=pile`, `?state=adjusted`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/previews/spread-the-overdue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/previews/spread-the-overdue-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/spread-the-overdue.html (add `?state=pile`, `?state=adjusted`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/spread-the-overdue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/spread-the-overdue-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ Days are stacked as headings with their bars, cards become rows, and the menu co
 
 ## Also consider
 
-- [Queue with a stop line](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/safe-to-stop.md): Say when you are back. A line in the list shows how far you must get before you can stop.
-- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/later-with-a-date.md): Put a row away until a day you choose. It comes back sooner if the person writes.
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- [Sprint planning from backlog](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/what-fits-in.md) in Task lists and task pages: Move tasks from the backlog into the next two weeks until the days are full.
-- [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
-- Alternative to [Student home with week planner](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/student-home-with-week-planner.md) in Education screens: All courses in one week. Drag each task to the day you will do it; due dates stay put.
-- Alternative to [HR deadline list](https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen/hr-deadline-list.md) in HR screens: Every certificate, contract and probation that ends, by date, with what happens if nobody acts.
+- [Queue with a stop line](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/safe-to-stop.md): Say when you are back. A line in the list shows how far you must get before you can stop.
+- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/later-with-a-date.md): Put a row away until a day you choose. It comes back sooner if the person writes.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Sprint planning from backlog](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/what-fits-in.md) in Task lists and task pages: Move tasks from the backlog into the next two weeks until the days are full.
+- [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
+- Alternative to [Student home with week planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/student-home-with-week-planner.md) in Education screens: All courses in one week. Drag each task to the day you will do it; due dates stay put.
+- Alternative to [HR deadline list](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen/hr-deadline-list.md) in HR screens: Every certificate, contract and probation that ends, by date, with what happens if nobody acts.
 
 ## Tested by agents, not by people
 

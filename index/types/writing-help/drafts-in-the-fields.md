@@ -3,7 +3,7 @@
 
 Empty fields get a suggested answer with its source; accept them one by one or all at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/writing-help.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms whose answers are already in a file, an email or a call: listings, tickets, contacts, bills.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Reading and copying is done for you; Every answer can be checked against its source; Gaps and contradictions come to light
 - Costs: Accept all is easier than checking; Needs good files to read; Every field has more in it to look at
 - Seen in: Affinity, Dynamics 365 Sales, HubSpot, Freshservice
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/drafts-in-the-fields.html (add `?state=before`, `?state=reading`, `?state=one-changed`, `?state=files-disagree`, `?state=all-accepted`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/previews/drafts-in-the-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/previews/drafts-in-the-fields-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/drafts-in-the-fields.html (add `?state=before`, `?state=reading`, `?state=one-changed`, `?state=files-disagree`, `?state=all-accepted`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/drafts-in-the-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/drafts-in-the-fields-phone.jpg)
 
 ## Anatomy
 
@@ -81,17 +81,17 @@ One column. The line with Accept all comes first and the sources are 44 px high 
 ## The same job elsewhere
 
 - phone: One column, or one suggestion per screen with its source and two large buttons.
-- desktop: The same for a column of a table: type one or two examples and the rest appears in grey. See [Fill by Example Column](https://mj1618.github.io/handfeel-ux-library/components/desktop/fill-by-example-column/component.json): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/fill-by-example-column/)
+- desktop: The same for a column of a table: type one or two examples and the rest appears in grey. See [Fill by Example Column](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/fill-by-example-column/component.json): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/fill-by-example-column/)
 - email: A mail that lists only the open questions. The answer fills in the record.
 
 ## Also consider
 
-- [Prefilled form to check](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
-- [Bill capture with document view](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
-- [Paste an address](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/paste-and-split.md) in Address and place fields: Paste a whole address from an email. It is split into the fields for you.
-- Alternative to [Suggested values to accept](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/suggestions-to-accept.md) in Paste text and fill the form: New values appear under each field. Nothing changes until you press Accept.
-- Alternative to [AI confidence label](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-confidence-label.md) in AI warnings and limits: A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
-- Alternative to [Free text note with shortcuts](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/note-with-shortcuts.md) in Patient records and visit notes: Type .back and a paragraph appears. Tab jumps from blank to blank.
+- [Prefilled form to check](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+- [Bill capture with document view](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
+- [Paste an address](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/paste-and-split.md) in Address and place fields: Paste a whole address from an email. It is split into the fields for you.
+- Alternative to [Suggested values to accept](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/suggestions-to-accept.md) in Paste text and fill the form: New values appear under each field. Nothing changes until you press Accept.
+- Alternative to [AI confidence label](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-confidence-label.md) in AI warnings and limits: A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
+- Alternative to [Free text note with shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/note-with-shortcuts.md) in Patient records and visit notes: Type .back and a paragraph appears. Tab jumps from blank to blank.
 
 ## Tested by agents, not by people
 

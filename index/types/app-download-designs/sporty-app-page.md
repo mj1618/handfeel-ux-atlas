@@ -3,7 +3,7 @@
 
 The page is a swimming pool: huge slanted type, and a swimmer who swims down the lane as you scroll.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Training, club, race and outdoor apps, and any product about effort, pace and progress.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The sport is clear in one look, without a photo of an athlete; People try the product on the page: their pace gives a real set; Scrolling itself becomes progress, down to the wall
 - Costs: The scene fits one sport; another sport needs its own ground and lines; A quarter of the width goes to the lane on a desktop; All capitals and slant tire quickly in anything longer than a heading
 - Seen in: Ladder: capital headline over a training picture and one bright yellow-green button, Strava: dark page with one brand orange, a wide bold headline and the sentence "Built for your goals", Gentler Streak: runners across the full hero and the phone with today's effort beside the headline
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/sporty-app-page.html (add `?state=wrong-number`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/previews/sporty-app-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/previews/sporty-app-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/app-download-designs/sporty-app-page.html (add `?state=wrong-number`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/app-download-designs/previews/sporty-app-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/app-download-designs/previews/sporty-app-page-phone.jpg)
 
 ## Anatomy
 
@@ -85,6 +85,6 @@ At 390 px the lane leaves the side. The swimmer crosses the screen under the fir
 
 ## Also consider
 
-- [Screens that change while scrolling](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/screens-that-scroll.md): The phone stays in place while you scroll, and its screen changes with every part of the story.
-- [Phone on a colour field](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/phone-in-colour-field.md): One big phone on one flat, loud colour, and the colour changes with what is on the screen.
-- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- [Screens that change while scrolling](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs/screens-that-scroll.md): The phone stays in place while you scroll, and its screen changes with every part of the story.
+- [Phone on a colour field](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs/phone-in-colour-field.md): One big phone on one flat, loud colour, and the colour changes with what is on the screen.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.

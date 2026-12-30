@@ -3,7 +3,7 @@
 
 Everybody who speaks, with face, name and subject. Press one for their sessions.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages for conferences, webinars, courses and festivals
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Faces and names sell an event; Leads from a person to the right session; Grows with every name that is confirmed
 - Costs: Portraits differ in light and size and need work; Long titles and employers make rows uneven; Says little about when things happen
 - Seen in: UX London (speakers on the event page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/people-on-stage.html (add `?state=talks-first`, `?state=line-up`, `?state=more-to-come`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/people-on-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/people-on-stage-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/people-on-stage.html (add `?state=talks-first`, `?state=line-up`, `?state=more-to-come`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/previews/people-on-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/previews/people-on-stage-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ Two portraits side by side with the texts below. Talks first: time at the left, 
 
 ## Also consider
 
-- [Schedule-first event page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/schedule-first-event-page.md) in Event pages: The programme by time and room fills the page; mark the talks you want.
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
-- [Team page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
-- [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
+- [Schedule-first event page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/schedule-first-event-page.md) in Event pages: The programme by time and room fills the page; mark the talks you want.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+- [Team page](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
+- [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.

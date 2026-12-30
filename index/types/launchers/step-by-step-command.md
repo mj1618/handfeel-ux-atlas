@@ -3,7 +3,7 @@
 
 Pick a command, and the same box asks for each detail in turn.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Short forms filled in many times a day by the same people: book, move, take a payment, check in.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One typed line can answer every question at once; Each step only offers what is possible, such as free times; Everything chosen stays in sight
 - Costs: Not fewer presses than a short form with good defaults: every command ends with a check; Parts come in a fixed order; No room for notes or anything unusual; Runs commands only. Pages and records need another launcher
 - Seen in: Visual Studio Code, Todoist
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/step-by-step-command.html (add `?state=choose`, `?state=taken`, `?state=check`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/previews/step-by-step-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/previews/step-by-step-command-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/step-by-step-command.html (add `?state=choose`, `?state=taken`, `?state=check`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/step-by-step-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/step-by-step-command-phone.jpg)
 
 ## Anatomy
 
@@ -77,18 +77,18 @@ Fills the screen. Tokens wrap onto more lines, are 44 px high, and a very long n
 
 ## The same job elsewhere
 
-- phone: One question per screen with large answers. See [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- phone: One question per screen with large answers. See [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - voice: The assistant asks for whatever is missing, then reads the whole thing back.
 - terminal: A command that asks for each missing argument in turn.
-- Equivalent to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
+- Equivalent to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
 
 ## Also consider
 
-- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- Alternative to [Searchable menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
-- Alternative to [Quick add in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/quick-add-in-plain-words.md) in New button and create menu: Type name, date and person in one line. What was understood is marked.
+- [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- Alternative to [Searchable menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
+- Alternative to [Quick add in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/quick-add-in-plain-words.md) in New button and create menu: Type name, date and person in one line. What was understood is marked.
 
 ## Tested by agents, not by people
 

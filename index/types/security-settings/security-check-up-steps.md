@@ -3,7 +3,7 @@
 
 Four short questions about your account, one per page, with a summary at the end.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/security-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every person, twice a year or after a scare. Also as the first page after a break-in.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One question at a time, most answered in one press; Finds old devices and apps that nobody would look for; The summary says honestly what was left open
 - Costs: Slower than a list for people who know what they want; Needs an invitation: nobody goes there by themselves; Asked too often it becomes a page to click away
 - Seen in: Google Account, iPhone (Manage Sharing and Access)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/security-check-up-steps.html (add `?state=second-step`, `?state=left-open`, `?state=all-fine`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/security-check-up-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/security-check-up-steps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/security-check-up-steps.html (add `?state=second-step`, `?state=left-open`, `?state=all-fine`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/security-check-up-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/security-settings/previews/security-check-up-steps-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Made for it: one question per screen, the answer in a bar at the bottom.
 
 ## Also consider
 
-- [Privacy checkup](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/privacy-checkup.md) in Privacy settings and data requests: One question per screen about your settings. Keep each answer or change it.
-- [Security score with next step](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/security-score.md): One figure for how safe the company is, and the most useful fix with its button.
-- [Sign-in history for one person](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/sign-in-history.md): Your own sign-ins by day. Say “This was not me” and it helps you lock them out.
+- [Privacy checkup](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/privacy-checkup.md) in Privacy settings and data requests: One question per screen about your settings. Keep each answer or change it.
+- [Security score with next step](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/security-score.md): One figure for how safe the company is, and the most useful fix with its button.
+- [Sign-in history for one person](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/sign-in-history.md): Your own sign-ins by day. Say “This was not me” and it helps you lock them out.

@@ -3,7 +3,7 @@
 
 Minutes left in large type, a moving van on a map, and how old its position is.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
 Rebuild it with the product's own components. 
 
 - Best for: The last hour before somebody arrives: food, parcels, technicians, home visits, rides.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People know when to go to the door; Fewer missed deliveries and calls; Notes reach the driver in time
 - Costs: Needs live positions and a good estimate; Shows where a worker is, so it must be limited; Useless after an hour
 - Seen in: Onfleet, Walmart, Shopify order status pages
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/live-until-the-door.html (add `?state=near`, `?state=arrived`, `?state=signal-lost`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/previews/live-until-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/previews/live-until-the-door-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/live-until-the-door.html (add `?state=near`, `?state=arrived`, `?state=signal-lost`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/live-until-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/live-until-the-door-phone.jpg)
 
 ## Anatomy
 
@@ -76,20 +76,20 @@ One column: time left, stops, map at 300 px high across the full width, driver, 
 
 ## The same job elsewhere
 
-- phone: The minutes left stay on the lock screen and around the camera, without opening the page. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- phone: The minutes left stay on the lock screen and around the camera, without opening the page. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/)
 - watch: Minutes left in one large number, a tap on the wrist when you are next.
 - tv: A small card in the corner: "Arriving in 4 min", gone after a few seconds.
 - voice: "Sam is two stops away, about 8 minutes." Speaks up by itself only on arrival.
 - car: For the driver, the other side of it: the next stop, the note and one large button when done.
-- Equivalent to [Open orders first, then past orders](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
-- Equivalent to [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- Equivalent to [Open orders first, then past orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
+- Equivalent to [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
 
 ## Also consider
 
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
-- [Maps and locations](https://mj1618.github.io/handfeel-ux-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
-- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
-- Alternative to [Arrival window picker](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/arrival-windows.md) in Booking pages and time slots: Pick a two-hour window for a visit or delivery, with the price of each one.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
+- [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
+- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
+- Alternative to [Arrival window picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/arrival-windows.md) in Booking pages and time slots: Pick a two-hour window for a visit or delivery, with the price of each one.
 
 ## Tested by agents, not by people
 

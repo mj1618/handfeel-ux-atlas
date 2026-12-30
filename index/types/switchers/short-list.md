@@ -3,7 +3,7 @@
 
 Press the company name, pick another, and stay on the same page.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to about ten workspaces that people change a few times a day or less.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The current name is always on screen; Two presses, or one press and a number; Invitations and new workspaces have a natural place
 - Costs: You cannot see what is waiting elsewhere without a visit to each; Every workspace looks the same after the change
 - Seen in: Shopify, with the store name in the sidebar, Clerk, as OrganizationSwitcher, Vercel, with the plan beside the team
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/short-list.html (add `?state=closed`, `?state=invited`, `?state=switched`, `?state=new-company`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/short-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/short-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/short-list.html (add `?state=closed`, `?state=invited`, `?state=switched`, `?state=new-company`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/short-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/short-list-phone.jpg)
 
 ## Anatomy
 
@@ -82,17 +82,17 @@ The name sits in the top bar with its arrow. The list comes up as a sheet from t
 - watch: Long press on the first screen, then turn the crown to the other company.
 - tv: Large pictures side by side, chosen with the remote.
 - terminal: A command such as switch, with the names as a list, and the current name in the prompt.
-- Equivalent to [Create workspace from the switcher](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/create-workspace-dialog.md) in Create a workspace or company account: Create workspace in the switcher opens a small dialog, then the new space.
+- Equivalent to [Create workspace from the switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/create-workspace-dialog.md) in Create a workspace or company account: Create workspace in the switcher opens a small dialog, then the new space.
 
 ## Also consider
 
-- [Searchable workspace switcher](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/find-among-many.md): Type two letters to find one of many companies, or pick a starred or recent one.
-- [Switcher with All workspaces](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
-- [Workspace rail](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/workspace-rail.md): All your companies stay in a strip at the left, with a count of what is new in each.
-- [Workspace picker page](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/picker-page.md): After sign-in, a full page asks which company to open.
-- [Breadcrumbs with dropdowns](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/breadcrumb-dropdowns.md) in Breadcrumbs and page contents: Each level has a menu, so you can switch customer and stay on the same page.
-- Alternative to [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- Alternative to [Account type first](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/who-are-you-first.md) in Sign-up and joining: Three large cards ask what you want to do, and the form and first page follow from it.
+- [Searchable workspace switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/find-among-many.md): Type two letters to find one of many companies, or pick a starred or recent one.
+- [Switcher with All workspaces](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
+- [Workspace rail](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/workspace-rail.md): All your companies stay in a strip at the left, with a count of what is new in each.
+- [Workspace picker page](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/picker-page.md): After sign-in, a full page asks which company to open.
+- [Breadcrumbs with dropdowns](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/breadcrumb-dropdowns.md) in Breadcrumbs and page contents: Each level has a menu, so you can switch customer and stay on the same page.
+- Alternative to [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- Alternative to [Account type first](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/who-are-you-first.md) in Sign-up and joining: Three large cards ask what you want to do, and the form and first page follow from it.
 
 ## Tested by agents, not by people
 

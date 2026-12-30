@@ -3,7 +3,7 @@
 
 A circle fills up around its percentage; small ones stand in front of a name.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One goal in a small square: a card, a profile, a list of people with a goal each.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Figure and picture take one small square; Being complete is seen at once, because the circle closes; Shows more than 100% as a second lap
 - Costs: Two rings of 70% and 76% look the same; A percentage hides the amounts unless they stand beside it; Too small for a figure below 48 px
 - Seen in: Apple (round gauges and activity rings), Grafana (circle form of its gauge)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/ring-with-figure.html (add `?state=reached`, `?state=passed`, `?state=nothing-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/previews/ring-with-figure.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/previews/ring-with-figure-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/meters-gauges/ring-with-figure.html (add `?state=reached`, `?state=passed`, `?state=nothing-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/meters-gauges/previews/ring-with-figure.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/meters-gauges/previews/ring-with-figure-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The large ring stands above its words, 160 to 180 px. Small rings in rows stay a
 
 ## Also consider
 
-- [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/bar-with-limit.md): A bar fills towards a limit, words say how much is left, and it changes before it is full.
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- [Ring or bar](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/time-left-ring.md) in Countdowns and time left: A ring or a bar gets shorter as the time runs out, with the number in it or above it.
-- [Gauge with zones](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.
+- [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/bar-with-limit.md): A bar fills towards a limit, words say how much is left, and it changes before it is full.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- [Ring or bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/time-left-ring.md) in Countdowns and time left: A ring or a bar gets shorter as the time runs out, with the number in it or above it.
+- [Gauge with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.

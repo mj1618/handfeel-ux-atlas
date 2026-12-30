@@ -3,7 +3,7 @@
 
 Boards stay at the left, the newest topics at the right; a board narrows the list.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Middle-sized and large forums used at a desk, with both newcomers and regulars.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Overview and news on one page: nobody has to choose a start page; Changing the board takes one press, and the other boards stay in sight; The number of new topics per board stands beside the list
 - Costs: The busiest page of all: 12 boards and 12 topics at once; No room for faces, views or a first line; On a phone it falls apart into two lists
 - Seen in: Discourse (Categories and Latest Topics, the default)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/categories-with-latest-topics.html (add `?state=board-chosen`, `?state=closed-board`, `?state=boards-tab`, `?state=up-to-date`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/previews/categories-with-latest-topics.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/previews/categories-with-latest-topics-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/forum-home-pages/categories-with-latest-topics.html (add `?state=board-chosen`, `?state=closed-board`, `?state=boards-tab`, `?state=up-to-date`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/forum-home-pages/previews/categories-with-latest-topics.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/forum-home-pages/previews/categories-with-latest-topics-phone.jpg)
 
 ## Anatomy
 
@@ -82,9 +82,9 @@ Two tabs under the top bar: Latest (open first) and Boards. Choosing a board jum
 
 ## Also consider
 
-- [Latest discussions list](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/latest-discussions-list.md): All topics in one table, the last answered on top, with a line at your last visit.
-- [Forum categories table](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/forum-categories-table.md): A table of boards, each with what it is for, its size and its latest topic.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Latest discussions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/latest-discussions-list.md): All topics in one table, the last answered on top, with a line at your last visit.
+- [Forum categories table](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/forum-categories-table.md): A table of boards, each with what it is for, its size and its latest topic.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 
 ## Tested by agents, not by people
 

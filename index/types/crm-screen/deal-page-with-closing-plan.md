@@ -3,7 +3,7 @@
 
 Dated steps to the start, in two columns: what we do and what the customer does.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Sales over weeks with several steps on both sides: services, software, building, contracts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: At a glance: who holds it up, and since when; Move the start and every open date moves with it; The customer can see the same plan
 - Costs: Needs a plan that suits your sale; Dates have to be ticked and kept; Shows the last contacts at the side, but a talk cannot be written down here
 - Seen in: GetAccept, Dock
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/crm-screen/deal-page-with-closing-plan.html (add `?state=nothing-planned`, `?state=customer-view`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/crm-screen/previews/deal-page-with-closing-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/crm-screen/previews/deal-page-with-closing-plan-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crm-screen/deal-page-with-closing-plan.html (add `?state=nothing-planned`, `?state=customer-view`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crm-screen/previews/deal-page-with-closing-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crm-screen/previews/deal-page-with-closing-plan-phone.jpg)
 
 ## Anatomy
 
@@ -87,11 +87,11 @@ One column of steps with the date at the left. Whose turn it is stands in front 
 
 ## Also consider
 
-- [Record page with stage path](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
-- [Required fields per stage](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
-- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
-- [Project timeline with dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
-- [Account record page](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/account-record-page.md): One company on one page: what is open, everyone involved and what each of them said.
+- [Record page with stage path](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
+- [Required fields per stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
+- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- [Project timeline with dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
+- [Account record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/account-record-page.md): One company on one page: what is open, everyone involved and what each of them said.
 
 ## Tested by agents, not by people
 

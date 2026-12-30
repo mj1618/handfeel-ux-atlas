@@ -3,7 +3,7 @@
 
 Fine stationery as a page: engraved lettering on coloured paper, half the picture only embossed.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A ball, benefit dinner, anniversary or award night where people are invited by name, dress up and pay a high price, and the host has standing.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Feels like a card in the hand, so the price seems right before it is read; The reply is part of the ceremony: guests see their name on a place card; Two inks and one paper colour are easy to carry over to printed cards
 - Costs: Script and engraved capitals are slow to read, so they carry only short lines; Depends on one first-rate engraving; Fine script differs from machine to machine unless a font is supplied
 - Seen in: San Francisco Opera, Opera Ball (drawn dancers and a radiating motif on a dark ground, table and ticket levels below), Paperlust (black tie wording, paper and dress line of a formal suite), Emily Post (order and spelling of a formal invitation)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/gala-invitation-page.html (add `?state=error`, `?state=accepted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/gala-invitation-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/gala-invitation-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/event-page-designs/gala-invitation-page.html (add `?state=error`, `?state=accepted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/event-page-designs/previews/gala-invitation-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/event-page-designs/previews/gala-invitation-page-phone.jpg)
 
 ## Anatomy
 
@@ -91,6 +91,6 @@ The moth stands above the invitation, its printed wing cut by the right edge and
 
 ## Also consider
 
-- [Poster event page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/poster-event-page.md): One evening as a screen-printed poster: the drawn title fills the screen, three inks, no photos.
-- [Editorial landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/editorial-landing-page.md) in Landing page designs: Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.
-- [Small workshop page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/small-workshop-page.md): The page is the worktable from above: paper sheets, tools and the finished thing on a cutting mat.
+- [Poster event page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs/poster-event-page.md): One evening as a screen-printed poster: the drawn title fills the screen, three inks, no photos.
+- [Editorial landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/editorial-landing-page.md) in Landing page designs: Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.
+- [Small workshop page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs/small-workshop-page.md): The page is the worktable from above: paper sheets, tools and the finished thing on a cutting mat.

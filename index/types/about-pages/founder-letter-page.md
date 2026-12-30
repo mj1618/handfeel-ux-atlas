@@ -3,7 +3,7 @@
 
 A signed letter in one column says why the company exists; plain facts follow.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/about-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Young or small companies with a clear reason to exist and a founder who can write.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Remembered, and passed on; Sounds like a person, and invites an answer; Quick to publish: no photos, no figures needed; Works the same on every screen
 - Costs: Only as good as the writing; Nothing to skim: how old the company is stands in the third paragraph, so many never see it; Ages, and has to be written anew; Hangs on one person
 - Seen in: Basecamp (its about page is a letter from a co-founder), HEY (a signed letter on the product page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/founder-letter-page.html (add `?state=signed`, `?state=earlier-letter`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/previews/founder-letter-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/previews/founder-letter-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/about-pages/founder-letter-page.html (add `?state=signed`, `?state=earlier-letter`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/about-pages/previews/founder-letter-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/about-pages/previews/founder-letter-page-phone.jpg)
 
 ## Anatomy
 
@@ -73,18 +73,18 @@ The same page, 17 px text with 28 px line height and 16 px at the sides. Names o
 
 ## The same job elsewhere
 
-- phone: A letter is already one column. It is read like any article. See [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- phone: A letter is already one column. It is read like any article. See [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
 - email: The same letter as a welcome email from a person, sent once after sign-up. Answers go to that person.
 - voice: Read aloud by the founder, with a play button beside the date. Two minutes.
 - eink: Printed on one page and put into the parcel or the contract folder.
 
 ## Also consider
 
-- [Company summary with sections](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
-- [Mission and impact page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/mission-and-impact-page.md): One aim on top, then yearly figures against goals, each with how it was counted.
-- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
-- [Customer interview page](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/customer-interview-page.md) in Case study and customer story pages: Questions and answers in the customer’s words, with a film that follows the text.
-- Alternative to [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- [Company summary with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
+- [Mission and impact page](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/mission-and-impact-page.md): One aim on top, then yearly figures against goals, each with how it was counted.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- [Customer interview page](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/customer-interview-page.md) in Case study and customer story pages: Questions and answers in the customer’s words, with a film that follows the text.
+- Alternative to [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
 
 ## Tested by agents, not by people
 

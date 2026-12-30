@@ -3,7 +3,7 @@
 
 Deals listed by what to do next and when: overdue, today, nothing planned, later.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pipelines.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Sellers with 10 to 80 deals of their own who call, write and meet people all day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers what to do now without thinking; Logging one step and planning the next is one form; Deals with nothing planned cannot hide
 - Costs: No totals, and stages are only a word at the side; Worthless if people do not plan activities; Every call takes a small form afterwards
 - Seen in: Close, Pipedrive
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/list-by-next-step.html (add `?state=logging`, `?state=nothing-planned`, `?state=day-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/previews/list-by-next-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/previews/list-by-next-step-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/list-by-next-step.html (add `?state=logging`, `?state=nothing-planned`, `?state=day-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/list-by-next-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/list-by-next-step-phone.jpg)
 
 ## Anatomy
 
@@ -80,21 +80,21 @@ One column. Who and how on the first line with the time at the right, then the d
 
 ## The same job elsewhere
 
-- phone: The same list; swipe a row to log it, tap to call. See [Swipe actions list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
-- watch: The next call only: who, when, Call, Later. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- phone: The same list; swipe a row to log it, tap to call. See [Swipe actions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
+- watch: The next call only: who, when, Call, Later. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - car: Reads out the next call and dials on yes. Notes are dictated afterwards, when parked.
 - voice: What is next? Call Rosa at Harbour View Dental at ten. Call now?.
 
 ## Also consider
 
-- [Pipeline board](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- [Inbox pages](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
-- [Sales task list with contact panel](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/task-list-with-contact-panel.md) in CRM screens: Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
-- Alternative to [Leads by score](https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists/leads-by-score.md) in Customer, company and lead lists: The likeliest buyer on top with the reason, and Call, Later or Not a fit beside it.
-- Alternative to [Inactive customer alerts](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
-- Alternative to [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
+- [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- [My work today](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
+- [Sales task list with contact panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/task-list-with-contact-panel.md) in CRM screens: Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
+- Alternative to [Leads by score](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/leads-by-score.md) in Customer, company and lead lists: The likeliest buyer on top with the reason, and Call, Later or Not a fit beside it.
+- Alternative to [Inactive customer alerts](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
+- Alternative to [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
 
 ## Tested by agents, not by people
 

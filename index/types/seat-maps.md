@@ -5,7 +5,7 @@ Choose a seat, desk or room and hold it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 8 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: seat map, seat selection, seat picker, seating chart, seating plan, cinema seats, stadium map, plane seats, table booking, best available seats, desk booking, hot desk booking, office map, workspace booking, room booking, meeting room booking, room finder, resource booking, space booking.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -36,42 +36,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Seat map (`seat-map`)
 
 All seats on one plan; press the free ones you want. Best for: Cinemas, small halls, classes, coaches: up to about 300 seats. Avoid when: The venue has more seats than fit on a screen, or all places are alike.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/seat-map.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/seat-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/seat-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/seat-map.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/seat-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/seat-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/seat-map.html)
 
 ### 2. Free room list (`free-room-list`)
 
 Say how many people and how long; see free rooms, nearest first, with one button each. Best for: Somebody who needs a meeting room now or later today. Avoid when: Bookings are made weeks ahead or for other people.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/free-room-list.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/free-room-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/free-room-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/free-room-list.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/free-room-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/free-room-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/free-room-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/free-room-list.html)
 
 ### 3. Room added in the meeting form (`room-in-meeting-form`)
 
 While you make the meeting, it offers free rooms that fit its time and people. Best for: Calendars and any product where meetings have guests. Avoid when: People need a room without a meeting.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/room-in-meeting-form.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/room-in-meeting-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/room-in-meeting-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/room-in-meeting-form.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/room-in-meeting-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/room-in-meeting-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/room-in-meeting-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/room-in-meeting-form.html)
 
 ### 4. Rooms and hours grid (`rooms-and-hours-grid`)
 
 Rooms down the side, hours across; press or drag in a gap to book it. Best for: Front desks, assistants, and anybody who looks for a gap in a busy day. Avoid when: Quick bookings on a phone, or more than about 20 rooms.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/rooms-and-hours-grid.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/rooms-and-hours-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/rooms-and-hours-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/rooms-and-hours-grid.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/rooms-and-hours-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/rooms-and-hours-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/rooms-and-hours-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/rooms-and-hours-grid.html)
 
 ### 5. Best seats together (`best-seats-together`)
 
 Say how many people and what you pay; get three groups of seats to choose from. Best for: Groups, phones, and everybody who does not care for a plan. Avoid when: People come back for their own seat, or a class has twelve places.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/best-seats-together.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/best-seats-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/best-seats-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/best-seats-together.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/best-seats-together.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/best-seats-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/best-seats-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/best-seats-together.html)
 
 ### 6. Desk booking on a floor plan (`desk-floor-plan`)
 
 Pick a free desk on the office plan, near your team, or take your last one again. Best for: Offices with shared desks and people who come in two or three days a week. Avoid when: Everybody has a desk, or there are fewer than ten.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/desk-floor-plan.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/desk-floor-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/desk-floor-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/desk-floor-plan.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/desk-floor-plan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/desk-floor-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/desk-floor-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/desk-floor-plan.html)
 
 ### 7. Area first, then seats (`area-then-seats`)
 
 Pick a part of the venue by price and view, then seats or a table in it. Best for: Theatres, stadiums, arenas, dinners with tables. Avoid when: All seats fit on one screen.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/area-then-seats.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/area-then-seats.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/area-then-seats-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/area-then-seats.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/area-then-seats.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/area-then-seats.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/area-then-seats-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/area-then-seats.html)
 
 ### 8. Seat for each traveller (`seat-for-each-traveller`)
 
 Go through the travellers one by one and give each a seat, for every flight. Best for: Planes, trains and coaches with named passengers. Avoid when: Tickets have no names.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/seat-for-each-traveller.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/seat-for-each-traveller.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/seat-for-each-traveller-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/seat-for-each-traveller.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-for-each-traveller.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/seat-for-each-traveller.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/seat-for-each-traveller-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/seat-for-each-traveller.html)
 
 ## Pitfalls
 
@@ -90,6 +90,6 @@ Go through the travellers one by one and give each a seat, for every flight. Bes
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen.md), [Event pages](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers.md), [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=seat-maps. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=seat-maps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.json

@@ -3,7 +3,7 @@
 
 A profit and loss where every line opens in place, down to its entries and the document.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners, bookkeepers and accountants who read a statement and want to know what is behind a figure
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One page for a quick look and for the last cent; The figure and its proof stay in the same view; Looks like the statement people know, also on paper
 - Costs: One period at a time; Gets long when much is open; Needs every figure to be a sum of real entries
 - Seen in: Odoo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/expandable-financial-statement.html (add `?state=statement`, `?state=summary`, `?state=document`, `?state=balance-sheet`, `?state=print`, `?state=empty`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/previews/expandable-financial-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/previews/expandable-financial-statement-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/expandable-financial-statement.html (add `?state=statement`, `?state=summary`, `?state=document`, `?state=balance-sheet`, `?state=print`, `?state=empty`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/expandable-financial-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/expandable-financial-statement-phone.jpg)
 
 ## Anatomy
 
@@ -94,14 +94,14 @@ Name and amount only; the percent column and its switch in View go. Each line is
 
 ## Also consider
 
-- [Comparative statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/comparative-statement.md): The statement with last year, last month or the plan beside it, and large changes marked.
-- [General ledger account view](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/general-ledger-account-view.md): One account at a time: every entry in date order, with the balance after it.
-- [Stat with breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
-- [Accordion with value summary](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- Alternative to [Spending by category](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/spending-by-category.md) in Transaction history pages: Categories with total and bar, largest first. Each opens to show its payments.
-- Alternative to [Tree table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
-- Alternative to [Payout breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payout-breakdown.md) in Payouts: One payout opened as a sum: sales, minus refunds and fees, equals what the bank gets.
+- [Comparative statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/comparative-statement.md): The statement with last year, last month or the plan beside it, and large changes marked.
+- [General ledger account view](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/general-ledger-account-view.md): One account at a time: every entry in date order, with the balance after it.
+- [Stat with breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+- [Accordion with value summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- Alternative to [Spending by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/spending-by-category.md) in Transaction history pages: Categories with total and bar, largest first. Each opens to show its payments.
+- Alternative to [Tree table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
+- Alternative to [Payout breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/payout-breakdown.md) in Payouts: One payout opened as a sum: sales, minus refunds and fees, equals what the bank gets.
 
 ## Tested by agents, not by people
 

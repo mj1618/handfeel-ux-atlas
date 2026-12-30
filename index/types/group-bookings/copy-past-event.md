@@ -3,7 +3,7 @@
 
 Last time beside this time: choose the new date, check the prices and the old dates in the text.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Yearly dinners, monthly workshops, open days, tours: anything that ran before.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Three things to look at in place of a whole form; What sold last time stands beside the new price; Old dates in the text are found
 - Costs: Brings old mistakes along; People may not know what was left behind
 - Seen in: Ticket Fairy, Humanitix
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/copy-past-event.html (add `?state=date-chosen`, `?state=nothing-to-copy`, `?state=copied`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/copy-past-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/copy-past-event-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/copy-past-event.html (add `?state=date-chosen`, `?state=nothing-to-copy`, `?state=copied`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/copy-past-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/copy-past-event-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Each line puts "Last time" above the field. "Make the copy" stays at the bottom.
 
 ## Also consider
 
-- [Create an event in steps, with a preview](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/event-setup-steps.md): Four short steps: event, tickets, questions, publish. The public page grows beside them.
-- [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
-- [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.
+- [Create an event in steps, with a preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/event-setup-steps.md): Four short steps: event, tickets, questions, publish. The public page grows beside them.
+- [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
+- [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.

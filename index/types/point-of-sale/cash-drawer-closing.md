@@ -3,7 +3,7 @@
 
 Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: The end of a shift or a day at any till that takes cash.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No calculator and no paper list; Honest count, because the expected sum comes after it; Points at the likely mistake while the drawer is still open
 - Costs: Takes a few minutes every day; Only as good as what was rung up; Small differences happen, and need a calm tone
 - Seen in: Odoo Point of Sale, Square Point of Sale, Shopify POS
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/cash-drawer-closing.html (add `?state=short`, `?state=matches`, `?state=bank`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/previews/cash-drawer-closing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/previews/cash-drawer-closing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/cash-drawer-closing.html (add `?state=short`, `?state=matches`, `?state=bank`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/cash-drawer-closing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/cash-drawer-closing-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ One column: notes, then coins, with the sum and Compare fixed at the bottom. The
 
 ## The same job elsewhere
 
-- phone: Counting beside the drawer: one kind at a time with a large keypad. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/)
-- tablet: The till itself, with a keypad on the screen beside the list. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/)
+- phone: Counting beside the drawer: one kind at a time with a large keypad. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/)
+- tablet: The till itself, with a keypad on the screen beside the list. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/)
 - voice: "Fourteen two-dollar coins" while both hands count, with each number read back.
-- kiosk: Notes chosen by kind at a cash machine: the same sum made of different notes. See [Banknote Mix Picker](https://mj1618.github.io/handfeel-ux-library/components/kiosk/banknote-mix-picker/component.json): Choose how a cash withdrawal is made up: tap a note to break it into smaller ones, or count notes up and down. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/banknote-mix-picker/)
+- kiosk: Notes chosen by kind at a cash machine: the same sum made of different notes. See [Banknote Mix Picker](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/banknote-mix-picker/component.json): Choose how a cash withdrawal is made up: tap a note to break it into smaller ones, or count notes up and down. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/banknote-mix-picker/)
 
 ## Also consider
 
-- [Payment screen with change](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
-- [Stock difference finder](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/find-the-difference.md) in Stock and receiving: For each count that differs it names the likely cause, and one press repairs it.
-- [Statement tick-off](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
-- [Stock by location](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/counts-by-place.md) in Stock and receiving: Every product shows what can be sold; open it to see where it is and what is promised.
+- [Payment screen with change](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
+- [Stock difference finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/find-the-difference.md) in Stock and receiving: For each count that differs it names the likely cause, and one press repairs it.
+- [Statement tick-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
+- [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md) in Stock and receiving: Every product shows what can be sold; open it to see where it is and what is promised.
 
 ## Tested by agents, not by people
 

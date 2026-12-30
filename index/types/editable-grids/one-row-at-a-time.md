@@ -3,7 +3,7 @@
 
 Press Edit and the whole row turns into fields, with Save and Cancel.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Short records whose values must fit together, and admin tables edited now and then.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Obvious to everybody: Edit, Save, Cancel; Values are checked and saved together; No edits by accident; Adding a record works the same way; Little to build
 - Costs: Two presses for every row, even for a single value; One row at a time: slow for lists; All fields must fit in the width of the table; The row grows, so the rows under it move a little
 - Seen in: MUI X Data Grid, Ant Design
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/one-row-at-a-time.html (add `?state=error`, `?state=another-row`, `?state=new`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/one-row-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/one-row-at-a-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/one-row-at-a-time.html (add `?state=error`, `?state=another-row`, `?state=new`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/one-row-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/one-row-at-a-time-phone.jpg)
 
 ## Anatomy
 
@@ -80,17 +80,17 @@ In the list each row shows name, price, stock, status and Edit. The open row bec
 
 ## The same job elsewhere
 
-- phone: The row opens as a form in the list, or as a sheet from the bottom when it has more than six fields. See [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
-- tablet: The row opens in a pane beside the list, so the other rows stay put. See [Edit form in side panel](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/beside-the-list.md) in Form layouts: The form opens in a panel on the right while the list stays in view.
+- phone: The row opens as a form in the list, or as a sheet from the bottom when it has more than six fields. See [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md): View or edit one record without leaving the page.
+- tablet: The row opens in a pane beside the list, so the other rows stay put. See [Edit form in side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/beside-the-list.md) in Form layouts: The form opens in a panel on the right while the list stays in view.
 - desktop: A small inspector window that follows the selected row.
 
 ## Also consider
 
-- [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
-- [Edit form in side panel](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/beside-the-list.md) in Form layouts: The form opens in a panel on the right while the list stays in view.
-- [Quick-create dialog](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
-- [Popover form](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
-- [Expandable line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
+- [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
+- [Edit form in side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/beside-the-list.md) in Form layouts: The form opens in a panel on the right while the list stays in view.
+- [Quick-create dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- [Popover form](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
+- [Expandable line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
 
 ## Tested by agents, not by people
 

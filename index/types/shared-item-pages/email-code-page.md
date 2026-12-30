@@ -3,7 +3,7 @@
 
 Type the address that got the link, then six digits from your inbox. No account.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts, board papers, pay and health documents that only named people may open
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A forwarded link does not open for others; The sender sees which person opened it; Nothing to remember and nothing to lose
 - Costs: A trip to the inbox on every new device; Mail that is late or in junk stops people
 - Seen in: Google Drive (visitors), DocSend, PandaDoc
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/email-code-page.html (add `?state=code`, `?state=wrong-code`, `?state=no-code`, `?state=opened`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/email-code-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/email-code-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/email-code-page.html (add `?state=code`, `?state=wrong-code`, `?state=no-code`, `?state=opened`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/previews/email-code-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/previews/email-code-page-phone.jpg)
 
 ## Anatomy
 
@@ -69,12 +69,12 @@ One column. The code field brings up digits, and the phone offers the code from 
 
 ## The same job elsewhere
 
-- phone: The code is offered above the keyboard, one tap. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
-- tablet: Same two fields, with the code read from the phone. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/)
+- phone: The code is offered above the keyboard, one tap. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/sign-in-on-phone/)
+- tablet: Same two fields, with the code read from the phone. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/)
 
 ## Also consider
 
-- [Password-protected page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/password-protected-page.md): Says what it is and who sent it, then asks for the one password they gave you.
-- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- [Separate link for each person](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-per-person.md) in Sharing and access: Everybody gets their own link. See whose was opened and switch off just one.
-- Alternative to [Password-protected download](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/password-download.md) in Download pages: The link shows who sent the files; a password opens the list and the Download buttons.
+- [Password-protected page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/password-protected-page.md): Says what it is and who sent it, then asks for the one password they gave you.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Separate link for each person](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-per-person.md) in Sharing and access: Everybody gets their own link. See whose was opened and switch off just one.
+- Alternative to [Password-protected download](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/password-download.md) in Download pages: The link shows who sent the files; a password opens the list and the Download buttons.

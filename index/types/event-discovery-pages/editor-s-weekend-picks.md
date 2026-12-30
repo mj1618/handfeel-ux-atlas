@@ -3,7 +3,7 @@
 
 Ten events chosen by a named person, each with a reason to go, new every week.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: City magazines, tourist offices, newsletters, venues with a wide programme and somebody who knows it
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Ends the choosing: ten, not two hundred; A reason to go is something no filter can give; A page people come back to on the same day each week; Becomes the newsletter without extra work
 - Costs: Work for a person every week; an old list is worse than none; One taste, and it shows; Useless for “what is on Tuesday”, so the full list must be close; Small organisers feel left out
 - Seen in: Time Out (things to do this weekend), The Boston Globe (signed picks each week), Visit Milwaukee (this weekend)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/editor-s-weekend-picks.html (add `?state=all-events`, `?state=archive`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/previews/editor-s-weekend-picks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/previews/editor-s-weekend-picks-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/editor-s-weekend-picks.html (add `?state=all-events`, `?state=archive`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/editor-s-weekend-picks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/editor-s-weekend-picks-phone.jpg)
 
 ## Anatomy
 
@@ -92,9 +92,9 @@ One column. The first choice keeps its large picture; the others have a small sq
 
 ## Also consider
 
-- [Event cards by category](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/event-cards-by-category.md): Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
-- [Curated collections directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/curated-collections-directory.md) in Directory pages: An editor's themed picks come first, each with a reason. Categories follow.
-- [Event list by day](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
+- [Event cards by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/event-cards-by-category.md): Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
+- [Curated collections directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/curated-collections-directory.md) in Directory pages: An editor's themed picks come first, each with a reason. Categories follow.
+- [Event list by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
 
 ## Tested by agents, not by people
 

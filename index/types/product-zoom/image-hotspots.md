@@ -3,7 +3,7 @@
 
 Numbers on the picture; press one to go close and read what is special there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products whose parts justify the price: bags, bikes, coffee machines, jackets.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Picture and explanation in one place; Leads to the details worth seeing; Works from the list as well
 - Costs: Somebody has to write and place each one; Dots cover a part of the picture; Free exploring is not possible
 - Seen in: Shop themes with an image hotspot section, Product models with annotations
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/image-hotspots.html (add `?state=detail-open`, `?state=picture-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/image-hotspots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/image-hotspots-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/image-hotspots.html (add `?state=detail-open`, `?state=picture-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/previews/image-hotspots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/previews/image-hotspots-phone.jpg)
 
 ## Anatomy
 
@@ -69,5 +69,5 @@ The picture stays at the top while the list scrolls below. A press on a number b
 
 ## Also consider
 
-- [Scrolling story product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
-- [Hover zoom](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/hover-zoom.md): Point at the picture and a panel beside it shows that part enlarged.
+- [Scrolling story product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
+- [Hover zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/hover-zoom.md): Point at the picture and a panel beside it shows that part enlarged.

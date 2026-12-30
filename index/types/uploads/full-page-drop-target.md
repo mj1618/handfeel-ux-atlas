@@ -3,7 +3,7 @@
 
 Drag files anywhere over the page; a frame and one line say where they will go.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: File lists, folders, boards and chats: pages that are about one place.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No aiming, the target is the whole screen; Costs no space until it is needed; Files can go straight into a folder in the list
 - Costs: Nobody finds it without a button and a hint; Dragging does nothing on a phone, only the button is left; Easy to drop into the wrong place without a clear line
 - Seen in: Google Drive, Shopify Polaris
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/full-page-drop-target.html (add `?state=rest`, `?state=over-folder`, `?state=landed`, `?state=view-only`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/full-page-drop-target.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/full-page-drop-target-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/full-page-drop-target.html (add `?state=rest`, `?state=over-folder`, `?state=landed`, `?state=view-only`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/full-page-drop-target.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/full-page-drop-target-phone.jpg)
 
 ## Anatomy
 
@@ -83,10 +83,10 @@ There is no dragging. A full-width "Upload files" button sticks to the bottom, a
 
 ## Also consider
 
-- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
-- [Folder tree with file table](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
-- [Background upload queue](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/background-upload-queue.md): Uploads run in a small corner panel while you keep working on other pages.
-- Alternative to [Prompt with attached context](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/choose-what-it-reads.md) in Prompt boxes: Type @ to add customers, reports or files to the question, and see how much still fits.
+- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
+- [Folder tree with file table](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
+- [Background upload queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md): Uploads run in a small corner panel while you keep working on other pages.
+- Alternative to [Prompt with attached context](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/choose-what-it-reads.md) in Prompt boxes: Type @ to add customers, reports or files to the question, and see how much still fits.
 
 ## Tested by agents, not by people
 

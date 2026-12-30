@@ -3,7 +3,7 @@
 
 Pick one or more people by name at the top. If you talked before, that conversation comes up.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chat inside a product: team chat, messages with customers, a school or clinic where people write to each other
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works from anywhere, without looking for the person’s page first; Finds the earlier conversation, so the history stays in one place; One field for one person or a group
 - Costs: One more step than answering in an open conversation; Needs a directory that is up to date, and rules about who may write to whom; Easy to add a customer to a talk that was meant for the team
 - Seen in: Slack (new message icon beside the direct messages), Microsoft Teams (New message, names in To, optional group name)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/start-a-conversation.html (add `?state=earlier-talk`, `?state=new-group`, `?state=group-exists`, `?state=no-match`, `?state=sent`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/start-a-conversation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/start-a-conversation-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/start-a-conversation.html (add `?state=earlier-talk`, `?state=new-group`, `?state=group-exists`, `?state=no-match`, `?state=sent`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/start-a-conversation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/start-a-conversation-phone.jpg)
 
 ## Anatomy
 
@@ -82,15 +82,15 @@ Rebuild it with the product's own components. Not tested yet.
 ## The same job elsewhere
 
 - phone: A full screen with people first. The address book of the phone can be asked for once.
-- watch: Four people you write to most, then a ready text or speech. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
-- car: “Message Dana”: it asks which Dana, then what to say, and reads it back. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/)
+- watch: Four people you write to most, then a ready text or speech. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/)
+- car: “Message Dana”: it asks which Dana, then what to say, and reads it back. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/mail-inbox-on-car/)
 - voice: Name first, then the message, then “Send it?”.
-- tablet: The same two columns; lying down only the right one when the keyboard is up. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
+- tablet: The same two columns; lying down only the right one when the keyboard is up. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/)
 
 ## Also consider
 
-- [To, Cc and Bcc fields](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/to-cc-and-bcc.md): Addresses become chips as you type or paste. Wrong ones turn red. Cc and Bcc open when asked for.
-- [Auto-growing chat input](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/line-that-grows.md): One line that grows as you type. Enter sends, Shift+Enter starts a new line.
-- [Multi-select with chips](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
-- [Chat bubbles](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
-- [Conversation inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
+- [To, Cc and Bcc fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/to-cc-and-bcc.md): Addresses become chips as you type or paste. Wrong ones turn red. Cc and Bcc open when asked for.
+- [Auto-growing chat input](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/line-that-grows.md): One line that grows as you type. Enter sends, Shift+Enter starts a new line.
+- [Multi-select with chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
+- [Chat bubbles](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
+- [Conversation inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.

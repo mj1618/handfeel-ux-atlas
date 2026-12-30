@@ -3,7 +3,7 @@
 
 One column per stage with its total. Drag a deal to the next column.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pipelines.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams with three to six clear stages and up to about 60 open deals, who want to see the whole pipeline together.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows where the money sits at a glance; Moving a card is the whole update; Deals with a missed or missing next step stand out
 - Costs: Long columns hide most of their cards; Cards show few details and cannot be compared; Gives no total per month, only a close date per deal
 - Seen in: Pipedrive, HubSpot, Attio
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/board-by-stage.html (add `?state=needs-attention`, `?state=folded`, `?state=many`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/previews/board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/previews/board-by-stage-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/board-by-stage.html (add `?state=needs-attention`, `?state=folded`, `?state=many`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/board-by-stage-phone.jpg)
 
 ## Anatomy
 
@@ -81,20 +81,20 @@ Columns are 84 percent wide and snap, so the next one shows at the edge. The car
 
 ## The same job elsewhere
 
-- phone: One column fills the screen; hold a deal and the stages rise under the thumb. See [Board on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/)
-- tablet: Drag with one hand, tap more deals with the other and drop them together. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
-- tv: The board on the wall in the weekly meeting, walked through deal by deal with a remote. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
-- watch: Only the open total and the number of deals that need attention. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
-- Equivalent to [Record page with stage path](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
+- phone: One column fills the screen; hold a deal and the stages rise under the thumb. See [Board on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/kanban-on-phone/)
+- tablet: Drag with one hand, tap more deals with the other and drop them together. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/)
+- tv: The board on the wall in the weekly meeting, walked through deal by deal with a remote. See [Board on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/)
+- watch: Only the open total and the number of deals that need attention. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
+- Equivalent to [Record page with stage path](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
 
 ## Also consider
 
-- [Deal table by stage](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/table-by-stage.md): Deals as rows under each stage. Change stage, value or date in the row.
-- [Deal list by next activity](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/list-by-next-step.md): Deals listed by what to do next and when: overdue, today, nothing planned, later.
-- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
-- [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
-- Alternative to [Board column with menu](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/column-with-its-own-menu.md) in Kanban boards: The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.
-- Alternative to [Pipeline stages and statuses editor](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/stages-in-order.md) in Categories, tags and statuses: Drag the steps into order under Open, Active and Done, and give each a colour.
+- [Deal table by stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/table-by-stage.md): Deals as rows under each stage. Change stage, value or date in the row.
+- [Deal list by next activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/list-by-next-step.md): Deals listed by what to do next and when: overdue, today, nothing planned, later.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
+- Alternative to [Board column with menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/column-with-its-own-menu.md) in Kanban boards: The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.
+- Alternative to [Pipeline stages and statuses editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/stages-in-order.md) in Categories, tags and statuses: Drag the steps into order under Open, Active and Done, and give each a colour.
 
 ## Tested by agents, not by people
 

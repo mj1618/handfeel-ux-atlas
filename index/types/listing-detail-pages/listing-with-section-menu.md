@@ -3,7 +3,7 @@
 
 One long page; a bar that stays on top jumps to pictures, facts, costs and place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Homes and vehicles with much to tell: six or more parts, each worth a screen
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The bar says what there is before anybody scrolls; A second visit goes straight to costs or place, and a link can too; Every picture is large and says which room it is and what to know about it; Nothing is folded away, so browser search finds it
 - Costs: Very long: about seven screens; On a phone five of eight names are visible at once; The total is one jump away, not in view
 - Seen in: Redfin, Zillow
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/listing-with-section-menu.html (add `?state=jumped`, `?state=not-free`, `?state=let`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/listing-with-section-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/listing-with-section-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/listing-with-section-menu.html (add `?state=jumped`, `?state=not-free`, `?state=let`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/listing-with-section-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/listing-with-section-menu-phone.jpg)
 
 ## Anatomy
 
@@ -70,18 +70,18 @@ The bar sits under the top bar and slides sideways. The last name fades out to s
 
 ## The same job elsewhere
 
-- phone: The bar slides sideways under the title, button at the bottom edge. See [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- tablet: In landscape the names stand as a list at the left and stay there. See [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- phone: The bar slides sideways under the title, button at the bottom edge. See [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- tablet: In landscape the names stand as a list at the left and stay there. See [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
 - tv: The names in a column at the left, the part at the right. Up and down moves through parts.
 - voice: "Tell me about the costs": each part can be asked for by its name.
 
 ## Also consider
 
-- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
-- [Key facts first listing](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/key-facts-first-listing.md): A table of costs, size, rules and gaps comes first; pictures stand beside it.
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
-- Alternative to [Amenities section](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/amenities-section.md) in Services sections and pages: What a place has, as signs with words and one fact each, and what it does not have.
+- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
+- [Key facts first listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/key-facts-first-listing.md): A table of costs, size, rules and gaps comes first; pictures stand beside it.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Amenities section](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/amenities-section.md) in Services sections and pages: What a place has, as signs with words and one fact each, and what it does not have.
 
 ## Tested by agents, not by people
 

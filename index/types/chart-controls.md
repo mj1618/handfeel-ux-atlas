@@ -5,7 +5,7 @@ Ask the next question of a chart without leaving it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: chart type switcher, chart type picker, view as, visualization picker, granularity picker, time grain, interval switch, group by day week month, break down by, breakdown selector, split by, group by for charts, drill down, drill through, show underlying data, see records, rows behind a number, data tile, tile legend, selectable stat tile, chart toolbar.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -36,42 +36,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Chart type switcher (`chart-type-switcher`)
 
 A row of buttons draws the same figures as a line, bars, an area, a donut or a table. Best for: Dashboards and reports where the same figures answer two to five questions. Avoid when: One form is clearly right. Then just draw it.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/chart-type-switcher.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/chart-type-switcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/chart-type-switcher-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/chart-type-switcher.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/chart-type-switcher.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/chart-type-switcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/chart-type-switcher-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/chart-type-switcher.html)
 
 ### 2. Time step selector (`time-step-selector`)
 
 By hour, day, week or month; Automatic picks a step that fits the period. Best for: Every chart over time where the period can be changed. Avoid when: A fixed period with one sensible step.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/time-step-selector.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/time-step-selector.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/time-step-selector-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/time-step-selector.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/time-step-selector.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/time-step-selector.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/time-step-selector-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/time-step-selector.html)
 
 ### 3. Break down by menu (`break-down-by`)
 
 One menu splits the bars by channel, product, country or device; press a part to look inside. Best for: A total that people want explained, with two to ten things to split it by. Avoid when: A split with many parts of similar size. Use the table.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/break-down-by.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/break-down-by.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/break-down-by-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/break-down-by.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/break-down-by.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/break-down-by.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/break-down-by-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/break-down-by.html)
 
 ### 4. Records in a side panel (`records-side-panel`)
 
 Press a bar and its orders open beside the chart, which stays usable. Best for: Checking what is behind a peak, and going from month to month. Avoid when: Rows need more than about four columns, or the figure has no single records behind it.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/records-side-panel.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/records-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/records-side-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/records-side-panel.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/records-side-panel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/records-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/records-side-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/records-side-panel.html)
 
 ### 5. Breakdown table with bars (`breakdown-table`)
 
 A table under the chart lists every part with a bar; unfold it further and tick rows to draw them. Best for: Analysts and owners who compare many parts, or go two or three levels deep. Avoid when: A small card, or readers who only want the top three.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/breakdown-table.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/breakdown-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/breakdown-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/breakdown-table.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/breakdown-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/breakdown-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/breakdown-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/breakdown-table.html)
 
 ### 6. Chart type menu with reasons (`chart-type-menu`)
 
 A menu shows every type drawn with your figures, and says why some do not fit. Best for: Report builders and analytics where people make their own charts. Avoid when: Ready-made dashboards with two or three sensible forms.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/chart-type-menu.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/chart-type-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/chart-type-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/chart-type-menu.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/chart-type-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/chart-type-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/chart-type-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/chart-type-menu.html)
 
 ### 7. Drill-through menu (`drill-through-menu`)
 
 Press a bar for a menu: see its records, zoom in to days, or break it down. Best for: Curious people with an open question: owners, analysts, support leads. Avoid when: One next step is always right. Then let the press do it directly.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/drill-through-menu.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/drill-through-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/drill-through-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/drill-through-menu.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/drill-through-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/drill-through-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/drill-through-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/drill-through-menu.html)
 
 ### 8. Selectable data tiles (`data-tiles-as-legend`)
 
 Each total is a tile in the colour of its line; press it to add the line or take it away. Best for: Three to six totals of one unit above one chart: channels, shops, plans, campaigns. Avoid when: Figures of different units, such as sales and visitors. Then let a tile swap the whole chart.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/data-tiles-as-legend.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/data-tiles-as-legend.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/data-tiles-as-legend-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/data-tiles-as-legend.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/data-tiles-as-legend.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/data-tiles-as-legend.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/data-tiles-as-legend-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/data-tiles-as-legend.html)
 
 ## Pitfalls
 
@@ -89,6 +89,6 @@ Each total is a tile in the colour of its line; press it to add the line or take
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md), [Report builders](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports.md), [Dashboard designs](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips.md), [Chart axes, gaps, limits and marked periods](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts.md), [Chart cards](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md)
+[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Dashboard designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Chart axes, gaps, limits and marked periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=chart-controls. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=chart-controls. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.json

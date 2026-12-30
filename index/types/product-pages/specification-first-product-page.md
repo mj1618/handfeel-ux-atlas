@@ -3,7 +3,7 @@
 
 Measurements, a fit check and documents come first. The picture is small.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Parts, tools, equipment and anything a buyer has to justify: it must fit, carry, connect or meet a standard.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "does it fit" before buying, which saves returns; Figures can be searched, copied and handed on; Quantity prices are open, no need to ask for a quote
 - Costs: Dry: does not make anybody want it; Every product needs complete and correct data; Long on a phone, and one version at a time
 - Seen in: McMaster-Carr, Web Shop Manager
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/specification-first-product-page.html (add `?state=does-not-fit`, `?state=files`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/specification-first-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/specification-first-product-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/specification-first-product-page.html (add `?state=does-not-fit`, `?state=files`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/specification-first-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/specification-first-product-page-phone.jpg)
 
 ## Anatomy
 
@@ -83,21 +83,21 @@ Name with a small picture, version and item number, then the fit check, prices a
 
 - phone: One column with the verdict under each figure and a fixed buy bar.
 - tablet: Beside the shelf or the machine: scan the code, see the fit check with the needs still filled in.
-- desktop: Two versions next to each other, only the rows that differ. See [Shortlist comparison page](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
+- desktop: Two versions next to each other, only the rows that differ. See [Shortlist comparison page](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
 - print: The data sheet: one side with drawing, figures, item number and date.
 - kiosk: At a trade counter: type the machine and see what fits, with the shelf number.
 - voice: Answers one question with one figure: "How much does it carry?" "120 kilos".
 
 ## Also consider
 
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md): Pictures at the left. Price, choices and button stay in view at the right.
-- [Variant order table](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/variant-order-table.md): Every size and colour is a row. Type how many of each, then add all at once.
-- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
-- [Key facts first listing](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/key-facts-first-listing.md) in Property and rental listings: search and pages: A table of costs, size, rules and gaps comes first; pictures stand beside it.
-- [Shortlist comparison page](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
-- Alternative to [Product description and details](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/description-and-details.md): Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
-- Alternative to [Delivery and returns accordion](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/delivery-returns-accordion.md) in Shop promises: delivery, returns, warranty: Four questions about this product. The short answer shows even while they are closed.
-- Alternative to [Product detail page](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md): Pictures at the left. Price, choices and button stay in view at the right.
+- [Variant order table](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/variant-order-table.md): Every size and colour is a row. Type how many of each, then add all at once.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- [Key facts first listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/key-facts-first-listing.md) in Property and rental listings: search and pages: A table of costs, size, rules and gaps comes first; pictures stand beside it.
+- [Shortlist comparison page](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
+- Alternative to [Product description and details](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/description-and-details.md): Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
+- Alternative to [Delivery and returns accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/delivery-returns-accordion.md) in Shop promises: delivery, returns, warranty: Four questions about this product. The short answer shows even while they are closed.
+- Alternative to [Product detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
 
 ## Tested by agents, not by people
 

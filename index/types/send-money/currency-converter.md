@@ -3,7 +3,7 @@
 
 Two linked amounts. Type in either; fee and rate stand between them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/send-money.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sending or changing money: what leaves, what it costs, what arrives
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers both questions: what will they get, and what must I send; Fee and rate are in the sum, so nothing hides; The button repeats the exact amount
 - Costs: Two fields that change each other confuse at first; Needs a live rate and a promise how long it holds; Only two currencies at a time
 - Seen in: Wise
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/currency-converter.html (add `?state=they-get-typed`, `?state=too-little`, `?state=rate-changed`, `?state=offline`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/currency-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/currency-converter-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/currency-converter.html (add `?state=they-get-typed`, `?state=too-little`, `?state=rate-changed`, `?state=offline`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/currency-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/currency-converter-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ Full width without a frame. The currency opens the list of the phone. The number
 
 ## Also consider
 
-- [Several currencies at once](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/several-currencies.md): A list of currencies. Type an amount in any row and all others follow.
-- [Exchange at a target rate](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/target-rate-order.md): Set the rate you want on the chart. The money is exchanged by itself when it comes.
-- [Currency input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
+- [Several currencies at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/several-currencies.md): A list of currencies. Type an amount in any row and all others follow.
+- [Exchange at a target rate](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/target-rate-order.md): Set the rate you want on the chart. The money is exchanged by itself when it comes.
+- [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.

@@ -3,7 +3,7 @@
 
 The first Tab shows a link that jumps over the menu to the content.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Websites and apps with a long menu on every page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two presses instead of twenty; Nobody else ever sees it; Works without script
 - Costs: Unknown to many who could use it; Useless when the target does not take the focus
 - Seen in: GOV.UK has one on every page, hidden until the first Tab, WebAIM explains why it must be visible when it has the focus
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/skip-link.html (add `?state=several`, `?state=used`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/skip-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/skip-link-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/skip-link.html (add `?state=several`, `?state=used`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/skip-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/skip-link-phone.jpg)
 
 ## Anatomy
 
@@ -63,12 +63,12 @@ The same, for people with a keyboard or a switch. Screen readers on phones reach
 ## The same job elsewhere
 
 - phone: A menu that is closed needs no link.
-- tv: Start in the content, the menu is one press to the left. See [App layout on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/app-shells-on-tv/component.json): A strip of icons at the left opens into a menu when you press left. Back always leads one step nearer to it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/app-shells-on-tv/)
+- tv: Start in the content, the menu is one press to the left. See [App layout on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/app-shells-on-tv/component.json): A strip of icons at the left opens into a menu when you press left. Back always leads one step nearer to it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/app-shells-on-tv/)
 - voice: "Go to my orders".
 
 ## Also consider
 
-- [Navbars](https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md): See where you are and get to the main pages, search and your account.
-- [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
-- [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts.md): Arrange what is on a page so that the main thing comes first, also on a phone.
-- [Focus after a change](https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus/focus-after-a-change.md): After delete, errors, load more or a new page, focus goes to the next thing.
+- [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md): See where you are and get to the main pages, search and your account.
+- [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+- [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md): Arrange what is on a page so that the main thing comes first, also on a phone.
+- [Focus after a change](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/focus-after-a-change.md): After delete, errors, load more or a new page, focus goes to the next thing.

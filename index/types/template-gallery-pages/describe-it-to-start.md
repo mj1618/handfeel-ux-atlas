@@ -3,7 +3,7 @@
 
 Say what you need in a sentence, get three drafts, with close templates under them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Work that differs every time, and people who know their goal but not what the product calls it
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to look through and no names to know; Dates and numbers from the sentence are already filled in; Always an answer, also when no template fits
 - Costs: A sentence can be misread, so what was understood, the drafts and the dates all have to be checked; An empty field gives no idea of what is possible; Waiting, and a cost for every try
 - Seen in: TeamGantt, Taskade (AI Project Studio)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/describe-it-to-start.html (add `?state=three-drafts`, `?state=none-fits`, `?state=too-short`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/describe-it-to-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/describe-it-to-start-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/describe-it-to-start.html (add `?state=three-drafts`, `?state=none-fits`, `?state=too-short`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/previews/describe-it-to-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/previews/describe-it-to-start-phone.jpg)
 
 ## Anatomy
 
@@ -82,17 +82,17 @@ Drafts are stacked and show only their steps with the number of tasks; Show the 
 
 ## The same job elsewhere
 
-- phone: The same field with a microphone; drafts stacked with their tasks folded. See [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- phone: The same field with a microphone; drafts stacked with their tasks folded. See [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
 - voice: Say the sentence; it repeats goal, size and date, then reads the three drafts by length.
 - watch: Dictate the sentence; the drafts wait on the phone or computer.
 
 ## Also consider
 
-- [Template preview and use](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
-- [Prompt home with templates](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
-- [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
-- Alternative to [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
-- Alternative to [Describe it, get a draft](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/describe-it.md) in First-run questions and templates: Write what your business does in a sentence, then correct the draft set-up.
+- [Template preview and use](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
+- [Prompt home with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
+- [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- Alternative to [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
+- Alternative to [Describe it, get a draft](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/describe-it.md) in First-run questions and templates: Write what your business does in a sentence, then correct the draft set-up.
 
 ## Tested by agents, not by people
 

@@ -5,7 +5,7 @@ Fill a field by talking, and correct what was misheard.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 5 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: voice input, speech to text, dictation, microphone button, voice typing, voice to text, voice form, voice memo, voice note, audio transcript, hands-free data entry, speech recognition input.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -30,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Text field with microphone button (`microphone-in-field`)
 
 A normal field with a microphone in it. Press, say it, and the words are filled in. Best for: Search, names, amounts, dates and short notes, above all on a phone. Avoid when: Passwords, card numbers and codes, or text longer than two sentences.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/microphone-in-field.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/microphone-in-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/microphone-in-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/microphone-in-field.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/microphone-in-field.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/microphone-in-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/microphone-in-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/microphone-in-field.html)
 
 ### 2. Live dictation (`live-dictation`)
 
 Talk and watch the text appear. Grey words are still a guess, black ones have settled. Best for: Visit notes, reports, replies and descriptions of a paragraph or more. Avoid when: The text is a few words, or people around would hear what is private.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/live-dictation.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/live-dictation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/live-dictation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/live-dictation.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/live-dictation.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/live-dictation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/live-dictation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/live-dictation.html)
 
 ### 3. Voice to form (`speak-then-check`)
 
 Tell it once in your own words. The fields fill in, and you check them before saving. Best for: Visit reports, call logs, expenses and job sheets filled in on the way to the next one. Avoid when: The form has one or two fields, or exact codes and numbers.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/speak-then-check.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/speak-then-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/speak-then-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/speak-then-check.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/speak-then-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/speak-then-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/speak-then-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/speak-then-check.html)
 
 ### 4. Voice note with transcript (`voice-note`)
 
 The recording is kept, with the words beside it. Press a sentence to hear it. Best for: Notes on a customer, handovers, interviews and messages where tone matters. Avoid when: Only the text is needed: then dictate, and keep no sound.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/voice-note.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/voice-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/voice-note-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/voice-note.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/voice-note.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/voice-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/voice-note-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/voice-note.html)
 
 ### 5. Hands-free form, one question at a time (`hands-free-form`)
 
 It reads each question aloud, hears your answer, says it back and moves on. Best for: Stock counts, vehicle and safety checks, kitchens and workshops; people who cannot use their hands. Avoid when: The answers are long or private, or the place is louder than a voice.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/hands-free-form.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/hands-free-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/hands-free-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/hands-free-form.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/hands-free-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/hands-free-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/hands-free-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/hands-free-form.html)
 
 ## Pitfalls
 
@@ -65,6 +65,6 @@ It reads each question aloud, hears your answer, says it back and moves on. Best
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md), [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md), [Text fields](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md), [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md), [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=voice-input-fields. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=voice-input-fields. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.json

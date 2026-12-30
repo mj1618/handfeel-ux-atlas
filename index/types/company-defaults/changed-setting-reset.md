@@ -3,7 +3,7 @@
 
 A dot marks what was changed. Under it stands the default, with Reset beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings pages with good defaults, and branches that take over company settings.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The default is readable without trying it; One press back, with Undo; A filter finds what somebody changed
 - Costs: One more line under each changed setting; You must know the default of every setting; Marks everywhere if most things are changed
 - Seen in: Visual Studio Code: mark, filter and Reset Setting, Design tools: changed values in a component
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/changed-setting-reset.html (add `?state=changed-only`, `?state=none-changed`, `?state=branch`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/changed-setting-reset.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/changed-setting-reset-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/changed-setting-reset.html (add `?state=changed-only`, `?state=none-changed`, `?state=branch`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/changed-setting-reset.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/changed-setting-reset-phone.jpg)
 
 ## Anatomy
 
@@ -72,6 +72,6 @@ Control under its name, the default line under that. The dot stays before the na
 
 ## Also consider
 
-- [Reset all with a list of changes](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/reset-all-review.md): Lists every setting that will change, now and after, and lets you keep some.
-- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
-- Alternative to [Managed by your organisation notice](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/managed-setting-notice.md): A bar says who manages the settings. Each fixed one has a lock, a reason and Ask.
+- [Reset all with a list of changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/reset-all-review.md): Lists every setting that will change, now and after, and lets you keep some.
+- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- Alternative to [Managed by your organisation notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/managed-setting-notice.md): A bar says who manages the settings. Each fixed one has a lock, a reason and Ask.

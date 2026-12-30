@@ -3,7 +3,7 @@
 
 Three to six services as cards: a picture, a name, one line and a price to start from.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/services-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home pages of firms with a handful of main services
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read in seconds, in any order; Works without a press; Easy to keep up to date
 - Costs: Says little about any one service; Needs pictures of one style, or none; All services look equally important
 - Seen in: Deloitte Australia (16 cards), The Accountancy (nine cards with prices)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/service-cards.html (add `?state=three`, `?state=no-pictures`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/service-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/service-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/services-pages/service-cards.html (add `?state=three`, `?state=no-pictures`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/services-pages/previews/service-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/services-pages/previews/service-cards-phone.jpg)
 
 ## Anatomy
 
@@ -68,13 +68,13 @@ One card per row with a picture of 104 px at the left and the text beside it, so
 
 ## The same job elsewhere
 
-- phone: A list of services with a small picture, each opening its own screen. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
+- phone: A list of services with a small picture, each opening its own screen. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/)
 - kiosk: Six large picture buttons at a reception desk.
 - print: The inside of a leaflet: six services with one line each.
 
 ## Also consider
 
-- [All services by group](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/services-by-group.md): Every service as a link with one line, under a few headings, with a search box.
-- [Feature grid](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/feature-grid.md) in Feature sections: Three to six short features in equal columns: an icon, a title and one line.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- Alternative to [Bookable services](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/bookable-services.md) in Opening hours and booking rules: A list of what people can book, each with length, price and a switch, beside what customers see.
+- [All services by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/services-by-group.md): Every service as a link with one line, under a few headings, with a search box.
+- [Feature grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/feature-grid.md) in Feature sections: Three to six short features in equal columns: an icon, a title and one line.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- Alternative to [Bookable services](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/bookable-services.md) in Opening hours and booking rules: A list of what people can book, each with length, price and a switch, beside what customers see.

@@ -3,7 +3,7 @@
 
 Every item has its own card with its own text and buttons.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Up to about ten cases that each need reading and a decision
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each case can be of a different length; The buttons clearly belong to one item; Finished ones fold to one line, so you see how far you are
 - Costs: Three on a screen instead of eight; Amounts are far apart and hard to compare
 - Seen in: GOV.UK uses a summary card for each person when a page shows several, Nielsen Norman Group: cards suit a mix of different items, not a uniform list
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/separate-cards.html (add `?state=all-done`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/separate-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/separate-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/separate-cards.html (add `?state=all-done`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/separate-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/separate-cards-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ Cards 12 px apart, buttons share the width, and go below each other when the wor
 
 ## Also consider
 
-- [One card with rows](https://mj1618.github.io/handfeel-ux-library/index/types/cards/list-in-one-card.md): Many items share one card, with a thin line between the rows.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Cards with actions](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
+- [One card with rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/list-in-one-card.md): Many items share one card, with a thin line between the rows.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Cards with actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.

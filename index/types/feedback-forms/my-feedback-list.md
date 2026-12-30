@@ -3,7 +3,7 @@
 
 A list of all you sent, each with Received, Planned, Done or Not now and the answer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with regular customers who write more than once, and trial groups
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see that writing helps, so they write again; A “no” with a reason is kept where it can be found; “Not quite” opens the matter again without a new message
 - Costs: The team has to answer and keep the status right; Needs an account; Few people look here by themselves: an email has to bring them
 - Seen in: FeatureOS
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/my-feedback-list.html (add `?state=not-now`, `?state=no-answer-yet`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/previews/my-feedback-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/previews/my-feedback-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/my-feedback-list.html (add `?state=not-now`, `?state=no-answer-yet`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/my-feedback-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/my-feedback-list-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ The list fills the screen. A row opens the message as its own page with a way ba
 
 ## Also consider
 
-- [Feature request board with votes](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/feature-request-board.md): Type what you miss and see who asked before. Vote for it, or post it as a new idea.
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
-- [Client portal pages](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
-- [Notification centres](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md): Show people what is new, and take them to it.
+- [Feature request board with votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/feature-request-board.md): Type what you miss and see who asked before. Vote for it, or post it as a new idea.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
+- [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md): Show people what is new, and take them to it.

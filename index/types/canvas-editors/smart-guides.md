@@ -3,7 +3,7 @@
 
 Lines appear while you drag, when edges, centres or gaps agree, and it snaps there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any surface where people place things freely: designs, floor plans, dashboards, diagrams.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Straight without a grid, a ruler or a menu; Equal gaps show their size in numbers; Works for the arrow keys as well
 - Costs: Too many lines when many things are close; Snapping is in the way of small moves unless it can be switched off
 - Seen in: Figma, tldraw, React Flow
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/smart-guides.html (add `?state=equal-gaps`, `?state=distances`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/smart-guides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/smart-guides-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/smart-guides.html (add `?state=equal-gaps`, `?state=distances`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/smart-guides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/smart-guides-phone.jpg)
 
 ## Anatomy
 
@@ -60,10 +60,10 @@ The same under a finger. The card can be dragged at once, and the lines are long
 
 ## The same job elsewhere
 
-- desktop: A dragged point shows its exact values beside it. See [Node EQ Curve with Peak Grab](https://mj1618.github.io/handfeel-ux-library/components/desktop/node-eq-curve/component.json): Sculpt sound by pulling points on a curve, or freeze the live spectrum and grab the annoying peak itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/node-eq-curve/)
+- desktop: A dragged point shows its exact values beside it. See [Node EQ Curve with Peak Grab](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/node-eq-curve/component.json): Sculpt sound by pulling points on a curve, or freeze the live spectrum and grab the annoying peak itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/node-eq-curve/)
 
 ## Also consider
 
-- [Artboard with pages](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/artboard.md): A page with real edges on a larger surface: place, size, and export what is on it.
-- [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/drag-and-drop-grid.md) in Page builders and publishing: Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
-- [Floating selection toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/appears-at-the-selection.md) in Toolbars and menu bars: Select words or a picture and a small bar of tools appears right above.
+- [Artboard with pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/artboard.md): A page with real edges on a larger surface: place, size, and export what is on it.
+- [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/drag-and-drop-grid.md) in Page builders and publishing: Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
+- [Floating selection toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/appears-at-the-selection.md) in Toolbars and menu bars: Select words or a picture and a small bar of tools appears right above.

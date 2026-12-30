@@ -3,7 +3,7 @@
 
 Give a year, or month and year, when the day is unknown; add About, Before or After.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things people half remember: when it was bought, installed or began, earlier jobs, medical and family history, archives.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to invent a day to get past the form; What is a guess stays marked as one; Still sorts and filters, because it has a first and last possible day
 - Costs: Storage, sorting and reports must handle a stretch, not a day; More parts than a plain date input; People who know the day may stop at the year
 - Seen in: GOV.UK Design System, FHIR health records, GEDCOM family trees
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/as-exact-as-you-know.html (add `?state=only-a-year`, `?state=before`, `?state=exact`, `?state=year-missing`, `?state=no-such-day`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/as-exact-as-you-know.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/as-exact-as-you-know-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/as-exact-as-you-know.html (add `?state=only-a-year`, `?state=before`, `?state=exact`, `?state=year-missing`, `?state=no-such-day`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/as-exact-as-you-know.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/as-exact-as-you-know-phone.jpg)
 
 ## Anatomy
 
@@ -75,13 +75,13 @@ How sure takes the first row, Day, Month and Year the second, each with its tick
 
 ## The same job elsewhere
 
-- phone: Start with the year as a wheel; "Add the month" and "Add the day" are extra steps. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/)
+- phone: Start with the year as a wheel; "Add the month" and "Add the day" are extra steps. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/)
 - voice: "Around March 2019." It repeats the words, not a made-up day.
-- eink: Pick the decade, then the year; month and day can be skipped. See [Due date on an e-ink planner](https://mj1618.github.io/handfeel-ux-library/components/eink/date-time-fields-on-eink/component.json): Twelve weeks on one page without scrolling: tap a day and it turns solid black. Page keys go further. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/date-time-fields-on-eink/)
+- eink: Pick the decade, then the year; month and day can be skipped. See [Due date on an e-ink planner](https://mj1618.github.io/handfeel-ux-atlas/components/eink/date-time-fields-on-eink/component.json): Twelve weeks on one page without scrolling: tap a day and it turns solid black. Page keys go further. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/date-time-fields-on-eink/)
 
 ## Also consider
 
-- [Day, month and year fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/three-parts.md): Three small boxes for day, month and year, with no calendar.
-- [Month, quarter or year picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/month-or-quarter.md): Twelve months under a year; switch to quarters or whole years, or type q1 2027.
-- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
-- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- [Day, month and year fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/three-parts.md): Three small boxes for day, month and year, with no calendar.
+- [Month, quarter or year picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/month-or-quarter.md): Twelve months under a year; switch to quarters or whole years, or type q1 2027.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.

@@ -3,7 +3,7 @@
 
 Good rows are sent; the few that look wrong wait in a list for your answer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: Batches of invoices, payments, messages or imported rows where each stands alone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Three problems do not stop 197 good ones; Questions come with the facts to answer them; Can be answered while the rest still goes
 - Costs: The batch is half done for a while, and everybody must be able to see that; Every item needs its own state and history; Held ones can be forgotten
 - Seen in: Adyen: payments that match a rule wait for a person to accept or reject them
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/hold-only-the-doubtful.html (add `?state=ready`, `?state=running`, `?state=stopped`, `?state=all-dealt-with`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/hold-only-the-doubtful.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/hold-only-the-doubtful-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/hold-only-the-doubtful.html (add `?state=ready`, `?state=running`, `?state=stopped`, `?state=all-dealt-with`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/hold-only-the-doubtful.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/hold-only-the-doubtful-phone.jpg)
 
 ## Anatomy
 
@@ -82,17 +82,17 @@ One column. Each held row has customer and amount on one line, then the question
 
 - phone: One message for the lot, 197 sent, 3 need you, which opens the questions as cards one after the other.
 - watch: A single held item with the question and two answers. Anything that needs typing waits for the desk.
-- desktop: For machine answers: check a few and see how many of the rest could be wrong. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
+- desktop: For machine answers: check a few and see how many of the rest could be wrong. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/)
 
 ## Also consider
 
-- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
-- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Imports and exports](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
-- Alternative to [Confirm only when unusual](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/ask-only-when-unusual.md) in Confirmations and undo: Ordinary deletions go at once. It asks only when something is unusual, and shows what.
-- Alternative to [Address verification](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/suggested-correction.md) in Address and place fields: After Continue, the corrected address stands beside yours, with the changes marked.
-- Alternative to [Prefilled form to check](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- Alternative to [Confirm only when unusual](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/ask-only-when-unusual.md) in Confirmations and undo: Ordinary deletions go at once. It asks only when something is unusual, and shows what.
+- Alternative to [Address verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/suggested-correction.md) in Address and place fields: After Continue, the corrected address stands beside yours, with the changes marked.
+- Alternative to [Prefilled form to check](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
 
 ## Tested by agents, not by people
 

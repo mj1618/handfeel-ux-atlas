@@ -3,7 +3,7 @@
 
 A small arrow and the words "opens in new tab" say that you leave this site.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-links.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tracking pages, official sites, sources, help beside a half-filled form
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise: people know the site or tab changes; A half-filled form stays open
 - Costs: The mark adds noise when a text has many; New tabs pile up, worst on a phone
 - Seen in: The U.S. Web Design System marks external links with an icon, GOV.UK uses no icon and writes "opens in new tab" in the link, IBM Carbon has a launch icon for links that leave
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/external-link.html (add `?state=new-tab`, `?state=form-in-progress`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/previews/external-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/previews/external-link-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/external-link.html (add `?state=new-tab`, `?state=form-in-progress`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/previews/external-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/previews/external-link-phone.jpg)
 
 ## Anatomy
 
@@ -75,5 +75,5 @@ Prefer the same tab: a second tab hides the first and people lose the way back. 
 
 ## Also consider
 
-- [Inline text link](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/link-in-a-sentence.md): Underlined words inside a sentence that say where they lead.
-- [Link preview hover card](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
+- [Inline text link](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/link-in-a-sentence.md): Underlined words inside a sentence that say where they lead.
+- [Link preview hover card](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.

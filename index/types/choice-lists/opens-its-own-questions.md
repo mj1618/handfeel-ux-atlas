@@ -3,7 +3,7 @@
 
 Selecting an option opens the extra fields it needs, right under it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Payment, delivery and contact methods, where each option needs a different detail
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People see only what applies to them; Cause and effect are next to each other; Looking at another answer costs nothing, because what was typed is kept
 - Costs: The form changes height, so what is below moves; It is not clear in advance how much work an answer is; Screen readers are not told that questions appeared, so the questions have to follow the answer directly
 - Seen in: Stripe Payment Element, GOV.UK forms
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/opens-its-own-questions.html (add `?state=none-chosen`, `?state=switched`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/opens-its-own-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/opens-its-own-questions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/opens-its-own-questions.html (add `?state=none-chosen`, `?state=switched`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/previews/opens-its-own-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/previews/opens-its-own-questions-phone.jpg)
 
 ## Anatomy
 
@@ -75,19 +75,19 @@ The same list. Fields take the full width left after the indent, 44 px high, wit
 
 ## The same job elsewhere
 
-- phone: The same list. When the answer is Pay by card, one field that slides on from number to date to code keeps the opened part short. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/)
+- phone: The same list. When the answer is Pay by card, one field that slides on from number to date to code keeps the opened part short. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-atlas/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/single-line-card-field/)
 - kiosk: The choice is one screen and its questions are the next one. Nothing unfolds, because people look away between presses.
 - voice: The follow-up is the next sentence: All right, pick up. From which store?.
 
 ## Also consider
 
-- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
-- [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
-- [Switch that reveals settings](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/switch-opens-its-settings.md) in Checkboxes and switches: Turn it on and its settings open underneath; turn it off and they fold away.
-- [Accordion form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
-- Alternative to [Yes or no question](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/yes-or-no.md): Yes and No as two equal boxes side by side, with neither selected at the start.
-- Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
-- Alternative to [Payment method list](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
+- [Auto-advance choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
+- [Switch that reveals settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/switch-opens-its-settings.md) in Checkboxes and switches: Turn it on and its settings open underneath; turn it off and they fold away.
+- [Accordion form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
+- Alternative to [Yes or no question](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/yes-or-no.md): Yes and No as two equal boxes side by side, with neither selected at the start.
+- Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
+- Alternative to [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Set how many of each, press the first free label on the sheet, and see where every label lands.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Shelf and price labels, address labels, name badges and asset tags on ready-made sticker sheets.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Half-used sheets are used up; No wasted stickers: each one is seen in its place; Works with any office printer; Text that does not fit gets smaller letters or is named, never cut
 - Costs: Printers shift by a millimetre or two, so a test and a correction are needed; Every sheet maker has other sizes; Sheets that go through twice can jam
 - Seen in: WorldShare Circulation, Square for Retail, Avery Design & Print
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/label-sheet.html (add `?state=address-labels`, `?state=two-sheets`, `?state=small-labels`, `?state=after-printing`, `?state=nothing-chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/label-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/label-sheet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/label-sheet.html (add `?state=address-labels`, `?state=two-sheets`, `?state=small-labels`, `?state=after-printing`, `?state=nothing-chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/label-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/label-sheet-phone.jpg)
 
 ## Anatomy
 
@@ -78,16 +78,16 @@ Notes and the question after printing stand at the top. Then the numbers, then t
 ## The same job elsewhere
 
 - phone: Scan a product, set the number, and print to a small label printer at the shelf.
-- web: Shipping labels bought from a courier, one per page. See [Bulk shipping labels](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
+- web: Shipping labels bought from a courier, one per page. See [Bulk shipping labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
 - eink: The shelf label is a small e-paper screen: the price changes without printing.
 
 ## Also consider
 
-- [Bulk shipping labels](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
-- [Batch print](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
-- [Product and variant editors](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors.md): Add a product, with its pictures, price and versions, and keep it right.
-- Alternative to [QR code with link](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A square code a phone camera opens, with the same link written below.
-- Alternative to [Barcode](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/barcode.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars for a hand scanner, with the number below to type.
+- [Bulk shipping labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
+- [Batch print](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
+- [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md): Add a product, with its pictures, price and versions, and keep it right.
+- Alternative to [QR code with link](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A square code a phone camera opens, with the same link written below.
+- Alternative to [Barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/barcode.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars for a hand scanner, with the number below to type.
 
 ## Tested by agents, not by people
 

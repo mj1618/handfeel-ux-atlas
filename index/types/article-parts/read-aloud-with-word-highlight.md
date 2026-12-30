@@ -3,7 +3,7 @@
 
 The computer reads and marks each word; press any sentence to hear it from there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Learning a language, dyslexia, tired eyes, checking your own text
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Eyes and ears together: you never lose the place; No recording needed, always the newest text; Hearing one sentence again is one press
 - Costs: The voice differs from one computer to the next; Not every browser says which word it has reached
 - Seen in: Microsoft Edge reads pages aloud with a bar at the top, speeds and voices, and marks the words
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/read-aloud-with-word-highlight.html (add `?state=not-started`, `?state=finished`, `?state=no-voice`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/read-aloud-with-word-highlight.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/read-aloud-with-word-highlight-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/read-aloud-with-word-highlight.html (add `?state=not-started`, `?state=finished`, `?state=no-voice`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/read-aloud-with-word-highlight.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/read-aloud-with-word-highlight-phone.jpg)
 
 ## Anatomy
 
@@ -75,5 +75,5 @@ Play, sentence before, next and speed in one row of 44 px, the voice below. The 
 
 ## Also consider
 
-- [Listen to this article (audio player)](https://mj1618.github.io/handfeel-ux-library/index/types/article-parts/listen-player-bar.md): Press Listen and a player reads the article to you; a small bar stays while you scroll away.
-- [Audio player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- [Listen to this article (audio player)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/listen-player-bar.md): Press Listen and a player reads the article to you; a small bar stays while you scroll away.
+- [Audio player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.

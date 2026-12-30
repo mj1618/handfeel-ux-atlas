@@ -3,7 +3,7 @@
 
 Each bank line sits beside its likely match, and one press on OK accepts it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses with bills and invoices, reconciled every few days by one person
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The proof is beside the decision; One press for the usual line; Matching, coding and transfers in one place
 - Costs: Takes room: four or five lines on a screen, and the figures scroll away; Tempts people to press OK without reading; Only as good as its suggestions
 - Seen in: Xero, Odoo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/suggested-matches.html (add `?state=several`, `?state=none`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/previews/suggested-matches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/previews/suggested-matches-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/suggested-matches.html (add `?state=several`, `?state=none`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/previews/suggested-matches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/previews/suggested-matches-phone.jpg)
 
 ## Anatomy
 
@@ -89,13 +89,13 @@ The halves stack in one card: bank line on a tinted top, match below, OK across 
 
 ## Also consider
 
-- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/exceptions-only-review.md): Sure lines are done for you; you only see the few that need a decision.
-- [Two-list matching](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/two-list-matching.md): Tick lines in the bank list and in the books list until the difference is zero.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/bank-reconciliation-workspace.md) in Accounting screens: Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
-- Alternative to [Record a payment on an invoice](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/record-payment-on-invoice.md) in Payments in and reminders: A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
-- Alternative to [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/allocate-payment-to-invoices.md) in Payments in and reminders: One payment is spread over open invoices, oldest first. You correct the amounts.
-- Alternative to [Spreadsheet coding view](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/spreadsheet-coding.md): Bank lines as a spreadsheet: type an account once and fill it down.
+- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/exceptions-only-review.md): Sure lines are done for you; you only see the few that need a decision.
+- [Two-list matching](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/two-list-matching.md): Tick lines in the bank list and in the books list until the difference is zero.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/bank-reconciliation-workspace.md) in Accounting screens: Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
+- Alternative to [Record a payment on an invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/record-payment-on-invoice.md) in Payments in and reminders: A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
+- Alternative to [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/allocate-payment-to-invoices.md) in Payments in and reminders: One payment is spread over open invoices, oldest first. You correct the amounts.
+- Alternative to [Spreadsheet coding view](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/spreadsheet-coding.md): Bank lines as a spreadsheet: type an account once and fill it down.
 
 ## Tested by agents, not by people
 

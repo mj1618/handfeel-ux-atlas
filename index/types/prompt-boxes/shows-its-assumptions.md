@@ -3,17 +3,17 @@
 
 While you type, it lists what it will use, marks what it assumed, and lets you change it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Other boxes fill gaps in silence or ask back after sending, and an answer for the wrong quarter looks right. Here every setting the answer depends on is listed before sending, with where it came from: your words, your usual choice, or an assumption. Closest: Power BI Q&A restates the question while you type but does not single out what you left open; a research tool lists editable assumptions after sending. It could fail if people stop reading the lines, or the reading is often wrong.
+A new idea of this atlas, not seen in a product yet. Other boxes fill gaps in silence or ask back after sending, and an answer for the wrong quarter looks right. Here every setting the answer depends on is listed before sending, with where it came from: your words, your usual choice, or an assumption. Closest: Power BI Q&A restates the question while you type but does not single out what you left open; a research tool lists editable assumptions after sending. It could fail if people stop reading the lines, or the reading is often wrong.
 
 - Best for: Questions about figures and letters to customers, where period, basis or a mistaken name changes the result
 - Avoid when: Open writing and chat, where nothing can be set
 - Gains: A misunderstanding shows before the answer; Missing details are filled in and named, so no questions come back; Your usual choices are remembered
 - Costs: Works only for kinds of question the product can read; Three more lines to look at for every question; A wrong reading looks official
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/shows-its-assumptions.html (add `?state=nothing-typed`, `?state=which-one`, `?state=your-usual`, `?state=answered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/shows-its-assumptions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/shows-its-assumptions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/shows-its-assumptions.html (add `?state=nothing-typed`, `?state=which-one`, `?state=your-usual`, `?state=answered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/shows-its-assumptions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/shows-its-assumptions-phone.jpg)
 
 ## Anatomy
 
@@ -81,13 +81,13 @@ Rows below the text with the origin under each value. Choices open as a sheet. T
 
 ## Also consider
 
-- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- [Search with filter tokens](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
-- [Prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
-- [Interrupt and redirect](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
-- Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/asks-before-it-starts.md): After you send a job, it asks two or three short questions with answers to press.
-- Alternative to [Agent plan you can edit](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/plan-first.md) in Agents at work: It shows its steps before it starts. You change, add or remove steps, then press Start.
-- Alternative to [Natural-language report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [Search with filter tokens](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
+- [Prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- [Interrupt and redirect](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
+- Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/asks-before-it-starts.md): After you send a job, it asks two or three short questions with answers to press.
+- Alternative to [Agent plan you can edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/plan-first.md) in Agents at work: It shows its steps before it starts. You change, add or remove steps, then press Start.
+- Alternative to [Natural-language report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
 
 ## Tested by agents, not by people
 

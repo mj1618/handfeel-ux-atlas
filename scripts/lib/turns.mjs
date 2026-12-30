@@ -5,7 +5,7 @@ import path from 'node:path';
 /* Many agents test at once. Without a limit each starts its own browsers and all of them get slow, which also spoils
    measurements. So the scripts take turns: a limited number of them may hold browsers at the same time on one machine. */
 
-const DIR = path.join(os.tmpdir(), `handfeel-ux-library-turns-${os.userInfo().uid ?? 0}`);
+const DIR = path.join(os.tmpdir(), `handfeel-ux-atlas-turns-${os.userInfo().uid ?? 0}`);
 const cores = os.availableParallelism?.() ?? os.cpus().length;
 const LIMIT = Number(process.env.HF_BROWSERS) || Math.max(3, cores);
 // other work on this machine counts too: when it is overloaded, half as many start and they wait longer

@@ -3,7 +3,7 @@
 
 A button or small picture opens a large player over the page; closing brings you back.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First screens with another main action, and pages where a small picture has to do.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Takes one button on the page; Nothing beside it distracts from the film; You come back to exactly the same place
 - Costs: The page cannot be read while it plays; One more thing to close; On a phone it is a new screen
 - Seen in: Wistia popover embeds, Many software home pages
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/opens-over-the-page.html (add `?state=open`, `?state=resume`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/previews/opens-over-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/previews/opens-over-the-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/videos-in-pages/opens-over-the-page.html (add `?state=open`, `?state=resume`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/videos-in-pages/previews/opens-over-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/videos-in-pages/previews/opens-over-the-page-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ The dialog fills the screen, the film from edge to edge, Close at the top right.
 
 ## Also consider
 
-- [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/still-with-play-button.md): A chosen picture with a play button and the length; press it and it plays right there.
-- [Dialogs](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
-- [Image lightbox](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+- [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages/still-with-play-button.md): A chosen picture with a play button and the length; press it and it plays right there.
+- [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md): Let someone finish one short job without leaving the page.
+- [Image lightbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.

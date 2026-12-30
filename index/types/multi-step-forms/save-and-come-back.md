@@ -3,7 +3,7 @@
 
 Leave with a link by email or a code, and return on any device to a page of what is left.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms of more than ten minutes for people without an account: applications, claims, registrations, quotes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A missing paper is no reason to start again; Works without an account or password; People know before they return how long it will take; Start on a phone, finish at a desk
 - Costs: Whoever has the link has the answers: ask one thing more when they are sensitive; Answers must be kept, and deleted on time; Some leave and never come back, so one reminder is needed; A way out in sight on every page
 - Seen in: Jotform, Gravity Forms
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/save-and-come-back.html (add `?state=form`, `?state=no-email`, `?state=sent`, `?state=email`, `?state=return`, `?state=code`, `?state=expired`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/save-and-come-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/save-and-come-back-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/multi-step-forms/save-and-come-back.html (add `?state=form`, `?state=no-email`, `?state=sent`, `?state=email`, `?state=return`, `?state=code`, `?state=expired`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/multi-step-forms/previews/save-and-come-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/multi-step-forms/previews/save-and-come-back-phone.jpg)
 
 ## Anatomy
 
@@ -90,7 +90,7 @@ One column. The button on top stays, the saved time goes. Way out: email, code, 
 
 ## Also consider
 
-- [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md): A list of tasks with a status each; do them in any order and come back later.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
-- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
-- Alternative to [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/registration-by-link.md) in Patient registration and requests: One topic per page on your own phone, saved as you go, checked at the end.
+- [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md): A list of tasks with a status each; do them in any order and come back later.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- Alternative to [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/registration-by-link.md) in Patient registration and requests: One topic per page on your own phone, saved as you go, checked at the end.

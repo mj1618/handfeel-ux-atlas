@@ -3,7 +3,7 @@
 
 The likeliest buyer on top with the reason, and Call, Later or Not a fit beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small sales teams with more enquiries than hours
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to decide who is next; The reason is the opening line of the call; Not a fit is written down, so the score can learn
 - Costs: A score needs data and care; Good leads with few signals sink; Staff follow the order and stop thinking
 - Seen in: HubSpot, Salesforce, Zoho CRM
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/leads-by-score.html (add `?state=why-this-score`, `?state=low-scores`, `?state=some-done`, `?state=no-scores`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/previews/leads-by-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/previews/leads-by-score-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-lists/leads-by-score.html (add `?state=why-this-score`, `?state=low-scores`, `?state=some-done`, `?state=no-scores`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-lists/previews/leads-by-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-lists/previews/leads-by-score-phone.jpg)
 
 ## Anatomy
 
@@ -79,13 +79,13 @@ Score at the left, words beside it, and the three actions under them in one row.
 
 ## The same job elsewhere
 
-- phone: One lead at a time with a large Call button. See [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- phone: One lead at a time with a large Call button. See [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - watch: A tap on the wrist when a lead passes 80 points, with Call.
 - car: “Who should I call?” reads name and reason, then dials.
 
 ## Also consider
 
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Deal list by next activity](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
-- [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/log-a-call.md) in Customer profiles and duplicates: After a call, press how it went, write a line, and set the next step in one form.
-- [Companies list by owner](https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists/companies-list.md): Firms grouped by who looks after them, with people, open deals and last contact.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Deal list by next activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
+- [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/log-a-call.md) in Customer profiles and duplicates: After a call, press how it went, write a line, and set the next step in one form.
+- [Companies list by owner](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/companies-list.md): Firms grouped by who looks after them, with people, open deals and last contact.

@@ -3,7 +3,7 @@
 
 Save works with gaps. Fields tagged Needed to send only hold back Send.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: Invoices, quotes, orders, listings and cases that are started before every answer is known.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody loses work or types n/a to get past a field; What is missing is readable on the labels and in the list of drafts; Each field says which step needs it
 - Costs: Unfinished records pile up when nobody owns the gaps; Everything that reads the records must cope with empty fields; Two buttons to tell apart; More than two steps with their own fields are hard to read as tags
 - Seen in: Contentstack: entries saved with empty mandatory fields, which cannot be published yet, Webflow: a draft needs only a name, Flowlu: required fields per stage of a sales pipeline
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/save-now-send-later.html (add `?state=empty`, `?state=send-with-gaps`, `?state=wrong-value`, `?state=nothing-missing`, `?state=no-customer`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/save-now-send-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/save-now-send-later-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/save-now-send-later.html (add `?state=empty`, `?state=send-with-gaps`, `?state=wrong-value`, `?state=nothing-missing`, `?state=no-customer`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/save-now-send-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/save-now-send-later-phone.jpg)
 
 ## Anatomy
 
@@ -91,12 +91,12 @@ One column. Save draft and Send invoice share a row, the line stands under them.
 
 ## Also consider
 
-- [Disabled button with reason](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
-- [Draft and publish](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
-- [Error summary with links](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/list-that-jumps.md): After Save, a list at the top names every problem and links to its field.
-- Alternative to [Unfinished work home](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/unfinished-work-home.md) in App home pages: Lists what you started and never finished, and what each thing still needs.
-- Alternative to [Required fields per stage](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
-- Alternative to [Offline drafts](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/work-made-offline.md) in Offline, sync and live presence: Reports written without a signal wait in a list on the device; finish and send them later.
+- [Disabled button with reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
+- [Draft and publish](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
+- [Error summary with links](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/list-that-jumps.md): After Save, a list at the top names every problem and links to its field.
+- Alternative to [Unfinished work home](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/unfinished-work-home.md) in App home pages: Lists what you started and never finished, and what each thing still needs.
+- Alternative to [Required fields per stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
+- Alternative to [Offline drafts](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/work-made-offline.md) in Offline, sync and live presence: Reports written without a signal wait in a list on the device; finish and send them later.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Type or dictate one sentence. It shows the place, dates, people and wishes it understood.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with several wishes at once, and beginners who do not know the filters.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Wishes and a price limit go in from the start; No order to follow, and dictation works; Every part can be put right without typing again
 - Costs: An empty box tells people little about what is possible; Can understand something wrongly; Slower than a form for people who know their dates
 - Seen in: Google Flights, Airbnb
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/describe-your-trip.html (add `?state=understood`, `?state=part-missing`, `?state=not-usable`, `?state=results`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/previews/describe-your-trip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/previews/describe-your-trip-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/describe-your-trip.html (add `?state=understood`, `?state=part-missing`, `?state=not-usable`, `?state=results`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/describe-your-trip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/describe-your-trip-phone.jpg)
 
 ## Anatomy
 
@@ -75,11 +75,11 @@ The box and its button go over the full width and the parts stand under each oth
 
 - phone: The same, spoken into the keyboard.
 - voice: It repeats the parts and asks for the missing one.
-- watch: Say the sentence, see the four parts, press Search. See [Search on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/search-boxes-on-watch/component.json): Say a name, or turn the crown through the few letters that still lead somewhere, and get the nearest five. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/search-boxes-on-watch/)
-- car: Spoken only, and the list is sent to the phone. See [Search in a car](https://mj1618.github.io/handfeel-ux-library/components/car/search-boxes-on-car/component.json): Say where to and pick from four large numbered places; the keyboard is only there when you have parked. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/search-boxes-on-car/)
+- watch: Say the sentence, see the four parts, press Search. See [Search on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/search-boxes-on-watch/component.json): Say a name, or turn the crown through the few letters that still lead somewhere, and get the nearest five. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/search-boxes-on-watch/)
+- car: Spoken only, and the list is sent to the phone. See [Search in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/search-boxes-on-car/component.json): Say where to and pick from four large numbered places; the keyboard is only there when you have parked. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/search-boxes-on-car/)
 
 ## Also consider
 
-- [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/where-when-who-bar.md): Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
-- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/where-when-who-bar.md): Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.

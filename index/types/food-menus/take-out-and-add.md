@@ -3,7 +3,7 @@
 
 Starts from the finished dish: untick what you do not want, add what you do, and read it back.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/food-menus.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Burgers, pizzas, bowls, salads and sandwiches: fixed recipes that people like to change.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most people change one thing, or nothing, and are done; No typed notes: the kitchen gets clear words; The allergens change with the ingredients
 - Costs: Needs a list of ingredients per dish, with allergens; A page per dish is more than a quick order needs; People may expect a lower price when they take something out
 - Seen in: StoreKit, Uber Eats
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/take-out-and-add.html (add `?state=as-it-comes`, `?state=without-gluten-and-milk`, `?state=another-dish`, `?state=nothing-left`, `?state=menu-with-an-order`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/take-out-and-add.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/take-out-and-add-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/take-out-and-add.html (add `?state=as-it-comes`, `?state=without-gluten-and-milk`, `?state=another-dish`, `?state=nothing-left`, `?state=menu-with-an-order`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/take-out-and-add.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/take-out-and-add-phone.jpg)
 
 ## Anatomy
 
@@ -83,6 +83,6 @@ One column: picture, swap, ingredients, extras. The ticket moves to the end, and
 
 ## Also consider
 
-- [Dish options in a sheet](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/dish-options-sheet.md): Size, side, sauce and extras in groups; what is required comes first, and the total is on the button.
-- [Menu with an allergen filter](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/hide-what-i-cannot-eat.md): Tick what you do not eat once; each dish then says yes, no and why, or yes with a change.
-- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
+- [Dish options in a sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/dish-options-sheet.md): Size, side, sauce and extras in groups; what is required comes first, and the total is on the button.
+- [Menu with an allergen filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/hide-what-i-cannot-eat.md): Tick what you do not eat once; each dish then says yes, no and why, or yes with a change.
+- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.

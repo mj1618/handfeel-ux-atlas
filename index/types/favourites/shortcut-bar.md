@@ -3,7 +3,7 @@
 
 Your own links in a row under the top bar, with short names you choose.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/favourites.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Office work with the same five to eight pages all day, on a wide screen.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press from every page; Fixed places the hand learns; Short names of your own
 - Costs: Takes a row of height on every page; Holds only what fits
 - Seen in: Google Chrome, Business Central
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/shortcut-bar.html (add `?state=empty`, `?state=many`, `?state=edit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/shortcut-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/shortcut-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/favourites/shortcut-bar.html (add `?state=empty`, `?state=many`, `?state=edit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/favourites/previews/shortcut-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/favourites/previews/shortcut-bar-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The row scrolls sideways under the top bar, with add and edit as signs at its en
 
 ## Also consider
 
-- [Star and a Favourites group in the sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/star-to-sidebar.md): Press the star beside a title, and the page stands under Favourites in the sidebar.
-- [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars.md): Reach the tools for what is on screen, with the most used closest.
-- [App home pages](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
+- [Star and a Favourites group in the sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites/star-to-sidebar.md): Press the star beside a title, and the page stands under Favourites in the sidebar.
+- [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md): Reach the tools for what is on screen, with the most used closest.
+- [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.

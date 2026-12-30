@@ -3,7 +3,7 @@
 
 After you confirm your work email, it lists the teams you can join.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Work products where several people from one company sign up on their own
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Fewer empty, duplicate workspaces; The first screen has people on it; No password at all
 - Costs: A trip to the mailbox before anything is shown; Teams must choose whether they can be found; Personal addresses find nothing, and need a good answer
 - Seen in: Slack, Notion (allowed email domains)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/finds-your-team.html (add `?state=start`, `?state=request-sent`, `?state=none`, `?state=joined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/finds-your-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/finds-your-team-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-up/finds-your-team.html (add `?state=start`, `?state=request-sent`, `?state=none`, `?state=joined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-up/previews/finds-your-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-up/previews/finds-your-team-phone.jpg)
 
 ## Anatomy
 
@@ -88,12 +88,12 @@ One column. The button for a new workspace goes under its text too. Buttons go u
 
 ## Also consider
 
-- [Invitation sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/by-invitation.md): Shows who invited you and to what. You only choose a password.
-- [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
-- [Invite link and domain join](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
-- [Email-only sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/email-only.md): Type your email, open the link we send, and you are in. No password.
-- Alternative to [Email-first sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
-- Alternative to [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
+- [Invitation sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/by-invitation.md): Shows who invited you and to what. You only choose a password.
+- [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
+- [Invite link and domain join](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+- [Email-only sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/email-only.md): Type your email, open the link we send, and you are in. No password.
+- Alternative to [Email-first sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
+- Alternative to [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
 
 ## Tested by agents, not by people
 

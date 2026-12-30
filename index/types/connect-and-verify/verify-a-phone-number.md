@@ -3,7 +3,7 @@
 
 We text, call or message a 6-digit code to your number, and you type it here.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Numbers for alerts, deliveries and call-backs, a second step at sign-in, and marketplaces where people phone each other.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Done in under a minute, with a device most people have at hand; A mistyped number is found before the first message is lost; Three ways to get the code, also for landlines and abroad
 - Costs: Every text and call costs money, and is a target for fraud; Texts arrive late or not at all in some countries; People give their number unwillingly: say what it is for; Numbers are passed on to new owners, so ask again after a year or two
 - Seen in: GOV.UK services, WhatsApp (a text first, then a call)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/verify-a-phone-number.html (add `?state=enter-number`, `?state=landline`, `?state=no-code`, `?state=call`, `?state=wrong-code`, `?state=too-many-tries`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/verify-a-phone-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/verify-a-phone-number-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/verify-a-phone-number.html (add `?state=enter-number`, `?state=landline`, `?state=no-code`, `?state=call`, `?state=wrong-code`, `?state=too-many-tries`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/verify-a-phone-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/verify-a-phone-number-phone.jpg)
 
 ## Anatomy
 
@@ -86,15 +86,15 @@ One column. The number pad opens for both fields, and the browser fills the code
 
 ## The same job elsewhere
 
-- phone: The same single field. The code is offered above the keyboard, and Android can read it without typing. See [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- phone: The same single field. The code is offered above the keyboard, and Android can read it without typing. See [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - watch: The text shows the code large enough to read, for typing on the other device.
 - voice: The call itself: digits one by one, in two groups, repeated on request.
 - kiosk: Large keys for number and code. The number is cleared from the screen after a minute.
 
 ## Also consider
 
-- [Email code verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/email-code.md): We email a 6-digit code to the address, and you type it here.
-- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- [Two-factor setup](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/set-it-up.md) in Second factor and extra checks: Scan a QR code with your app, type one code to test it, save ten recovery codes.
-- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
-- Alternative to [Notification channels](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/ways-to-reach-me.md) in Notification preferences: Each way to reach you as a row: whether it works, a test button, and how to repair it.
+- [Email code verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/email-code.md): We email a 6-digit code to the address, and you type it here.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Two-factor setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/set-it-up.md) in Second factor and extra checks: Scan a QR code with your app, type one code to test it, save ten recovery codes.
+- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- Alternative to [Notification channels](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/ways-to-reach-me.md) in Notification preferences: Each way to reach you as a row: whether it works, a test button, and how to repair it.

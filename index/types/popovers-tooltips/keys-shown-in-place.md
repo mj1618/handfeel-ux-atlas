@@ -3,7 +3,7 @@
 
 Hold Alt and every button shows its letter. Press the letter to use the button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md
 Rebuild it with the product's own components. 
 
 - Best for: Screens where the same people enter data for hours: accounting, dispatch, editors with many tools.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn beforehand: hold, look, press; The page stays in view, unlike with a list; Every control can be reached without a mouse
 - Costs: Letters must be unique on every screen; Alt already does things in some browsers and systems; Hardly anybody finds it without being told
 - Seen in: Microsoft Office, as KeyTips
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/keys-shown-in-place.html (add `?state=hidden`, `?state=second-level`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/previews/keys-shown-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/previews/keys-shown-in-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/keys-shown-in-place.html (add `?state=hidden`, `?state=second-level`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/previews/keys-shown-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/previews/keys-shown-in-place-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ Nothing changes on a phone without a keyboard, and the line about Alt is left ou
 
 ## Also consider
 
-- [Keyboard shortcut list](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/shortcut-sheet.md): Press ? and a window lists every keyboard shortcut, with a search field on top.
-- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
-- [Menu bar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/everything-by-name.md) in Toolbars and menu bars: A row of words such as File, Edit and View, each opening a menu of commands.
-- Alternative to [Contextual hint](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/one-hint-when-needed.md) in Product tours, hints and what’s new: After you do something the slow way three times, one tip shows the faster way.
+- [Keyboard shortcut list](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/shortcut-sheet.md): Press ? and a window lists every keyboard shortcut, with a search field on top.
+- [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- [Menu bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/everything-by-name.md) in Toolbars and menu bars: A row of words such as File, Edit and View, each opening a menu of commands.
+- Alternative to [Contextual hint](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/one-hint-when-needed.md) in Product tours, hints and what’s new: After you do something the slow way three times, one tip shows the faster way.
 
 ## Tested by agents, not by people
 

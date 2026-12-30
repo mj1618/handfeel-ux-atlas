@@ -3,7 +3,7 @@
 
 No box: a line beside the button says that pressing it means you agree.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Free sign-ups and sign-in with another account, where every step loses people
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to tick and nothing to forget; One line serves several ways in
 - Costs: Weaker proof: courts look at how visible the line was; Easily overlooked under the button; Cannot carry consent for marketing
 - Seen in: Stripe Checkout (agreement by completing the payment), Uber sign-up, in a court case on such lines
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/agree-by-continuing.html (add `?state=reading`, `?state=agreed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/agree-by-continuing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/agree-by-continuing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/agree-by-continuing.html (add `?state=reading`, `?state=agreed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/agree-by-continuing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/agree-by-continuing-phone.jpg)
 
 ## Anatomy
 
@@ -68,5 +68,5 @@ The line stands above the button if the keyboard would cover what is below it.
 
 ## Also consider
 
-- [Terms checkbox](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/terms-checkbox.md): One empty box with links to the text. If it is forgotten, the error says what is missing.
-- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- [Terms checkbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/terms-checkbox.md): One empty box with links to the text. If it is forgotten, the error says what is missing.
+- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.

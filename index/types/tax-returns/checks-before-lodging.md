@@ -3,7 +3,7 @@
 
 Only the entries that look wrong, each with proof, a fix and what it does to the tax.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Books that are mostly right, and people who check many returns
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The work is five decisions, not fifty entries; Proof and effect are beside every fix; Says what was checked and found fine
 - Costs: Only finds what somebody wrote a check for; Good checks take long to build; Does not teach where the figures come from
 - Seen in: Dext, Odoo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/checks-before-lodging.html (add `?state=two-left`, `?state=all-checked`, `?state=nothing-odd`, `?state=not-received`, `?state=lodged`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/checks-before-lodging.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/checks-before-lodging-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/checks-before-lodging.html (add `?state=two-left`, `?state=all-checked`, `?state=nothing-odd`, `?state=not-received`, `?state=lodged`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/checks-before-lodging.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/checks-before-lodging-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ Problem, proof, effect, then two buttons side by side. Tax names in the proof ar
 
 ## Also consider
 
-- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
-- [Period close checklist](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
-- Alternative to [Step-by-step tax return](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/step-by-step-return.md): One plain question per page, with your figures under it, and the amount to pay always shown.
+- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
+- [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
+- Alternative to [Step-by-step tax return](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/step-by-step-return.md): One plain question per page, with your figures under it, and the amount to pay always shown.

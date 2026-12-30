@@ -3,7 +3,7 @@
 
 Available on the left, selected on the right; move items across and put them in order.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md
 Rebuild it with the product's own components. 
 
 - Best for: Long, careful choices where the order counts: columns of a report, a call rota, approval steps
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what is left out, which no other option does; Order is part of the choice; A whole team in one go: search, tick all, Add
 - Costs: Half a page, and a different form on a phone; Two steps to pick by eye: tick, then Add; More work than a quick choice deserves; Names from an email go in one by one
 - Seen in: PatternFly dual list selector, Salesforce dueling picklist
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/two-lists.html (add `?state=picked`, `?state=start`, `?state=everyone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/previews/two-lists.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/previews/two-lists-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/multi-selects/two-lists.html (add `?state=picked`, `?state=start`, `?state=everyone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/multi-selects/previews/two-lists.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/multi-selects/previews/two-lists-phone.jpg)
 
 ## Anatomy
 
@@ -75,17 +75,17 @@ Under 760 px it is one list with two views: "All 42", where a tick adds and remo
 ## The same job elsewhere
 
 - phone: One list with the views All and Selected, as described under phone.
-- tablet: Both lists side by side in landscape; drag across with a finger after a short hold. See [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
+- tablet: Both lists side by side in landscape; drag across with a finger after a short hold. See [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
 
 ## Also consider
 
-- [Column chooser panel](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
-- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
-- [Search and add to a list](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/rows-under-the-search.md): A search box on top; each pick becomes a row below with its own settings.
-- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
-- Alternative to [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
-- Alternative to [List box](https://mj1618.github.io/handfeel-ux-library/index/types/selects/list-box.md) in Selects: The list is always open in a box of fixed height; pick one row, or tick several.
-- Alternative to [Table lookup dialog](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
+- [Column chooser panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
+- [Search and add to a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/rows-under-the-search.md): A search box on top; each pick becomes a row below with its own settings.
+- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/ticks-with-a-count.md): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- Alternative to [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
+- Alternative to [List box](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/list-box.md) in Selects: The list is always open in a box of fixed height; pick one row, or tick several.
+- Alternative to [Table lookup dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
 
 ## Tested by agents, not by people
 

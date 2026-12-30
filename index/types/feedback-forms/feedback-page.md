@@ -3,7 +3,7 @@
 
 A full form: choose problem, idea or praise first, then answer the questions that fit.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that act on details, and a place to link to from help, emails and the footer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Arrives sorted, with the details the team would ask for; Has room for files and for a clear promise about the answer; Has an address of its own to link to
 - Costs: Leaves the page the person was talking about; Takes a minute or two, so fewer people write
 - Seen in: GOV.UK (Report a problem with this page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/feedback-page.html (add `?state=idea`, `?state=praise`, `?state=missing`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/previews/feedback-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/previews/feedback-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/feedback-page.html (add `?state=idea`, `?state=praise`, `?state=missing`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/feedback-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/feedback-page-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ One column, the three cards under each other, the button across the full width a
 
 ## Also consider
 
-- [Feedback button with a small panel](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/feedback-button-with-panel.md): A button on every page opens a small panel with one text field. The page address goes along.
-- [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- [Feedback button with a small panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/feedback-button-with-panel.md): A button on every page opens a small panel with one text field. The page address goes along.
+- [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.

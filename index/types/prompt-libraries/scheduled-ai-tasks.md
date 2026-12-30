@@ -3,7 +3,7 @@
 
 A list of what the AI does by itself, with the next run, the last result and a switch.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Morning summaries, weekly checks, and drafts whenever an email, order or review comes in.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything that runs by itself stands in one place; Past results show if it is worth keeping; Time and event use the same form
 - Costs: Costs money each time, even when nobody reads it; A broken sign-in stops it quietly unless you say so; Needs a page of its own
 - Seen in: ChatGPT, Claude, Gemini, Dust
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/scheduled-ai-tasks.html (add `?state=something-happens`, `?state=failed`, `?state=new`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/scheduled-ai-tasks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/scheduled-ai-tasks-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/scheduled-ai-tasks.html (add `?state=something-happens`, `?state=failed`, `?state=new`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/scheduled-ai-tasks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/scheduled-ai-tasks-phone.jpg)
 
 ## Anatomy
 
@@ -83,7 +83,7 @@ The list fills the screen; a task opens as a page with Back. The form is one col
 
 ## Also consider
 
-- [Scheduled task offered in the chat](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/schedule-in-chat.md): Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card.
-- [Vertical step builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
-- [Automation list with status](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/automation-list.md) in Automation overviews and runs: One row per automation: last result, next run and an on switch, broken ones on top.
-- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/common-then-custom.md) in Repeat and weekday pickers: Pick a common repeat made from the date, such as every Tuesday, or open Custom.
+- [Scheduled task offered in the chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/schedule-in-chat.md): Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card.
+- [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- [Automation list with status](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/automation-list.md) in Automation overviews and runs: One row per automation: last result, next run and an on switch, broken ones on top.
+- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/common-then-custom.md) in Repeat and weekday pickers: Pick a common repeat made from the date, such as every Tuesday, or open Custom.

@@ -3,7 +3,7 @@
 
 Offers three cards: import a file, use a template, or start from scratch.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/empty-states.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that need a lot of content first, where people may have it in a file
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody retypes what is already in a file; A template fills in the form for people who have nothing; The time on each card makes the choice easy
 - Costs: A decision before anything is there; Three flows to build and maintain; Too much for a small list
 - Seen in: Notion, Loggly
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/pick-a-way-to-start.html (add `?state=importing`, `?state=check`, `?state=templates`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/previews/pick-a-way-to-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/previews/pick-a-way-to-start-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/pick-a-way-to-start.html (add `?state=importing`, `?state=check`, `?state=templates`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/pick-a-way-to-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/pick-a-way-to-start-phone.jpg)
 
 ## Anatomy
 
@@ -78,10 +78,10 @@ The cards become rows with the picture on the left. Choosing a file opens the fi
 
 ## Also consider
 
-- [First-use empty state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
-- [Template picker](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/choose-a-template.md) in First-run questions and templates: Pick a ready set-up for your trade, look inside first, or start empty.
-- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- Alternative to [Create first project wizard](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/first-project-with-help.md) in First-run questions and templates: Name your first project, get a starting list of tasks, invite people; it opens ready to work in.
+- [First-use empty state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
+- [Template picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/choose-a-template.md) in First-run questions and templates: Pick a ready set-up for your trade, look inside first, or start empty.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- Alternative to [Create first project wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/first-project-with-help.md) in First-run questions and templates: Name your first project, get a starting list of tasks, invite people; it opens ready to work in.
 
 ## Tested by agents, not by people
 

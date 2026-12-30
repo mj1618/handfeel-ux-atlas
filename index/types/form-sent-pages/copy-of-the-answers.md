@@ -3,7 +3,7 @@
 
 Shows everything you sent, line by line, with Change on each line until a set time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long or important forms: applications, bookings for a group, registrations, declarations
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A mistake is found and put right without a call; Doubles as the record to print; The team works with the corrected version
 - Costs: A long page after a long form; The team cannot start before the time is up, or must see changes; Private answers stand on the screen
 - Seen in: Google Forms (edit after submit), Jotform (answers, edit and PDF on the thank-you page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/copy-of-the-answers.html (add `?state=form`, `?state=changing`, `?state=changed`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/previews/copy-of-the-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/previews/copy-of-the-answers-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/copy-of-the-answers.html (add `?state=form`, `?state=changing`, `?state=changed`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/previews/copy-of-the-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/previews/copy-of-the-answers-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Each row puts the question above the answer, with Change at the right. An open r
 
 ## Also consider
 
-- [Page with a reference](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/page-with-a-reference.md): A page says it is sent, gives a number to keep, and says what happens by which day.
-- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
-- [Confirmation with order editing](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md) in Order confirmation and thank-you pages: Each part of the order has a Change button until packing starts: size, quantity, address, day.
+- [Page with a reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/page-with-a-reference.md): A page says it is sent, gives a number to keep, and says what happens by which day.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- [Confirmation with order editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-with-order-editing.md) in Order confirmation and thank-you pages: Each part of the order has a Change button until packing starts: size, quantity, address, day.

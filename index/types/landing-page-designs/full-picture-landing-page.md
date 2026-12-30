@@ -3,7 +3,7 @@
 
 One large scene fills the first screen, text sits on it, and a picture leads every section.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs.md
 Rebuild it with the product's own components. 
 
 - Best for: Places and things people choose with their eyes: holiday houses, hotels, venues, travel, restaurants, property.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Says what the place feels like before a word is read; Needs very little text; Each offer gets a whole screen, so people remember which one they liked
 - Costs: Stands or falls with the pictures: every section needs a good one; Text on pictures must be planned into the picture and tested at every width; The longest page here, 12 phone screens; comparing offers needs a plain table as well
 - Seen in: Paperbark Camp: a tent in the trees fills the first screen under the menu, Juvet Landscape Hotel: the forest and the rooms behind one short headline, Unique Homestays: a full-width picture with the search for dates on it
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/full-picture-landing-page.html (add `?state=taken`, `?state=held`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/previews/full-picture-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/previews/full-picture-landing-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-page-designs/full-picture-landing-page.html (add `?state=taken`, `?state=held`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-page-designs/previews/full-picture-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-page-designs/previews/full-picture-landing-page-phone.jpg)
 
 ## Anatomy
 
@@ -88,12 +88,12 @@ At 390 px each picture is 740 to 800 px high and cropped to its subject. Text st
 
 ## Also consider
 
-- [Warm local business page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/warm-local-landing-page.md): Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
-- [Editorial landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/editorial-landing-page.md): Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.
-- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
-- Alternative to [Soft light and colour hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/gradient-light-hero.md) in Hero designs: The colours are light from one opening in a wall, and the whole page is lit by it.
-- Alternative to [Screens that change while scrolling](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/screens-that-scroll.md) in App download page designs: The phone stays in place while you scroll, and its screen changes with every part of the story.
-- Alternative to [Illustrated scene hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/illustrated-scene-hero.md) in Hero designs: A drawn world fills the screen; headline and form stand inside it, and scrolling goes further into it.
+- [Warm local business page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/warm-local-landing-page.md): Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
+- [Editorial landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/editorial-landing-page.md): Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.
+- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- Alternative to [Soft light and colour hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/gradient-light-hero.md) in Hero designs: The colours are light from one opening in a wall, and the whole page is lit by it.
+- Alternative to [Screens that change while scrolling](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs/screens-that-scroll.md) in App download page designs: The phone stays in place while you scroll, and its screen changes with every part of the story.
+- Alternative to [Illustrated scene hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/illustrated-scene-hero.md) in Hero designs: A drawn world fills the screen; headline and form stand inside it, and scrolling goes further into it.
 
 ## Tested by agents, not by people
 

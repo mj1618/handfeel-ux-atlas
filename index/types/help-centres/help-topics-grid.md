@@ -3,7 +3,7 @@
 
 Eight topics as cards, each with the three articles people read most.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: 20 to 200 articles in 6 to 12 clear topics, and people who do not know what a thing is called.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows in one look what help there is; 24 articles are one press away on a wide screen, without typing; Easy to build and to keep up
 - Costs: People must guess the topic, and some questions fit two; On a phone the articles are hidden behind the topic, one press more; The cards take a whole screen, and contact starts below them
 - Seen in: Shopify, Sonos, Slack
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/help-topics-grid.html (add `?state=topic-open`, `?state=known-problem`, `?state=article`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/help-topics-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/help-topics-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/help-topics-grid.html (add `?state=topic-open`, `?state=known-problem`, `?state=article`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/help-topics-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/help-topics-grid-phone.jpg)
 
 ## Anatomy
 
@@ -73,18 +73,18 @@ The cards become lines of 68 px with the topic and a few words about it. All eig
 
 - phone: Topics as plain lines, one press to the articles.
 - tablet: Two or three cards in a row, with the articles inside.
-- tv: Topics as one column of rows, the articles in a second column. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
-- kiosk: Eight large buttons, then the articles of one topic. See [List on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/)
+- tv: Topics as one column of rows, the articles in a second column. See [List on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/)
+- kiosk: Eight large buttons, then the articles of one topic. See [List on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/stacked-lists-on-kiosk/)
 
 ## Also consider
 
-- [Search-first help centre](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
-- [Help centre by product or audience](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-centre-by-product-or-audience.md): First pick your product or your role; then you see only the articles that fit.
-- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
-- [Team wiki pages](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
-- Alternative to [Links with one line each](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/links-with-one-line-each.md) in Section landing pages: Every page of the area as a link, with one line that says what is inside.
-- Alternative to [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-with-topic-sidebar.md) in FAQ pages: A list of topics stays beside the questions; press one to jump to its group.
-- Alternative to [Grouped by what people want to do](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/grouped-by-goal.md) in Section landing pages: Headings are goals such as "Get paid"; the links under them are the tasks.
+- [Search-first help centre](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
+- [Help centre by product or audience](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/help-centre-by-product-or-audience.md): First pick your product or your role; then you see only the articles that fit.
+- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
+- [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+- Alternative to [Links with one line each](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages/links-with-one-line-each.md) in Section landing pages: Every page of the area as a link, with one line that says what is inside.
+- Alternative to [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/faq-with-topic-sidebar.md) in FAQ pages: A list of topics stays beside the questions; press one to jump to its group.
+- Alternative to [Grouped by what people want to do](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages/grouped-by-goal.md) in Section landing pages: Headings are goals such as "Get paid"; the links under them are the tasks.
 
 ## Tested by agents, not by people
 

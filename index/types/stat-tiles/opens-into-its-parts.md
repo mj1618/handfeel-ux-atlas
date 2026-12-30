@@ -3,7 +3,7 @@
 
 Press a number to see the sum behind it, down to single orders.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Numbers that get questioned: net sales, tax to pay, a balance, a bonus, a bill.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Doubt is settled where it arises; Every level adds up, so an error shows itself; Teaches what the figure means better than any definition
 - Costs: Every record must be reachable, with the same rounding; Says nothing about good or bad; Long lists inside lists need a limit and a rest line; A name behind the sum is three levels down: part, group, record
 - Seen in: Shopify (total sales breakdown)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/opens-into-its-parts.html (add `?state=closed`, `?state=single-records`, `?state=not-explained`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/previews/opens-into-its-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/previews/opens-into-its-parts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/opens-into-its-parts.html (add `?state=closed`, `?state=single-records`, `?state=not-explained`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/opens-into-its-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/opens-into-its-parts-phone.jpg)
 
 ## Anatomy
 
@@ -82,12 +82,12 @@ Figures two by two, the sum below all of them. The count moves under the name, a
 
 ## Also consider
 
-- [Waterfall chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/how-it-got-here.md) in Bar and share charts: Steps up and down lead from the old total to the new one.
-- [Drill-down table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
-- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
-- Alternative to [Expandable financial statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
-- Alternative to [Stacked share bar](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/one-bar-in-parts.md) in Bar and share charts: One long bar is the whole; its coloured parts show the shares, listed below.
-- Alternative to [Safe to spend overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/safe-to-spend-overview.md) in Bank account overview pages: One figure: what is free until payday, after the bills that are sure to come.
+- [Waterfall chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/how-it-got-here.md) in Bar and share charts: Steps up and down lead from the old total to the new one.
+- [Drill-down table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
+- Alternative to [Expandable financial statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
+- Alternative to [Stacked share bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/one-bar-in-parts.md) in Bar and share charts: One long bar is the whole; its coloured parts show the shares, listed below.
+- Alternative to [Safe to spend overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/safe-to-spend-overview.md) in Bank account overview pages: One figure: what is free until payday, after the bills that are sure to come.
 
 ## Tested by agents, not by people
 

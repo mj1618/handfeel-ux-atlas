@@ -3,7 +3,7 @@
 
 Tick as many as you like; nothing changes until you press Save.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms: agreeing to terms, choosing options, picking a few things from a short list
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody knows it; All choices are visible, and any number is allowed; People can change their mind before saving
 - Costs: Needs a Save button, and unsaved ticks are lost; Long lists take a lot of room; An empty list does not say why it is empty
 - Seen in: GOV.UK Design System, Atlassian Design System
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/plain-checkbox.html (add `?state=long-labels`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/plain-checkbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/plain-checkbox-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/plain-checkbox.html (add `?state=long-labels`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/plain-checkbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/plain-checkbox-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ One column. The box is 20 px, and each row is at least 44 px high and pressed an
 ## The same job elsewhere
 
 - phone: A list of full-width rows with the tick at the right edge, saved with Done at the top or bottom.
-- kiosk: Large rows filled when chosen, with a count of how many are allowed. See [Ballot Contest Marker](https://mj1618.github.io/handfeel-ux-library/components/kiosk/ballot-contest-marker/component.json): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/ballot-contest-marker/)
+- kiosk: Large rows filled when chosen, with a count of how many are allowed. See [Ballot Contest Marker](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/ballot-contest-marker/component.json): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/ballot-contest-marker/)
 - terminal: Lines with [x] and [ ]. Up and down move, Space ticks, Enter sends.
 - print: An empty square before each choice, large enough for a pen.
 
 ## Also consider
 
-- [Toggle switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/switch-saves-itself.md): Slide it on or off; it saves by itself, so there is no Save button.
-- [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/ticks-with-select-all.md): A box on top ticks the whole group, and shows a dash when only some are ticked.
-- [Checkbox group with None of these](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/none-of-these.md): A separate last box says no to all of them, and unticks the rest.
-- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
-- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- [Toggle switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/switch-saves-itself.md): Slide it on or off; it saves by itself, so there is no Save button.
+- [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/ticks-with-select-all.md): A box on top ticks the whole group, and shows a dash when only some are ticked.
+- [Checkbox group with None of these](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/none-of-these.md): A separate last box says no to all of them, and unticks the rest.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 
 ## Tested by agents, not by people
 

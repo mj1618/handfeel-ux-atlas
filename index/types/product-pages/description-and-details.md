@@ -3,7 +3,7 @@
 
 Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The text part of any product page with more to say than fits beside the price
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The short version is complete, and every other answer is one press away; A folded row already shows its main fact, so many questions need no press; Works the same on a phone and a desktop
 - Costs: Folded text is read less than open text, so the reasons to buy must stand in the points; Somebody has to write the points and the main fact of each row; Six pressable rows look empty when each holds one line
 - Seen in: Shopify Dawn theme (description, then collapsible rows), Shops described by Nielsen Norman Group: a short overview, then a list with size, material and care in a fixed order
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/description-and-details.html (add `?state=one-open`, `?state=tabs`, `?state=one-long-text`, `?state=little-text`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/description-and-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/description-and-details-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/description-and-details.html (add `?state=one-open`, `?state=tabs`, `?state=one-long-text`, `?state=little-text`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/description-and-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/description-and-details-phone.jpg)
 
 ## Anatomy
 
@@ -87,10 +87,10 @@ The product card comes first, then sentence, points and rows. The grey fact stan
 
 ## Also consider
 
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md): Pictures at the left. Price, choices and button stay in view at the right.
-- [Specification-first product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/specification-first-product-page.md): Measurements, a fit check and documents come first. The picture is small.
-- [Scrolling story product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/scrolling-story-product-page.md): Scroll through one reason at a time. The price and buy button stay on top.
-- [Accordion with value summary](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
-- [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
-- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
-- Alternative to [Product questions and answers](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/product-questions.md) in Subscribe, offer, bid and ask on a product: Search what others asked. If nobody has, your words become a question to the shop or to owners.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md): Pictures at the left. Price, choices and button stay in view at the right.
+- [Specification-first product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/specification-first-product-page.md): Measurements, a fit check and documents come first. The picture is small.
+- [Scrolling story product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/scrolling-story-product-page.md): Scroll through one reason at a time. The price and buy button stay on top.
+- [Accordion with value summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
+- [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- Alternative to [Product questions and answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/product-questions.md) in Subscribe, offer, bid and ask on a product: Search what others asked. If nobody has, your words become a question to the shop or to owners.

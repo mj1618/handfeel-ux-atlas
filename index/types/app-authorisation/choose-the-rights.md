@@ -3,7 +3,7 @@
 
 Needed rights are fixed; each extra is a switch that says what stops without it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps with one core job and extras, and products whose users are careful with their data
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People can say yes to the useful part and no to the rest; Shows what each right is for; An end date suits a trial
 - Costs: More to read and decide; Apps must work with any mixture and say what is missing; Extras that start switched off are often never switched on
 - Seen in: Google Account (granular permissions), Google Account (access for a limited time)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/choose-the-rights.html (add `?state=all-on`, `?state=allowed`, `?state=cancelled`, `?state=change-later`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/choose-the-rights.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/choose-the-rights-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/choose-the-rights.html (add `?state=all-on`, `?state=allowed`, `?state=cancelled`, `?state=change-later`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/choose-the-rights.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/choose-the-rights-phone.jpg)
 
 ## Anatomy
 
@@ -81,9 +81,9 @@ One column. The whole row is pressable, 56 px or higher. The text of a row wraps
 
 ## Also consider
 
-- [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/one-yes-with-plain-rights.md): One page says who asks, what it can and cannot do, then Allow or Cancel.
-- [Incremental consent: one more right later](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/more-rights-later.md): Switch on a feature, and a small window asks only for the one right it needs.
-- [Access level per area](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
-- Alternative to [Resource picker: choose the projects](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/choose-the-records.md): Search and tick the projects, pages or folders the app may touch; the rest stays closed.
-- Alternative to [AI connectors list](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-connectors-list.md) in AI settings: All apps the assistant may use, each with a switch, its sign-in and what it may do there.
-- Alternative to [Permission list before adding](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/permissions-before-install.md) in Apps and people with access: Before an add-on is added, read what it can see and change, and tick the extras you want.
+- [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/one-yes-with-plain-rights.md): One page says who asks, what it can and cannot do, then Allow or Cancel.
+- [Incremental consent: one more right later](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/more-rights-later.md): Switch on a feature, and a small window asks only for the one right it needs.
+- [Access level per area](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
+- Alternative to [Resource picker: choose the projects](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/choose-the-records.md): Search and tick the projects, pages or folders the app may touch; the rest stays closed.
+- Alternative to [AI connectors list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-connectors-list.md) in AI settings: All apps the assistant may use, each with a switch, its sign-in and what it may do there.
+- Alternative to [Permission list before adding](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/permissions-before-install.md) in Apps and people with access: Before an add-on is added, read what it can see and change, and tick the extras you want.

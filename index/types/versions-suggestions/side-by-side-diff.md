@@ -3,7 +3,7 @@
 
 Old version left, new version right, line by line, with unchanged lines folded away.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md
 Rebuild it with the product's own components. 
 
 - Best for: Code, price lists, settings, translations and other text made of lines.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Any two versions can be compared, with or without tracking; Five changes in 300 lines are found at once; Comments sit on the exact line
 - Costs: Needs a wide screen, half of it repeats the other half; Line breaks in prose make small changes look large; Shows differences, but does not settle them
 - Seen in: GitHub pull requests, Visual Studio Code diff editor
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/side-by-side-diff.html (add `?state=one-column`, `?state=writing-a-comment`, `?state=unfolded`, `?state=one-file-checked`, `?state=spacing-ignored`, `?state=same`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/previews/side-by-side-diff.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/previews/side-by-side-diff-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/side-by-side-diff.html (add `?state=one-column`, `?state=writing-a-comment`, `?state=unfolded`, `?state=one-file-checked`, `?state=spacing-ignored`, `?state=same`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/side-by-side-diff.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/side-by-side-diff-phone.jpg)
 
 ## Anatomy
 
@@ -83,20 +83,20 @@ Always one column, with old and new line under each other and both numbers at th
 
 ## The same job elsewhere
 
-- terminal: Old and new lines below each other, and keys that take whole blocks or single lines. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/)
+- terminal: Old and new lines below each other, and keys that take whole blocks or single lines. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/)
 - tablet: Side by side in landscape, one column in portrait.
 - phone: One column, with the changed words marked inside each line.
 
 ## Also consider
 
-- [Compare versions side by side](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
-- [Two-item comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
-- [Version history](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/version-history.md): Pick an earlier version from a list, see what changed, and restore all or one paragraph.
-- [Track changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
-- [Code diff](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/code-diff.md) in Code blocks and snippets: Removed lines in red, added lines in green, in one column or side by side.
-- Alternative to [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
-- Alternative to [Before and after comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
-- Alternative to [Template in several languages](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/several-languages.md) in Message and email templates: Original and translation side by side, with missing and out-of-date languages marked.
+- [Compare versions side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
+- [Two-item comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
+- [Version history](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/version-history.md): Pick an earlier version from a list, see what changed, and restore all or one paragraph.
+- [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- [Code diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/code-diff.md) in Code blocks and snippets: Removed lines in red, added lines in green, in one column or side by side.
+- Alternative to [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
+- Alternative to [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Template in several languages](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/several-languages.md) in Message and email templates: Original and translation side by side, with missing and out-of-date languages marked.
 
 ## Tested by agents, not by people
 

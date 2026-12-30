@@ -3,7 +3,7 @@
 
 All topics in one table, the last answered on top, with a line at your last visit.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Active communities whose members come back often, and small ones that do not need boards yet.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: What is new is on top, and a line shows where the last visit ended; No choice of board before the first topic; The same list works for 12 members and for 200,000 topics
 - Costs: Quiet subjects sink: a new question is gone after a busy day; A newcomer does not see what the community is about; A short "thanks" lifts an old topic over a new question
 - Seen in: Discourse (Latest), GitHub Discussions
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/latest-discussions-list.html (add `?state=new-only`, `?state=one-board`, `?state=small`, `?state=up-to-date`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/previews/latest-discussions-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/previews/latest-discussions-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/forum-home-pages/latest-discussions-list.html (add `?state=new-only`, `?state=one-board`, `?state=small`, `?state=up-to-date`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/forum-home-pages/previews/latest-discussions-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/forum-home-pages/previews/latest-discussions-list-phone.jpg)
 
 ## Anatomy
 
@@ -85,16 +85,16 @@ Same page. Views and faces go. A row is the title over two lines, then replies, 
 
 - phone: Two-line rows with the state in words; long press for follow and report.
 - watch: Only replies to topics you follow, as notifications with a short answer.
-- web: The same idea for posts and links that are read once, without boards. See [Compact headline feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/compact-headline-feed.md) in Feed pages: One text line per post with votes and answers, about 22 on a screen.
+- web: The same idea for posts and links that are read once, without boards. See [Compact headline feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/compact-headline-feed.md) in Feed pages: One text line per post with votes and answers, about 22 on a screen.
 
 ## Also consider
 
-- [Categories with latest topics](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/categories-with-latest-topics.md): Boards stay at the left, the newest topics at the right; a board narrows the list.
-- [Compact headline feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/compact-headline-feed.md) in Feed pages: One text line per post with votes and answers, about 22 on a screen.
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- Alternative to [Recent topics table](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/recent-topics-table.md) in Team chat home pages: Topics from all channels in one table: who wrote, how many are unread, when.
-- Alternative to [Channel with topics](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/topics-in-a-channel.md) in Conversations and threads: Every message belongs to a named topic; read one topic at a time.
-- Alternative to [Community spaces with chat](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/community-spaces-with-chat.md): A list of rooms at the left; each opens as a running chat, with threads and kept answers.
+- [Categories with latest topics](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/categories-with-latest-topics.md): Boards stay at the left, the newest topics at the right; a board narrows the list.
+- [Compact headline feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/compact-headline-feed.md) in Feed pages: One text line per post with votes and answers, about 22 on a screen.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Recent topics table](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages/recent-topics-table.md) in Team chat home pages: Topics from all channels in one table: who wrote, how many are unread, when.
+- Alternative to [Channel with topics](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/topics-in-a-channel.md) in Conversations and threads: Every message belongs to a named topic; read one topic at a time.
+- Alternative to [Community spaces with chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/community-spaces-with-chat.md): A list of rooms at the left; each opens as a running chat, with threads and kept answers.
 
 ## Tested by agents, not by people
 

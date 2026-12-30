@@ -3,7 +3,7 @@
 
 The way without permission stands next to the button: type it, choose a file, get an email.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md
 Rebuild it with the product's own components. 
 
 - Best for: Place finders, address forms, scans of codes and papers, and updates that can also come by email.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A no changes nothing: the job still gets done; Seeing both ways explains what the permission is for; Works on old devices, at work and with wrong locations
 - Costs: Two ways to build, test and keep; More on the screen for each job; Fewer people use the device, if that matters to you
 - Seen in: Address or postcode field with "Use my location", recommended on web.dev, ScanApp: Upload image or Use camera
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/manual-option-alongside.html (add `?state=typed`, `?state=from-location`, `?state=wrong-place`, `?state=all-blocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/previews/manual-option-alongside.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/previews/manual-option-alongside-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/device-permission-prompts/manual-option-alongside.html (add `?state=typed`, `?state=from-location`, `?state=wrong-place`, `?state=all-blocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/device-permission-prompts/previews/manual-option-alongside.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/device-permission-prompts/previews/manual-option-alongside-phone.jpg)
 
 ## Anatomy
 
@@ -74,17 +74,17 @@ Field and its button in one row, "or" centred below, then the quick button in fu
 
 ## The same job elsewhere
 
-- phone: When the computer has no good camera, a code moves the photo to the phone. See [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
+- phone: When the computer has no good camera, a code moves the photo to the phone. See [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 - kiosk: A keypad beside the scanner for codes that will not scan.
 - car: Say the place instead of allowing the position.
 
 ## Also consider
 
-- [Address autocomplete](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
-- [File upload button](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
-- [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
-- [Permission on click](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/permission-on-click.md): Nothing is asked until you press the button that needs it, such as Use my location.
-- Alternative to [Blocked permission help](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/blocked-permission-help.md): Says it is blocked, shows the steps for this browser, and goes on by itself once allowed.
+- [Address autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
+- [File upload button](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
+- [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
+- [Permission on click](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/permission-on-click.md): Nothing is asked until you press the button that needs it, such as Use my location.
+- Alternative to [Blocked permission help](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/blocked-permission-help.md): Says it is blocked, shows the steps for this browser, and goes on by itself once allowed.
 
 ## Tested by agents, not by people
 

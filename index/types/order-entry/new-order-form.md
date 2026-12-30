@@ -3,7 +3,7 @@
 
 Choose the customer, add products line by line, then choose how it is paid.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-entry.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and wholesalers whose staff take orders by phone, mail or at the counter.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Follows the order of a phone call; Any product, any price, also one-off items; A link to pay, an account or cash end in the same form
 - Costs: Every product is a search; Nothing is suggested from earlier orders
 - Seen in: Shopify draft orders
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/new-order-form.html (add `?state=empty`, `?state=missing`, `?state=overdue`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/new-order-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/new-order-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/new-order-form.html (add `?state=empty`, `?state=missing`, `?state=overdue`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/new-order-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/new-order-form-phone.jpg)
 
 ## Anatomy
 
@@ -77,15 +77,15 @@ One column. Each line takes two rows: name above, price, amount and total below.
 
 ## The same job elsewhere
 
-- tablet: At the counter, products are tiles to touch and the order runs down the right side. See [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale.md): Ring up a sale for the person at the counter, take the money, and close the cash drawer.
+- tablet: At the counter, products are tiles to touch and the order runs down the right side. See [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md): Ring up a sale for the person at the counter, take the money, and close the cash drawer.
 - phone: The same form in one column, with contacts and the camera as ways to fill the first two fields.
 - voice: During a call, spoken products and amounts appear as lines that staff confirm.
 
 ## Also consider
 
-- [Repeat the last order](https://mj1618.github.io/handfeel-ux-library/index/types/order-entry/repeat-last-order.md): Start from an earlier order; it is filled in, and what changed since is marked.
-- [Paste a message](https://mj1618.github.io/handfeel-ux-library/index/types/order-entry/paste-message.md): Paste the customer's email or text; it becomes order lines, and unclear ones ask you.
-- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
-- Alternative to [Product picker dialog](https://mj1618.github.io/handfeel-ux-library/index/types/order-entry/product-picker.md): A dialog to search, tick products and versions, or scan them, then add all at once.
-- Alternative to [Single-product order form](https://mj1618.github.io/handfeel-ux-library/index/types/order-entry/single-product-form.md): One product, its choices, the amount and the address on one page with a live price.
+- [Repeat the last order](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/repeat-last-order.md): Start from an earlier order; it is filled in, and what changed since is marked.
+- [Paste a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/paste-message.md): Paste the customer's email or text; it becomes order lines, and unclear ones ask you.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
+- Alternative to [Product picker dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/product-picker.md): A dialog to search, tick products and versions, or scan them, then add all at once.
+- Alternative to [Single-product order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/single-product-form.md): One product, its choices, the amount and the address on one page with a live price.

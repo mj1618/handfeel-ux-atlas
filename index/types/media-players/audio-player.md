@@ -3,7 +3,7 @@
 
 Play button, time line and time. In a page, on one line in a list, or as a voice message.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-players.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Podcasts, recorded calls, voicemail, voice messages, text read aloud
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Small: one line is enough; The three forms work the same way; A sound shape shows where somebody speaks
 - Costs: Nobody can see what is said; Sound shapes have to be worked out beforehand; Stops when the page is left, unless the product has a player bar
 - Seen in: Podcast apps, Phone systems with recorded calls, Chat apps with voice messages
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/audio-player.html (add `?state=playing`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/audio-player.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/audio-player-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/audio-player.html (add `?state=playing`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/audio-player.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/audio-player-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ In a page: a 64 px cover beside the name, controls below over the full width. In
 
 ## Also consider
 
-- [Audio player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
-- [Series page with episodes](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
-- [Voice note with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/voice-note.md) in Speaking instead of typing: The recording is kept, with the words beside it. Press a sentence to hear it.
+- [Audio player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- [Series page with episodes](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
+- [Voice note with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/voice-note.md) in Speaking instead of typing: The recording is kept, with the words beside it. Press a sentence to hear it.

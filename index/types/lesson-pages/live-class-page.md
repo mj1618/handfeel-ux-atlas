@@ -3,7 +3,7 @@
 
 The teacher’s screen large, questions and people beside it, the recording there later.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Groups with a fixed date, hard subjects that raise questions, and the first run of a new course
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Real answers to real questions; A date makes people come and finish; One address before, during and after the class; Whoever comes late reads what was said and is not lost
 - Costs: One time for all, and the picture cannot be wound back while it runs. Whoever missed the start has to read; Depends on the connection and on the teacher; Questions pull the eyes away from the screen; Practice has to fit between two parts of the talk
 - Seen in: BigBlueButton, Livestorm
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/live-class-page.html (add `?state=before`, `?state=poll`, `?state=connection-lost`, `?state=recording`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/previews/live-class-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/previews/live-class-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/live-class-page.html (add `?state=before`, `?state=poll`, `?state=connection-lost`, `?state=recording`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/live-class-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/live-class-page-phone.jpg)
 
 ## Anatomy
 
@@ -92,7 +92,7 @@ The stage runs edge to edge with the captions below it. The four controls fit in
 
 ## The same job elsewhere
 
-- phone: Stage on top, questions below, field at the bottom. The sound goes on when you change to another app. See [Webinar registration page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
+- phone: Stage on top, questions below, field at the bottom. The sound goes on when you change to another app. See [Webinar registration page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
 - tablet: Stage and questions side by side in landscape. Good for drawing an answer with a pen.
 - tv: The stage alone in the living room, while questions are asked on the phone.
 - car: Sound only, joined muted, with one button to leave.
@@ -100,11 +100,11 @@ The stage runs edge to edge with the captions below it. The four controls fit in
 
 ## Also consider
 
-- [Webinar registration page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
-- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
-- [Recording with chapters](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
-- [Discussion and question pages](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
-- Alternative to [Live quiz with a host](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/live-quiz.md) in Quizzes and tests: A host runs the questions on a big screen, and everybody answers on their own phone.
+- [Webinar registration page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
+- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+- [Recording with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
+- [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
+- Alternative to [Live quiz with a host](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/live-quiz.md) in Quizzes and tests: A host runs the questions on a big screen, and everybody answers on their own phone.
 
 ## Tested by agents, not by people
 

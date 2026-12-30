@@ -3,7 +3,7 @@
 
 Every step of one request as a bar, placed by when it started and how long it took.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: One slow or broken request that passes through several systems.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The longest bar answers "what was slow?" at a glance; The usual time on each bar shows what is not normal; Shows waiting, repeats and gaps that no log line mentions
 - Costs: Every system has to take part and pass on the request number; Shows one case: not since when, nor how many others; Very short steps are almost invisible until you zoom
 - Seen in: Sentry, Datadog
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/trace-waterfall.html (add `?state=slow-step`, `?state=all-normal`, `?state=zoomed`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/trace-waterfall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/trace-waterfall-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/trace-waterfall.html (add `?state=slow-step`, `?state=all-normal`, `?state=zoomed`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/trace-waterfall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/trace-waterfall-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ Name and duration on one line, the bar under it over the full width. The details
 
 ## The same job elsewhere
 
-- desktop: Stacked bars for a whole program, to zoom into and search. See [Flame Graph with Zoom and Matched Share](https://mj1618.github.io/handfeel-ux-library/components/desktop/flame-graph-zoom-search/component.json): See where a program spends its time as stacked bars, click to zoom into any frame, search to add up its share. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/flame-graph-zoom-search/)
+- desktop: Stacked bars for a whole program, to zoom into and search. See [Flame Graph with Zoom and Matched Share](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/flame-graph-zoom-search/component.json): See where a program spends its time as stacked bars, click to zoom into any frame, search to add up its share. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/flame-graph-zoom-search/)
 - phone: Names above bars, details folded out under the step.
 - terminal: An indented list with durations and bars made of characters.
 
 ## Also consider
 
-- [Request log with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/request-log.md): One line per request. Press one to see beside it what was sent, what came back and why.
-- [Job log with folding steps](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/step-log.md): The output of one run, folded into its steps. The step that failed is already open.
-- [Flame Graph with Zoom and Matched Share](https://mj1618.github.io/handfeel-ux-library/components/desktop/flame-graph-zoom-search/component.json): See where a program spends its time as stacked bars, click to zoom into any frame, search to add up its share. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/flame-graph-zoom-search/)
-- [What failures have in common](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/failure-comparison.md): Choose the bad requests, and see which facts they share that the others do not.
+- [Request log with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/request-log.md): One line per request. Press one to see beside it what was sent, what came back and why.
+- [Job log with folding steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/step-log.md): The output of one run, folded into its steps. The step that failed is already open.
+- [Flame Graph with Zoom and Matched Share](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/flame-graph-zoom-search/component.json): See where a program spends its time as stacked bars, click to zoom into any frame, search to add up its share. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/flame-graph-zoom-search/)
+- [What failures have in common](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/failure-comparison.md): Choose the bad requests, and see which facts they share that the others do not.
 
 ## Tested by agents, not by people
 

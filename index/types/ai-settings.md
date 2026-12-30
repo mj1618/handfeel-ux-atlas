@@ -5,7 +5,7 @@ Decide what an AI may use, remember and do, and see it again later.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 8 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: AI configuration, AI preferences, AI privacy, AI feature controls, AI admin controls, turn AI off, bring your own key, BYOK, own API key, model settings, AI memory, system prompt, personalisation, connectors, MCP servers, model training opt-out.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -36,42 +36,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. AI settings page (`ai-settings-page`)
 
 One page: a main switch, a switch per function, the model, and what may be done with your data. Best for: Products with 3 to 10 AI functions, set once by an owner or administrator. Avoid when: Different teams need different functions, or the only setting is one switch.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-settings-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-settings-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-settings-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/ai-settings-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-settings-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-settings-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-settings-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/ai-settings-page.html)
 
 ### 2. AI memory manager (`ai-memory-manager`)
 
 A list of all it remembers: find, correct or forget one, and a notice in the chat when it learns. Best for: Assistants that keep facts, names and habits from chats. Avoid when: Nothing is kept beyond one chat, or facts belong in records such as the customer page.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-memory-manager.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-memory-manager.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-memory-manager-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/ai-memory-manager.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-memory-manager.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-memory-manager.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-memory-manager-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/ai-memory-manager.html)
 
 ### 3. AI connectors list (`ai-connectors-list`)
 
 All apps the assistant may use, each with a switch, its sign-in and what it may do there. Best for: Assistants that read and act in other apps, or take MCP servers. Avoid when: The assistant only knows your own product.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-connectors-list.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-connectors-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-connectors-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/ai-connectors-list.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-connectors-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-connectors-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-connectors-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/ai-connectors-list.html)
 
 ### 4. Custom instructions (`custom-instructions`)
 
 Two text fields, about you and how to answer, with an example that shows the difference. Best for: Assistants used by one person for many things. Avoid when: Wishes differ by task or team, or must be enforced for everyone.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/custom-instructions.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/custom-instructions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/custom-instructions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/custom-instructions.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/custom-instructions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/custom-instructions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/custom-instructions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/custom-instructions.html)
 
 ### 5. AI access by team (`ai-access-by-team`)
 
 A table of functions and teams: a company rule for all, or a switch for each team. Best for: Companies with several teams, IT or compliance duties, or costs per user. Avoid when: Fewer than about 10 people, or everyone may use the same.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-access-by-team.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-access-by-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-access-by-team-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/ai-access-by-team.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-access-by-team.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-access-by-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-access-by-team-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/ai-access-by-team.html)
 
 ### 6. Connect an app in the chat (`connect-in-chat`)
 
 When a question needs an app, a card in the chat asks to connect it, then answers. Best for: New users, and apps that only some people need. Avoid when: Set-up is done by an administrator for everyone, or several apps are needed at once.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/connect-in-chat.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/connect-in-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/connect-in-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/connect-in-chat.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/connect-in-chat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/connect-in-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/connect-in-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/connect-in-chat.html)
 
 ### 7. AI training consent (`ai-training-consent`)
 
 Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later. Best for: Any product that wants to learn from what people write. Avoid when: Nothing is used for training. Then say that in one line and do not ask.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-training-consent.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-training-consent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-training-consent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/ai-training-consent.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-training-consent.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-training-consent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-training-consent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/ai-training-consent.html)
 
 ### 8. AI rules list (`ai-rules-list`)
 
 Standing wishes as single rules, each with a switch and the task it is for. Best for: Teams and heavy users with more than about five wishes, or different wishes per task. Avoid when: Someone only wants shorter answers; two text fields are quicker.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-rules-list.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-rules-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-rules-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/ai-rules-list.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-rules-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-rules-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-rules-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/ai-rules-list.html)
 
 ## Pitfalls
 
@@ -90,6 +90,6 @@ Standing wishes as single rules, each with a switch and the task it is for. Best
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md), [AI product pages](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen.md), [Team chat home pages](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md), [AI warnings and limits](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [Team chat home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [AI warnings and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=ai-settings. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=ai-settings. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.json

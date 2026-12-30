@@ -3,7 +3,7 @@
 
 About, between, at least or up to: the words show how far a figure can be trusted.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forecasts, delivery times, samples, live counts and anything a model worked out.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People plan with the right amount of care; A wrong forecast costs less trust than a wrong "fact"; Shows when more data is needed
 - Costs: Harder to compare: is 61 to 118 more than 90?; Somebody has to work out the range; People remember only the number, so round it as well
 - Seen in: Office for National Statistics ("Around 15 to 20 people", rounding by reader), Google Business Profile (visit duration and wait time as estimates)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/estimates-and-ranges.html (add `?state=ranges`, `?state=still-counting`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/previews/estimates-and-ranges.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/previews/estimates-and-ranges-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/estimates-and-ranges.html (add `?state=ranges`, `?state=still-counting`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/estimates-and-ranges.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/estimates-and-ranges-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Also consider
 
-- [Numbers in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/in-plain-words.md): About 3 in 10, or two weeks of stock, in place of a bare figure.
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- [Full numbers, lined up](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/full-and-lined-up.md): Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
+- [Numbers in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/in-plain-words.md): About 3 in 10, or two weeks of stock, in place of a bare figure.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- [Full numbers, lined up](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/full-and-lined-up.md): Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.

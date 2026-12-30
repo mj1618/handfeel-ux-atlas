@@ -3,7 +3,7 @@
 
 Type next friday or in 3 weeks; each suggestion shows the date it means.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with their hands on the keyboard: task lists, quick add, notes, follow-ups. Dates known as a distance or a weekday.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No calendar and no counting of weeks; The day is shown before it is taken, so a wrong reading is seen; In a line of text one sentence fills two fields
 - Costs: Nothing shows what it can read, so examples and suggestions are needed; Rules have to be written and tested for every language; The days around a date are not in view
 - Seen in: Todoist, Chrono (date parser)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/type-it-in-words.html (add `?state=two-days-fit`, `?state=taken`, `?state=not-a-date`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/type-it-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/type-it-in-words-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/type-it-in-words.html (add `?state=two-days-fit`, `?state=taken`, `?state=not-a-date`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/type-it-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/type-it-in-words-phone.jpg)
 
 ## Anatomy
 
@@ -79,14 +79,14 @@ One column. The list keeps to five rows of 44 px under the box, so it stays abov
 
 ## The same job elsewhere
 
-- phone: Speak or type the words; the day appears as a chip above the keyboard. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/)
+- phone: Speak or type the words; the day appears as a chip above the keyboard. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/)
 - voice: "Remind me next Friday." It answers with the day, and asks when two fit.
-- terminal: --due "next friday" prints the day it understood before it saves. See [Date and time in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/date-time-fields-on-terminal/component.json): Type a date in words after --due; the full date and a small calendar answer on every key, before Enter. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/date-time-fields-on-terminal/)
-- watch: Dictate "in two weeks"; the day fills the screen with a tick to accept. See [Date and time on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/date-time-fields-on-watch/component.json): Take a likely time with one tap, or turn the crown to set the day, hour and minute. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/date-time-fields-on-watch/)
+- terminal: --due "next friday" prints the day it understood before it saves. See [Date and time in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/date-time-fields-on-terminal/component.json): Type a date in words after --due; the full date and a small calendar answer on every key, before Enter. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/date-time-fields-on-terminal/)
+- watch: Dictate "in two weeks"; the day fills the screen with a tick to accept. See [Date and time on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/date-time-fields-on-watch/component.json): Take a likely time with one tap, or turn the crown to set the day, hour and minute. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/date-time-fields-on-watch/)
 
 ## Also consider
 
-- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
-- [Quick date menu](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/quick-days.md): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
-- [Repeat typed in words](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/type-it-in-words.md) in Repeat and weekday pickers: Type “every last friday” and see what was understood, with the next dates.
-- [New button and create menu](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create.md): Create something from anywhere, then carry on where you were.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
+- [Quick date menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/quick-days.md): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
+- [Repeat typed in words](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/type-it-in-words.md) in Repeat and weekday pickers: Type “every last friday” and see what was understood, with the next dates.
+- [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md): Create something from anywhere, then carry on where you were.

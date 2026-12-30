@@ -3,7 +3,7 @@
 
 Says when the model is back, and offers another one now or your question sent then.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans with a number of answers per day, and models that are often busy.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A real time instead of “later”; Work goes on at once with another model; The question can wait by itself
 - Costs: The other model may answer worse, and must say so; Sending later needs a queue; A limit is annoying however well it is worded
 - Seen in: Claude
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/ai-limit-or-other-model.html (add `?state=other-model`, `?state=waiting`, `?state=too-busy`, `?state=almost-used-up`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-limit-or-other-model.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-limit-or-other-model-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/ai-limit-or-other-model.html (add `?state=other-model`, `?state=waiting`, `?state=too-busy`, `?state=almost-used-up`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/ai-limit-or-other-model.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/ai-limit-or-other-model-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ The panel sits on the message box, both buttons full width.
 
 ## Also consider
 
-- [AI error message with retry](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-error-with-retry.md): Says in the chat why no full answer came, keeps what is there, and offers the step that helps.
-- [Model picker](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/model-picker.md) in Prompt boxes: A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
-- [Limit warning in context](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- [AI error message with retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-error-with-retry.md): Says in the chat why no full answer came, keeps what is there, and offers the step that helps.
+- [Model picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/model-picker.md) in Prompt boxes: A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
+- [Limit warning in context](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.

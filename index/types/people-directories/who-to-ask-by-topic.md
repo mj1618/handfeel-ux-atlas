@@ -3,7 +3,7 @@
 
 A list of everyday questions; each shows the one person to ask today and how.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/people-directories.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
 Rebuild it with the product's own components. 
 
 - Best for: Newcomers, several offices, and teams that keep getting messages meant for somebody else
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You need no name, job title or team to start; Whoever is away is replaced by the stand-in before you write; Says what to include, so the first message is enough
 - Costs: Somebody must own the list and check it every few months; The people named get more messages; Covers the common questions, not everything
 - Seen in: University of Oregon, MIT
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/who-to-ask-by-topic.html (add `?state=found`, `?state=stand-in`, `?state=no-owner`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/previews/who-to-ask-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/previews/who-to-ask-by-topic-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/who-to-ask-by-topic.html (add `?state=found`, `?state=stand-in`, `?state=no-owner`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/previews/who-to-ask-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/previews/who-to-ask-by-topic-phone.jpg)
 
 ## Anatomy
 
@@ -74,16 +74,16 @@ The question stands above the photo and name, and an open row fills the width wi
 
 ## The same job elsewhere
 
-- phone: Questions that open in place, with the person and one button inside. See [FAQ pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
-- kiosk: At the entrance: large topics such as Delivery or Interview, then the person is called. See [Find a product at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/search-boxes-on-kiosk/component.json): Type a word or pick a shelf, touch the product, and see the aisle, the shelf and the way there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/search-boxes-on-kiosk/)
+- phone: Questions that open in place, with the person and one button inside. See [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+- kiosk: At the entrance: large topics such as Delivery or Interview, then the person is called. See [Find a product at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/search-boxes-on-kiosk/component.json): Type a word or pick a shelf, touch the product, and see the aisle, the shelf and the way there. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/search-boxes-on-kiosk/)
 - voice: “Who fixes the printer?” gives the name, today’s status and an offer to call.
 
 ## Also consider
 
-- [Searchable staff directory](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/search-by-what-they-do.md): One search over all staff by name, job or topic, with who is working today in each row.
-- [Contact by topic](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
-- [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
-- [FAQ pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+- [Searchable staff directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/search-by-what-they-do.md): One search over all staff by name, job or topic, with who is working today in each row.
+- [Contact by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
+- [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A sidebar lists the sections. The overview shows the current order and subscription.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, banks, schools and clinics whose accounts have six or more parts, and accounts that will grow
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Another part costs one line in the menu; Every part has an address, so emails and help can link to it; Room for a real order table with search; The overview answers the two most common questions without a press
 - Costs: The menu is gone on a phone, so every change of part goes through the first page; The overview needs somebody to decide what is on it; Changing one fact takes two presses
 - Seen in: WooCommerce, Overstock (menu and cards together)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/account-overview-with-side-menu.html (add `?state=payment-failed`, `?state=no-orders`, `?state=business`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/previews/account-overview-with-side-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/previews/account-overview-with-side-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/customer-account-pages/account-overview-with-side-menu.html (add `?state=payment-failed`, `?state=no-orders`, `?state=business`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/customer-account-pages/previews/account-overview-with-side-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/customer-account-pages/previews/account-overview-with-side-menu-phone.jpg)
 
 ## Anatomy
 
@@ -89,18 +89,18 @@ The side menu goes away. The first page is the overview, and under the two block
 
 ## The same job elsewhere
 
-- phone: The menu becomes a list of rows, each with its present value. Each row opens a page. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- tablet: In landscape the menu stays at the side. In portrait it is the list of parts under the overview. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- phone: The menu becomes a list of rows, each with its present value. Each row opens a page. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- tablet: In landscape the menu stays at the side. In portrait it is the list of parts under the overview. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - email: "Your subscription renews on Friday" links straight to the Subscription section, and a failed payment straight to the pay form.
 - voice: Say what needs the person first, then the next arrival, then ask "orders, subscription or something else?".
 
 ## Also consider
 
-- [Account cards](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/account-card-hub.md): One card per section shows its current value and one quick action.
-- [Latest order first](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/latest-order-first.md): Opens on the current order: delivery date, tracking and items. The rest is below.
-- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- [Portal with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/portal-with-tabs.md) in Client portal pages: An overview lists what is waiting. Each kind of thing has its own tab with a count.
-- Alternative to [Subscription management page](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/subscription-control-page.md): Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
+- [Account cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/account-card-hub.md): One card per section shows its current value and one quick action.
+- [Latest order first](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/latest-order-first.md): Opens on the current order: delivery date, tracking and items. The rest is below.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Portal with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/portal-with-tabs.md) in Client portal pages: An overview lists what is waiting. Each kind of thing has its own tab with a count.
+- Alternative to [Subscription management page](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/subscription-control-page.md): Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Choose a shape, write the words in the pop-up itself, and see it on a page for computer and phone.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-up offers, a discount before leaving, a notice about delivery or opening hours.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: What you see is what visitors get; Words are changed where they stand; Computer, phone and the thank-you are checked in one place
 - Costs: A preview needs a copy of the real page; Pop-ups annoy when the rules are wrong; Less freedom than a page builder
 - Seen in: Omnisend, Judge.me, Wisepops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/popup-builder.html (add `?state=corner`, `?state=bar`, `?state=full`, `?state=thanks`, `?state=when`, `?state=missing`, `?state=phone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/previews/popup-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/previews/popup-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/popup-builder.html (add `?state=corner`, `?state=bar`, `?state=full`, `?state=thanks`, `?state=when`, `?state=missing`, `?state=phone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/previews/popup-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/previews/popup-builder-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ The preview comes first, at the size of a phone, and the tabs with their fields 
 
 ## Also consider
 
-- [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
-- [Slide-in newsletter sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/slide-in-sign-up.md) in Calls to action, newsletter and contact: A small card slides into the corner once you have read most of the page. Reading goes on.
-- [Pop-up display rules](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/popup-display-rules.md): Rules by time, page, visits, screen and how often, with a test visitor who says if it shows.
-- [Dialogs](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
+- [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
+- [Slide-in newsletter sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/slide-in-sign-up.md) in Calls to action, newsletter and contact: A small card slides into the corner once you have read most of the page. Reading goes on.
+- [Pop-up display rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/popup-display-rules.md): Rules by time, page, visits, screen and how often, with a test visitor who says if it shows.
+- [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md): Let someone finish one short job without leaving the page.

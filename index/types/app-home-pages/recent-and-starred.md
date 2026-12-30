@@ -3,7 +3,7 @@
 
 Shows the last thing you had open, then what you starred, then everything recent.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Files, projects, reports and records that people return to for days or weeks
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Most visits end after one press; Nothing to set up or to maintain, it fills itself; Says who changed the thing since you last saw it
 - Costs: What is new or late is only one line, so a late task takes three presses instead of two; On the first day it can only show what the team opens most; A thing you have not opened for a month has to be searched
 - Seen in: Figma, Stripe, Notion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/recent-and-starred.html (add `?state=first-day`, `?state=item-gone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/recent-and-starred.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/recent-and-starred-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/recent-and-starred.html (add `?state=first-day`, `?state=item-gone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/recent-and-starred.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/recent-and-starred-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ The Continue block loses its picture and its button takes the full width. Starre
 ## The same job elsewhere
 
 - phone: A home screen shortcut menu: a long press on the app icon lists the last three things.
-- tv: A row "Continue" on top, with the last thing already focused, so OK carries on. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
-- desktop: The same list in the search panel, reachable from every page. See [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- tv: A row "Continue" on top, with the last thing already focused, so OK carries on. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
+- desktop: The same list in the search panel, reachable from every page. See [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 
 ## Also consider
 
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- [Widget home](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/widget-home.md): Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
-- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
-- [Unfinished work home](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/unfinished-work-home.md): Lists what you started and never finished, and what each thing still needs.
-- Alternative to [The usual tasks, then all pages](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/usual-tasks-first.md) in Section landing pages: Three to five large tasks on top, then every page of the area as a plain list.
-- Alternative to [Recently viewed menu](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/recently-viewed-menu.md) in Breadcrumbs and page contents: A clock button on every page lists the last ten records you opened.
-- Alternative to [Pinned and recent reports](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/pinned-and-recent-reports.md) in Report library pages: The few you use are tiles with their latest figure. The rest is behind search.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- [Widget home](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/widget-home.md): Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
+- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
+- [Unfinished work home](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/unfinished-work-home.md): Lists what you started and never finished, and what each thing still needs.
+- Alternative to [The usual tasks, then all pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages/usual-tasks-first.md) in Section landing pages: Three to five large tasks on top, then every page of the area as a plain list.
+- Alternative to [Recently viewed menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/recently-viewed-menu.md) in Breadcrumbs and page contents: A clock button on every page lists the last ten records you opened.
+- Alternative to [Pinned and recent reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/pinned-and-recent-reports.md) in Report library pages: The few you use are tiles with their latest figure. The rest is behind search.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Tabs with a number each stand over the cards. Press one, and only its cards stay.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, template galleries, apps, projects and menus with three to eight well-known groups
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The groups are in view, so newcomers see what there is; One press, no menu to open and nothing to apply; Each group has an address that can be sent to somebody
 - Costs: One group at a time, no combining; Two groups cannot be seen together; With many groups the row runs off the side and the last ones are missed
 - Seen in: daisyUI filter, Android filter chips
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/category-tabs-over-cards.html (add `?state=all`, `?state=many-groups`, `?state=long-names`, `?state=empty-group`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/category-tabs-over-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/category-tabs-over-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/category-tabs-over-cards.html (add `?state=all`, `?state=many-groups`, `?state=long-names`, `?state=empty-group`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/previews/category-tabs-over-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/previews/category-tabs-over-cards-phone.jpg)
 
 ## Anatomy
 
@@ -80,15 +80,15 @@ The tabs are one row that slides sideways, fades where more follow, and moves th
 
 - phone: The same row of tabs, sliding sideways under the title, over two columns.
 - tablet: All tabs fit in one row over three columns.
-- tv: Groups as a row on top; Down goes into the cards of the one in focus. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: Groups as a row on top; Down goes into the cards of the one in focus. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - watch: First a list of groups with their number, then the items of the one that was pressed.
 - kiosk: Large group buttons with a picture down the left side, cards beside them.
 - voice: "There are five in Lighting. Shall I read them?".
 
 ## Also consider
 
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
-- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Menu with sticky categories](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- [Multi-select toggle group](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Menu with sticky categories](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- [Multi-select toggle group](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.

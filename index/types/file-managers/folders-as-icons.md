@@ -3,7 +3,7 @@
 
 Folders and files as large icons in a grid. Two presses open, dragging moves.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Folders of mixed files that people know by sight, such as posters, plans and photos, and people used to the icons on their computer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works like the folder window on a computer, so nobody needs an explanation; The small picture says more than a name such as IMG_4821; Folders show what is in them before they are opened
 - Costs: Shows far fewer files at once than a table; Date, person and size cannot be compared down a column; Every file needs a small picture made on the server, or the grid is a wall of blank pages
 - Seen in: Finder
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/folders-as-icons.html (add `?state=selected`, `?state=renaming`, `?state=actions`, `?state=preview`, `?state=folders-only`, `?state=many`, `?state=empty`, `?state=no-access`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/folders-as-icons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/folders-as-icons-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/folders-as-icons.html (add `?state=selected`, `?state=renaming`, `?state=actions`, `?state=preview`, `?state=folders-only`, `?state=many`, `?state=empty`, `?state=no-access`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/previews/folders-as-icons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/previews/folders-as-icons-phone.jpg)
 
 ## Anatomy
 
@@ -90,11 +90,11 @@ Two columns. One press opens, because a finger has no double click. A long press
 
 - phone: Two columns, one press opens, a long press selects.
 - tablet: Hold one file and tap others to carry a pile to a folder.
-- desktop: Icons, table and columns as three views of the same folder. See [Column browser](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/column-browser.md): Each folder opens as a new column to the right, so the whole way stays in view.
+- desktop: Icons, table and columns as three views of the same folder. See [Column browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/column-browser.md): Each folder opens as a new column to the right, so the whole way stays in view.
 
 ## Also consider
 
-- [Folder tree with file table](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
-- [Image grid library](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/pictures-first.md): Rows of whole pictures, as large as you like. Press one to see it big.
-- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- [Column browser](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/column-browser.md): Each folder opens as a new column to the right, so the whole way stays in view.
+- [Folder tree with file table](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
+- [Image grid library](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/pictures-first.md): Rows of whole pictures, as large as you like. Press one to see it big.
+- [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- [Column browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/column-browser.md): Each folder opens as a new column to the right, so the whole way stays in view.

@@ -5,7 +5,7 @@ Say yes to what is needed and no to what is not, knowing the difference.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 73 of 100, which is how likely a normal product needs this. Also called: terms and conditions checkbox, i agree checkbox, accept terms, clickwrap, sign-in wrap, terms of service acceptance, privacy consent, GDPR consent, marketing opt-in, opt-in checkbox, consent form, updated terms, scroll to accept, EULA.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Terms checkbox (`terms-checkbox`)
 
 One empty box with links to the text. If it is forgotten, the error says what is missing. Best for: Sign-up and checkout, wherever you may have to show that somebody agreed. Avoid when: The same person agrees again and again: ask once and remember it.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/terms-checkbox.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/terms-checkbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/terms-checkbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/terms-checkbox.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/terms-checkbox.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/terms-checkbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/terms-checkbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/terms-checkbox.html)
 
 ### 2. Agree by continuing (`agree-by-continuing`)
 
 No box: a line beside the button says that pressing it means you agree. Best for: Free sign-ups and sign-in with another account, where every step loses people. Avoid when: You need consent for marketing or sensitive data, or a dispute would be expensive.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/agree-by-continuing.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/agree-by-continuing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/agree-by-continuing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/agree-by-continuing.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/agree-by-continuing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/agree-by-continuing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/agree-by-continuing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/agree-by-continuing.html)
 
 ### 3. Separate consent for each purpose (`one-choice-per-purpose`)
 
 Needed terms come first. News, calls and sharing are separate boxes you may leave empty. Best for: Sign-ups where marketing, calls or sharing with others are asked at the same time. Avoid when: You have only one optional thing: put it under the terms box.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/one-choice-per-purpose.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/one-choice-per-purpose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/one-choice-per-purpose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/one-choice-per-purpose.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/one-choice-per-purpose.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/one-choice-per-purpose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/one-choice-per-purpose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/one-choice-per-purpose.html)
 
 ### 4. Just-in-time consent (`just-in-time-consent`)
 
 Nothing is asked at sign-up. The question comes when you first use the feature it is for. Best for: Reading documents, AI features, linking a bank, sharing with an adviser. Avoid when: The whole product needs it from the first minute.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/just-in-time-consent.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/just-in-time-consent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/just-in-time-consent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/just-in-time-consent.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/just-in-time-consent.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/just-in-time-consent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/just-in-time-consent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/just-in-time-consent.html)
 
 ### 5. Updated terms prompt (`terms-have-changed`)
 
 At your next visit it shows what changed, old beside new, and until when you can wait. Best for: Products with accounts, when a change in the terms needs a new yes. Avoid when: Only the wording changed, or the law asks for notice and not for agreement: send an email.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/terms-have-changed.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/terms-have-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/terms-have-changed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/terms-have-changed.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/terms-have-changed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/terms-have-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/terms-have-changed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/terms-have-changed.html)
 
 ### 6. Read, then accept (`read-then-accept`)
 
 The full text is on the page with its main points on top. Accept works once you reach the end. Best for: Staff rules, contracts, medical and financial services, software for whole companies. Avoid when: An ordinary sign-up: people drag to the end without reading and are annoyed.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/read-then-accept.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/read-then-accept.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/read-then-accept-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/read-then-accept.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/read-then-accept.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/read-then-accept.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/read-then-accept-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/read-then-accept.html)
 
 ## Pitfalls
 
@@ -74,6 +74,6 @@ The full text is on the page with its main points on top. Accept works once you 
 
 ## Often used with it
 
-[Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md), [Checkouts](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md), [Contact pages](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md), [Signature fields](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give.md)
+[Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=terms-consent. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=terms-consent. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.json

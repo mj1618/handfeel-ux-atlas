@@ -3,7 +3,7 @@
 
 Set 3 days before Launch, and the date moves when Launch moves.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Dates that hang on another one: a reminder before a renewal, payment after an invoice, tasks around a launch.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Change one date and the rest are right again; Says why a date is what it is: 3 days before Launch; You see every old and new day before anything is saved
 - Costs: Changing the first date takes one more press, to agree to the list; The link has to be learned; most people expect a date to stay put; One level only: no date may count from one that itself counts; Moving a rule in weeks by one day takes a change of unit first
 - Seen in: Process Street, Motion, ActiveCollab, LawToolBox
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/relative-date.html (add `?state=weekend`, `?state=picked-by-hand`, `?state=first-date-moves`, `?state=already-passed`, `?state=no-date-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/relative-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/relative-date-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/relative-date.html (add `?state=weekend`, `?state=picked-by-hand`, `?state=first-date-moves`, `?state=already-passed`, `?state=no-date-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/relative-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/relative-date-phone.jpg)
 
 ## Anatomy
 
@@ -88,18 +88,18 @@ One column. The rule under the box is a 44 px target. The panel is a sheet at th
 
 ## The same job elsewhere
 
-- phone: A row "3 days before Launch" under the date chip; it opens a sheet with number, unit, side and date. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/)
+- phone: A row "3 days before Launch" under the date chip; it opens a sheet with number, unit, side and date. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/)
 - tablet: The same fields. The list of what moves can stand beside the form instead of over it.
 - voice: "Remind me three days before the launch." It answers with the day. When the launch moves it reads how many dates move and asks.
 - terminal: --due "launch - 3d". A change prints the old and new days and waits for yes.
 
 ## Also consider
 
-- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
-- [Quick date menu](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/quick-days.md): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
-- [Relative date range](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
-- [Task dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
-- Alternative to [Natural language quick add](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/type-a-sentence.md) in Event forms and repeats: Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
+- [Quick date menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/quick-days.md): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
+- [Relative date range](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
+- [Task dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
+- Alternative to [Natural language quick add](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/type-a-sentence.md) in Event forms and repeats: Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
 
 ## Tested by agents, not by people
 

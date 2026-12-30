@@ -3,7 +3,7 @@
 
 Select words, say what should change, and see old and new right there before you use it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md
 Rebuild it with the product's own components. 
 
 - Best for: Improving one sentence or amount in a text that is otherwise finished.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Pointing says which part, so the request can be three words; Nothing outside the selection can change; Before and after stand in the sentence itself
 - Costs: The answer covers the lines below while it is open; Slow for the same change in many places; New words sound right even when they mean something else
 - Seen in: ChatGPT canvas, Google Docs with Gemini
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/select-and-request-change.html (add `?state=nothing-selected`, `?state=working`, `?state=result`, `?state=other-place`, `?state=used`, `?state=unclear`, `?state=could-not-connect`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/previews/select-and-request-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/previews/select-and-request-change-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/select-and-request-change.html (add `?state=nothing-selected`, `?state=working`, `?state=result`, `?state=other-place`, `?state=used`, `?state=unclear`, `?state=could-not-connect`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/select-and-request-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/select-and-request-change-phone.jpg)
 
 ## Anatomy
 
@@ -86,15 +86,15 @@ A tap selects a sentence, because dragging handles is slow and opens the system 
 
 - phone: Tap a sentence, then type or speak the request in a sheet at the bottom.
 - tablet: Circle words with the pencil and write or say what should change.
-- desktop: For the whole text: drag a slider from simple to expert wording. See [Reading Level Slider](https://mj1618.github.io/handfeel-ux-library/components/desktop/reading-level-slider/component.json): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/reading-level-slider/)
+- desktop: For the whole text: drag a slider from simple to expert wording. See [Reading Level Slider](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/reading-level-slider/component.json): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/reading-level-slider/)
 - voice: "In clause 2.2, make it 14 days." It reads the new sentence back and waits for a yes.
 
 ## Also consider
 
-- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
-- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
-- [Comments beside the text](https://mj1618.github.io/handfeel-ux-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
-- [Suggested corrections list](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/suggested-corrections-list.md): A list beside the text gives each mistake, the reason and better wordings to choose from.
+- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
+- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
+- [Comments beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
+- [Suggested corrections list](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/suggested-corrections-list.md): A list beside the text gives each mistake, the reason and better wordings to choose from.
 
 ## Tested by agents, not by people
 

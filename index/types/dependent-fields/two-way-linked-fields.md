@@ -3,7 +3,7 @@
 
 Type in either field and the other one follows: price or margin, end date or length.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Price and margin, width and height, start, end and length, net and gross, hours and percent of full time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works from whichever number people have in mind; Shows both sides of a decision at once; A result that looks wrong is corrected in the result itself
 - Costs: It must be clear which one stays when a third value changes; Rounding can make the pair drift; Two numbers change at once, which startles people who missed the link
 - Seen in: Figma (Lock aspect ratio on width and height), Calendar events (moving the start keeps the length), Shop and quote tools (price and margin)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/two-way-linked-fields.html (add `?state=price-kept`, `?state=not-possible`, `?state=below-cost`, `?state=unlocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/two-way-linked-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/two-way-linked-fields-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/two-way-linked-fields.html (add `?state=price-kept`, `?state=not-possible`, `?state=below-cost`, `?state=unlocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/previews/two-way-linked-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/previews/two-way-linked-fields-phone.jpg)
 
 ## Anatomy
 
@@ -71,13 +71,13 @@ The pair stays side by side, since seeing both change is the point; three dates 
 
 ## The same job elsewhere
 
-- phone: The pair above the number keys, both in view. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/)
-- watch: One value at a time; the partner stands small under it. See [Date and time on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/date-time-fields-on-watch/component.json): Take a likely time with one tap, or turn the crown to set the day, hour and minute. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/date-time-fields-on-watch/)
+- phone: The pair above the number keys, both in view. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/)
+- watch: One value at a time; the partner stands small under it. See [Date and time on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/date-time-fields-on-watch/component.json): Take a likely time with one tap, or turn the crown to set the day, hour and minute. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/date-time-fields-on-watch/)
 - desktop: Two linked boxes in a properties panel, with a lock.
 - voice: "Make it a 50 percent margin." "That is a price of 200 dollars.".
 
 ## Also consider
 
-- [Amount or percent field](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/amount-or-percent.md) in Number, money and slider fields: One field with a $ and % switch that always shows the other value.
-- [Calculated field](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/calculated-field.md): The answer stands as text, not in a box, and changes as you type in the fields above.
-- [Calculation breakdown with override](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/breakdown-with-override.md): Open a figure to see how it was worked out, and change it by hand with a reason.
+- [Amount or percent field](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/amount-or-percent.md) in Number, money and slider fields: One field with a $ and % switch that always shows the other value.
+- [Calculated field](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/calculated-field.md): The answer stands as text, not in a box, and changes as you type in the fields above.
+- [Calculation breakdown with override](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/breakdown-with-override.md): Open a figure to see how it was worked out, and change it by hand with a reason.

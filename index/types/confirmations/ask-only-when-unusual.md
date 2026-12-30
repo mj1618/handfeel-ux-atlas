@@ -3,7 +3,7 @@
 
 Ordinary deletions go at once. It asks only when something is unusual, and shows what.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Acts people do often that are nearly always harmless: deleting, paying regular bills, sending to a list, changing prices.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press for the ordinary case, with Undo; The question is rare and has one fact to read, so it is less likely to be answered by habit; Catches the wrong row or a slipped zero when the result stands out
 - Costs: Silence can be read as "checked and safe", although only a few things are checked; A wrong row that looks ordinary goes through, so Undo is still needed; Limits must be set and looked after: too low and it asks all the time; Does not list everything that is lost
 - Seen in: Slack asks before a channel-wide mention only in channels with six members or more, Exchange and Outlook show a tip for groups of more than 25 people, Stampli flags an invoice that is high for that vendor, Nielsen Norman Group suggests asking only for payments of about twice the usual or more
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/ask-only-when-unusual.html (add `?state=straight-through`, `?state=active`, `?state=two-reasons`, `?state=first`, `?state=unchecked`, `?state=limits`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/ask-only-when-unusual.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/ask-only-when-unusual-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/ask-only-when-unusual.html (add `?state=straight-through`, `?state=active`, `?state=two-reasons`, `?state=first`, `?state=unchecked`, `?state=limits`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/previews/ask-only-when-unusual.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/previews/ask-only-when-unusual-phone.jpg)
 
 ## Anatomy
 
@@ -91,20 +91,20 @@ The table becomes a two-line list with a 40 px bin. The question is a sheet from
 
 ## The same job elsewhere
 
-- phone: The same sheet with the two facts side by side. Ordinary ones go with a swipe and Undo. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- phone: The same sheet with the two facts side by side. Ordinary ones go with a swipe and Undo. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - watch: Ordinary ones go with one tap. An unusual one shows the odd figure large, the usual one below, and sends the decision to the phone.
 - kiosk: "10 tickets?" in large type, only above the usual number, with Change and Yes, 10 tickets.
 - voice: Does ordinary requests at once. Otherwise: "That is 312 tasks, usually about 45. Say delete it, or keep it.".
 
 ## Also consider
 
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
-- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
-- [Partial submit with held rows](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
-- [Interruption page](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/interruption-page.md): A full page in another colour says one thing. One button goes on, a link goes back.
-- Alternative to [Approve a payment: full screen](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/approve-payment-full-screen.md) in Company cards: An online purchase opens one full screen: amount, shop, Approve, or I am not buying this.
-- Alternative to [Approve a payment: notification](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/approve-payment-notification.md) in Company cards: A notification with amount and shop, answered right there: Approve or Not me.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
+- [Partial submit with held rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
+- [Interruption page](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/interruption-page.md): A full page in another colour says one thing. One button goes on, a link goes back.
+- Alternative to [Approve a payment: full screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/approve-payment-full-screen.md) in Company cards: An online purchase opens one full screen: amount, shop, Approve, or I am not buying this.
+- Alternative to [Approve a payment: notification](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/approve-payment-notification.md) in Company cards: A notification with amount and shop, answered right there: Approve or Not me.
 
 ## Tested by agents, not by people
 

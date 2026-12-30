@@ -3,7 +3,7 @@
 
 Numbered groups open to show their accounts; a closed group shows the total inside.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies with groups in two to four levels, and accountants who think in number ranges
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Totals at every level; The place of an account explains it; Adds a whole group quickly without leaving the page
 - Costs: An account is hidden until its group is open; Deep levels are narrow on a phone; Sorting by balance makes no sense
 - Seen in: ERPNext
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/account-tree-with-balances.html (add `?state=groups-only`, `?state=all-open`, `?state=adding`, `?state=moving`, `?state=searched`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/previews/account-tree-with-balances.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/previews/account-tree-with-balances-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/account-tree-with-balances.html (add `?state=groups-only`, `?state=all-open`, `?state=adding`, `?state=moving`, `?state=searched`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/account-tree-with-balances.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/account-tree-with-balances-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ Number above the name, 12 px of indent per level, tax left out. Adding is in the
 
 ## Also consider
 
-- [Tree table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
-- [Accounts list with type tabs](https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts/accounts-list-with-type-tabs.md): One flat list with code, type, tax and balance; tabs show one type at a time.
-- Alternative to [Accounts grouped by report](https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts/accounts-grouped-by-report.md): Accounts sit under the report line they count in; move one and the totals change at once.
+- [Tree table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
+- [Accounts list with type tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/accounts-list-with-type-tabs.md): One flat list with code, type, tax and balance; tabs show one type at a time.
+- Alternative to [Accounts grouped by report](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/accounts-grouped-by-report.md): Accounts sit under the report line they count in; move one and the totals change at once.

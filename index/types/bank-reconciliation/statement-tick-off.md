@@ -3,7 +3,7 @@
 
 Tick every entry that is on the statement until the difference is 0.00, then close.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md
 Rebuild it with the product's own components. 
 
 - Best for: Closing a month, accounts without a bank feed, and auditors who need proof
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Proves the balance, not only the lines; Needs no bank feed and little explaining; Finds swapped digits and entries that are missing or doubled
 - Costs: Long and dull without a head start; One wrong entry holds everything up; Says that something is wrong, not always where
 - Seen in: QuickBooks Online
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/statement-tick-off.html (add `?state=off-by`, `?state=found`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/previews/statement-tick-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/previews/statement-tick-off-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/statement-tick-off.html (add `?state=off-by`, `?state=found`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/previews/statement-tick-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/previews/statement-tick-off-phone.jpg)
 
 ## Anatomy
 
@@ -88,11 +88,11 @@ The balance and the hint come first, then the list with name, document and date 
 
 ## Also consider
 
-- [Two-list matching](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/two-list-matching.md): Tick lines in the bank list and in the books list until the difference is zero.
-- [Transaction table with running balance](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transaction-table-with-running-balance.md) in Transaction history pages: One month as a table: date, name, out, in, and the balance after every line.
-- Alternative to [General ledger account view](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
-- Alternative to [Period close checklist](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
-- Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/cash-drawer-closing.md) in Point of sale and till screens: Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
+- [Two-list matching](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/two-list-matching.md): Tick lines in the bank list and in the books list until the difference is zero.
+- [Transaction table with running balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transaction-table-with-running-balance.md) in Transaction history pages: One month as a table: date, name, out, in, and the balance after every line.
+- Alternative to [General ledger account view](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
+- Alternative to [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
+- Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/cash-drawer-closing.md) in Point of sale and till screens: Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Follows new lines until you scroll up, then offers a jump back down.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chats, logs, imports, live feeds and answers that are written while you watch
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No scrolling by hand while you watch; Old lines keep still while you read them; The count says whether it is worth going down
 - Costs: Fast streams cannot be read anyway; People may not notice that they have stopped following; Needs careful rules for the smallest cases
 - Seen in: Sumo Logic Live Tail, Logz.io live tail, Most chat products
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/stays-at-the-newest-line.html (add `?state=scrolled-up`, `?state=paused`, `?state=finished`, `?state=chat`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/previews/stays-at-the-newest-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/previews/stays-at-the-newest-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/stays-at-the-newest-line.html (add `?state=scrolled-up`, `?state=paused`, `?state=finished`, `?state=chat`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/stays-at-the-newest-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/stays-at-the-newest-line-phone.jpg)
 
 ## Anatomy
 
@@ -75,15 +75,15 @@ The time goes above its line. The button is 44 px high and stands above the fiel
 ## The same job elsewhere
 
 - phone: The same, with the button above the keyboard.
-- terminal: Follow with F, stop with an arrow key, and jump by time. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
+- terminal: Follow with F, stop with an arrow key, and jump by time. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/)
 - watch: Only the last two or three lines, and the count.
 - tv: A line of the newest message at the bottom; reading back needs another device.
 - voice: Says how many are new and reads the last one.
 
 ## Also consider
 
-- [Live log stream](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/live-log-stream.md) in Logs, errors and traces: New lines arrive at the bottom while you watch. Scroll up and it pauses.
-- [Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
-- [AI assistant pages](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
-- [Run log with filters](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
-- Alternative to [Scroll box (scroll area)](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/scroll-box.md): A box scrolls by itself; a shadow at its edge says there is more.
+- [Live log stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/live-log-stream.md) in Logs, errors and traces: New lines arrive at the bottom while you watch. Scroll up and it pauses.
+- [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
+- [Run log with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
+- Alternative to [Scroll box (scroll area)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/scroll-box.md): A box scrolls by itself; a shadow at its edge says there is more.

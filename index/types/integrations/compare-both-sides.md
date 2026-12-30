@@ -3,7 +3,7 @@
 
 Put both systems side by side and see which records are missing or different.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Money, stock and orders kept in two systems that must agree, above all before closing a month.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Finds what no error ever reported; Shows missing and different records in one place; A match is proof, not only the absence of errors
 - Costs: Has to read both systems, which takes time and calls; Needs a shared number to pair records; Differences that are right have to be explained once
 - Seen in: ServiceNow
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/compare-both-sides.html (add `?state=checking`, `?state=everything-matches`, `?state=one-side-silent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/compare-both-sides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/compare-both-sides-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/compare-both-sides.html (add `?state=checking`, `?state=everything-matches`, `?state=one-side-silent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/compare-both-sides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/compare-both-sides-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ The two columns stay side by side, because that is the point. Each record takes 
 
 ## The same job elsewhere
 
-- phone: One pair at a time is easier when many fields differ. For missing records keep the two columns. See [Two-item comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
+- phone: One pair at a time is easier when many fields differ. For missing records keep the two columns. See [Two-item comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
 - email: The nightly result in one line: 4 orders have no invoice, $1,366.85. It opens the list.
 - terminal: A compare command that prints missing and different records with plus and minus signs.
 
 ## Also consider
 
-- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
-- [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
-- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
-- Alternative to [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
+- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
+- [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
+- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- Alternative to [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
 
 ## Tested by agents, not by people
 

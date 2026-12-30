@@ -3,7 +3,7 @@
 
 One figure splits into its causes, column by column, the largest first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Finding out why one main figure moved, and proving it to others
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Starts with the likely reason and says what it cost in dollars; Everything on the page adds up to the change, so nothing is left out; Good and bad effects are apart: more visits here, fewer orders there
 - Costs: People have to learn once how a rate becomes an amount of dollars; "A changed mix" needs a sentence of explanation; Three columns fill the screen, deeper ones scroll sideways; It shows where the fall is, not what somebody did; Small parts are folded away: reaching one takes three presses, and the column gets very long
 - Seen in: Power BI, Mixpanel
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/metric-tree.html (add `?state=closed`, `?state=by-source`, `?state=last-7-days`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/metric-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/metric-tree-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/metric-tree.html (add `?state=closed`, `?state=by-source`, `?state=last-7-days`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/metric-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/metric-tree-phone.jpg)
 
 ## Anatomy
 
@@ -82,13 +82,13 @@ Columns become nested boxes: what a box is made of opens right under it, a step 
 
 ## Also consider
 
-- [Metric explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
-- [Stat with breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
-- [One-page overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
-- [To-do cards and insights](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
-- Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/goals-scorecard.md): One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
-- Alternative to [Anomaly insight card](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
-- Alternative to [Analysis notebook](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/analysis-notebook.md): A document of text and live charts that explains one question from top to bottom.
+- [Metric explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
+- [Stat with breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+- [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
+- Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md): One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- Alternative to [Anomaly insight card](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
+- Alternative to [Analysis notebook](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/analysis-notebook.md): A document of text and live charts that explains one question from top to bottom.
 
 ## Tested by agents, not by people
 

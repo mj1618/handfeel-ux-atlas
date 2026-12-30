@@ -3,15 +3,15 @@
 
 Headings stand in a column at the left, each with its text at the right.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Text with several separate parts: promises, terms in plain words, how we work, common questions
 - Avoid when: The text is one story, where each part needs the one before
 - Gains: The headings can be read alone, in seconds; Uses a wide page without long lines; New parts can be added without redesign
 - Costs: Only works when the headings are good; Parts of one line leave holes; Reads like a list, not like a story
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/text-with-side-headings.html (add `?state=one-heading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/text-with-side-headings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/text-with-side-headings-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/text-with-side-headings.html (add `?state=one-heading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/previews/text-with-side-headings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/previews/text-with-side-headings-phone.jpg)
 
 ## Anatomy
 
@@ -59,14 +59,14 @@ One column. Each heading stands 8 px above its text, the line between parts stay
 
 ## The same job elsewhere
 
-- phone: Heading above text. With more than six parts, folding parts are shorter. See [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.
+- phone: Heading above text. With more than six parts, folding parts are shorter. See [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md): Let people skim what there is and open only what they need.
 - tablet: Upright: heading above text. On its side: two columns.
 - print: Headings in the margin.
 
 ## Also consider
 
-- [Single column of text](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/single-column-text.md): One readable column down the middle of the page, with headings and a picture where it helps.
-- [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.
-- [Grouped feature list](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/grouped-feature-list.md) in Feature sections: Every feature by name and one line, in groups, with a search box.
-- Alternative to [Short text with "read more"](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-read-more.md): The short version is complete on its own. One press opens the rest in place.
-- Alternative to [Two columns of text](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/two-column-text.md): The text runs in two columns side by side, like a page in a magazine.
+- [Single column of text](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/single-column-text.md): One readable column down the middle of the page, with headings and a picture where it helps.
+- [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md): Let people skim what there is and open only what they need.
+- [Grouped feature list](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/grouped-feature-list.md) in Feature sections: Every feature by name and one line, in groups, with a search box.
+- Alternative to [Short text with "read more"](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/text-with-read-more.md): The short version is complete on its own. One press opens the rest in place.
+- Alternative to [Two columns of text](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/two-column-text.md): The text runs in two columns side by side, like a page in a magazine.

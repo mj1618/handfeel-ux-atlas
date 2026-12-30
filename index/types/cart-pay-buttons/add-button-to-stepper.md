@@ -3,7 +3,7 @@
 
 After the first press the button turns into minus, number and plus.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists where people add many things and several of each: food, office supplies, trade orders
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows on every card what is in the cart already; Changing the amount needs no trip to the cart; Fast for ten things in a row
 - Costs: The number is the cart, so each press must be saved; Needs about 130 px of width; Hard with sizes and colours on one card
 - Seen in: Walmart, Ocado, Peapod
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/add-button-to-stepper.html (add `?state=empty`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/previews/add-button-to-stepper.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/previews/add-button-to-stepper-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/add-button-to-stepper.html (add `?state=empty`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/previews/add-button-to-stepper.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/previews/add-button-to-stepper-phone.jpg)
 
 ## Anatomy
 
@@ -73,10 +73,10 @@ The card becomes a row with the picture on the left. Every button is at least 44
 
 - phone: The same in a row, with the plus at the right edge under the thumb.
 - watch: For ordering again: turn the crown for the number, press to add.
-- kiosk: Large plus and minus with the number between them, no typing. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
+- kiosk: Large plus and minus with the number between them, no typing. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/)
 
 ## Also consider
 
-- [Number stepper](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
-- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
-- [Variant order table](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
+- [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
+- [Variant order table](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.

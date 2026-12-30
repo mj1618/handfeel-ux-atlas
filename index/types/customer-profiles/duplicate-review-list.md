@@ -3,7 +3,7 @@
 
 All suspected duplicates in one list: merge the certain ones together, check the rest.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Cleaning up after an import, a takeover or years of online orders
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Certain pairs are done in one press; One press or key for each doubtful pair; “Two people” is remembered, so the list gets shorter
 - Costs: Little detail in view: hard pairs need the full comparison; Wrong bulk merges are expensive without a real undo; The matching rules need tuning, or the list fills with nonsense
 - Seen in: HubSpot, Pipedrive, Google Contacts
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/duplicate-review-list.html (add `?state=certain-open`, `?state=part-done`, `?state=all-done`, `?state=none-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/duplicate-review-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/duplicate-review-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/duplicate-review-list.html (add `?state=certain-open`, `?state=part-done`, `?state=all-done`, `?state=none-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/duplicate-review-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/duplicate-review-list-phone.jpg)
 
 ## Anatomy
 
@@ -73,18 +73,18 @@ One card under the other, details stacked, and Two people and Merge side by side
 
 ## The same job elsewhere
 
-- phone: One pair at a time: swipe one way to merge, the other way for two people. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: One pair at a time: swipe one way to merge, the other way for two people. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - tablet: The list at the left, both contacts in full at the right.
-- terminal: Pairs in a list with a preview, one key for each answer. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- terminal: Pairs in a list with a preview, one key for each answer. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 
 ## Also consider
 
-- [Merge duplicate contacts](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/merge-duplicate-contacts.md): Two contacts side by side: choose between what differs and see the result.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
-- Alternative to [Merge duplicate tags](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/merge-duplicate-tags.md) in Categories, tags and statuses: Tags that look alike are put side by side: choose the name to keep, then merge or say they differ.
-- Alternative to [Manual ID review](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/manual-id-review.md) in Identity verification (ID and selfie): For your team: ID, selfie and typed details side by side, with differences marked.
+- [Merge duplicate contacts](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/merge-duplicate-contacts.md): Two contacts side by side: choose between what differs and see the result.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
+- Alternative to [Merge duplicate tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/merge-duplicate-tags.md) in Categories, tags and statuses: Tags that look alike are put side by side: choose the name to keep, then merge or say they differ.
+- Alternative to [Manual ID review](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/manual-id-review.md) in Identity verification (ID and selfie): For your team: ID, selfie and typed details side by side, with differences marked.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Booking tools, CRM, HR and team calendars whose people already live in another calendar.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No double bookings, with nothing typed twice; A feed works in any calendar, with no account to connect; People choose what counts as busy
 - Costs: Two directions that people mix up; Connections stop when passwords change; A feed may be hours behind
 - Seen in: Google Calendar, Calendly
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/subscribe-to-a-calendar.html (add `?state=connecting`, `?state=sign-in-again`, `?state=nothing-connected`, `?state=new-address`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/subscribe-to-a-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/subscribe-to-a-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-parts/subscribe-to-a-calendar.html (add `?state=connecting`, `?state=sign-in-again`, `?state=nothing-connected`, `?state=new-address`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-parts/previews/subscribe-to-a-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-parts/previews/subscribe-to-a-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ One column: calendars in first, then the feed. The address takes the full width,
 
 ## The same job elsewhere
 
-- phone: The phone’s own calendar takes the feed: one button opens the address in it. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
-- tablet: The two parts stay side by side in landscape. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
+- phone: The phone’s own calendar takes the feed: one button opens the address in it. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/)
+- tablet: The two parts stay side by side in landscape. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/)
 
 ## Also consider
 
-- [Settings of one connection](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/connection-settings.md) in Integrations, API keys and webhooks: One page per connection: what is synced, which way, how often, and how the last run went.
-- [Reconnect prompt](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/connection-expired.md) in Integrations, API keys and webhooks: A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.
-- [DNS record verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
-- [Apps and people with access](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access.md): See who and what can get into an account, how far, and stop it.
-- [Meeting time finder](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
+- [Settings of one connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connection-settings.md) in Integrations, API keys and webhooks: One page per connection: what is synced, which way, how often, and how the last run went.
+- [Reconnect prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connection-expired.md) in Integrations, API keys and webhooks: A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.
+- [DNS record verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
+- [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md): See who and what can get into an account, how far, and stop it.
+- [Meeting time finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.

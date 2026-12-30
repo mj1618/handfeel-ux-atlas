@@ -3,7 +3,7 @@
 
 The product stands in a flat room of its own colour; choose a finish and the room follows.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and makers with one good-looking object to sell: homeware, appliances, audio, drinks, cosmetics.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The product is seen before a word is read; Choosing a colour shows it at full size at once, with no second page; Price and order are in the first screen
 - Costs: Needs a clean cut-out of the product, lit the same way in every finish; Every finish needs its own room, text and accent colour, all checked for contrast; Tells little about use or scale; that has to follow below
 - Seen in: Fishwife: product directly on a flat strong colour, one small card with the button, Caraway: pans on a ground close to their own colour, words on the left
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/product-on-colour-hero.html (add `?state=rust`, `?state=error`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/product-on-colour-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/product-on-colour-hero-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/product-on-colour-hero.html (add `?state=rust`, `?state=error`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/previews/product-on-colour-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/previews/product-on-colour-hero-phone.jpg)
 
 ## Anatomy
 
@@ -83,6 +83,6 @@ Headline, then the product at full width just touching it, then price, finishes 
 
 ## Also consider
 
-- [One huge object hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/oversized-object-hero.md): One object, bigger than the screen, runs out of the frame while two or three giant words sit beside it.
-- [Dark product landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
-- [Soft light and colour hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/gradient-light-hero.md): The colours are light from one opening in a wall, and the whole page is lit by it.
+- [One huge object hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/oversized-object-hero.md): One object, bigger than the screen, runs out of the frame while two or three giant words sit beside it.
+- [Dark product landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- [Soft light and colour hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/gradient-light-hero.md): The colours are light from one opening in a wall, and the whole page is lit by it.

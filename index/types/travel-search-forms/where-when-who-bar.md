@@ -3,7 +3,7 @@
 
 Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels, holiday homes, tours, desks and car parks: anything found by place, dates and people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Reads like a sentence and fits above the fold; Leads through the parts without a Next button; Stays with the results in one line, ready to change
 - Costs: Only room for three or four parts; Everything beyond needs filters after the search; Panels that open by themselves need care with focus
 - Seen in: Airbnb
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/where-when-who-bar.html (add `?state=filled`, `?state=choosing-dates`, `?state=no-dates`, `?state=results`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/previews/where-when-who-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/previews/where-when-who-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/where-when-who-bar.html (add `?state=filled`, `?state=choosing-dates`, `?state=no-dates`, `?state=results`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/where-when-who-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/where-when-who-bar-phone.jpg)
 
 ## Anatomy
 
@@ -76,17 +76,17 @@ The parts stand under each other in one box with Search over the full width. Whe
 
 ## The same job elsewhere
 
-- phone: A search pill at the top that opens the three questions as a sheet. See [Search on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/)
+- phone: A search pill at the top that opens the three questions as a sheet. See [Search on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/)
 - tablet: The same bar; the calendar shows two months, places and dates can stay open side by side.
-- tv: Popular places as large tiles, then a weekend or week; typing is the last resort. See [Search on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/search-boxes-on-tv/component.json): Letters on the left, films on the right: results change with each letter, and one press finishes the word. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/search-boxes-on-tv/)
+- tv: Popular places as large tiles, then a weekend or week; typing is the last resort. See [Search on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/search-boxes-on-tv/component.json): Letters on the left, films on the right: results change with each letter, and one press finishes the word. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/search-boxes-on-tv/)
 - voice: "Find me a place in Auckland from the 18th for four nights": it repeats the three parts before it searches.
 
 ## Also consider
 
-- [Full search form with trip type](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/full-form-with-trip-type.md): Tabs for flights, stays and cars. Return or one way on top, and every field in view.
-- [Step-by-step trip search](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/one-question-per-screen.md): Where, then dates, then people. Each question fills the phone screen, with your answers on top.
-- [Check-in and check-out picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/stay-with-rules.md) in Date ranges and periods: Pick a first day, and the calendar marks which days you can leave, with prices.
-- [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/guest-picker.md) in Number, money and slider fields: One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
-- Alternative to [Airport or city field](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/airport-or-city-field.md) in Traveller details and places: Type a city, airport, station or code. Cities with several airports come as one group.
-- Alternative to [Flexible dates search](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/flexible-dates.md): Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
-- Alternative to [Describe your trip in a sentence](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/describe-your-trip.md): Type or dictate one sentence. It shows the place, dates, people and wishes it understood.
+- [Full search form with trip type](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/full-form-with-trip-type.md): Tabs for flights, stays and cars. Return or one way on top, and every field in view.
+- [Step-by-step trip search](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/one-question-per-screen.md): Where, then dates, then people. Each question fills the phone screen, with your answers on top.
+- [Check-in and check-out picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/stay-with-rules.md) in Date ranges and periods: Pick a first day, and the calendar marks which days you can leave, with prices.
+- [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/guest-picker.md) in Number, money and slider fields: One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
+- Alternative to [Airport or city field](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/airport-or-city-field.md) in Traveller details and places: Type a city, airport, station or code. Cities with several airports come as one group.
+- Alternative to [Flexible dates search](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/flexible-dates.md): Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
+- Alternative to [Describe your trip in a sentence](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/describe-your-trip.md): Type or dictate one sentence. It shows the place, dates, people and wishes it understood.

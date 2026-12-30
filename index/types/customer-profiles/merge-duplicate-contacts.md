@@ -3,7 +3,7 @@
 
 Two contacts side by side: choose between what differs and see the result.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: One pair where both sides hold something worth keeping
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Only the differences ask for a decision; The finished contact is visible before anything happens; Second emails and addresses are kept, not lost
 - Costs: A whole page to read for each pair; Undo means keeping both originals and tracking what came after; Rules for log-ins, payments and consent take thought
 - Seen in: Pipedrive, Cliniko, Shopify, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/merge-duplicate-contacts.html (add `?state=merged`, `?state=two-people`, `?state=cannot-merge`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/merge-duplicate-contacts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/merge-duplicate-contacts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/merge-duplicate-contacts.html (add `?state=merged`, `?state=two-people`, `?state=cannot-merge`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/merge-duplicate-contacts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/merge-duplicate-contacts-phone.jpg)
 
 ## Anatomy
 
@@ -75,14 +75,14 @@ Both columns stay, half the width each, with the label above each row. The two n
 ## The same job elsewhere
 
 - phone: Two narrow columns, one detail under the other, preview at the end.
-- tablet: Both contacts side by side at full size, a tap chooses a value. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/)
-- terminal: Differences as lines, and a key keeps the left or the right one. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/)
+- tablet: Both contacts side by side at full size, a tap chooses a value. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/)
+- terminal: Differences as lines, and a key keeps the left or the right one. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/)
 
 ## Also consider
 
-- [Duplicate review list](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/duplicate-review-list.md): All suspected duplicates in one list: merge the certain ones together, check the rest.
-- [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
-- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Duplicate review list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/duplicate-review-list.md): All suspected duplicates in one list: merge the certain ones together, check the rest.
+- [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 
 ## Tested by agents, not by people
 

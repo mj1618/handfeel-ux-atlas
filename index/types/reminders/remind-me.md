@@ -3,7 +3,7 @@
 
 Press the bell on a task or message and pick later today, tomorrow or next week.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/reminders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Task lists, inboxes, chats, invoices and CRM records: anything one person means to come back to.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two presses, no form; The real day and hour stand beside each choice; The thing itself shows that a reminder is set
 - Costs: The quick times never suit everybody; Only you know about it; Easy to push the same thing on for weeks
 - Seen in: Slack, Gmail, Todoist
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/remind-me.html (add `?state=set`, `?state=change`, `?state=pick-a-time`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/previews/remind-me.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/previews/remind-me-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/remind-me.html (add `?state=set`, `?state=change`, `?state=pick-a-time`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/remind-me.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/remind-me-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ The menu comes up from the bottom with rows of 48 px, and the small form is a sh
 
 ## Also consider
 
-- [Remind me if no reply](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/only-if-nobody-answered.md): Send a message or invoice; it only comes back to you if no reply or payment arrives.
-- [Reminder with snooze](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/comes-up-with-snooze.md): When it is due, a card says what it is: open it, mark it done, or get it again in an hour.
-- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
-- Alternative to [Mark as read or unread](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/mark-as-unread.md) in Message actions, replies and read receipts: Press the dot beside a chat, mark from one message on, or clear everything, with Undo.
+- [Remind me if no reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/only-if-nobody-answered.md): Send a message or invoice; it only comes back to you if no reply or payment arrives.
+- [Reminder with snooze](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/comes-up-with-snooze.md): When it is due, a card says what it is: open it, mark it done, or get it again in an hour.
+- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
+- Alternative to [Mark as read or unread](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions/mark-as-unread.md) in Message actions, replies and read receipts: Press the dot beside a chat, mark from one message on, or clear everything, with Undo.

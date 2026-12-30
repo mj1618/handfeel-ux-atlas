@@ -3,7 +3,7 @@
 
 Swipe through three pages that show what the app does, or skip them at any time.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps people install before they know what they do, and that have a new idea to explain
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says what the product is for in 15 seconds; Asks for nothing; Small to build, the same for everybody
 - Costs: Many people press through without reading; Nothing is set up or learned by doing; One more thing between a new person and the product; The pictures go out of date with the product
 - Seen in: Trello, Strava
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/swipe-through-intro.html (add `?state=second`, `?state=last`, `?state=after`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/swipe-through-intro.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/swipe-through-intro-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/swipe-through-intro.html (add `?state=second`, `?state=last`, `?state=after`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/swipe-through-intro.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/swipe-through-intro-phone.jpg)
 
 ## Anatomy
 
@@ -82,8 +82,8 @@ Every page fills the screen: picture on top, words below, dots above the buttons
 
 ## Also consider
 
-- [Sample workspace](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/sample-workspace.md): Look around a filled example company first, then start your own account.
-- [Interactive walkthrough](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/learn-by-doing.md) in Product tours, hints and what’s new: Each step waits until you do the real thing, and what you make is yours.
-- [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
-- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
-- [Dots](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/dots.md) in Step indicators and steppers: One dot for each screen, the current one filled. Swipe, or press a dot.
+- [Sample workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/sample-workspace.md): Look around a filled example company first, then start your own account.
+- [Interactive walkthrough](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/learn-by-doing.md) in Product tours, hints and what’s new: Each step waits until you do the real thing, and what you make is yours.
+- [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
+- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
+- [Dots](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators/dots.md) in Step indicators and steppers: One dot for each screen, the current one filled. Swipe, or press a dot.

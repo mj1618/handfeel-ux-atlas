@@ -3,7 +3,7 @@
 
 Mark the line that is wrong, say why, and pay the rest now.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Wholesale, trades and services with several lines on an invoice, where a missing item or a wrong price holds up the whole payment.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The part nobody disagrees about is paid at once; The seller gets line, reason and money together, so no odd amount to explain; Only the questioned part waits, and reminders pause for that part alone
 - Costs: Somebody has to answer each question, and quickly; May invite questions about lines that would have been paid; Tax, discounts and credit notes must be right for a part of a line
 - Seen in: Versapay short payments with a reason, PeopleSoft eBill Payment, iLab invoice line disputes
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/dispute-line-pay-rest.html (add `?state=as-it-opens`, `?state=line-open`, `?state=nothing-to-pay-now`, `?state=card-refused`, `?state=question-sent`, `?state=rest-paid`, `?state=seller-page`, `?state=accepted`, `?state=explained`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/dispute-line-pay-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/dispute-line-pay-rest-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/dispute-line-pay-rest.html (add `?state=as-it-opens`, `?state=line-open`, `?state=nothing-to-pay-now`, `?state=card-refused`, `?state=question-sent`, `?state=rest-paid`, `?state=seller-page`, `?state=accepted`, `?state=explained`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/dispute-line-pay-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/dispute-line-pay-rest-phone.jpg)
 
 ## Anatomy
 
@@ -107,11 +107,11 @@ One column: the invoice, then the payment. The form opens under its line at full
 
 ## Also consider
 
-- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
-- [Deposit and instalments](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/part-payment-schedule.md): The price as a list of dated payments. The one due now is open, ready to pay.
-- [Quote with change requests](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
-- [Self-service return request](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
-- Alternative to [Forward to the person who pays](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/approve-then-pay.md): Check the invoice, add a note, and send it to a colleague who pays.
+- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
+- [Deposit and instalments](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/part-payment-schedule.md): The price as a list of dated payments. The one due now is open, ready to pay.
+- [Quote with change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
+- [Self-service return request](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
+- Alternative to [Forward to the person who pays](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/approve-then-pay.md): Check the invoice, add a note, and send it to a colleague who pays.
 
 ## Tested by agents, not by people
 

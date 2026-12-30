@@ -3,7 +3,7 @@
 
 One line over time. Point at it, or use the arrow keys, to read a value.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: One number over time on a dashboard, a report or a record: sales, visits, tickets, weight, balance.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody can read it; Works in very little room; The table of the same numbers is one press away
 - Costs: Says how it went, not whether that is good; Gives no reason for a jump
 - Seen in: shadcn/ui, Plausible Analytics, Grafana
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/single-line.html (add `?state=point-read`, `?state=table`, `?state=loading`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/single-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/single-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/single-line.html (add `?state=point-read`, `?state=table`, `?state=loading`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/single-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/single-line-phone.jpg)
 
 ## Anatomy
 
@@ -73,20 +73,20 @@ Full width, 260 px high, every second month named. Touch or slide sideways to re
 
 ## The same job elsewhere
 
-- phone: One finger reads a point, a second finger reads the change between two dates. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/)
+- phone: One finger reads a point, a second finger reads the change between two dates. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/)
 - watch: The line without a scale and the latest value; the crown moves from point to point.
-- tv: Nobody points, so the latest and the highest value are always labelled. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: Nobody points, so the latest and the highest value are always labelled. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: Says the finding first: November was the best month, two hundred and twelve thousand dollars.
 - email: A picture of the line with the finding above it as text, and the last three values written out.
 
 ## Also consider
 
-- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
-- [Stat with sparkline](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
-- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
-- Alternative to [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/hour-weekday-heatmap.md) in Heat maps, scatter plots and histograms: Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
-- Alternative to [Chart with a headline finding](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
-- Alternative to [Annotated line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/with-what-happened.md): Notes above the line mark what happened; press one to compare before and after.
+- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
+- [Stat with sparkline](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
+- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
+- Alternative to [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/hour-weekday-heatmap.md) in Heat maps, scatter plots and histograms: Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
+- Alternative to [Chart with a headline finding](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
+- Alternative to [Annotated line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md): Notes above the line mark what happened; press one to compare before and after.
 
 ## Tested by agents, not by people
 

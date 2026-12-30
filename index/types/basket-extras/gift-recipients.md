@@ -3,7 +3,7 @@
 
 Say who gets which present. Type their address, or let them fill it in by a link.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Christmas, staff and customer presents, and people whose address you do not know
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One payment for many parcels; No need to ask for an address first; The person keeps their address private
 - Costs: Delivery is paid for each person; Links that are never answered; More to fill in than any other choice here
 - Seen in: Amazon
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/gift-recipients.html (add `?state=what-they-see`, `?state=address-missing`, `?state=all-to-me`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/gift-recipients.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/gift-recipients-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/gift-recipients.html (add `?state=what-they-see`, `?state=address-missing`, `?state=all-to-me`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/gift-recipients.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/gift-recipients-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ Presents first, then the people below each other. The page behind the link is ma
 
 ## Also consider
 
-- [Gift options with wrap and message](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/gift-options.md): One switch opens wrapping, a card with your words, and a parcel without prices.
-- [Group order cart](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/ordering-for-several.md) in Shopping carts: Several people add their own things to one order; one person closes it and pays.
-- [Address and place fields](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md): Let someone give a correct address with little typing.
+- [Gift options with wrap and message](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/gift-options.md): One switch opens wrapping, a card with your words, and a parcel without prices.
+- [Group order cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/ordering-for-several.md) in Shopping carts: Several people add their own things to one order; one person closes it and pays.
+- [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.

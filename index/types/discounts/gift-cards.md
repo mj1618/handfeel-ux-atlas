@@ -3,7 +3,7 @@
 
 Find a card by its last 4 characters and see its balance and every change to it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops that sell gift cards or give store credit, and support that answers "what is left on it?"
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The answer to "what is left?" is the largest thing on the page; Each change has a reason and a running balance, so nothing is a mystery; A lost card is replaced in one step
 - Costs: It is money you owe, so rights and bookkeeping matter; Without the full code, staff need the last characters or an email
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/gift-cards.html (add `?state=used-up`, `?state=stopped`, `?state=expired`, `?state=not-found`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/gift-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/gift-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/gift-cards.html (add `?state=used-up`, `?state=stopped`, `?state=expired`, `?state=not-found`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/previews/gift-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/previews/gift-cards-phone.jpg)
 
 ## Anatomy
 
@@ -77,18 +77,18 @@ The list fills the screen. A card opens over it with Back at the top, and the fo
 
 ## The same job elsewhere
 
-- phone: List, then the card. The camera reads the code. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
-- tablet: Both side by side at the counter. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
-- kiosk: The customer types the code at a terminal and sees the balance. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
+- phone: List, then the card. The camera reads the code. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/)
+- tablet: Both side by side at the counter. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/)
+- kiosk: The customer types the code at a terminal and sees the balance. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/)
 - voice: On the phone line: "Say or type the last four characters", and it reads the balance.
 
 ## Also consider
 
-- [Bulk code generator](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/bulk-codes.md): Make hundreds of codes that work once each, then see who used which.
-- [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
-- [Transaction history pages](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
-- [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/refund-exchange-or-store-credit.md) in Returns and refunds: Three cards side by side show what each way out gives, when, and what it costs.
-- Alternative to [Pay with points at the checkout](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/points-at-checkout.md) in Loyalty points and referrals: On the payment page, choose how many points to use and see the total drop.
+- [Bulk code generator](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/bulk-codes.md): Make hundreds of codes that work once each, then see who used which.
+- [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
+- [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
+- [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-exchange-or-store-credit.md) in Returns and refunds: Three cards side by side show what each way out gives, when, and what it costs.
+- Alternative to [Pay with points at the checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-at-checkout.md) in Loyalty points and referrals: On the payment page, choose how many points to use and see the total drop.
 
 ## Tested by agents, not by people
 

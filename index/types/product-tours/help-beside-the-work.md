@@ -3,7 +3,7 @@
 
 Help for this page opens beside it and stays open while you follow the steps.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-tours.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long or rare tasks, and products with many settings such as accounting or cloud tools.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read and work at the same time; Covers any number of tasks; Ends with a person when nothing fits
 - Costs: Needs written help for every page; Takes 368 px of the screen; Only helps those who open it
 - Seen in: AWS, Microsoft Power Apps, Salesforce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/help-beside-the-work.html (add `?state=closed`, `?state=topics-for-this-page`, `?state=searching`, `?state=nothing-found`, `?state=ask-a-person`, `?state=did-not-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/help-beside-the-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/help-beside-the-work-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/help-beside-the-work.html (add `?state=closed`, `?state=topics-for-this-page`, `?state=searching`, `?state=nothing-found`, `?state=ask-a-person`, `?state=did-not-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/previews/help-beside-the-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/previews/help-beside-the-work-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ A sheet over the lower half, without darkening the page, which can still be used
 
 ## The same job elsewhere
 
-- phone: A sheet over the lower half that folds to one line while the step is done. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
-- tablet: A column at the right in landscape, a half sheet in portrait. See [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- phone: A sheet over the lower half that folds to one line while the step is done. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- tablet: A column at the right in landscape, a half sheet in portrait. See [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - desktop: A help window that docks beside the document.
 - terminal: Help for the command being typed, in a second pane.
 
 ## Also consider
 
-- [Help widget](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
-- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
-- [Contextual help on an order](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/contextual-help.md) in Chat widgets and live chat: Press Get help on the order itself, pick the problem and choose a solution there.
-- [Interactive walkthrough](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/learn-by-doing.md): Each step waits until you do the real thing, and what you make is yours.
-- [Floating checklist widget](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/follows-you-around.md) in Setup checklists: A small guide in the corner of every page that leads you to each step.
-- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- [Help widget](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
+- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
+- [Contextual help on an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/contextual-help.md) in Chat widgets and live chat: Press Get help on the order itself, pick the problem and choose a solution there.
+- [Interactive walkthrough](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/learn-by-doing.md): Each step waits until you do the real thing, and what you make is yours.
+- [Floating checklist widget](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/follows-you-around.md) in Setup checklists: A small guide in the corner of every page that leads you to each step.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.

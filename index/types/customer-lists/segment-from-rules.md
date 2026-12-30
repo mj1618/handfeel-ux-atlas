@@ -3,7 +3,7 @@
 
 Add rules such as “Spent more than $2,000” and see the number and ten people change.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketing and shop staff who make groups themselves, without a query language
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each rule says how many it leaves; Ten real people prove that the rule means what you think; One name can be checked: in it, or not and why
 - Costs: Counts must come back in under a second; Mixed “and” and “or” need more than this; Real people on screen need the right to see them
 - Seen in: Klaviyo, Shopify, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/segment-from-rules.html (add `?state=no-rules`, `?state=any-rule`, `?state=nobody-fits`, `?state=unfinished-rule`, `?state=check-one`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/previews/segment-from-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/previews/segment-from-rules-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-lists/segment-from-rules.html (add `?state=no-rules`, `?state=any-rule`, `?state=nobody-fits`, `?state=unfinished-rule`, `?state=check-one`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-lists/previews/segment-from-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-lists/previews/segment-from-rules-phone.jpg)
 
 ## Anatomy
 
@@ -86,7 +86,7 @@ The parts of a rule stand under each other, with the cross beside the first. A b
 
 ## Also consider
 
-- [Rule and condition builders](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
-- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
-- [Natural-language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
-- [Customer segments list](https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists/segments-with-size.md): Named groups with how many are in them, how that changed and what uses them.
+- [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Natural-language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
+- [Customer segments list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/segments-with-size.md): Named groups with how many are in them, how that changed and what uses them.

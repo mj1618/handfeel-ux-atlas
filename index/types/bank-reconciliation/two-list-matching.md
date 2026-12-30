@@ -3,7 +3,7 @@
 
 Tick lines in the bank list and in the books list until the difference is zero.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md
 Rebuild it with the product's own components. 
 
 - Best for: Finance teams with payments that cover many invoices, and batches from card or payment providers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Handles every case, also several to several; Shows what is missing on both sides; The sums at the bottom leave no doubt
 - Costs: The person does the searching; Two to four presses for each match; Two long lists do not fit on a phone
 - Seen in: Oracle NetSuite, Microsoft Dynamics 365 Business Central
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/two-list-matching.html (add `?state=several-to-one`, `?state=difference`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/previews/two-list-matching.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/previews/two-list-matching-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/two-list-matching.html (add `?state=several-to-one`, `?state=difference`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/previews/two-list-matching.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/previews/two-list-matching-phone.jpg)
 
 ## Anatomy
 
@@ -84,9 +84,9 @@ One list at a time, with a switch "Bank 18 / Books 20". The bar stays at the bot
 
 ## Also consider
 
-- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/suggested-matches.md): Each bank line sits beside its likely match, and one press on OK accepts it.
-- [Statement tick-off](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/statement-tick-off.md): Tick every entry that is on the statement until the difference is 0.00, then close.
-- Alternative to [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/allocate-payment-to-invoices.md) in Payments in and reminders: One payment is spread over open invoices, oldest first. You correct the amounts.
+- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/suggested-matches.md): Each bank line sits beside its likely match, and one press on OK accepts it.
+- [Statement tick-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/statement-tick-off.md): Tick every entry that is on the statement until the difference is 0.00, then close.
+- Alternative to [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/allocate-payment-to-invoices.md) in Payments in and reminders: One payment is spread over open invoices, oldest first. You correct the amounts.
 
 ## Tested by agents, not by people
 

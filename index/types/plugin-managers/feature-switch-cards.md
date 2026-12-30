@@ -3,7 +3,7 @@
 
 One card per part of the product with a switch. The menu at the side changes as you press.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that cover many trades, where each company needs a different half of them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says what a part is for before it is turned on; The effect is seen at once in the menu; Parts in a higher plan have an honest place
 - Costs: Takes space: more than 20 cards become a hunt; One press changes the product for everybody
 - Seen in: Microsoft Power Platform
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/feature-switch-cards.html (add `?state=all-off`, `?state=no-permission`, `?state=save-fails`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/feature-switch-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/feature-switch-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/feature-switch-cards.html (add `?state=all-off`, `?state=no-permission`, `?state=save-fails`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/previews/feature-switch-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/previews/feature-switch-cards-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ One card per row and no side menu; the card itself says “Now in the menu”. Q
 
 ## Also consider
 
-- [Modules with dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers/modules-with-dependencies.md): Press a switch and see which other modules must go on or off with it, before it happens.
-- [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup.md): Set up a shared space for a team or company and get the first people in.
-- [Feature flag list](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/feature-flag-list.md) in A/B tests and feature rollouts: Every flag with who gets it, its owner and a switch, and old ones to clean up on top.
+- [Modules with dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/modules-with-dependencies.md): Press a switch and see which other modules must go on or off with it, before it happens.
+- [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md): Set up a shared space for a team or company and get the first people in.
+- [Feature flag list](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/feature-flag-list.md) in A/B tests and feature rollouts: Every flag with who gets it, its owner and a switch, and old ones to clean up on top.

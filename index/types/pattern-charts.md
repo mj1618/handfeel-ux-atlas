@@ -5,7 +5,7 @@ See when it is busy, how values are spread, and which things do not fit the rest
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: heatmap, heat map, punch card chart, contribution graph, calendar heatmap, activity calendar, scatter chart, bubble chart, quadrant chart, histogram, distribution chart, box plot, box and whisker, range chart, correlation matrix, cross table, pivot heatmap.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Heat map by hour and weekday (`hour-weekday-heatmap`)
 
 Seven rows of 24 hours, darker for more; press a cell for the orders behind it. Best for: Staffing, opening hours, support shifts and the time to send a message. Avoid when: You have fewer than about four weeks of data.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/hour-weekday-heatmap.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/hour-weekday-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/hour-weekday-heatmap-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/hour-weekday-heatmap.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/hour-weekday-heatmap.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/hour-weekday-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/hour-weekday-heatmap-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/hour-weekday-heatmap.html)
 
 ### 2. Histogram (`histogram`)
 
 Columns count how many values fall in each range, with the middle one marked. Best for: Order values, delivery times, ages, response times: what is usual, and how long is the tail. Avoid when: You compare more than two groups.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/histogram.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/histogram.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/histogram-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/histogram.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/histogram.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/histogram-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/histogram.html)
 
 ### 3. Scatter plot with four groups (`scatter-plot`)
 
 One dot per product, two numbers as its place, and a name for each corner. Best for: Choosing what to change among 10 to 500 products, customers, pages or suppliers. Avoid when: The two numbers have nothing to do with each other, or people need a ranking.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/scatter-plot.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/scatter-plot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/scatter-plot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/scatter-plot.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/scatter-plot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/scatter-plot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/scatter-plot.html)
 
 ### 4. Calendar heat map (`calendar-heatmap`)
 
 Every day of the year is a small square, in columns of weeks, darker for more. Best for: Activity, habits, attendance, incidents and sales where single days, gaps and streaks matter. Avoid when: People ask whether it goes up or down: a line shows that better.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/calendar-heatmap.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/calendar-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/calendar-heatmap-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/calendar-heatmap.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/calendar-heatmap.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/calendar-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/calendar-heatmap-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/calendar-heatmap.html)
 
 ### 5. Matrix heat map (`matrix-heatmap`)
 
 One list down, one across, a number in each cell, shaded by how strong the pair is. Best for: Product and region, page and device, reason and team: finding pairs worth acting on. Avoid when: One of the lists has more than about 15 entries.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/matrix-heatmap.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/matrix-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/matrix-heatmap-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/matrix-heatmap.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/matrix-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/matrix-heatmap-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/matrix-heatmap.html)
 
 ### 6. Box plot by group (`box-plot`)
 
 One bar per group from low to high, the middle marked, so ranges can be compared. Best for: Delivery times, response times and prices across three to fifteen carriers, teams or places. Avoid when: Readers see it once and nobody can explain it, or groups have under ten values.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/box-plot.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/box-plot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/box-plot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/box-plot.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/box-plot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/box-plot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/box-plot.html)
 
 ## Pitfalls
 
@@ -77,6 +77,6 @@ One bar per group from low to high, the middle marked, so ranges can be compared
 
 ## Often used with it
 
-[Analytics report pages](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-library/index/types/rosters.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md)
+[Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=pattern-charts. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=pattern-charts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.json

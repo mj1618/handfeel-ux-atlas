@@ -3,7 +3,7 @@
 
 Press Get help on the order itself, pick the problem and choose a solution there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, bookings, deliveries and invoices, where most questions are about one record that you already know.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No typing, no order number, no waiting for the common cases; Ends in a decision, not only in an answer; Covers nothing, and the result stays on the order
 - Costs: Rules are needed for every problem and every state; Helps only where there is a record, and only on its own page; Rare problems still need a person behind it
 - Seen in: DoorDash
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/contextual-help.html (add `?state=reasons`, `?state=done`, `?state=person`, `?state=delivered`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/previews/contextual-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/previews/contextual-help-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/contextual-help.html (add `?state=reasons`, `?state=done`, `?state=person`, `?state=delivered`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/contextual-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/contextual-help-phone.jpg)
 
 ## Anatomy
 
@@ -87,13 +87,13 @@ The same panel in the page at full width, with a full-width main button. After e
 
 ## Also consider
 
-- [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
-- [Help widget with search first](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/help-first-widget.md): Opens on a search and articles for this page. A person is one press below.
-- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
-- [Contact by topic](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
-- Alternative to [Help for this page](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-for-this-page.md) in Need help blocks and help menus: A panel opens beside the page with the questions people have there, then a person.
-- Alternative to [Help side panel](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/help-beside-the-work.md) in Product tours, hints and what’s new: Help for this page opens beside it and stays open while you follow the steps.
-- Alternative to [Help after an error](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-after-an-error.md) in Need help blocks and help menus: When something fails twice, help appears there with a reference for the call.
+- [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
+- [Help widget with search first](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/help-first-widget.md): Opens on a search and articles for this page. A person is one press below.
+- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
+- [Contact by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- Alternative to [Help for this page](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-for-this-page.md) in Need help blocks and help menus: A panel opens beside the page with the questions people have there, then a person.
+- Alternative to [Help side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/help-beside-the-work.md) in Product tours, hints and what’s new: Help for this page opens beside it and stays open while you follow the steps.
+- Alternative to [Help after an error](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-after-an-error.md) in Need help blocks and help menus: When something fails twice, help appears there with a reference for the call.
 
 ## Tested by agents, not by people
 

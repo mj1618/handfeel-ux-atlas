@@ -3,7 +3,7 @@
 
 A column for each stage; moving a card also decides what the candidate is told.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hiring.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The main screen of any hiring product: one job, 5 to 60 people in it, several of the team looking.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody sees at once where each person stands and which stage is stuck; People who have heard nothing for a week rise to the top; The email is written and seen before it goes; A move, with its email choice, is undone in one press
 - Costs: The card says little about how good somebody is; A long first column needs another tool; Every move asks one question about the email
 - Seen in: Homerun, Workable
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/candidate-pipeline-board.html (add `?state=moving-with-an-email`, `?state=saying-no`, `?state=candidate-open`, `?state=candidate-waiting`, `?state=waiting-too-long`, `?state=nobody-found`, `?state=nobody-applied`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/previews/candidate-pipeline-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/previews/candidate-pipeline-board-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/candidate-pipeline-board.html (add `?state=moving-with-an-email`, `?state=saying-no`, `?state=candidate-open`, `?state=candidate-waiting`, `?state=waiting-too-long`, `?state=nobody-found`, `?state=nobody-applied`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/candidate-pipeline-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/candidate-pipeline-board-phone.jpg)
 
 ## Anatomy
 
@@ -84,15 +84,15 @@ Stages become tabs with numbers, one list at a time. The card menu opens as a sh
 
 ## The same job elsewhere
 
-- phone: One stage at a time, with the menu to move somebody. See [Board on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/)
-- tablet: The board as on a desktop. Hold a card, then drag it. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
-- tv: In the weekly meeting: the board on the wall, one card opened at a time, first names only. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
+- phone: One stage at a time, with the menu to move somebody. See [Board on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/kanban-on-phone/)
+- tablet: The board as on a desktop. Hold a card, then drag it. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/)
+- tv: In the weekly meeting: the board on the wall, one card opened at a time, first names only. See [Board on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/)
 - watch: One line before a call: “Hannah Lindqvist, 2:30 pm”, with a button to ring.
 - email: Every Monday to the hiring lead: who has waited more than a week, with a link to each.
 
 ## Also consider
 
-- [Pipeline board](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
-- [Deal table by stage](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/table-by-stage.md) in Sales pipelines: Deals as rows under each stage. Change stage, value or date in the row.
-- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
-- [Application review queue](https://mj1618.github.io/handfeel-ux-library/index/types/hiring/application-review-queue.md): One application at a time beside the same few points. Decide, and the next one opens.
+- [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
+- [Deal table by stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/table-by-stage.md) in Sales pipelines: Deals as rows under each stage. Change stage, value or date in the row.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- [Application review queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/application-review-queue.md): One application at a time beside the same few points. Decide, and the next one opens.

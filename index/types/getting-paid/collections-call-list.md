@@ -3,7 +3,7 @@
 
 Whom to call today and why. Note what they said, and they come back on the promised day.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
 Rebuild it with the product's own components. 
 
 - Best for: Somebody who spends an hour a week, or a whole job, on late payers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to decide whom to call next; Promises are remembered and checked; Anybody on the team can take over, because the history is there
 - Costs: Only as good as the notes, and sorted by what to do, not by age; Takes a person and a phone; The list is long after a holiday
 - Seen in: Upflow, Chaser
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/collections-call-list.html (add `?state=promise`, `?state=question`, `?state=waiting`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/collections-call-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/collections-call-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/collections-call-list.html (add `?state=promise`, `?state=question`, `?state=waiting`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/collections-call-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/collections-call-list-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ The list fills the screen. A press opens the customer with a wide call button, t
 
 ## The same job elsewhere
 
-- phone: The usual place for it: call with one tap, and on return the four answers wait. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
-- watch: The next customer with reason and amount. Tap to call through the phone. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- phone: The usual place for it: call with one tap, and on return the four answers wait. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
+- watch: The next customer with reason and amount. Tap to call through the phone. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - car: Hands-free: reads the next customer and the reason, calls, and takes the answer by voice.
 - tablet: List and customer side by side, as on a desktop.
 
 ## Also consider
 
-- [Aged receivables table](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/who-owes-by-age.md): One row per customer, one column per age of the debt. Press a figure to see its invoices.
-- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
-- Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/rent-arrears-list.md) in Property: homes, rents and repairs: Who is late, by how many days, and the one step to take today: text, call, letter or notice.
+- [Aged receivables table](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/who-owes-by-age.md): One row per customer, one column per age of the debt. Press a figure to see its invoices.
+- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
+- Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/rent-arrears-list.md) in Property: homes, rents and repairs: Who is late, by how many days, and the one step to take today: text, call, letter or notice.
 
 ## Tested by agents, not by people
 

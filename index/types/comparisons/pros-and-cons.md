@@ -3,7 +3,7 @@
 
 Good points in one list, bad points in the other, for one thing at a time.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reviews, product pages, plan and tool descriptions, and any proposal with a real downside.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read in ten seconds; An honest con makes the pros believable; Fits a card, an article or a page
 - Costs: Shows one thing at a time; What counts as good depends on the reader; Points do not match up between two products
 - Seen in: RioVizual for WordPress: pros and cons boxes, NHS: do and do not lists
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/pros-and-cons.html (add `?state=more-cons`, `?state=how-we-know`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/pros-and-cons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/pros-and-cons-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/pros-and-cons.html (add `?state=more-cons`, `?state=how-we-know`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/pros-and-cons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/pros-and-cons-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ Pros above, cons below, full width. Do not put them side by side: the lines get 
 
 ## Also consider
 
-- [Two-item comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/two-with-a-swipe.md): Two stay on screen; swipe or press a name to change either one.
-- [Verdict-first comparison page](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
-- [Feature sections](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
-- [Ratings and reviews](https://mj1618.github.io/handfeel-ux-library/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.
+- [Two-item comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/two-with-a-swipe.md): Two stay on screen; swipe or press a name to change either one.
+- [Verdict-first comparison page](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
+- [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
+- [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.

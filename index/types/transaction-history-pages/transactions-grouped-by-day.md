@@ -3,7 +3,7 @@
 
 Payments listed under their day, newest first, with what came in and went out that day.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Everybody who just wants to look: bank apps, wallets, small businesses, phones
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Reads like a diary: people find a payment by the day they remember; Pending payments stand apart on top, so the balance is no riddle; The same page on a phone, with nothing taken away
 - Costs: No balance after each line; Quiet days take as much room as busy ones: about 6 payments on a screen; Amounts far apart in time cannot be compared
 - Seen in: Monzo (one feed in time order), Revolut and Emma (day headings, named by users in the Emma community)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/transactions-grouped-by-day.html (add `?state=searched`, `?state=unknown-payment`, `?state=no-match`, `?state=empty`, `?state=failed`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/previews/transactions-grouped-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/previews/transactions-grouped-by-day-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/transaction-history-pages/transactions-grouped-by-day.html (add `?state=searched`, `?state=unknown-payment`, `?state=no-match`, `?state=empty`, `?state=failed`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/transaction-history-pages/previews/transactions-grouped-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/transaction-history-pages/previews/transactions-grouped-by-day-phone.jpg)
 
 ## Anatomy
 
@@ -97,18 +97,18 @@ The months at the right become a small month picker beside the search box, and t
 
 ## The same job elsewhere
 
-- phone: The home of the page: day headings that stay on top, pull down to search, a payment as a sheet from below. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- tablet: In landscape the list by day at the left and the payment at the right. See [Transaction list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md): A list at the left; the chosen payment with receipt, category and note at the right.
+- phone: The home of the page: day headings that stay on top, pull down to search, a payment as a sheet from below. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- tablet: In landscape the list by day at the left and the payment at the right. See [Transaction list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transaction-list-with-detail-panel.md): A list at the left; the chosen payment with receipt, category and note at the right.
 - watch: The last five payments with name and amount, one per screen, and the money left on top. No search.
 - voice: "What did we pay on Thursday?" answers with the number, the total of the day and the two largest names.
 
 ## Also consider
 
-- [Transaction table with running balance](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transaction-table-with-running-balance.md): One month as a table: date, name, out, in, and the balance after every line.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- [Single account feed](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/single-account-feed.md) in Bank account overview pages: One balance in large type, buttons to pay, and the newest payments right below.
-- Alternative to [Activity history with delete](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/activity-history.md) in Privacy settings and data requests: What was recorded, day by day. Delete one entry, a day or a period, or pause it.
-- Alternative to [Orders by month with totals](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/order-history-by-month-with-totals.md) in Order history pages: Months fold open to their orders; each shows a bar and what was spent, refunds off.
+- [Transaction table with running balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transaction-table-with-running-balance.md): One month as a table: date, name, out, in, and the balance after every line.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Single account feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/single-account-feed.md) in Bank account overview pages: One balance in large type, buttons to pay, and the newest payments right below.
+- Alternative to [Activity history with delete](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/activity-history.md) in Privacy settings and data requests: What was recorded, day by day. Delete one entry, a day or a period, or pause it.
+- Alternative to [Orders by month with totals](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/order-history-by-month-with-totals.md) in Order history pages: Months fold open to their orders; each shows a bar and what was spent, refunds off.
 
 ## Tested by agents, not by people
 

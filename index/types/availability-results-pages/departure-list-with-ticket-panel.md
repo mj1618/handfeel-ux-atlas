@@ -3,7 +3,7 @@
 
 Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Trains, coaches, ferries and shuttles that run all day, and people who travel the same way often
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The page opens at the hour people asked for; Tickets and total are there without opening anything; Trying the next departure takes one press or one arrow key; The kind of ticket is remembered, so its price can be compared from one departure to the next
 - Costs: The cheapest may be outside the part of the day in view, so its link has to be there; The first departure is chosen for people, who may not notice; The panel takes 40 percent of the width
 - Seen in: Deutsche Bahn (connections around a time with Earlier and Later, best price marked)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/departure-list-with-ticket-panel.html (add `?state=last-of-the-day`, `?state=loading`, `?state=price-changed`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/previews/departure-list-with-ticket-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/previews/departure-list-with-ticket-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/availability-results-pages/departure-list-with-ticket-panel.html (add `?state=last-of-the-day`, `?state=loading`, `?state=price-changed`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/availability-results-pages/previews/departure-list-with-ticket-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/availability-results-pages/previews/departure-list-with-ticket-panel-phone.jpg)
 
 ## Anatomy
 
@@ -90,11 +90,11 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 
 ## Also consider
 
-- [Timeline of departures](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/timeline-of-departures.md): Each journey is a bar on the hours of the day; a line marks when you must be there.
-- [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md): Three tiles name the best, cheapest and fastest; press one to reorder the list.
-- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
-- [Trip itinerary by day](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
+- [Timeline of departures](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/timeline-of-departures.md): Each journey is a bar on the hours of the day; a line marks when you must be there.
+- [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md): Three tiles name the best, cheapest and fastest; press one to reorder the list.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- [Trip itinerary by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
 
 ## Tested by agents, not by people
 

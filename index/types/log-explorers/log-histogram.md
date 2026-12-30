@@ -3,7 +3,7 @@
 
 Bars show lines per minute. Drag over the peak to read just those, and what was new.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: Finding when a problem began, and what changed at that moment.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The start of a problem is visible before reading a line; Names what there is more of than just before; Works the same with a thousand and a billion lines
 - Costs: Small faults drown in the height of the bars; Dragging needs care on a phone; Counting for every search needs a fast store
 - Seen in: Google Cloud Logging, Grafana, Vercel
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/log-histogram.html (add `?state=whole-span`, `?state=zoomed`, `?state=nothing-here`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/log-histogram.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/log-histogram-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/log-histogram.html (add `?state=whole-span`, `?state=zoomed`, `?state=nothing-here`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/log-histogram.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/log-histogram-phone.jpg)
 
 ## Anatomy
 
@@ -77,16 +77,16 @@ The bars keep the full width with fewer labels. A tap chooses a minute, and hand
 
 ## The same job elsewhere
 
-- terminal: Bars made of characters; a key hops from error to error. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
-- desktop: Several histograms at once; a window dragged over one redraws the others. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/)
+- terminal: Bars made of characters; a key hops from error to error. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/)
+- desktop: Several histograms at once; a window dragged over one redraws the others. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/linked-brush-histograms/)
 - phone: Tap a bar, then drag its handles.
 
 ## Also consider
 
-- [Live log stream](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/live-log-stream.md): New lines arrive at the bottom while you watch. Scroll up and it pauses.
-- [What failures have in common](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/failure-comparison.md): Choose the bad requests, and see which facts they share that the others do not.
-- [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
-- [Annotated line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
+- [Live log stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/live-log-stream.md): New lines arrive at the bottom while you watch. Scroll up and it pauses.
+- [What failures have in common](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/failure-comparison.md): Choose the bad requests, and see which facts they share that the others do not.
+- [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
+- [Annotated line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
 
 ## Tested by agents, not by people
 

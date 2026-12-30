@@ -3,7 +3,7 @@
 
 Type your key and account name once, and every example is ready to run.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Set-up guides and quick starts where the same two to five values come back in every step.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Commands work at the first paste; Each value is typed once; Wrong keys are caught before they are used
 - Costs: People hesitate to type a key into a web page; Needs a check for each kind of value; Takes room beside the text
 - Seen in: Google Cloud documentation, Axiom docs, Mailgun
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/fill-in-your-values.html (add `?state=filled`, `?state=copied-with-gaps`, `?state=editing`, `?state=live-key`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/fill-in-your-values.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/fill-in-your-values-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/fill-in-your-values.html (add `?state=filled`, `?state=copied-with-gaps`, `?state=editing`, `?state=live-key`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/fill-in-your-values.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/fill-in-your-values-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Also consider
 
-- [Code block with copy button](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/copyable-code-block.md): A box with code and a Copy button that takes the code only, not the $ or line numbers.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
-- [API key manager](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
+- [Code block with copy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/copyable-code-block.md): A box with code and a Copy button that takes the code only, not the $ or line numbers.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- [API key manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.

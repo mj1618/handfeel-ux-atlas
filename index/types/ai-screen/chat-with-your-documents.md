@@ -3,7 +3,7 @@
 
 Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reading a pile somebody sent: contracts, briefs, reports, policies, a due diligence folder
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Checking an answer takes one press; Says when files disagree or do not say; Notes keep their sources
 - Costs: Finding the exact passage in a scan or a table is hard; Three columns: tight on small laptops; People trust an answer because it has a source, without opening it
 - Seen in: NotebookLM
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/chat-with-your-documents.html (add `?state=page-open`, `?state=answering`, `?state=not-in-the-files`, `?state=one-file-off`, `?state=notes`, `?state=reading`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/previews/chat-with-your-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/previews/chat-with-your-documents-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/chat-with-your-documents.html (add `?state=page-open`, `?state=answering`, `?state=not-in-the-files`, `?state=one-file-off`, `?state=notes`, `?state=reading`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/previews/chat-with-your-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/previews/chat-with-your-documents-phone.jpg)
 
 ## Anatomy
 
@@ -79,14 +79,14 @@ Files, Chat and Notes are three tabs. A source opens its page in full, and "Back
 
 ## The same job elsewhere
 
-- phone: A source opens as a full page, Back returns to the same line. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
-- tablet: Chat and page side by side, files in a drawer. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
-- phone: Ask aloud while walking through a site. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
+- phone: A source opens as a full page, Back returns to the same line. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/)
+- tablet: Chat and page side by side, files in a drawer. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/)
+- phone: Ask aloud while walking through a site. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/)
 
 ## Also consider
 
-- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
-- [Search across documents with AI](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.
-- [AI project workspace](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
-- [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
-- [Chat with document canvas](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/chat-with-document-canvas.md): Talk at the left, the document grows at the right, and every change is marked until you keep it.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- [Search across documents with AI](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.
+- [AI project workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
+- [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
+- [Chat with document canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/chat-with-document-canvas.md): Talk at the left, the document grows at the right, and every change is marked until you keep it.

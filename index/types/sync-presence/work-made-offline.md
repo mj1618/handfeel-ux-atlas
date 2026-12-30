@@ -3,7 +3,7 @@
 
 Reports written without a signal wait in a list on the device; finish and send them later.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whole things made on the move and checked before they go: site reports, inspections, visit notes, orders, meter readings.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A report can be started with half the facts; Nothing goes out before its writer has looked at it; What is sent and what is not stand in one page
 - Costs: Somebody must remember to send; Until then nobody else can see it, and it is only on this device; Photos fill the storage
 - Seen in: FixMyStreet: draft reports made offline, with Continue and Delete, Google Docs: create and edit files offline
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/work-made-offline.html (add `?state=writing`, `?state=back-online`, `?state=sending`, `?state=one-failed`, `?state=little-room`, `?state=nothing-kept`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/work-made-offline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/work-made-offline-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/work-made-offline.html (add `?state=writing`, `?state=back-online`, `?state=sending`, `?state=one-failed`, `?state=little-room`, `?state=nothing-kept`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/work-made-offline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/work-made-offline-phone.jpg)
 
 ## Anatomy
 
@@ -84,7 +84,7 @@ Made for it. New report is full width at the top, the buttons of a row stand und
 
 ## Also consider
 
-- [Offline queue indicator](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/waiting-to-send.md): “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
-- [Offline banner](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/offline-banner.md): A line at the top says you are offline, what still works, and when it tries again.
-- [Save as draft, required to send](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/save-now-send-later.md) in Validation and errors: Save works with gaps. Fields tagged Needed to send only hold back Send.
-- [Blank draft that saves itself](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/blank-draft.md) in New button and create menu: No form at all: an empty page opens and saves itself as you write.
+- [Offline queue indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/waiting-to-send.md): “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
+- [Offline banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/offline-banner.md): A line at the top says you are offline, what still works, and when it tries again.
+- [Save as draft, required to send](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/save-now-send-later.md) in Validation and errors: Save works with gaps. Fields tagged Needed to send only hold back Send.
+- [Blank draft that saves itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/blank-draft.md) in New button and create menu: No form at all: an empty page opens and saves itself as you write.

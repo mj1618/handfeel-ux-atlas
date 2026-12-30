@@ -3,7 +3,7 @@
 
 Two pickers side by side: the period, and the one it is compared with.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md
 Rebuild it with the product's own components. 
 
 - Best for: Sales, traffic, cost and performance reports that ask whether things got better.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Both sets of dates are always in sight; A new period keeps the way of comparing; Says when the two are not a fair match
 - Costs: Two controls where one might do; Changing one end of own dates means choosing both days again; People have to know the difference between same dates and same weekdays; Every figure and chart has to carry a second value
 - Seen in: Plausible Analytics, Google Data Studio
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/against-another-period.html (add `?state=open`, `?state=last-year`, `?state=uneven`, `?state=uneven-per-day`, `?state=no-records`, `?state=off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/previews/against-another-period.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/previews/against-another-period-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-ranges/against-another-period.html (add `?state=open`, `?state=last-year`, `?state=uneven`, `?state=uneven-per-day`, `?state=no-records`, `?state=off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-ranges/previews/against-another-period.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-ranges/previews/against-another-period-phone.jpg)
 
 ## Anatomy
 
@@ -76,17 +76,17 @@ The two buttons stand under each other at full width. Each opens a bottom sheet.
 
 ## The same job elsewhere
 
-- phone: Two stacked buttons, each with a sheet. On a chart itself, two fingers mark the two dates. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/)
+- phone: Two stacked buttons, each with a sheet. On a chart itself, two fingers mark the two dates. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/)
 - watch: One figure with "5% more than last month". No choice.
 - tv: Fixed: this week against last week, written out under each figure.
 - voice: "Compared with last year?" The answer gives both dates and one percentage.
 
 ## Also consider
 
-- [Date range picker with presets](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
-- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.
-- Alternative to [Previous and next period stepper](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/step-through-periods.md): The period stands between two arrows, so last week is one press away.
-- Alternative to [Comparative statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
+- [Date range picker with presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
+- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.
+- Alternative to [Previous and next period stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/step-through-periods.md): The period stands between two arrows, so last week is one press away.
+- Alternative to [Comparative statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
 
 ## Tested by agents, not by people
 

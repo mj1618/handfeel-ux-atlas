@@ -3,7 +3,7 @@
 
 One table with a name, person, status, date, yes or no, number and amount, each lined up right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-cells.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every table. Start here and change only the columns that need something else.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People know how to read each column without learning anything; Digits line up, so amounts can be compared down the column
 - Costs: One fact per column makes wide tables; Eight columns are about the limit at 1100 px
 - Seen in: GOV.UK and Primer both put numbers on the right
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/usual-cell-types.html (add `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/previews/usual-cell-types.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/previews/usual-cell-types-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/usual-cell-types.html (add `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/previews/usual-cell-types.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/previews/usual-cell-types-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ Under 640 px each record is a block: the name on top with the three dots at its 
 
 ## The same job elsewhere
 
-- phone: Name and one figure on top, the rest as label and value. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- watch: Name and one value per row; open it for the rest. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- phone: Name and one figure on top, the rest as label and value. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- watch: Name and one value per row; open it for the rest. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - voice: "Website redesign: on track, due 12 January, budget 24,000 dollars.".
 
 ## Also consider
 
-- [Two lines in one cell](https://mj1618.github.io/handfeel-ux-library/index/types/table-cells/two-facts-in-one-cell.md): The main fact on top, a quieter second fact below, so half as many columns are needed.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- [Table as stacked cards](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/labelled-cards.md) in Tables on small screens: Each row becomes a card that lists every field with its label.
+- [Two lines in one cell](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/two-facts-in-one-cell.md): The main fact on top, a quieter second fact below, so half as many columns are needed.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- [Table as stacked cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/labelled-cards.md) in Tables on small screens: Each row becomes a card that lists every field with its label.

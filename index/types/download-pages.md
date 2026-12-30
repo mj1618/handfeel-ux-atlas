@@ -5,7 +5,7 @@ Get the right file for this device and know how to start.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: download page, get the app, installers, download button, file download page, secure download, app store page, store listing, store page screenshots, app preview, install command, PWA install prompt, rich install dialog.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Download button for this device (`this-device-button`)
 
 One big button already names your system; other devices stand below. Best for: Desktop apps for everybody. Avoid when: A command line tool, or IT staff who need every version.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/this-device-button.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/this-device-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/this-device-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/this-device-button.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/this-device-button.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/this-device-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/this-device-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/this-device-button.html)
 
 ### 2. File details, then the button (`file-details`)
 
 A page for one document: cover, kind, size, pages and date, with a look inside before you take it. Best for: Guides, forms, reports, price lists, manuals, templates. Avoid when: An app, or a dozen files of equal weight.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/file-details.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/file-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/file-details-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/file-details.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/file-details.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/file-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/file-details-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/file-details.html)
 
 ### 3. Password-protected download (`password-download`)
 
 The link shows who sent the files; a password opens the list and the Download buttons. Best for: Accounts, contracts, health letters, payslips: private files for people without an account. Avoid when: People come back every month: give them a portal with sign-in.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/password-download.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/password-download.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/password-download-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/password-download.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/password-download.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/password-download.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/password-download-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/password-download.html)
 
 ### 4. Table of all files (`all-files-table`)
 
 Every installer in one table with system, kind, size and checksum; pick a version above it. Best for: IT staff, developers, open source, old computers. Avoid when: Most visitors do not know what .deb or ARM means.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/all-files-table.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/all-files-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/all-files-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/all-files-table.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/all-files-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/all-files-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/all-files-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/all-files-table.html)
 
 ### 5. App store listing (`app-store-listing`)
 
 The page in the store: icon, name, rating, and a row of pictures or a film that sells the app. Best for: Every phone app: this is where people decide. Avoid when: People come from your own website, which can say more.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/app-store-listing.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/app-store-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/app-store-listing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/app-store-listing.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/app-store-listing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/app-store-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/app-store-listing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/app-store-listing.html)
 
 ### 6. Install command to copy (`install-command`)
 
 One line for your terminal with a Copy button, for each system and package tool. Best for: Command line tools, libraries, servers, anything developers install. Avoid when: People who have never opened a terminal.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/install-command.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/install-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/install-command-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/install-command.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-command.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-command-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/install-command.html)
 
 ### 7. Install box with pictures (PWA) (`install-box-with-pictures`)
 
 The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe. Best for: Web apps people use every week: accounting, booking, chat, dashboards. Avoid when: First-time visitors, or features that need a real phone app.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/install-box-with-pictures.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/install-box-with-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/install-box-with-pictures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/install-box-with-pictures.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-box-with-pictures.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-box-with-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-box-with-pictures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/install-box-with-pictures.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ The browser asks “Install?” with the app’s icon, a line of text and pictur
 
 ## Often used with it
 
-[App download page designs](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks.md), [Hero designs](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs.md)
+[App download page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Hero designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=download-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/download-pages.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=download-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.json

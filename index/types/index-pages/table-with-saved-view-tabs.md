@@ -3,7 +3,7 @@
 
 Tabs over the table hold the filters people use every day, each with its count.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/index-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that ask the same three to eight questions of a long list every day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The usual question is one press, and its count is visible before the press; Each question gets the columns it needs: waiting orders show the missing item and its day; The office and the warehouse look at the same list by the same name
 - Costs: Changed, saved, mine, everyone's: more to understand than on any other of these pages; Views pile up unless somebody tidies them; A view hides columns too: total money was missing from "Waiting for stock"; Tabs leave the screen from about seven, sooner on a phone; Counts for every tab have to be fetched and kept fresh
 - Seen in: HubSpot record index pages, Shopify admin lists (index filters), BigCommerce product list (preset views)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/table-with-saved-view-tabs.html (add `?state=edited-view`, `?state=selected`, `?state=no-match`, `?state=first-use`, `?state=no-access`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/previews/table-with-saved-view-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/previews/table-with-saved-view-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/index-pages/table-with-saved-view-tabs.html (add `?state=edited-view`, `?state=selected`, `?state=no-match`, `?state=first-use`, `?state=no-access`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/index-pages/previews/table-with-saved-view-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/index-pages/previews/table-with-saved-view-tabs-phone.jpg)
 
 ## Anatomy
 
@@ -98,16 +98,16 @@ Tabs stay in one line that scrolls and fades at the right edge; a button beside 
 
 - phone: A strip that scrolls plus a sheet with all views and counts. In a native app the title itself opens that sheet.
 - tablet: Same tabs. In portrait the number and the person go first.
-- watch: One view only, chosen on the phone, as a short list: "Ready to ship 7". See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- watch: One view only, chosen on the phone, as a short list: "Ready to ship 7". See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/)
 - voice: The view name is the command: "Read me what is overdue".
 
 ## Also consider
 
-- [Saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
-- [Saved views dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-a-menu.md) in Saved views and columns: The page title is a button that opens all views, with search and who made each.
-- [List with summary figures on top](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/list-with-summary-figures-on-top.md): Totals over the list. Click one to see the rows behind it.
-- [Simple list with search and filters](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/simple-list-with-search-and-filters.md): A search box, one Filter button and plain rows. Nothing to set up.
-- Alternative to [Article list with quick edit](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/article-list-with-quick-edit.md) in Content management pages: All articles in one table by state; change title, day or writer right in the row.
+- [Saved view tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
+- [Saved views dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-in-a-menu.md) in Saved views and columns: The page title is a button that opens all views, with search and who made each.
+- [List with summary figures on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/list-with-summary-figures-on-top.md): Totals over the list. Click one to see the rows behind it.
+- [Simple list with search and filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/simple-list-with-search-and-filters.md): A search box, one Filter button and plain rows. Nothing to set up.
+- Alternative to [Article list with quick edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/article-list-with-quick-edit.md) in Content management pages: All articles in one table by state; change title, day or writer right in the row.
 
 ## Tested by agents, not by people
 

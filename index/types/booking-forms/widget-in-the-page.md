@@ -3,7 +3,7 @@
 
 The whole booking sits inside a page of the firm’s own website, and never changes its height.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A "Book" or "Contact" page on the website of a clinic, salon, studio or adviser.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to open: the free times are the first thing people see; People stay on the website they trust; The text beside it answers questions while they choose
 - Costs: Takes much of the page; Comes from another server, so it can be slow or blocked; Needs care to look like part of the website
 - Seen in: Calendly
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/widget-in-the-page.html (add `?state=details`, `?state=booked`, `?state=loading`, `?state=did-not-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/previews/widget-in-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/previews/widget-in-the-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/widget-in-the-page.html (add `?state=details`, `?state=booked`, `?state=loading`, `?state=did-not-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/widget-in-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/widget-in-the-page-phone.jpg)
 
 ## Anatomy
 
@@ -77,10 +77,10 @@ The box stands above the text over the full width. Five days fit in one row; tim
 
 - phone: The same box, first on the page, over the full width.
 - email: Three free times as links in the mail; each opens the form with that time held.
-- tablet: Days and times at the left, form at the right, without steps. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
+- tablet: Days and times at the left, form at the right, without steps. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/)
 
 ## Also consider
 
-- [Pop-up booking widget](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/widget-from-a-button.md): A button, floating or in the text, opens the booking over the page you are reading.
-- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
-- [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
+- [Pop-up booking widget](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/widget-from-a-button.md): A button, floating or in the text, opens the booking over the page you are reading.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.

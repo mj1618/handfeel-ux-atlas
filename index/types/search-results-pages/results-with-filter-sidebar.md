@@ -3,7 +3,7 @@
 
 Filters with counts stay open beside the list; tick several to narrow it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large collections with clear facts, such as shops, orders, documents, jobs and libraries
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what is in the results before anything is chosen; Several values in one group, several groups together; Every filter in use is a chip that can be taken off; One tick was enough for most goals in the test
 - Costs: About a fifth of the page goes to filters, used or not; Needs clean, complete data in every field; Counting every value on every change is work for the server
 - Seen in: GitHub search
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/results-with-filter-sidebar.html (add `?state=filtered`, `?state=no-match`, `?state=one-result`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/results-with-filter-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/results-with-filter-sidebar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/results-with-filter-sidebar.html (add `?state=filtered`, `?state=no-match`, `?state=one-result`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/results-with-filter-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/results-with-filter-sidebar-phone.jpg)
 
 ## Anatomy
 
@@ -70,18 +70,18 @@ The sidebar goes. A Filters button with the number in use, and the sort order, s
 
 ## The same job elsewhere
 
-- phone: The same filters in a sheet with the total on its button. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- phone: The same filters in a sheet with the total on its button. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
 - tablet: Upright, a Filters button opens the panel over the list; sideways it stays open.
 - voice: Offers the one filter that splits the results best: "Orders or messages?".
 
 ## Also consider
 
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
-- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
-- [Simple results list](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
-- Alternative to [Tabs by result type](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/tabs-by-result-type.md): One tab per kind of result, each with its own layout and its own count.
-- Alternative to [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- Alternative to [Resource library with filters](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/library-with-filters.md) in Blog and news front pages: Search and tick boxes at the side narrow a long list of posts.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Simple results list](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
+- Alternative to [Tabs by result type](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/tabs-by-result-type.md): One tab per kind of result, each with its own layout and its own count.
+- Alternative to [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- Alternative to [Resource library with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/library-with-filters.md) in Blog and news front pages: Search and tick boxes at the side narrow a long list of posts.
 
 ## Tested by agents, not by people
 

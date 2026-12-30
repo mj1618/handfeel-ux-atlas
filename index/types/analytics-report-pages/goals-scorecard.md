@@ -3,7 +3,7 @@
 
 One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that meet every week to talk about what is behind
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The talk starts with the goals that are behind; A name and a note stand beside every figure; Eight small bars show whether it is one bad week or a habit; An opened goal names the parts that cost it most, largest first
 - Costs: Only as good as the targets, and somebody has to agree on them; Says nothing about figures nobody made a goal; It shows where the fall is. Why it happened is a note that somebody must write; Only four parts are listed, and they cannot be opened further
 - Seen in: Power BI
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/goals-scorecard.html (add `?state=opened`, `?state=no-targets`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/goals-scorecard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/goals-scorecard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/goals-scorecard.html (add `?state=opened`, `?state=no-targets`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/goals-scorecard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/goals-scorecard-phone.jpg)
 
 ## Anatomy
 
@@ -75,19 +75,19 @@ Each goal is a card: name and value, then target and gap, then the eight bars in
 ## The same job elsewhere
 
 - phone: One card per goal, worst first.
-- tv: In the meeting room: only the goals that are behind, large. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
-- watch: Your own goals only, one per screen. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- tv: In the meeting room: only the goals that are behind, large. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
+- watch: Your own goals only, one per screen. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
 - email: Before the weekly meeting: goals that are behind, each with a link to add a note.
-- Equivalent to [Goals and key results list (OKR)](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/goals-and-key-results.md) in Goals and project progress: Each goal lists its measured results: from, to, now, and whether it is on track.
+- Equivalent to [Goals and key results list (OKR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goals-and-key-results.md) in Goals and project progress: Each goal lists its measured results: from, to, now, and whether it is on track.
 
 ## Also consider
 
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- [One-page overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
-- [Metric tree](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
-- [Report table with owners](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.
-- Alternative to [Bullet chart (bar against a target)](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/bar-against-target.md) in Meters and gauges: One line holds the value as a bar, the target as a mark and last year in grey behind it.
-- Alternative to [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/ranked-by-what-it-brings.md) in To-do cards and insights: Ideas in order of the money they bring, each ready to accept, with its actual result later.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- [Metric tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
+- [Report table with owners](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.
+- Alternative to [Bullet chart (bar against a target)](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/bar-against-target.md) in Meters and gauges: One line holds the value as a bar, the target as a mark and last year in grey behind it.
+- Alternative to [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/ranked-by-what-it-brings.md) in To-do cards and insights: Ideas in order of the money they bring, each ready to accept, with its actual result later.
 
 ## Tested by agents, not by people
 

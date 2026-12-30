@@ -3,7 +3,7 @@
 
 Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that must see a passport, licence or ID card, above all on a phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Bad photos are caught before they are sent; Known from banks and rentals; Works in the browser, no app
 - Costs: Needs camera permission; Hard with shaking hands or poor sight: keep the button and the upload; Judging quality live needs a service or a trained model
 - Seen in: Airbnb, Stripe, GOV.UK One Login
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/id-photo-capture.html (add `?state=camera`, `?state=glare`, `?state=blurred-photo`, `?state=check-photo`, `?state=camera-blocked`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/id-photo-capture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/id-photo-capture-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/id-photo-capture.html (add `?state=camera`, `?state=glare`, `?state=blurred-photo`, `?state=check-photo`, `?state=camera-blocked`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/id-photo-capture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/id-photo-capture-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ Made for it. The picture is square and as wide as the screen, the round button s
 ## The same job elsewhere
 
 - phone: The same page in the browser of the phone, with the back camera.
-- kiosk: Lay the ID on the glass. It is read in one go, and nobody has to hold it still. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
+- kiosk: Lay the ID on the glass. It is read in one go, and nobody has to hold it still. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/)
 - tablet: The same, better flat on a table with the ID beside it.
 
 ## Also consider
 
-- [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/continue-on-phone.md): Scan a code, take the photos on your phone, and the computer carries on by itself.
-- [Check typed details first](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/details-first-check.md): Type name, birth date and address. An ID is asked for only if records do not agree.
-- [Share from a digital ID](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/digital-id-wallet.md): Your ID app sends only the facts asked for, after you agree with face or PIN.
-- [Document checklist](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/document-checklist.md) in File uploads: A list of the documents you need, each with its own upload button and status.
-- [Pre-permission prompt](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-permission-prompt.md) in Device permission prompts: Your own panel says what for, with Not now. Only a yes brings the browser’s question.
-- Alternative to [Selfie match with your ID](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/selfie-match.md): Look into an oval and turn your head once. It compares you with your ID photo.
-- Alternative to [Open an account: one question per screen](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/open-account-one-question.md) in Sending and asking for money: Seven short screens, one question each, from phone number to a working account number.
-- Alternative to [ID rejected, try again](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-rejected-retry.md): Shows on your own photo what was wrong, what to change, and another way.
+- [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/continue-on-phone.md): Scan a code, take the photos on your phone, and the computer carries on by itself.
+- [Check typed details first](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/details-first-check.md): Type name, birth date and address. An ID is asked for only if records do not agree.
+- [Share from a digital ID](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/digital-id-wallet.md): Your ID app sends only the facts asked for, after you agree with face or PIN.
+- [Document checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/document-checklist.md) in File uploads: A list of the documents you need, each with its own upload button and status.
+- [Pre-permission prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/pre-permission-prompt.md) in Device permission prompts: Your own panel says what for, with Not now. Only a yes brings the browser’s question.
+- Alternative to [Selfie match with your ID](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/selfie-match.md): Look into an oval and turn your head once. It compares you with your ID photo.
+- Alternative to [Open an account: one question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/open-account-one-question.md) in Sending and asking for money: Seven short screens, one question each, from phone number to a working account number.
+- Alternative to [ID rejected, try again](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-rejected-retry.md): Shows on your own photo what was wrong, what to change, and another way.

@@ -3,7 +3,7 @@
 
 The card lists every purchase; add receipts and each finds its own.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams with company cards: the purchase is known, only the proof is missing.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody types amounts or files claims; Shows exactly what is still missing; Many receipts in one go
 - Costs: Needs a live feed from the card; Tips, fees and late postings break exact matches; Reminders and card limits can annoy people
 - Seen in: Ramp, Expensify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/card-receipt-matching.html (add `?state=reading`, `?state=which-one`, `?state=no-purchase`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/card-receipt-matching.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/card-receipt-matching-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/card-receipt-matching.html (add `?state=reading`, `?state=which-one`, `?state=no-purchase`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/card-receipt-matching.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/card-receipt-matching-phone.jpg)
 
 ## Anatomy
 
@@ -71,17 +71,17 @@ Adding opens the camera, which can take several in a row. The question fills the
 
 ## The same job elsewhere
 
-- phone: A notice seconds after paying opens the camera for exactly that purchase. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
-- watch: A list of what is missing. The photo is taken on the phone. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- phone: A notice seconds after paying opens the camera for exactly that purchase. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
+- watch: A list of what is missing. The photo is taken on the phone. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - voice: Say what a purchase was for. It is added as a note, the receipt still has to come.
 
 ## Also consider
 
-- [Bank reconciliation](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
-- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- Alternative to [Expense report](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/expense-report.md): All costs of a trip in one table with one total, sent for approval together.
-- Alternative to [Expense list](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/expense-list.md) in Company cards: Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
+- [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
+- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- Alternative to [Expense report](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/expense-report.md): All costs of a trip in one table with one total, sent for approval together.
+- Alternative to [Expense list](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/expense-list.md) in Company cards: Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
 
 ## Tested by agents, not by people
 

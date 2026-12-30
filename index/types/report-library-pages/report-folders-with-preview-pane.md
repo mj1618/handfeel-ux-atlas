@@ -3,7 +3,7 @@
 
 Folders at the left, their reports in the middle, the chosen report at the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Bookkeepers, analysts and managers who go through several reports in one sitting
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Look into report after report with the arrow keys, without leaving the list; The best place to tell two alike apart: the pane gives both figures and says how they differ; A report can lie in several folders: Money, Monday meeting, Tax
 - Costs: Three columns need 1000 px, and the report gets a little over half of it; Folders have to be made and kept. An unsorted "Shared" folder helps nobody; On a phone the columns become steps: three presses to a report in another folder
 - Seen in: Delinea Platform report library (a chosen report opens a preview panel with Run), Datadog notebooks (folders in a side panel), Metabase collections (folders of questions and dashboards)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/report-folders-with-preview-pane.html (add `?state=same-name`, `?state=searched`, `?state=no-access`, `?state=no-match`, `?state=old-folder`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/previews/report-folders-with-preview-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/previews/report-folders-with-preview-pane-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-library-pages/report-folders-with-preview-pane.html (add `?state=same-name`, `?state=searched`, `?state=no-access`, `?state=no-match`, `?state=old-folder`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-library-pages/previews/report-folders-with-preview-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-library-pages/previews/report-folders-with-preview-pane-phone.jpg)
 
 ## Anatomy
 
@@ -81,16 +81,16 @@ One column at a time. The folder is a button above the list ("Sales (14)") that 
 ## The same job elsewhere
 
 - phone: Folder sheet, list, preview page: three steps.
-- tablet: Landscape: list and preview, folders in a drawer. Portrait: as on a phone. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- tablet: Landscape: list and preview, folders in a drawer. Portrait: as on a phone. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - desktop: In a native app this is the usual three-column window, with folders you can drop reports on.
 
 ## Also consider
 
-- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- [Table with side preview](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
-- [Reports by category](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/reports-by-category.md): Every report is a line of text under a heading such as Sales or Money.
-- [Report gallery with previews](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/report-gallery-with-previews.md): Each report is a card with a small picture of its result, from your own data.
-- Alternative to [Report table with owners](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/report-table-with-owners.md): A sortable table shows who owns each report, who reads it and when it is sent.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Table with side preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
+- [Reports by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/reports-by-category.md): Every report is a line of text under a heading such as Sales or Money.
+- [Report gallery with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/report-gallery-with-previews.md): Each report is a card with a small picture of its result, from your own data.
+- Alternative to [Report table with owners](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/report-table-with-owners.md): A sortable table shows who owns each report, who reads it and when it is sent.
 
 ## Tested by agents, not by people
 

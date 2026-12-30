@@ -3,7 +3,7 @@
 
 Status, tasks, messages, files, calendar and budget each get a tile with the latest lines.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Mixed groups: clients, volunteers, classes, small offices that use a project tool now and then.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody needs an explanation; Shows what is new everywhere at once; A task, a file and a message are each one press away, on a phone as well; Unused tools can be switched off, and the page needs no upkeep
 - Costs: Every tile has the same weight, so trouble stands out only because its tile is first; Three lines for each tool. For more, open it; No tabs: going from one tool to another leads back here
 - Seen in: Basecamp
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/project-tool-tiles.html (add `?state=empty-tiles`, `?state=guest`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/previews/project-tool-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/previews/project-tool-tiles-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/project-home-pages/project-tool-tiles.html (add `?state=empty-tiles`, `?state=guest`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/project-home-pages/previews/project-tool-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/project-home-pages/previews/project-tool-tiles-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ Tiles stack in one column with two lines each and no fixed height. Status stays 
 
 ## Also consider
 
-- [Project brief with key links](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/project-brief-with-key-links.md): A written page: why, key links, what counts as done, the plan. Work sits in tabs.
-- [Dashboards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md): See how things are going and where to look next.
-- [App home pages](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
-- [Client portal pages](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
+- [Project brief with key links](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages/project-brief-with-key-links.md): A written page: why, key links, what counts as done, the plan. Work sits in tabs.
+- [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md): See how things are going and where to look next.
+- [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
+- [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
 
 ## Tested by agents, not by people
 

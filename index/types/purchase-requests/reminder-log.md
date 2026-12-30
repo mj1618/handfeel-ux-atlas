@@ -3,7 +3,7 @@
 
 Each late order shows the reminders sent, the answers, and what happens next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that share the chasing, or need proof of when they asked.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody asks twice or not at all; Reminders go out by themselves until somebody answers; The whole story when it comes to a dispute
 - Costs: Answers by phone must be written down; Automatic emails can annoy a good supplier
 - Seen in: Dynamics 365 Business Central
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/reminder-log.html (add `?state=write-answer`, `?state=answered`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/reminder-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/reminder-log-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/reminder-log.html (add `?state=write-answer`, `?state=answered`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/reminder-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/reminder-log-phone.jpg)
 
 ## Anatomy
 
@@ -76,8 +76,8 @@ List first, then the order on its own page with All orders on top. The day stand
 
 ## Also consider
 
-- [Late orders by supplier](https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests/late-orders-by-supplier.md): Late orders grouped by supplier, with one ready message about all of them.
-- [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-library/index/types/reminders.md): Tell someone about a thing again when they can act on it.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
-- Alternative to [Supplier confirmation page](https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests/supplier-confirmation-page.md): The supplier opens a link and confirms the day, gives another one, or says no.
+- [Late orders by supplier](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/late-orders-by-supplier.md): Late orders grouped by supplier, with one ready message about all of them.
+- [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md): Tell someone about a thing again when they can act on it.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
+- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
+- Alternative to [Supplier confirmation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/supplier-confirmation-page.md): The supplier opens a link and confirms the day, gives another one, or says no.

@@ -3,7 +3,7 @@
 
 Put a row away until a day you choose. It comes back sooner if the person writes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 - Best for: Work that waits for a photo, an answer or a delivery, in any inbox or task list.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The list holds only what can be done now; Nobody has to remember to look again; An early answer is not missed
 - Costs: Easy to put off the same thing for weeks; Needs to know when somebody has answered; Work is out of sight, so others may think it is forgotten
 - Seen in: Linear, Help Scout, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/later-with-a-date.html (add `?state=put-off`, `?state=came-back`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/previews/later-with-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/previews/later-with-a-date-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/later-with-a-date.html (add `?state=put-off`, `?state=came-back`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/later-with-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/later-with-a-date-phone.jpg)
 
 ## Anatomy
 
@@ -79,23 +79,23 @@ The panel comes up from the bottom over a dimmed page, with days 48 px high. The
 
 ## The same job elsewhere
 
-- phone: A long swipe to the left puts it off, then a small grid of days. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: A long swipe to the left puts it off, then a small grid of days. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - watch: Three choices on a notification: in an hour, tonight, tomorrow.
 - voice: "Remind me on Thursday, or when Marcus writes".
-- car: One word, "later", puts it off until the drive is over. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/)
+- car: One word, "later", puts it off until the drive is over. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/mail-inbox-on-car/)
 
 ## Also consider
 
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md): One list of everything waiting. Each row says why it is here and when it is due.
-- [Reschedule overdue items](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/spread-the-overdue.md): Late work is laid over the coming days that have room. You see every new date first.
-- [Timed switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/on-for-a-while.md) in Checkboxes and switches: Choose for how long when you turn it on; it turns itself off again.
-- [Notification inbox page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
-- [Watch status with review date](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/watching-with-a-plan.md) in Status badges and tags: Says what is watched and until when. Then it changes to Decide now.
-- [All caught up state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/all-done.md) in Empty states: Says that everything is done, and asks for nothing.
-- [Contextual sidebar items](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/there-when-needed.md) in Sidebars: An item appears in the menu only while something is waiting in it.
-- Alternative to [Remind me menu](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/remind-me.md) in Reminders and appointment reminders: Press the bell on a task or message and pick later today, tomorrow or next week.
-- Alternative to [Collections call list](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/collections-call-list.md) in Payments in and reminders: Whom to call today and why. Note what they said, and they come back on the promised day.
-- Alternative to [Dismiss with scope](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/no-with-a-scope.md): Press No thanks, then choose how far it goes: this time, until October, or always.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md): One list of everything waiting. Each row says why it is here and when it is due.
+- [Reschedule overdue items](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/spread-the-overdue.md): Late work is laid over the coming days that have room. You see every new date first.
+- [Timed switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/on-for-a-while.md) in Checkboxes and switches: Choose for how long when you turn it on; it turns itself off again.
+- [Notification inbox page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
+- [Watch status with review date](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/watching-with-a-plan.md) in Status badges and tags: Says what is watched and until when. Then it changes to Decide now.
+- [All caught up state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/all-done.md) in Empty states: Says that everything is done, and asks for nothing.
+- [Contextual sidebar items](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/there-when-needed.md) in Sidebars: An item appears in the menu only while something is waiting in it.
+- Alternative to [Remind me menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/remind-me.md) in Reminders and appointment reminders: Press the bell on a task or message and pick later today, tomorrow or next week.
+- Alternative to [Collections call list](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/collections-call-list.md) in Payments in and reminders: Whom to call today and why. Note what they said, and they come back on the promised day.
+- Alternative to [Dismiss with scope](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/no-with-a-scope.md): Press No thanks, then choose how far it goes: this time, until October, or always.
 
 ## Tested by agents, not by people
 

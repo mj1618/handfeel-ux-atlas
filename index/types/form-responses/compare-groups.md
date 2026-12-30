@@ -3,7 +3,7 @@
 
 Choose two groups; every answer shows both shares and whether the difference is clear.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-responses.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Asking whether customers on one plan, role or month answered differently from another
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what an overall average hides; Says which differences can be trusted; Sorts the largest differences to the top
 - Costs: Needs enough people in both groups; Invites hunting for differences until one turns up
 - Seen in: SurveyMonkey, compare rules and crosstabs
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/compare-groups.html (add `?state=by-role`, `?state=small-group`, `?state=biggest-first`, `?state=no-difference`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/compare-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/compare-groups-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/compare-groups.html (add `?state=by-role`, `?state=small-group`, `?state=biggest-first`, `?state=no-difference`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/compare-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/compare-groups-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The two groups stand beside each other under “Compare by”. Answer and differ
 
 ## Also consider
 
-- [Response table](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/response-table.md): One row per person and one column per question, to sort, filter and export.
-- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
-- [Metric explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
-- Alternative to [Summary by question](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/question-summary.md): One block per question, in the order of the form, each with a chart and who skipped it.
+- [Response table](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/response-table.md): One row per person and one column per question, to sort, filter and export.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Metric explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
+- Alternative to [Summary by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/question-summary.md): One block per question, in the order of the form, each with a chart and who skipped it.

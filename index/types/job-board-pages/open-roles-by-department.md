@@ -3,7 +3,7 @@
 
 One page with every open job, in rows under the name of its team.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: One company with 5 to 100 open jobs, whose visitors know roughly what they do.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Complete in one look: no search, no page two; Pay, hours and closing date line up, so rows compare; Works with 5 jobs as well as with 80; Next to no upkeep: a job needs a team and four facts
 - Costs: Reading ten jobs means ten times open and back; People must know the team: a designer sits under Technology here, not under Design; Says nothing about what it is like to work there; Only an email alert brings a visitor back, and it knows town, hours and team but not the time of day
 - Seen in: Linear, Figma, GitLab
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/open-roles-by-department.html (add `?state=place-chosen`, `?state=none-open`, `?state=job-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/open-roles-by-department.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/open-roles-by-department-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/open-roles-by-department.html (add `?state=place-chosen`, `?state=none-open`, `?state=job-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/open-roles-by-department.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/open-roles-by-department-phone.jpg)
 
 ## Anatomy
 
@@ -83,20 +83,20 @@ The index becomes a strip of team names that scrolls sideways and stays under th
 
 ## The same job elsewhere
 
-- phone: Rows under team headings, with a strip of team names to jump by. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- phone: Rows under team headings, with a strip of team names to jump by. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - tablet: The index stays at the side in landscape; in portrait it is the strip on top.
-- kiosk: In a shop window or foyer: jobs in this building only, large rows, and a code to open the job on your own phone. See [List on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/)
+- kiosk: In a shop window or foyer: jobs in this building only, large rows, and a code to open the job on your own phone. See [List on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/stacked-lists-on-kiosk/)
 - email: The alert: new jobs in the chosen teams, with title, town, hours, pay and closing date in one line each.
 - paper: A notice in the shop: one job, pay and hours in large type, a short address and a code.
 
 ## Also consider
 
-- [Careers page, culture first](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/careers-page-with-culture-first.md): Shows the people, a working day and the hard parts first, then the open jobs.
-- [Job list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-list-with-detail-panel.md): Jobs in a list at the left. Press one and all of it opens at the right.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- [Category directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
-- Alternative to [Job advert page](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-advert.md): One job on its own page: pay, hours and place on top, the text below, Apply always in reach.
-- Alternative to [Job application form](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-application-form.md): Add your CV, check the details read from it, and answer a few questions for this job.
+- [Careers page, culture first](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/careers-page-with-culture-first.md): Shows the people, a working day and the hard parts first, then the open jobs.
+- [Job list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-list-with-detail-panel.md): Jobs in a list at the left. Press one and all of it opens at the right.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Category directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
+- Alternative to [Job advert page](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-advert.md): One job on its own page: pay, hours and place on top, the text below, Apply always in reach.
+- Alternative to [Job application form](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-application-form.md): Add your CV, check the details read from it, and answer a few questions for this job.
 
 ## Tested by agents, not by people
 

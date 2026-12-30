@@ -3,7 +3,7 @@
 
 A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Nearly every field on every form. Start here and only move on for a reason.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody knows it, and the label is always visible; Works with autofill, paste and password managers, and without a server; Hint and error share one place, so an ordinary error moves nothing
 - Costs: Takes the most height: three lines for each field; A mistake is only seen after leaving the box; The hint is gone while the error shows, so the error has to repeat the rule; Long text runs out of sight: a box 268 px wide showed 34 characters
 - Seen in: GOV.UK Design System (visible label, hint, specific errors), Base UI (label, description and error tied to one control), Fluent 2 (input matched to the expected answer)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/hint-then-error.html (add `?state=in-a-form`, `?state=with-errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/hint-then-error.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/hint-then-error-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/hint-then-error.html (add `?state=in-a-form`, `?state=with-errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/hint-then-error.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/hint-then-error-phone.jpg)
 
 ## Anatomy
 
@@ -78,20 +78,20 @@ Same order at full width, one field in a row. 16 px text so the page does not zo
 ## The same job elsewhere
 
 - phone: The same field at full width; the keyboard fits the answer and its Next key moves on.
-- tv: Avoid typing: offer a code to finish on a phone, or a letter wheel for a gamepad. See [Daisywheel Text Entry](https://mj1618.github.io/handfeel-ux-library/components/console/daisywheel-text-entry/component.json): Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/daisywheel-text-entry/)
+- tv: Avoid typing: offer a code to finish on a phone, or a letter wheel for a gamepad. See [Daisywheel Text Entry](https://mj1618.github.io/handfeel-ux-atlas/components/console/daisywheel-text-entry/component.json): Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/console/daisywheel-text-entry/)
 - voice: Asks one question, reads the answer back and asks again only for what it did not catch.
 
 ## Also consider
 
-- [Floating label](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/floating-label.md): The label sits in the empty box and moves to its top edge when you type.
-- [Textarea with counter](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/grows-and-counts.md): The box grows as you type and counts. Text over the limit is marked, not cut off.
-- [Live availability check](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/checks-while-you-type.md): Pause typing and the field says "free" or "taken", and offers free ones.
-- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/tidies-what-you-type.md): Type or paste it any way you like. When you leave the box, it is written neatly.
-- [Inline edit](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/edits-in-place.md): Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
-- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
-- Alternative to [Number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/number-input.md) in Number, money and slider fields: A plain box for typing a number, with a unit or prefix and a short hint.
-- Alternative to [Label and hint above](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/label-and-hint-above.md) in Field labels, help text and required marks: Label, one line of help, then the field. Both stay visible while you type.
-- Alternative to [Full name field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/full-name-field.md) in Name, title, email, username and web address fields: One field takes a name of any shape. A second asks what to call you.
+- [Floating label](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/floating-label.md): The label sits in the empty box and moves to its top edge when you type.
+- [Textarea with counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/grows-and-counts.md): The box grows as you type and counts. Text over the limit is marked, not cut off.
+- [Live availability check](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/checks-while-you-type.md): Pause typing and the field says "free" or "taken", and offers free ones.
+- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/tidies-what-you-type.md): Type or paste it any way you like. When you leave the box, it is written neatly.
+- [Inline edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/edits-in-place.md): Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
+- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+- Alternative to [Number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/number-input.md) in Number, money and slider fields: A plain box for typing a number, with a unit or prefix and a short hint.
+- Alternative to [Label and hint above](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels/label-and-hint-above.md) in Field labels, help text and required marks: Label, one line of help, then the field. Both stay visible while you type.
+- Alternative to [Full name field](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/full-name-field.md) in Name, title, email, username and web address fields: One field takes a name of any shape. A second asks what to call you.
 
 ## Tested by agents, not by people
 

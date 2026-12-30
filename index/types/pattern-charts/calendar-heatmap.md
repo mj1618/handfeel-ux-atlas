@@ -3,7 +3,7 @@
 
 Every day of the year is a small square, in columns of weeks, darker for more.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Activity, habits, attendance, incidents and sales where single days, gaps and streaks matter
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A whole year without zooming; Gaps and missing data are plain to see; Weekday habits show as stripes
 - Costs: Trends are hard to judge from shades; Squares are small
 - Seen in: GitHub, contribution calendar
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/calendar-heatmap.html (add `?state=day-open`, `?state=no-data-open`, `?state=opened-in-august`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/calendar-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/calendar-heatmap-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/calendar-heatmap.html (add `?state=day-open`, `?state=no-data-open`, `?state=opened-in-august`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/calendar-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/calendar-heatmap-phone.jpg)
 
 ## Anatomy
 
@@ -74,5 +74,5 @@ Four quarters below each other, each 13 or 14 weeks wide, with squares of about 
 
 ## Also consider
 
-- [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/hour-weekday-heatmap.md): Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
-- [Line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/hour-weekday-heatmap.md): Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
+- [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.

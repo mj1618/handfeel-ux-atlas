@@ -3,7 +3,7 @@
 
 The time line has its own full-width row, cut into chapters, with the buttons below it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-players.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lessons, webinars and recordings of ten minutes and more
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The longest time line there is room for; Chapters can be seen, named and jumped to; Room for skip, quality and the title
 - Costs: Covers about 100 px of the picture, and the title more; More buttons to read; Somebody has to name the chapters
 - Seen in: YouTube with chapters, Set-top box players
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/two-row-controls.html (add `?state=start`, `?state=playing`, `?state=loading`, `?state=ended`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/two-row-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/two-row-controls-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/two-row-controls.html (add `?state=start`, `?state=playing`, `?state=loading`, `?state=ended`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/two-row-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/two-row-controls-phone.jpg)
 
 ## Anatomy
 
@@ -74,11 +74,11 @@ Under 640 px the rows stand below the picture and never fade, so the picture is 
 ## The same job elsewhere
 
 - phone: The same rows below the picture.
-- tv: Up opens the time line, left and right move by pictures, down leads to chapters and subtitles. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
+- tv: Up opens the time line, left and right move by pictures, down leads to chapters and subtitles. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/)
 - tablet: As on a computer, with 44 px buttons.
 
 ## Also consider
 
-- [Video player with one control row](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/video-controls-bar.md): One row over the bottom of the video: play, time line, sound, captions, full screen.
-- [Recording with chapters](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
-- [Video with chapters beside it](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
+- [Video player with one control row](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/video-controls-bar.md): One row over the bottom of the video: play, time line, sound, captions, full screen.
+- [Recording with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
+- [Video with chapters beside it](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.

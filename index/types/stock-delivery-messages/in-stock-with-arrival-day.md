@@ -3,7 +3,7 @@
 
 One line says it is in stock, which day it arrives, and until when to order.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with their own stock whose parcels take about the same time to most customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers the question without a press; Holidays and weekends are already counted; The same sentence works in lists, cart and emails
 - Costs: Needs correct last order times and carrier days; A wrong day costs more trust than a vague one; Says nothing exact for far places
 - Seen in: Recommended by Baymard Institute after tests with shoppers
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/in-stock-with-arrival-day.html (add `?state=after-cutoff`, `?state=loading`, `?state=no-date`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/previews/in-stock-with-arrival-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/previews/in-stock-with-arrival-day-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/in-stock-with-arrival-day.html (add `?state=after-cutoff`, `?state=loading`, `?state=no-date`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/previews/in-stock-with-arrival-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/previews/in-stock-with-arrival-day-phone.jpg)
 
 ## Anatomy
 
@@ -72,16 +72,16 @@ The same block above the button. With a sticky buy bar, the short form "Arrives 
 
 ## The same job elsewhere
 
-- phone: Short form in the sticky buy bar, full sentence in the page. See [Sticky add to cart bar](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/sticky-add-to-cart-bar.md) in Add to cart, buy now and pay buttons: When the button scrolls away, a slim bar with price and button stays in view.
+- phone: Short form in the sticky buy bar, full sentence in the page. See [Sticky add to cart bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/sticky-add-to-cart-bar.md) in Add to cart, buy now and pay buttons: When the button scrolls away, a slim bar with price and button stays in view.
 - kiosk: "On this shelf" or "Delivered Thursday", large, beside the price.
 - voice: "It is in stock. Order before two and it comes on Thursday.".
 - email: The order confirmation repeats the same day in its subject or first line.
 
 ## Also consider
 
-- [Delivery date by postcode](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/arrival-for-my-postcode.md): Type a postcode once and see the day and price of each way of delivery.
-- [Back order and pre-order](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/order-now-arrives-later.md): Sold out or not out yet: order today, with the arrival day and payment day shown.
-- [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promises-beside-buy-button.md) in Shop promises: delivery, returns, warranty: Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
-- [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
-- Alternative to [Low stock message](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/low-stock.md): Shows the real number left when few remain, and splits an order that asks for more.
-- Alternative to [Store stock and pickup](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/in-shops-near-you.md): Lists nearby shops with stock and hours, and keeps one for you to collect.
+- [Delivery date by postcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/arrival-for-my-postcode.md): Type a postcode once and see the day and price of each way of delivery.
+- [Back order and pre-order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/order-now-arrives-later.md): Sold out or not out yet: order today, with the arrival day and payment day shown.
+- [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promises-beside-buy-button.md) in Shop promises: delivery, returns, warranty: Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
+- [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
+- Alternative to [Low stock message](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/low-stock.md): Shows the real number left when few remain, and splits an order that asks for more.
+- Alternative to [Store stock and pickup](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/in-shops-near-you.md): Lists nearby shops with stock and hours, and keeps one for you to collect.

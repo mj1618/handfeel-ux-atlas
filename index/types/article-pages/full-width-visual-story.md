@@ -3,7 +3,7 @@
 
 One large picture stays and changes while short texts scroll over it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Explaining a change or a place: reports, travel, science, brand stories, a few times a year
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows cause and effect in one place, so nobody has to compare six pictures; People remember it and send it on; Each step says one thing
 - Costs: Days of work for each story; Slow to skim: 11 windows long where the plain column is 7. It needs a way past the pictures; Needs a second form without motion, which has to be kept as good; Big pictures and animation are heavy for old phones
 - Seen in: The Pudding, NRK, Newspaper graphics desks
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/full-width-visual-story.html (add `?state=step`, `?state=reduced-motion`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/previews/full-width-visual-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/previews/full-width-visual-story-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/full-width-visual-story.html (add `?state=step`, `?state=reduced-motion`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/full-width-visual-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/full-width-visual-story-phone.jpg)
 
 ## Anatomy
 
@@ -91,13 +91,13 @@ The stage stays. The bar with time, height and numbers goes across the top, the 
 
 ## Also consider
 
-- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
-- [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- [Maps and locations](https://mj1618.github.io/handfeel-ux-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
-- Alternative to [Article header with featured picture](https://mj1618.github.io/handfeel-ux-library/index/types/article-parts/article-header-with-picture.md) in Parts of an article: Topic, title, short summary, author and date, then one large picture before the text.
-- Alternative to [Image with caption and credit](https://mj1618.github.io/handfeel-ux-library/index/types/images/image-with-caption.md) in Images and captions: A line below or beside the picture explains it, and a quieter one names who made it.
-- Alternative to [Full-screen slideshow portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/full-screen-slideshow-portfolio.md) in Portfolio pages: One project fills the window; go on with arrows, keys or a swipe.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
+- [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
+- [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
+- Alternative to [Article header with featured picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/article-header-with-picture.md) in Parts of an article: Topic, title, short summary, author and date, then one large picture before the text.
+- Alternative to [Image with caption and credit](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/image-with-caption.md) in Images and captions: A line below or beside the picture explains it, and a quieter one names who made it.
+- Alternative to [Full-screen slideshow portfolio](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/full-screen-slideshow-portfolio.md) in Portfolio pages: One project fills the window; go on with arrows, keys or a swipe.
 
 ## Tested by agents, not by people
 

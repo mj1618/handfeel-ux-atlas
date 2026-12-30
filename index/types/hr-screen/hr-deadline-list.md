@@ -3,7 +3,7 @@
 
 Every certificate, contract and probation that ends, by date, with what happens if nobody acts.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: HR in companies of 20 to 500 where people need valid papers to work
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing runs out unnoticed; Asking 10 people for a document takes one message; Documents and decisions are kept apart: one is chased, the other is made
 - Costs: Only as good as the dates in the staff files; A plain table: it does not say how the team is doing
 - Seen in: Calamari, Workforce.com, Workday
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/hr-deadline-list.html (add `?state=some-selected`, `?state=decision-open`, `?state=nothing-due`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/previews/hr-deadline-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/previews/hr-deadline-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/hr-screen/hr-deadline-list.html (add `?state=some-selected`, `?state=decision-open`, `?state=nothing-due`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/hr-screen/previews/hr-deadline-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/hr-screen/previews/hr-deadline-list-phone.jpg)
 
 ## Anatomy
 
@@ -80,12 +80,12 @@ Rows become cards: name, what ends, date at the right, where it stands, button. 
 
 - phone: Same cards; the employee takes a photo of the new certificate from the message they get.
 - email: Every Monday: what ends in the next 30 days, with a link per person. Nothing is sent when the list is empty.
-- desktop: The same list as a spreadsheet for an inspection, with document numbers. See [Imports and exports](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- desktop: The same list as a spreadsheet for an inspection, with document numbers. See [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
 
 ## Also consider
 
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- [Reschedule overdue items](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
-- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
-- [Contextual suggestion on a record](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/on-the-record.md) in To-do cards and insights: The suggestion sits on the customer’s own page, next to the facts it is based on.
-- Alternative to [Lease and occupancy timeline](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/lease-occupancy-timeline.md) in Property: homes, rents and repairs: A row per home across 15 months: who lives there, when it ends, and where it is empty.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Reschedule overdue items](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
+- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- [Contextual suggestion on a record](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/on-the-record.md) in To-do cards and insights: The suggestion sits on the customer’s own page, next to the facts it is based on.
+- Alternative to [Lease and occupancy timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/lease-occupancy-timeline.md) in Property: homes, rents and repairs: A row per home across 15 months: who lives there, when it ends, and where it is empty.

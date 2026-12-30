@@ -3,7 +3,7 @@
 
 Type a few letters and the list narrows; Enter takes the highlighted row.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Any list over about 15 entries where people know part of the name
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses and a few letters for a known record; Same speed for 50 rows and 12,480; One field high, fits any form
 - Costs: Little help when only a place or a date is known: a city still leaves 1,558 rows; Two lines per row, so look-alikes need a well chosen second line; Loading, failure and unfinished text all need care
 - Seen in: Power Apps lookup columns, Salesforce Lightning lookups, Base UI Combobox
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/filter-as-you-type.html (add `?state=empty`, `?state=recent`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/filter-as-you-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/comboboxes/filter-as-you-type.html (add `?state=empty`, `?state=recent`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/comboboxes/previews/filter-as-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/comboboxes/previews/filter-as-you-type-phone.jpg)
 
 ## Anatomy
 
@@ -86,25 +86,25 @@ The field opens a full screen: back arrow, text box, the count, then rows of 60 
 ## The same job elsewhere
 
 - phone: Full screen with its own text box, count on top, rows of 60 px. Built into this option.
-- terminal: Scattered letters shrink thousands of lines, with a preview beside them. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- terminal: Scattered letters shrink thousands of lines, with a preview beside them. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 - watch: Recent five only, then dictation: say the name and choose from at most three.
 - tv: Letters picked with the remote are slow, so show recent and suggested first and search after two letters.
 - voice: “Add Sarah Mitchell.” Answer with the one difference: “From Bright Dental, or Mitchell Plumbing?”.
 
 ## Also consider
 
-- [Select with descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/selects/rich-rows.md) in Selects: Each option shows a second line, a price, or why it is unavailable.
-- [Button with search panel](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/button-with-search-panel.md): A button shows the value; press it for a small panel with a search box and the list.
-- [Combobox with create option](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/create-if-missing.md): The last row adds what you typed as a new record, after similar names.
-- [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/who-is-free.md): People listed with status and workload, best choice suggested first.
-- [Table lookup dialog](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/table-lookup.md): A Browse button opens a searchable table with columns and filters.
-- [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/paste-or-scan-to-find.md): Scan, paste or type a code and the record opens at once, with no list.
-- [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/company-lookup.md): Pick a company from the public register; its number and address fill in.
-- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- Alternative to [Native select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
-- Alternative to [Search field](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/search-field.md) in Search and results: A box with a magnifier: type, press Enter, get results.
-- Alternative to [Live list filter](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
+- [Select with descriptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/rich-rows.md) in Selects: Each option shows a second line, a price, or why it is unavailable.
+- [Button with search panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/button-with-search-panel.md): A button shows the value; press it for a small panel with a search box and the list.
+- [Combobox with create option](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/create-if-missing.md): The last row adds what you typed as a new record, after similar names.
+- [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/who-is-free.md): People listed with status and workload, best choice suggested first.
+- [Table lookup dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/table-lookup.md): A Browse button opens a searchable table with columns and filters.
+- [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/paste-or-scan-to-find.md): Scan, paste or type a code and the record opens at once, with no list.
+- [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/company-lookup.md): Pick a company from the public register; its number and address fill in.
+- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- Alternative to [Native select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
+- Alternative to [Search field](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/search-field.md) in Search and results: A box with a magnifier: type, press Enter, get results.
+- Alternative to [Live list filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
 
 ## Tested by agents, not by people
 

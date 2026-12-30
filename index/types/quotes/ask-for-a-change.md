@@ -3,7 +3,7 @@
 
 Say on each line what should differ. The next version shows only what changed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 - Best for: Offers that go back and forth: renovation, design, events, software projects.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each wish is tied to its line; No hunting for the difference in version 2; Both sides keep one list, not ten emails
 - Costs: Every round costs days; Invites haggling line by line; The seller needs a screen to answer
 - Seen in: Jobber, PandaDoc, Quotient
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/ask-for-a-change.html (add `?state=comment`, `?state=waiting`, `?state=answering`, `?state=new-version`, `?state=agreed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/ask-for-a-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/ask-for-a-change-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/ask-for-a-change.html (add `?state=comment`, `?state=waiting`, `?state=answering`, `?state=new-version`, `?state=agreed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/ask-for-a-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/ask-for-a-change-phone.jpg)
 
 ## Anatomy
 
@@ -88,12 +88,12 @@ The button stands under each line. The form opens in place, under the line. The 
 
 ## Also consider
 
-- [Quote that fits a budget](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/fit-to-budget.md): Type what you can spend, and see which lines change and what you give up.
-- [Quote with e-signature](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/read-and-sign.md): One page with the work and the price, and a box beside it to type or draw a signature.
-- [Before and after comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
-- Alternative to [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md) in Pay an invoice online: Mark the line that is wrong, say why, and pay the rest now.
-- Alternative to [Track changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
-- Alternative to [Summary of changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/summary-of-changes.md) in Versions and suggested changes: Changes as a short list by topic, old and new value side by side, money first.
+- [Quote that fits a budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/fit-to-budget.md): Type what you can spend, and see which lines change and what you give up.
+- [Quote with e-signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/read-and-sign.md): One page with the work and the price, and a box beside it to type or draw a signature.
+- [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/dispute-line-pay-rest.md) in Pay an invoice online: Mark the line that is wrong, say why, and pay the rest now.
+- Alternative to [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- Alternative to [Summary of changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/summary-of-changes.md) in Versions and suggested changes: Changes as a short list by topic, old and new value side by side, money first.
 
 ## Tested by agents, not by people
 

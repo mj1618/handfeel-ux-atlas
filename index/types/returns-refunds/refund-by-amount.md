@@ -3,7 +3,7 @@
 
 Type an amount or pick a common one, give a reason, and see what you keep.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Goodwill, price corrections, services, bookings and subscriptions: money goes back, goods do not.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Done in seconds; Works for anything that was paid for; Easy to put a limit and an approval on
 - Costs: Nobody knows which item it was for; Stock is not corrected; The person does the sums, and can get them wrong
 - Seen in: Stripe, Square, WooCommerce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/refund-by-amount.html (add `?state=nothing-typed`, `?state=too-much`, `?state=everything`, `?state=part-refunded`, `?state=needs-approval`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/refund-by-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/refund-by-amount-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/refund-by-amount.html (add `?state=nothing-typed`, `?state=too-much`, `?state=everything`, `?state=part-refunded`, `?state=needs-approval`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/refund-by-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/refund-by-amount-phone.jpg)
 
 ## Anatomy
 
@@ -79,15 +79,15 @@ Fills the screen. Common amounts stand two by two, the number keypad opens, and 
 
 - phone: A full screen with the number keypad, common amounts and one button.
 - kiosk: On a card terminal: type the amount, a manager code above a limit, then the customer holds the card.
-- phone: Slide to refund, where a wrong tap must not send money. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
+- phone: Slide to refund, where a wrong tap must not send money. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/)
 
 ## Also consider
 
-- [Item-by-item refund](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
-- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- Alternative to [Payments received](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/payments-received.md) in Payments in and reminders: A list of all payments with their status. Open one to see its history, the reason and what to do.
-- Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
+- [Item-by-item refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
+- [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- Alternative to [Payments received](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payments-received.md) in Payments in and reminders: A list of all payments with their status. Open one to see its history, the reason and what to do.
+- Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
 
 ## Tested by agents, not by people
 

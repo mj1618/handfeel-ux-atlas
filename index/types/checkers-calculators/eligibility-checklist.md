@@ -3,7 +3,7 @@
 
 Every requirement in one list; answer each in its row and see which one is not met.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to about ten fixed rules: grants, programmes, seller or partner requirements, readiness before an application.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: All rules are open: people see what is coming and what to prepare; Any order, and one change shows its effect at once; The reason for a no stands in its own row
 - Costs: Six rows at once look like more work than one question; People can guess the wanted answer, as each rule is in sight; No good place for questions that only some people get
 - Seen in: Government of Canada (Express Entry score tool), SAP partner portal (eligibility card)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/eligibility-checklist.html (add `?state=empty`, `?state=met`, `?state=not-met`, `?state=not-sure`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/eligibility-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/eligibility-checklist-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/eligibility-checklist.html (add `?state=empty`, `?state=met`, `?state=not-met`, `?state=not-sure`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/eligibility-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/eligibility-checklist-phone.jpg)
 
 ## Anatomy
 
@@ -79,10 +79,10 @@ Answers go below the text at full width, 44 px high. The count sits in a bar at 
 
 ## Also consider
 
-- [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
-- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
-- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 
 ## Tested by agents, not by people
 

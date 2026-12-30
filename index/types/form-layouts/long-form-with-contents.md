@@ -3,15 +3,15 @@
 
 One long page with a section menu that shows what is done and what is wrong.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Records of 30 fields or more, filled in any order and over several visits
 - Avoid when: People need to be led, or later questions depend on earlier ones. Use steps
 - Gains: Everything can be searched, compared and printed on one page; Any order, and it can be left half done; Errors out of view are counted in the contents
 - Costs: Forty fields look like a lot of work; The contents take a column; Needs a draft, because nobody finishes in one go; Sending with gaps takes one press for each stretch that is missing
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/long-form-with-contents.html (add `?state=middle`, `?state=errors-marked`, `?state=sent`, `?state=blank`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/long-form-with-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/long-form-with-contents-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/long-form-with-contents.html (add `?state=middle`, `?state=errors-marked`, `?state=sent`, `?state=blank`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/long-form-with-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/long-form-with-contents-phone.jpg)
 
 ## Anatomy
 
@@ -77,17 +77,17 @@ The contents become one line that stays at the top: "4 of 8, Content, 2 to fix".
 
 ## The same job elsewhere
 
-- phone: A first screen with the sections and their state. Each section is its own screen. See [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- phone: A first screen with the sections and their state. Each section is its own screen. See [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
 - tablet: Contents as a 200 px column when held sideways, as one line at the top when upright.
 - desktop: In a native application, sections as a source list with the same three states.
 
 ## Also consider
 
-- [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- [Error summary with links](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
-- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
-- Alternative to [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
+- [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- [Error summary with links](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- Alternative to [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
 
 ## Tested by agents, not by people
 

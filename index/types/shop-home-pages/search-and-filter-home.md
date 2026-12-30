@@ -3,7 +3,7 @@
 
 A large search box and a size finder take the place of the banner.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Parts, books, spares and anything that has to fit: large ranges where people arrive with a name or a measurement
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works without knowing the category: leash, yellow and waterproof all find something; Only things that fit are shown, so fewer come back; Works the same with 500 or 500,000 things
 - Costs: Nothing to look at for people without a plan, and no price in the first screen; Typing plus three presses, where a grid needs one or two; Depends on good synonyms, spelling help and product data; Has to be tuned from what people type, week after week
 - Seen in: AbeBooks: search by author, title or ISBN leads the page, Toolstation: a search over more than 25,000 products in every header
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/search-and-filter-home.html (add `?state=suggesting`, `?state=nothing`, `?state=fits`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/previews/search-and-filter-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/previews/search-and-filter-home-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/search-and-filter-home.html (add `?state=suggesting`, `?state=nothing`, `?state=fits`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/search-and-filter-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/search-and-filter-home-phone.jpg)
 
 ## Anatomy
 
@@ -87,16 +87,16 @@ The field spans the page and the list below it is at most 300 px high, so it sta
 - phone: The field sits under the header, and the camera can be a second way in for barcodes and parts.
 - voice: The finder as three spoken questions, one at a time, with the count after each.
 - kiosk: In a shop: a large keypad for the measurement and a map to the shelf.
-- any: The finder as one question per screen, when people cannot name the breed or the measurement. See [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
+- any: The finder as one question per screen, when people cannot name the breed or the measurement. See [Auto-advance choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
 
 ## Also consider
 
-- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
-- [Shop by category tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/category-tiles-first.md): A picture tile for each category, with links to its subcategories.
-- [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
-- Alternative to [Search hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/search-hero.md) in Hero sections: A large search bar under the headline; its button says how many results are waiting.
-- Alternative to [Marketplace home](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/marketplace-home.md) in Selling something: A large search, categories with pictures, what just came in, and the top sellers.
-- Alternative to [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- [Shop by category tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/category-tiles-first.md): A picture tile for each category, with links to its subcategories.
+- [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
+- Alternative to [Search hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/search-hero.md) in Hero sections: A large search bar under the headline; its button says how many results are waiting.
+- Alternative to [Marketplace home](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/marketplace-home.md) in Selling something: A large search, categories with pictures, what just came in, and the top sellers.
+- Alternative to [Product finder quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
 
 ## Tested by agents, not by people
 

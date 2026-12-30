@@ -3,7 +3,7 @@
 
 Each row becomes a card that lists every field with its label.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Short lists where each record is read in full and then acted on: today’s deliveries, approvals, open tickets
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every value has its label beside it; Nothing is hidden and nothing has to be opened; Room for a full-width button on the record it belongs to
 - Costs: Two records on a screen: sixty invoices are about 33 screens of scrolling; The same labels are repeated on every card; Comparing two cards means scrolling and remembering
 - Seen in: Salesforce Lightning (stacked and stacked-horizontal tables)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/labelled-cards.html (add `?state=folded-fields`, `?state=many`, `?state=sorted-by-owing`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/previews/labelled-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/previews/labelled-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/small-screen-tables/labelled-cards.html (add `?state=folded-fields`, `?state=many`, `?state=sorted-by-owing`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/small-screen-tables/previews/labelled-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/small-screen-tables/previews/labelled-cards-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ This is the phone form, with 12 px at the edges and between cards. From about 56
 
 ## The same job elsewhere
 
-- tablet: The same cards two or three abreast, all of one height. See [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- desktop: The labels go back into the column heads and the button becomes the last column. See [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- tablet: The same cards two or three abreast, all of one height. See [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- desktop: The labels go back into the column heads and the button becomes the last column. See [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - watch: One card per screen, turned with the crown; four fields at most, the button last.
 - print: Two cards abreast that never break over a page, for a driver’s clipboard.
-- Equivalent to [Product list with specs](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
+- Equivalent to [Product list with specs](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
 
 ## Also consider
 
-- [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/two-line-rows.md): Each row becomes a two-line list item. Press it to see every field.
-- [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/priority-columns.md): The table keeps the columns that fit. Press a row to unfold the others.
-- [Details and inline editing](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
-- Alternative to [Usual cell types](https://mj1618.github.io/handfeel-ux-library/index/types/table-cells/usual-cell-types.md) in Table cells: One table with a name, person, status, date, yes or no, number and amount, each lined up right.
+- [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/two-line-rows.md): Each row becomes a two-line list item. Press it to see every field.
+- [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/priority-columns.md): The table keeps the columns that fit. Press a row to unfold the others.
+- [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- Alternative to [Usual cell types](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/usual-cell-types.md) in Table cells: One table with a name, person, status, date, yes or no, number and amount, each lined up right.
 
 ## Tested by agents, not by people
 

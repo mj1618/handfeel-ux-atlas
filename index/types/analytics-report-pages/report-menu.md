@@ -3,7 +3,7 @@
 
 A list of named reports at the side. Each one has the same chart and table.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies where many people answer the same questions every week
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One name per question: "open Sales by source" is enough in a meeting; Full table with all five measures and a total that adds up; Period and limit stay on from report to report; Own versions can be saved with a name
 - Costs: You have to know that Conversion by device is the report you need; A row press limits the open report to that one row. The next question needs another report; Lists grow for years and nobody deletes; Two measures or two splits side by side are not possible
 - Seen in: Google Analytics
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/report-menu.html (add `?state=phone-only`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/report-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/report-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/report-menu.html (add `?state=phone-only`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/report-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/report-menu-phone.jpg)
 
 ## Anatomy
 
@@ -80,10 +80,10 @@ The report comes first with "All reports" above its title, which opens the list 
 
 ## Also consider
 
-- [Metric explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
-- [One-page overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
-- [Reports by category](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
-- [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+- [Metric explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
+- [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- [Reports by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
+- [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
 
 ## Tested by agents, not by people
 

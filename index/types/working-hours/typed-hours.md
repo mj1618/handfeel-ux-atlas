@@ -3,7 +3,7 @@
 
 Write the hours in one text, as on a door sign, and check the week it makes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/working-hours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: First set-up, when the hours already stand on a website, a map or a sign.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A normal week in under 30 characters; Takes a text copied from a website; The week it makes stands beside it before anything is saved
 - Costs: Some texts cannot be understood and need a question; An empty box says little about what is possible; Each language needs its own words for days and times
 - Seen in: IONOS, Listdom
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/typed-hours.html (add `?state=unclear`, `?state=pasted`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/typed-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/typed-hours-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/typed-hours.html (add `?state=unclear`, `?state=pasted`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/typed-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/typed-hours-phone.jpg)
 
 ## Anatomy
 
@@ -74,16 +74,16 @@ The text on top, the questions under it, then the week without bars. Save hours 
 
 ## The same job elsewhere
 
-- voice: Say the hours in one sentence and hear the week read back before it is saved. See [Settings on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/settings-pages-on-home/component.json): Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/settings-pages-on-home/)
+- voice: Say the hours in one sentence and hear the week read back before it is saved. See [Settings on a smart display](https://mj1618.github.io/handfeel-ux-atlas/components/home/settings-pages-on-home/component.json): Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/settings-pages-on-home/)
 - phone: Take a photo of the door sign; its text lands in the same box.
 - terminal: The same text as an argument, answered with the week as a table.
 
 ## Also consider
 
-- [Weekly hours form](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
-- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- [Date and time fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
-- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
+- [Weekly hours form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
 
 ## Tested by agents, not by people
 

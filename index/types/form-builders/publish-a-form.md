@@ -3,7 +3,7 @@
 
 Link, QR code or website code, when it opens and closes, and what people see now.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every form tool: it is the page after the editor, and where people come back to close a form.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One page answers “can people fill it in now?”; The preview shows the closed form and the website before anybody else sees them; A form with a date or a limit closes by itself
 - Costs: One answer per person needs an email or a sign-in to be true; Code on other sites stays there when the form is closed or deleted; Settings that count at once need Undo
 - Seen in: Tally (Share and Settings), Google Forms (Publish, link, embed), Microsoft Forms (start date, end date, one response)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/publish-a-form.html (add `?state=not-published`, `?state=in-a-page`, `?state=behind-a-button`, `?state=dates-and-limits`, `?state=opens-later`, `?state=limit-reached`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/publish-a-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/publish-a-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/publish-a-form.html (add `?state=not-published`, `?state=in-a-page`, `?state=behind-a-button`, `?state=dates-and-limits`, `?state=opens-later`, `?state=limit-reached`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/previews/publish-a-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/previews/publish-a-form-phone.jpg)
 
 ## Anatomy
 
@@ -93,7 +93,7 @@ One column with the preview at the end. The state button takes the full width, a
 
 ## Also consider
 
-- [Share menu](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
-- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
-- [Inline question cards](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/inline-question-cards.md): Press a question and it opens as a card where you edit everything about it.
-- [Publish checklist](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
+- [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
+- [Inline question cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/inline-question-cards.md): Press a question and it opens as a card where you edit everything about it.
+- [Publish checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.

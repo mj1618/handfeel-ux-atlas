@@ -3,7 +3,7 @@
 
 The patient’s start page: new result in the doctor’s words, what to do, next visit, ask a question.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/health-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patients and carers who sign in now and then: clinics, hospitals, physiotherapy, dentists, vets
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The first line says whether there is something to do; The doctor’s words come before the number; Booking and ordering happen on the page
 - Costs: Somebody has to write the words with each result; History is one level deeper; Little to see on a quiet day
 - Seen in: MyChart, NHS App
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/patient-portal-home.html (add `?state=result-open`, `?state=booking`, `?state=result-not-read`, `?state=nothing-new`, `?state=as-carer`, `?state=values-hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/previews/patient-portal-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/previews/patient-portal-home-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/patient-portal-home.html (add `?state=result-open`, `?state=booking`, `?state=result-not-read`, `?state=nothing-new`, `?state=as-carer`, `?state=values-hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/patient-portal-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/patient-portal-home-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ One column: result, tasks, next visit, question, emergency line, record. Four ta
 ## The same job elsewhere
 
 - phone: The usual form. A notification opens the new thing directly, after a look or a fingerprint.
-- watch: The next visit and the next task, with “I’m on my way”. No results on the wrist. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
+- watch: The next visit and the next task, with “I’m on my way”. No results on the wrist. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/)
 - voice: “When is my next appointment?” Results are never read aloud without asking first.
 - email: “You have a new message from your practice” and a link. No names of tests.
 - print: Next visit, medicines and what to do, for people without a phone.
 
 ## Also consider
 
-- [Test results in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/results-explained.md) in Health record and test result pages: Each result says what it means and what to do. The number and its range come after.
-- [Care plan with daily tasks](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/care-plan-page.md) in Health record and test result pages: Today's tasks to tick off, what the clinic does and when, and how close the goals are.
-- [Next step first](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
-- [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
-- [Pre-visit check-in form](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/pre-visit-check-in.md): Before the visit, patients confirm or correct what the clinic knows, one part at a time.
+- [Test results in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/results-explained.md) in Health record and test result pages: Each result says what it means and what to do. The number and its range come after.
+- [Care plan with daily tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/care-plan-page.md) in Health record and test result pages: Today's tasks to tick off, what the clinic does and when, and how close the goals are.
+- [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
+- [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- [Pre-visit check-in form](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/pre-visit-check-in.md): Before the visit, patients confirm or correct what the clinic knows, one part at a time.

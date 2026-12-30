@@ -3,7 +3,7 @@
 
 Says where text in or on your colour is hard to read, and fixes it in one press.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: One brand colour that the app then uses on invoices, emails, a shop or a booking page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Unreadable invoices are found before a customer gets one; The brand colour itself is never changed; Shows the shades that would work, so the rule explains itself
 - Costs: More to read than a plain field; Some brands will not like dark text on their colour; You must know every place where the colour is used, or the promise is empty
 - Seen in: Copper (chooses the text colour for you), Chrome DevTools (ratio, limit lines and a suggested colour in the picker)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/contrast-checked.html (add `?state=text-fixed`, `?state=easy-to-read`, `?state=wrong-code`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/previews/contrast-checked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/previews/contrast-checked-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/contrast-checked.html (add `?state=text-fixed`, `?state=easy-to-read`, `?state=wrong-code`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/contrast-checked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/contrast-checked-phone.jpg)
 
 ## Anatomy
 
@@ -84,10 +84,10 @@ The invoice becomes a low strip that sticks to the top: header, amount, button a
 
 ## Also consider
 
-- [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
-- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
-- [Ready-made colour themes](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/ready-made-themes.md): Choose a finished set of four matching colours, then change one if you like.
-- Alternative to [Colours from your logo](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
+- [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
+- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+- [Ready-made colour themes](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/ready-made-themes.md): Choose a finished set of four matching colours, then change one if you like.
+- Alternative to [Colours from your logo](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
 
 ## Tested by agents, not by people
 

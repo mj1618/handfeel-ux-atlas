@@ -3,7 +3,7 @@
 
 Tabs stand beside the title and switch what the section below shows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/section-headings.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/section-headings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to five lists about one subject: invoices, quotes and payments of a customer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Three sections in the room of one; The count on each tab answers many questions without a press; The button always fits what is in view
 - Costs: Two of the three lists are out of sight; Needs a second line when the column is narrow
 - Seen in: Ant Design cards with a tab list
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/heading-with-tabs.html (add `?state=quotes`, `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/previews/heading-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/previews/heading-with-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/section-headings/heading-with-tabs.html (add `?state=quotes`, `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/section-headings/previews/heading-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/section-headings/previews/heading-with-tabs-phone.jpg)
 
 ## Anatomy
 
@@ -73,7 +73,7 @@ Title and button on the first line, tabs on the second. The tab row scrolls side
 
 ## Also consider
 
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- [Page header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
-- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
-- Alternative to [Collapsible section heading](https://mj1618.github.io/handfeel-ux-library/index/types/section-headings/collapsible-section.md): Press the heading to fold the section. Closed, it still shows a count and the main fact.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- [Page header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
+- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
+- Alternative to [Collapsible section heading](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-headings/collapsible-section.md): Press the heading to fold the section. Closed, it still shows a count and the main fact.

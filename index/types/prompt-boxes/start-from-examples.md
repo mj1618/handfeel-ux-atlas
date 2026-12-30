@@ -3,7 +3,7 @@
 
 Real requests under the box. Press one, change the marked word, send.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: New people, first runs and assistants that can do a known set of things
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what is possible, with your own customers and dates; Little typing, which counts on a phone; People learn how much detail a good request has
 - Costs: Poor or old suggestions make the whole assistant look poor; Steers everybody to the same few questions; No way to say which file or record to read
 - Seen in: Nielsen Norman Group research (suggestions that fill the field for editing), Open WebUI (saved prompts with parts to fill in)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/start-from-examples.html (add `?state=filled`, `?state=after-an-answer`, `?state=new-account`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/start-from-examples.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/start-from-examples-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/start-from-examples.html (add `?state=filled`, `?state=after-an-answer`, `?state=new-account`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/start-from-examples.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/start-from-examples-phone.jpg)
 
 ## Anatomy
 
@@ -71,20 +71,20 @@ Rows wrap to two lines and are at least 48 px high. The other values sit right a
 
 ## The same job elsewhere
 
-- phone: The start page of the assistant is the list; a press opens the keyboard with the part selected. See [Prompt home with templates](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
+- phone: The start page of the assistant is the list; a press opens the keyboard with the part selected. See [Prompt home with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
 - watch: Three ready requests to press; no text at all.
 - tv: A row of ready requests to choose with the remote.
 - voice: Says two things you can ask, only when nothing was said.
 
 ## Also consider
 
-- [Textarea with templates](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/filled-from-a-template.md) in Text fields: Pick a ready-made text, then press Tab to jump from blank to blank.
-- [Prompt home with templates](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
-- [Prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
-- [Voice input](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/talk-to-it.md): Press Speak, see your words appear, fix the doubtful one, then send.
-- Alternative to [Follow-up suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/follow-up-suggestions.md) in AI answers and sources: Under the answer stand up to three next questions. Press one to ask it, or change it first.
-- Alternative to [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- Alternative to [What this AI can and cannot do](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/what-it-can-and-cannot-do.md) in AI warnings and limits: Two lists before the first question: what it does well, to try at once, and what it cannot do.
+- [Textarea with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/filled-from-a-template.md) in Text fields: Pick a ready-made text, then press Tab to jump from blank to blank.
+- [Prompt home with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
+- [Prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- [Voice input](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/talk-to-it.md): Press Speak, see your words appear, fix the doubtful one, then send.
+- Alternative to [Follow-up suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/follow-up-suggestions.md) in AI answers and sources: Under the answer stand up to three next questions. Press one to ask it, or change it first.
+- Alternative to [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- Alternative to [What this AI can and cannot do](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/what-it-can-and-cannot-do.md) in AI warnings and limits: Two lists before the first question: what it does well, to try at once, and what it cannot do.
 
 ## Tested by agents, not by people
 

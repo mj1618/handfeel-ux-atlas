@@ -3,7 +3,7 @@
 
 Title at the left, tools as small icons at the right; search and filters open when pressed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists that are mostly read, several lists on one page, and products for daily users.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The list starts right under its title; Fits narrow panels and pages with several lists
 - Costs: Search takes one press more; Icons must be known or tried; Filters can be folded away while they are on
 - Seen in: Carbon tables open their search from an icon
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/icon-tools.html (add `?state=searching`, `?state=filters-open`, `?state=filters-hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/previews/icon-tools.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/previews/icon-tools-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/list-toolbars/icon-tools.html (add `?state=searching`, `?state=filters-open`, `?state=filters-hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/list-toolbars/previews/icon-tools.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/list-toolbars/previews/icon-tools-phone.jpg)
 
 ## Anatomy
 
@@ -65,11 +65,11 @@ The same row. The open search covers title and icons until it is closed, and the
 
 ## The same job elsewhere
 
-- phone: Title and icons in the top bar; search covers it. See [Search on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/)
+- phone: Title and icons in the top bar; search covers it. See [Search on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/)
 - tablet: The same, or with words where there is room.
 
 ## Also consider
 
-- [Page headers](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
-- [Section heading with search and filter](https://mj1618.github.io/handfeel-ux-library/index/types/section-headings/heading-with-search-and-filter.md) in Section and card headings: A search box and one filter stand in the heading and narrow the list below.
-- [Search, filters and main button in one row](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/search-filters-and-action.md): Search at the left, filters beside it, view settings and New invoice at the right.
+- [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
+- [Section heading with search and filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-headings/heading-with-search-and-filter.md) in Section and card headings: A search box and one filter stand in the heading and narrow the list below.
+- [Search, filters and main button in one row](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/search-filters-and-action.md): Search at the left, filters beside it, view settings and New invoice at the right.

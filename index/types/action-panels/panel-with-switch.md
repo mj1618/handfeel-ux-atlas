@@ -3,7 +3,7 @@
 
 A title, one line and a switch that counts the moment you press it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/action-panels.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Features and messages that are on or off: reminders, copies, card payments.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press, nothing to save; On or off is seen at a glance, also in a long stack; Further choices appear only when it is on
 - Costs: A slip of the finger counts too; Needs a good answer when saving fails
 - Seen in: Windows settings, GitHub settings
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/panel-with-switch.html (add `?state=off`, `?state=error`, `?state=locked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/previews/panel-with-switch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/previews/panel-with-switch-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/action-panels/panel-with-switch.html (add `?state=off`, `?state=error`, `?state=locked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/action-panels/previews/panel-with-switch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/action-panels/previews/panel-with-switch-phone.jpg)
 
 ## Anatomy
 
@@ -66,12 +66,12 @@ The switch stays at the right and the text wraps. The choices go below each othe
 
 ## The same job elsewhere
 
-- phone: The setting page as a whole on a phone: grouped rows, switches act at once. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
-- watch: One row with the name and a switch, no explanation. See [Settings on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/)
-- tv: A row that shows On or Off. OK changes it. See [Settings on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/settings-pages-on-tv/component.json): A panel at the right; the picture beside it already shows the choice you are pointing at. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/settings-pages-on-tv/)
+- phone: The setting page as a whole on a phone: grouped rows, switches act at once. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
+- watch: One row with the name and a switch, no explanation. See [Settings on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/settings-pages-on-watch/)
+- tv: A row that shows On or Off. OK changes it. See [Settings on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/settings-pages-on-tv/component.json): A panel at the right; the picture beside it already shows the choice you are pointing at. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/settings-pages-on-tv/)
 
 ## Also consider
 
-- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
-- [Notification preferences](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
-- [Action panel with a field and button](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/panel-with-field.md): One field with its own Save button, and a line that shows the result.
+- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
+- [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+- [Action panel with a field and button](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels/panel-with-field.md): One field with its own Save button, and a line that shows the result.

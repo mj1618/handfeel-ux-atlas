@@ -3,7 +3,7 @@
 
 Accounts stay on the left. The chosen one shows its balance and payments on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who check several accounts in a row on a wide screen: bookkeepers, owners, office teams
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Balances and payments are in sight together; Next account: one press or one arrow key, and no way back; All accounts gives one total and every payment in one list, so a payment is found without knowing the account; Each side scrolls on its own, so the accounts never leave
 - Costs: Two lists compete, and the first look is busier; Only one figure per account fits on the left; On a phone it falls apart into two screens; Coming up gives the sum of the bills, not what is left after them
 - Seen in: YNAB on the web
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/accounts-beside-transactions.html (add `?state=all-accounts`, `?state=many-accounts`, `?state=overdrawn`, `?state=card-blocked`, `?state=bank-not-answering`, `?state=hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/previews/accounts-beside-transactions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/previews/accounts-beside-transactions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/accounts-beside-transactions.html (add `?state=all-accounts`, `?state=many-accounts`, `?state=overdrawn`, `?state=card-blocked`, `?state=bank-not-answering`, `?state=hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/accounts-beside-transactions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/accounts-beside-transactions-phone.jpg)
 
 ## Anatomy
 
@@ -77,17 +77,17 @@ First the accounts with their amounts. A press opens the account on its own scre
 
 ## The same job elsewhere
 
-- tablet: The same two sides in landscape; in portrait the accounts slide in from the left. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- phone: The list first, then the account as its own screen. See [Accounts list page](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
+- tablet: The same two sides in landscape; in portrait the accounts slide in from the left. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: The list first, then the account as its own screen. See [Accounts list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
 - foldable: Accounts on one half, payments on the other. Closed, it is the list.
 
 ## Also consider
 
-- [Accounts list page](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
-- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- [Transaction list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
-- Alternative to [Single account feed](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
-- Alternative to [Three-pane account view](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/three-pane-account-view.md) in Banking: accounts, payments and cards: Accounts on the left, payments in the middle, the chosen payment explained on the right.
+- [Accounts list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Transaction list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
+- Alternative to [Single account feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
+- Alternative to [Three-pane account view](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/three-pane-account-view.md) in Banking: accounts, payments and cards: Accounts on the left, payments in the middle, the chosen payment explained on the right.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Pin, reorder and hide items. Hidden ones move under More.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
 - Best for: Large products that many roles share, where each uses a different eight of thirty pages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The menu gets shorter for each person without taking anything away; Single things can be on top: one category, one customer; You no longer have to agree on one order for all roles
 - Costs: Most people never change it, so the standard menu must be good anyway; No two screens look the same when you help somebody or write instructions; Drag, arrows, hiding, undo and reset are real work to build
 - Seen in: Slack, Jira, Linear, Notion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/your-own-order.html (add `?state=editing`, `?state=hidden-items`, `?state=new-place`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/your-own-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/your-own-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/sidebars/your-own-order.html (add `?state=editing`, `?state=hidden-items`, `?state=new-place`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/sidebars/previews/your-own-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/sidebars/previews/your-own-order-phone.jpg)
 
 ## Anatomy
 
@@ -78,19 +78,19 @@ The menu is a drawer without the three dots: there is no hover, and a wrong pres
 
 ## The same job elsewhere
 
-- phone: Up to four places in the bar below can be chosen by the person; everything else is under More. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
-- desktop: What somebody opens most comes first in the launcher by itself, without any arranging. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
+- phone: Up to four places in the bar below can be chosen by the person; everything else is under More. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
+- desktop: What somebody opens most comes first in the launcher by itself, without any arranging. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/)
 - watch: The order is set on the phone; the watch shows the first five.
 
 ## Also consider
 
-- [Contextual sidebar items](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/there-when-needed.md): An item appears in the menu only while something is waiting in it.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
-- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
-- Alternative to [Star and a Favourites group in the sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/star-to-sidebar.md) in Favourites and pins: Press the star beside a title, and the page stands under Favourites in the sidebar.
-- Alternative to [Closable document tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/open-documents.md) in Tabs: Each record you open gets a tab you can close, pin, move and reopen.
-- Alternative to [Pin to top, sort the rest](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pin-and-sort-the-rest.md) in Trees and reordering: Pin a few items at the top in your own order. A rule sorts everything below.
+- [Contextual sidebar items](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/there-when-needed.md): An item appears in the menu only while something is waiting in it.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
+- Alternative to [Star and a Favourites group in the sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites/star-to-sidebar.md) in Favourites and pins: Press the star beside a title, and the page stands under Favourites in the sidebar.
+- Alternative to [Closable document tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/open-documents.md) in Tabs: Each record you open gets a tab you can close, pin, move and reopen.
+- Alternative to [Pin to top, sort the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pin-and-sort-the-rest.md) in Trees and reordering: Pin a few items at the top in your own order. A rule sorts everything below.
 
 ## Tested by agents, not by people
 

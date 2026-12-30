@@ -3,7 +3,7 @@
 
 Large photos of the place and the work, with a booking bar that stays in view.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Restaurants, places to stay, salons, florists and makers with good photographs
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People see the result and the place before they decide; Each picture leads to a price, a person and a free time; Memorable, and easy to share
 - Costs: Falls flat with poor or borrowed pictures; Heavy on a slow line; Hours, address and prices are further down; The price on a picture is for that person’s hair. Yours can differ
 - Seen in: Squarespace (full-width section images with a button), Restaurant sites built on Squarespace (galleries of the room and the dishes)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/photo-led-one-page-site.html (add `?state=picture-open`, `?state=slow-connection`, `?state=scrolled`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/previews/photo-led-one-page-site.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/previews/photo-led-one-page-site-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/photo-led-one-page-site.html (add `?state=picture-open`, `?state=slow-connection`, `?state=scrolled`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/previews/photo-led-one-page-site.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/previews/photo-led-one-page-site-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ The picture takes a little under half of the screen, the panel becomes plain tex
 
 ## Also consider
 
-- [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
-- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listings: search and pages: Pictures on top, text below, and a box beside it with your dates and the total.
-- [Opening hours and address first](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/visit-information-first.md): The headline says open or closed. Address, directions and phone are right under it.
-- Alternative to [Full-screen slideshow portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/full-screen-slideshow-portfolio.md) in Portfolio pages: One project fills the window; go on with arrows, keys or a swipe.
+- [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
+- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listings: search and pages: Pictures on top, text below, and a box beside it with your dates and the total.
+- [Opening hours and address first](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/visit-information-first.md): The headline says open or closed. Address, directions and phone are right under it.
+- Alternative to [Full-screen slideshow portfolio](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/full-screen-slideshow-portfolio.md) in Portfolio pages: One project fills the window; go on with arrows, keys or a swipe.
 
 ## Tested by agents, not by people
 

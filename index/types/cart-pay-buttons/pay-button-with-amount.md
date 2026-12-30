@@ -3,7 +3,7 @@
 
 Says exactly what you pay, then Paying, then Paid. A second press does nothing.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last step of every checkout, invoice, booking and top-up
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The amount is checked in the moment of the press; No double payment; Says plainly if money was taken or not
 - Costs: Must follow every change of the total; Long amounts and languages need room; Unclear results need a real answer from the server
 - Seen in: Stripe, Apple Pay
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/pay-button-with-amount.html (add `?state=paying`, `?state=bank`, `?state=lost`, `?state=declined`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/previews/pay-button-with-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/previews/pay-button-with-amount-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/pay-button-with-amount.html (add `?state=paying`, `?state=bank`, `?state=lost`, `?state=declined`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/previews/pay-button-with-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/previews/pay-button-with-amount-phone.jpg)
 
 ## Anatomy
 
@@ -74,14 +74,14 @@ Full width as the last thing on the page, or fixed at the bottom with the total 
 
 ## The same job elsewhere
 
-- phone: Slide the handle the whole way to pay when it cannot be taken back. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
+- phone: Slide the handle the whole way to pay when it cannot be taken back. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/)
 - watch: Double press on the side button, then a tap felt on the wrist and a tick.
 - kiosk: The amount in large figures beside the card reader, and the reader does the pressing.
 - voice: Says amount and card, asks for a yes or a code, then says "Paid".
 
 ## Also consider
 
-- [Loading button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
-- [Payment fields](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
-- Alternative to [Tip picker](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/tip-picker.md) in Gifts, tips and other basket choices: Press a percent and see at once what it comes to. No tip is one of the choices.
+- [Loading button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
+- [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- Alternative to [Tip picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/tip-picker.md) in Gifts, tips and other basket choices: Press a percent and see at once what it comes to. No tip is one of the choices.

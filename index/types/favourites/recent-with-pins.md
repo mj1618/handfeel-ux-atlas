@@ -3,7 +3,7 @@
 
 A list of what you opened last. Press the pin and it stays on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/favourites.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who move between many records and would never think of marking one in advance.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Useful from the first day, without marking anything; Marking happens where people notice that they come back; Old things drop out by themselves
 - Costs: Behind one press; The recent part changes all the time, so only pins have a fixed place
 - Seen in: Power Apps
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/recent-with-pins.html (add `?state=empty`, `?state=full`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/recent-with-pins.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/recent-with-pins-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/favourites/recent-with-pins.html (add `?state=empty`, `?state=full`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/favourites/previews/recent-with-pins.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/favourites/previews/recent-with-pins-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ A sheet from the bottom with rows of 52 px. Pins are always shown.
 
 ## Also consider
 
-- [Recently viewed menu](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/recently-viewed-menu.md) in Breadcrumbs and page contents: A clock button on every page lists the last ten records you opened.
-- [Star and a Favourites group in the sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/star-to-sidebar.md): Press the star beside a title, and the page stands under Favourites in the sidebar.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- [Recently viewed menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/recently-viewed-menu.md) in Breadcrumbs and page contents: A clock button on every page lists the last ten records you opened.
+- [Star and a Favourites group in the sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites/star-to-sidebar.md): Press the star beside a title, and the page stands under Favourites in the sidebar.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.

@@ -3,7 +3,7 @@
 
 An empty box with a line. Sign on it with a finger, pen or mouse.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tablets at a counter, phones, deliveries, and papers where people expect to sign by hand
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody understands it at once; Feels like signing; Works with finger, pen and mouse
 - Costs: Shaky with a mouse or trackpad; Needs a large box, more on a phone; Impossible by keyboard, so typing must be there too
 - Seen in: DocuSign, Zoho Sign, Apple Preview (trackpad)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/draw-signature.html (add `?state=drawn`, `?state=error`, `?state=type-instead`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/draw-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/draw-signature-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/signature-fields/draw-signature.html (add `?state=drawn`, `?state=error`, `?state=type-instead`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/signature-fields/previews/draw-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/signature-fields/previews/draw-signature-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ The box is 240 px high and takes the full width. Leave 16 px at both sides so th
 
 ## The same job elsewhere
 
-- phone: The box fills the width, or the whole screen when the phone is turned sideways. See [Finish on your phone](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/sign-on-phone.md): Scan a code, sign with your finger on the phone, and it appears on the computer.
-- tablet: Hand the tablet over: the customer sees the price and signs with finger or pen. See [Record page on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/record-pages-on-tablet/component.json): Mark the fault on the photo with the pencil, then hand the tablet over: the customer sees the price and signs. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/record-pages-on-tablet/)
+- phone: The box fills the width, or the whole screen when the phone is turned sideways. See [Finish on your phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/sign-on-phone.md): Scan a code, sign with your finger on the phone, and it appears on the computer.
+- tablet: Hand the tablet over: the customer sees the price and signs with finger or pen. See [Record page on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/record-pages-on-tablet/component.json): Mark the fault on the photo with the pencil, then hand the tablet over: the customer sees the price and signs. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/record-pages-on-tablet/)
 - kiosk: A signing pad at the counter with the amount above the line.
 - watch: No drawing: a double press and the wrist lock confirm.
-- Equivalent to [Drawing canvas](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/drawing-canvas.md) in Canvas, whiteboard and drawing editors: A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.
-- Equivalent to [Consent form with signature](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.
+- Equivalent to [Drawing canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/drawing-canvas.md) in Canvas, whiteboard and drawing editors: A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.
+- Equivalent to [Consent form with signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.
 
 ## Also consider
 
-- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.
-- [Type your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/type-signature.md): Type your name and see it as a signature. Choose a style if you like.
-- [Quote with e-signature](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
-- Alternative to [Saved signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/saved-signature.md): Your signature from last time is already there. One press signs.
+- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.
+- [Type your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/type-signature.md): Type your name and see it as a signature. Choose a style if you like.
+- [Quote with e-signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
+- Alternative to [Saved signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/saved-signature.md): Your signature from last time is already there. One press signs.

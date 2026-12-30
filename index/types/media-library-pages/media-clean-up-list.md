@@ -3,7 +3,7 @@
 
 Not all files, only what is wrong with them, and each row has its fix in it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A library of some years, where one person has half an hour a week to look after it
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the few files that can cost money or shut people out; A fix takes one press or one line, without opening the file; There is an end to it, and it can be seen
 - Costs: Needs a check in the background that knows where each file is used; Suggested texts are sometimes wrong, and in a hurry nobody reads them; No use for finding a picture: it has no search
 - Seen in: Uploadwise, MediaQuorix, Acquia DAM
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/media-clean-up-list.html (add `?state=same-twice`, `?state=no-description`, `?state=fixing-many`, `?state=clean`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/previews/media-clean-up-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/previews/media-clean-up-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-library-pages/media-clean-up-list.html (add `?state=same-twice`, `?state=no-description`, `?state=fixing-many`, `?state=clean`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-library-pages/previews/media-clean-up-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-library-pages/previews/media-clean-up-list-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ The four numbers scroll sideways. Licences: picture and name, then what is wrong
 
 ## The same job elsewhere
 
-- phone: One picture at a time: the suggestion, Use it, or write another. Good for a few spare minutes. See [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- phone: One picture at a time: the suggestion, Use it, or write another. Good for a few spare minutes. See [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - tablet: The same rows; copies are compared by laying one over the other.
 - watch: One message only: "A licence ends in 6 days on 2 pages", with Remind me tomorrow.
 - voice: Descriptions can be spoken: it shows the picture and writes what you say.
 
 ## Also consider
 
-- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md): Pictures on the left; press one and the panel on the right says all about it.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- Alternative to [Storage cleanup](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/thumbnail-grid-with-details-panel.md): Pictures on the left; press one and the panel on the right says all about it.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Storage cleanup](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Two choices with their prices: only this time, or again by itself for less.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things people use up at a steady pace
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Both prices are seen without a press; The next date and the way out are known before buying; The button names what is bought
 - Costs: Takes room at the most important place; A subscription needs an account to change it; Beforehand chosen, it catches people
 - Seen in: Shopify themes, Amazon
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/subscribe-or-once.html (add `?state=buy-once`, `?state=every-8-weeks`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/subscribe-or-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/subscribe-or-once-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/subscribe-or-once.html (add `?state=buy-once`, `?state=every-8-weeks`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/subscribe-or-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/subscribe-or-once-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ The same frame at full width. The buy button may stick to the bottom and then na
 
 ## Also consider
 
-- [Switch to a subscription in the cart](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/subscribe-in-cart.md): A switch at the cart line, or one question after paying, turns this into a repeat.
-- [Member price](https://mj1618.github.io/handfeel-ux-library/index/types/price-displays/member-and-guest-price.md) in Prices and sale badges: Two prices side by side: yours today, and what members pay.
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- [Switch to a subscription in the cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-in-cart.md): A switch at the cart line, or one question after paying, turns this into a repeat.
+- [Member price](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/member-and-guest-price.md) in Prices and sale badges: Two prices side by side: yours today, and what members pay.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.

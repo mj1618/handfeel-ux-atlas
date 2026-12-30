@@ -3,7 +3,7 @@
 
 Buttons on the map to zoom, find yourself, turn north up and pick layers.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/map-parts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every map that can be moved.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works without wheel, pinch or keyboard; “Find me” saves typing an address; The way back when the map is turned
 - Costs: Takes a corner of the map; Each extra button makes the others harder to find; “Find me” needs a permission
 - Seen in: Google Maps, Apple Maps
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/map-controls.html (add `?state=north-up`, `?state=found`, `?state=location-off`, `?state=closest`, `?state=full-window`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-controls-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-parts/map-controls.html (add `?state=north-up`, `?state=found`, `?state=location-off`, `?state=closest`, `?state=full-window`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-parts/previews/map-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-parts/previews/map-controls-phone.jpg)
 
 ## Anatomy
 
@@ -78,9 +78,9 @@ Same corner, same order, 44 px. Plus and minus may go when space is short, but k
 - watch: The crown zooms, a press on the dot goes back to you.
 - car: Large plus, minus and recentre buttons that show only after a touch.
 - spatial: Two hands pull the map larger or turn it.
-- Equivalent to [Infinite canvas with overview map](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/infinite-canvas.md) in Canvas, whiteboard and drawing editors: A very large surface with a small map, a list of frames and titles that stay readable.
+- Equivalent to [Infinite canvas with overview map](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/infinite-canvas.md) in Canvas, whiteboard and drawing editors: A very large surface with a small map, a list of frames and titles that stay readable.
 
 ## Also consider
 
-- [Location card with directions](https://mj1618.github.io/handfeel-ux-library/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
-- [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md): Let people see what they can do with something, and do it.
+- [Location card with directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
+- [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md): Let people see what they can do with something, and do it.

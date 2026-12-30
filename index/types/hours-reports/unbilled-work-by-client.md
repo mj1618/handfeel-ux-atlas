@@ -3,7 +3,7 @@
 
 Tick finished hours and costs for each client and watch the invoice build up beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies, trades, IT and advisers who bill for time and costs once or twice a month.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing finished is forgotten: the oldest work comes first; Hours, costs and finished stages are billed together; The invoice is visible before it exists; What is left out stays in the list
 - Costs: Long lists for busy clients; Changes to single amounts belong on another page; Needs locks, so nothing is billed twice
 - Seen in: Odoo, Clockify, Kimai
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/unbilled-work-by-client.html (add `?state=part-of-a-client`, `?state=two-clients`, `?state=all-billed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/unbilled-work-by-client.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/unbilled-work-by-client-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/unbilled-work-by-client.html (add `?state=part-of-a-client`, `?state=two-clients`, `?state=all-billed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/previews/unbilled-work-by-client.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/previews/unbilled-work-by-client-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The invoice comes below the list. A bar at the bottom shows the total and "See t
 
 ## Also consider
 
-- [Write hours down or up before billing](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/adjust-before-billing.md): Change the hours a customer pays for, line by line, with a reason; the log stays as it was.
-- [Invoice editors](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
-- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
+- [Write hours down or up before billing](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/adjust-before-billing.md): Change the hours a customer pays for, line by line, with a reason; the log stays as it was.
+- [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
+- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.

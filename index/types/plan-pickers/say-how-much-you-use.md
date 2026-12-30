@@ -3,7 +3,7 @@
 
 Enter your team size and see the cheapest plan and its full price.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices by person, record, order or volume, where the list price says little about the bill.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what this person will pay, not a list price; People see what growth will cost before it happens; The plan is a result, so nobody has to learn the plans first
 - Costs: Useless when the unit is something people cannot count, such as requests or credits; Does not say which plan has a feature, or what the cheapest one leaves out. Link to a comparison table; The rules must match the bill exactly, also at the edges
 - Seen in: Mailchimp: number of contacts sets the price of each plan
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/say-how-much-you-use.html (add `?state=small`, `?state=cheapest-changes`, `?state=too-big`, `?state=yearly`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/previews/say-how-much-you-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/previews/say-how-much-you-use-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/say-how-much-you-use.html (add `?state=small`, `?state=cheapest-changes`, `?state=too-big`, `?state=yearly`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/say-how-much-you-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/say-how-much-you-use-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ Numbers first, then the answer, then the other plans. A bar at the bottom keeps 
 
 - phone: The price moves to a bar at the bottom, so the thumb never covers it.
 - voice: Ask for the one number that matters most, answer with plan and price.
-- watch: If a number has to be set there at all, turn it with the crown and show the price above it. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
+- watch: If a number has to be set there at all, turn it with the crown and show the price above it. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/)
 
 ## Also consider
 
-- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
-- [Slider with number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
-- [Base plan plus add-ons](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
-- [Spending limit](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/your-own-ceiling.md) in Usage and limits: You type the most you want to spend a month, when to be told, and what stops at the limit.
-- Alternative to [Dark technical pricing](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/dark-technical-pricing.md) in Pricing page designs: A near-black page where sliders reshape a 3D week of columns, and their volume is your bill.
-- Alternative to [Feature comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/everything-compared.md): Every feature on its own row, with plan names and buttons that stay on top.
-- Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
+- [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
+- [Base plan plus add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
+- [Spending limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/your-own-ceiling.md) in Usage and limits: You type the most you want to spend a month, when to be told, and what stops at the limit.
+- Alternative to [Dark technical pricing](https://mj1618.github.io/handfeel-ux-atlas/index/types/pricing-page-designs/dark-technical-pricing.md) in Pricing page designs: A near-black page where sliders reshape a 3D week of columns, and their volume is your bill.
+- Alternative to [Feature comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/everything-compared.md): Every feature on its own row, with plan names and buttons that stay on top.
+- Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
 
 ## Tested by agents, not by people
 

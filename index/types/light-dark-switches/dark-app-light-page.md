@@ -3,7 +3,7 @@
 
 The app goes dark but the document stays white, with a switch of its own.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors for invoices, quotes, letters, emails and slides: anything others will see on white.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: What you see is what the customer gets; Colours in a document are judged on the ground they are made for; A dark page is still one press away for late work
 - Costs: Two switches to understand; A white sheet in a dark app is bright at night; The page needs its own full set of colours
 - Seen in: Microsoft Word
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/dark-app-light-page.html (add `?state=dark-page`, `?state=light`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/dark-app-light-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/dark-app-light-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/light-dark-switches/dark-app-light-page.html (add `?state=dark-page`, `?state=light`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/light-dark-switches/previews/dark-app-light-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/light-dark-switches/previews/dark-app-light-page-phone.jpg)
 
 ## Anatomy
 
@@ -68,7 +68,7 @@ The page choice has its own line under the name of the document. The sheet takes
 
 ## Also consider
 
-- [Dark mode button](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/one-button.md): One sun or moon button in the bar changes the whole page at once.
-- [Invoice editors](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
-- [Invoice PDF](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
-- [Text and block editors](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- [Dark mode button](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches/one-button.md): One sun or moon button in the bar changes the whole page at once.
+- [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
+- [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.

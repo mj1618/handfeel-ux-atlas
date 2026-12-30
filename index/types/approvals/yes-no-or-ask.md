@@ -3,7 +3,7 @@
 
 One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Most requests: purchases, leave, discounts, access. Also as the page an email or chat message links to.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything needed for a yes is on one page; A question does not have to be a rejection; Says what happens after the yes, and until when it can be taken back; After a change only the difference is shown
 - Costs: One page per request is slow for many; A question adds a round and a wait; The asker must supply proof: quote, budget, reason; All or nothing: a part or a limit needs another option
 - Seen in: Google Drive (approve or reject with a note, changes since your approval), GitHub (comment, approve, request changes), Power Automate (pass on to somebody else)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/yes-no-or-ask.html (add `?state=asked-back`, `?state=answered`, `?state=approved`, `?state=declined`, `?state=changed-after-yes`, `?state=own-request`, `?state=already-decided`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/yes-no-or-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/yes-no-or-ask-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/yes-no-or-ask.html (add `?state=asked-back`, `?state=answered`, `?state=approved`, `?state=declined`, `?state=changed-after-yes`, `?state=own-request`, `?state=already-decided`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/yes-no-or-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/yes-no-or-ask-phone.jpg)
 
 ## Anatomy
 
@@ -87,21 +87,21 @@ One column: request first, answer card last. As soon as something happened (ques
 ## The same job elsewhere
 
 - phone: The same page with the answers fixed at the bottom. A notification opens it; Approve in the notification only for small amounts.
-- watch: Amount, who and why; scroll to the end and the approve action appears there. Reject and ask with ready answers. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- watch: Amount, who and why; scroll to the end and the approve action appears there. Reject and ask with ready answers. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/)
 - email: What, how much, why and by when, with one button that opens the page. No yes from a forwarded mail.
-- terminal: Shows what will be done and asks for yes, no or a comment on a line. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- terminal: Shows what will be done and asks for yes, no or a comment on a line. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 - voice: Reads who, what and how much, takes “ask Marcus if it can wait”. A yes to money needs a second confirmation.
-- Equivalent to [Approve or decline by email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
+- Equivalent to [Approve or decline by email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
 
 ## Also consider
 
-- [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md): All requests in a list, the open one beside it. Answer, and the next one opens.
-- [Changes since last approval](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/changes-since-last-approval.md): A repeat request shows only what differs from the last yes. If nothing does, it is one line.
-- [Approve with conditions](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approve-with-conditions.md): Say “Yes, if”: tick what must be true, and the order goes out by itself once it is.
-- [Actionable notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
-- [Approval chain tracker](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
-- Alternative to [Allow once or always](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
-- Alternative to [Agent result with evidence](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md): All requests in a list, the open one beside it. Answer, and the next one opens.
+- [Changes since last approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/changes-since-last-approval.md): A repeat request shows only what differs from the last yes. If nothing does, it is one line.
+- [Approve with conditions](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approve-with-conditions.md): Say “Yes, if”: tick what must be true, and the order goes out by itself once it is.
+- [Actionable notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
+- [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
+- Alternative to [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
+- Alternative to [Agent result with evidence](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
 
 ## Tested by agents, not by people
 

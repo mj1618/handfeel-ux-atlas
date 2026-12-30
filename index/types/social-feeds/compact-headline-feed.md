@@ -3,7 +3,7 @@
 
 One text line per post with votes and answers, about 22 on a screen.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Forums, questions and links, where busy readers pick two titles and skip twenty.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: More than ten times as many posts in sight as in a card feed; What is read turns grey, so the next visit starts where the last ended; Fast with the keyboard: next, open, back
 - Costs: A post lives or dies by its title; Feels cold and gives newcomers no idea what matters; Reading needs a page change and a way back
 - Seen in: Hacker News, Lobsters
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/compact-headline-feed.html (add `?state=visited`, `?state=thread`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/compact-headline-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/compact-headline-feed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/compact-headline-feed.html (add `?state=visited`, `?state=thread`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/compact-headline-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/compact-headline-feed-phone.jpg)
 
 ## Anatomy
 
@@ -72,18 +72,18 @@ Two or three lines for each row: title (two lines at most), then answers, age an
 
 ## The same job elsewhere
 
-- phone: Rows of two lines; a swipe votes or saves. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: Rows of two lines; a swipe votes or saves. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - eink: Works as it is: text only, one page of titles after another.
 - terminal: A numbered list; type the number to open it.
-- Equivalent to [Latest discussions list](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/latest-discussions-list.md) in Forum and community home pages: All topics in one table, the last answered on top, with a line at your last visit.
+- Equivalent to [Latest discussions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/latest-discussions-list.md) in Forum and community home pages: All topics in one table, the last answered on top, with a line at your last visit.
 
 ## Also consider
 
-- [Single-column feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- [Daily digest](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/daily-digest-feed.md): Once a day, one finished page: open questions, the best posts, the rest as titles.
-- Alternative to [Text post](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/text-post.md) in Social posts and likes: Person, time and text, cut after six lines, with like, comment and share below.
-- Alternative to [Multi-column deck](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/multi-column-deck.md): Several feeds side by side, each scrolling on its own; you choose the columns.
+- [Single-column feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Daily digest](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/daily-digest-feed.md): Once a day, one finished page: open questions, the best posts, the rest as titles.
+- Alternative to [Text post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/text-post.md) in Social posts and likes: Person, time and text, cut after six lines, with like, comment and share below.
+- Alternative to [Multi-column deck](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/multi-column-deck.md): Several feeds side by side, each scrolling on its own; you choose the columns.
 
 ## Tested by agents, not by people
 

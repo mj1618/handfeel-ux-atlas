@@ -3,7 +3,7 @@
 
 A table in a drawer, in cm or inches; type your measures and your row is marked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everything that is worn. Link it right beside the sizes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Exact, and for this product; Body and garment measures, cm and inches; The size can be chosen in the table
 - Costs: People have to measure themselves; A table is work on a phone; Covers the product while it is open
 - Seen in: Zalando, Everlane, Most clothing shops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/size-guide.html (add `?state=my-measures`, `?state=inches`, `?state=the-jacket`, `?state=larger-than-xxl`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/size-guide.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/size-guide-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/size-guide.html (add `?state=my-measures`, `?state=inches`, `?state=the-jacket`, `?state=larger-than-xxl`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/size-guide.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/size-guide-phone.jpg)
 
 ## Anatomy
 
@@ -83,6 +83,6 @@ The drawer fills the screen. The US number moves under the size, so the table fi
 
 ## Also consider
 
-- [Size picker with fit advice](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/size-picker-with-fit-help.md): Give your height and usual size; one size is marked "For you", with the reason.
-- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
-- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
+- [Size picker with fit advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/size-picker-with-fit-help.md): Give your height and usual size; one size is marked "For you", with the reason.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md): View or edit one record without leaving the page.

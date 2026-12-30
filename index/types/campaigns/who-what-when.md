@@ -3,7 +3,7 @@
 
 One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/campaigns.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newsletters, offers and announcements that one person sends a few times a month.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Any order, and you can leave and come back; Shows who gets it and who does not, with the reason; The last look repeats the number of people
 - Costs: No guidance on where to start for somebody new; Results and designs live on other pages; The count has to be right and quick, or nobody trusts it
 - Seen in: Klaviyo, HubSpot, Mailchimp
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/campaigns/who-what-when.html (add `?state=recipients-open`, `?state=nobody-left`, `?state=send-time-open`, `?state=review`, `?state=scheduled`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/campaigns/previews/who-what-when.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/campaigns/previews/who-what-when-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/who-what-when.html (add `?state=recipients-open`, `?state=nobody-left`, `?state=send-time-open`, `?state=review`, `?state=scheduled`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/who-what-when.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/who-what-when-phone.jpg)
 
 ## Anatomy
 
@@ -88,15 +88,15 @@ One column. The parts come first, the preview below them. Send a test and Review
 ## The same job elsewhere
 
 - phone: The same five parts in one column with the last look as a sheet: complete, but most people only check and schedule there.
-- watch: Only the last look: name, number of people, time, and Schedule or Not yet. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
-- tablet: Parts and preview side by side when held sideways, as on a computer. See [Undo on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/confirmations-on-tablet/component.json): Tap the page with two fingers to undo and three to redo, while a line of text names what came back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/confirmations-on-tablet/)
+- watch: Only the last look: name, number of people, time, and Schedule or Not yet. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
+- tablet: Parts and preview side by side when held sideways, as on a computer. See [Undo on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/confirmations-on-tablet/component.json): Tap the page with two fingers to undo and three to redo, while a line of text names what came back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/confirmations-on-tablet/)
 
 ## Also consider
 
-- [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- [Approve and send](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/standby-then-go.md): Approve first, then send in a separate step that starts slowly and can be stopped.
-- [Send later and undo send](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/when-and-how.md) in Message composers: An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
-- Alternative to [A/B test setup](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/ab-test-setup.md) in A/B tests and feature rollouts: Set two versions, their shares, what decides and how long, with the test in words beside it.
-- Alternative to [Ad campaign on one page](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/ad-campaign-one-page.md) in Customer journey builders: Goal, people, budget and ad on one page, with the ad and an estimate beside them.
-- Alternative to [SMS composer](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/sms-composer.md) in Post and broadcast composers: Counts letters, parts and price while you write a text to many people.
+- [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- [Approve and send](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/standby-then-go.md): Approve first, then send in a separate step that starts slowly and can be stopped.
+- [Send later and undo send](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/when-and-how.md) in Message composers: An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
+- Alternative to [A/B test setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/ab-test-setup.md) in A/B tests and feature rollouts: Set two versions, their shares, what decides and how long, with the test in words beside it.
+- Alternative to [Ad campaign on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/ad-campaign-one-page.md) in Customer journey builders: Goal, people, budget and ad on one page, with the ad and an estimate beside them.
+- Alternative to [SMS composer](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/sms-composer.md) in Post and broadcast composers: Counts letters, parts and price while you write a text to many people.

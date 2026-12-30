@@ -3,7 +3,7 @@
 
 One small step fills the screen; press Continue, and answer a question now and then.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Short staff training and daily practice, mostly on phones, in five free minutes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No question about what to do next; Feels short, so people start it and finish it; Can be left at any card without losing anything; What you missed comes back before the end
 - Costs: Thoughts are cut into pieces, and the whole is hard to see; Many presses for people who read fast; To look something up you open the contents first and land on one card out of its context; Tempts writers to say too little
 - Seen in: Duolingo, SafetyCulture Training
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/card-by-card-lesson.html (add `?state=question`, `?state=resumed`, `?state=practice`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/previews/card-by-card-lesson.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/previews/card-by-card-lesson-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/card-by-card-lesson.html (add `?state=question`, `?state=resumed`, `?state=practice`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/card-by-card-lesson.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/card-by-card-lesson-phone.jpg)
 
 ## Anatomy
 
@@ -92,18 +92,18 @@ The card is the screen, without a frame. The buttons stay at the bottom, 48 px h
 - phone: This is the phone form. Offer the next lesson as a daily reminder, only if asked for.
 - watch: One question from yesterday’s lesson with two answers, and a tap for the reason.
 - voice: One thought, one question, wait for the answer, then the reason. "Go on" and "again" are enough.
-- tablet: Your own notes with parts covered, to recall before you look. See [Study Tape](https://mj1618.github.io/handfeel-ux-library/components/tablet/study-tape-recall/component.json): Lay patterned tape over parts of your notes, try to recall what is beneath, then tap to reveal and check. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/study-tape-recall/)
+- tablet: Your own notes with parts covered, to recall before you look. See [Study Tape](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/study-tape-recall/component.json): Lay patterned tape over parts of your notes, try to recall what is beneath, then tap to reveal and check. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/study-tape-recall/)
 - kiosk: A two-minute safety lesson before a badge is printed, with a question that has to be answered.
-- Equivalent to [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/split-screen-lesson-with-exercise.md): Explanation and task on the left, the place to do it on the right, answers at once.
+- Equivalent to [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/split-screen-lesson-with-exercise.md): Explanation and task on the left, the place to do it on the right, answers at once.
 
 ## Also consider
 
-- [Reading lesson page](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/reading-lesson-page.md): One text from top to bottom, with a short check between the parts and practice at the end.
-- [Quiz with instant feedback](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/instant-feedback-quiz.md) in Quizzes and tests: One question at a time. Press Check and see at once if you were right, and why.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
-- Alternative to [Course player with outline](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/course-player-with-outline.md) in Education screens: The course at the left, one step in the middle, and one button that finishes it and opens the next.
-- Alternative to [Flashcards](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/flashcards.md) in Quizzes and tests: See a question, recall it, turn the card, say if you knew it. It returns when due.
+- [Reading lesson page](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/reading-lesson-page.md): One text from top to bottom, with a short check between the parts and practice at the end.
+- [Quiz with instant feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/instant-feedback-quiz.md) in Quizzes and tests: One question at a time. Press Check and see at once if you were right, and why.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
+- Alternative to [Course player with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/course-player-with-outline.md) in Education screens: The course at the left, one step in the middle, and one button that finishes it and opens the next.
+- Alternative to [Flashcards](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/flashcards.md) in Quizzes and tests: See a question, recall it, turn the card, say if you knew it. It returns when due.
 
 ## Tested by agents, not by people
 

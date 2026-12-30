@@ -3,7 +3,7 @@
 
 One evening as a screen-printed poster: the drawn title fills the screen, three inks, no photos.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One night with one strong idea: a concert, premiere, exhibition opening, club night, talk or community event.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Remembered after one look, and works unchanged on a wall, a ticket and a phone; Date, place and price are read in seconds because nothing competes with them; Needs no photographs, which most events do not have yet when tickets go on sale
 - Costs: Title and picture have to be drawn for each event; set in a font it becomes ordinary; A long title does not fit: two short words are ideal, four the limit; Little room for sponsors, partners and small print
 - Seen in: The Best of Jazz, poster campaign by Pentagram: letters and artists' names are the picture, in few flat colours, Village Vanguard: one act per screen in very large type, with one ticket button under it
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/poster-event-page.html (add `?state=few-left`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/poster-event-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/poster-event-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/event-page-designs/poster-event-page.html (add `?state=few-left`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/event-page-designs/previews/poster-event-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/event-page-designs/previews/poster-event-page-phone.jpg)
 
 ## Anatomy
 
@@ -85,7 +85,7 @@ At 390 px the title keeps the full width, the pipe runs further down and the bel
 
 ## Also consider
 
-- [Festival page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/festival-page.md): One long drawn creature runs through flat, loud colours from the title to the footer.
-- [Formal invitation page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/gala-invitation-page.md): Fine stationery as a page: engraved lettering on coloured paper, half the picture only embossed.
-- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
-- Alternative to [Small workshop page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/small-workshop-page.md): The page is the worktable from above: paper sheets, tools and the finished thing on a cutting mat.
+- [Festival page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs/festival-page.md): One long drawn creature runs through flat, loud colours from the title to the footer.
+- [Formal invitation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs/gala-invitation-page.md): Fine stationery as a page: engraved lettering on coloured paper, half the picture only embossed.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- Alternative to [Small workshop page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs/small-workshop-page.md): The page is the worktable from above: paper sheets, tools and the finished thing on a cutting mat.

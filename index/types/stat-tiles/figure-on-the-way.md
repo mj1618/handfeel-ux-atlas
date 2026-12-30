@@ -3,7 +3,7 @@
 
 A number with a progress bar to its goal, and a mark for where it should be today.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Goals with an end date: monthly sales, sign-ups, donations, hours, and limits such as returns or spending.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Says ahead or behind while there is still time; Turns a gap into a daily amount people can act on; The same form works for goals to reach and limits to stay under
 - Costs: Needs a goal, a date and a plan for the days between; An even plan is wrong for seasonal work; Each figure needs four lines of height; No days and no records: it cannot say what caused the gap
 - Seen in: Zoho Motivator, Mantine UI (progress to a monthly goal), Power BI (distance to goal)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/figure-on-the-way.html (add `?state=first-days`, `?state=ended`, `?state=no-goal`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/previews/figure-on-the-way.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/previews/figure-on-the-way-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/figure-on-the-way.html (add `?state=first-days`, `?state=ended`, `?state=no-goal`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/figure-on-the-way.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/figure-on-the-way-phone.jpg)
 
 ## Anatomy
 
@@ -75,18 +75,18 @@ One field below the other, figure 24 px, the text beside it wraps. Order them by
 ## The same job elsewhere
 
 - watch: A ring that fills, with a small notch for where it should be by now; the amount missing in the middle.
-- phone: For spending limits: going over opens a sheet to cover it from somewhere else. See [Cover Overspending Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/cover-overspending-sheet/component.json): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cover-overspending-sheet/)
-- tv: One goal across the screen, with the mark for today and the daily amount in large type. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- phone: For spending limits: going over opens a sheet to cover it from somewhere else. See [Cover Overspending Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cover-overspending-sheet/component.json): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cover-overspending-sheet/)
+- tv: One goal across the screen, with the mark for today and the daily amount in large type. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: You are sixteen hundred dollars behind. Two thousand three hundred a day would do it.
-- Equivalent to [Goal, limit or average line](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/goal-line.md) in Chart legends, tooltips and goal lines: A named line across the chart shows what reached the goal and what did not.
+- Equivalent to [Goal, limit or average line](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/goal-line.md) in Chart legends, tooltips and goal lines: A named line across the chart shows what reached the goal and what did not.
 
 ## Also consider
 
-- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
-- [Bar chart with targets](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- Alternative to [Cards with actions](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
-- Alternative to [Pie and donut chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/pie-and-donut.md) in Bar and share charts: A circle cut into slices: each has its name and share beside it, the total is in the middle.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
+- [Bar chart with targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- Alternative to [Cards with actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
+- Alternative to [Pie and donut chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/pie-and-donut.md) in Bar and share charts: A circle cut into slices: each has its name and share beside it, the total is in the middle.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Copy a role, tick and untick permissions by area, and see what differs.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with more than about 20 permissions, sold to teams whose jobs do not match your roles.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Fits any job, down to a person’s own records; Starting from a role leaves only a few ticks to think about; One change reaches everybody in the role
 - Costs: Fifty ticks are a lot to read and to test; Shows one role, not who else can do something or who has it; Teams end up with many roles that are nearly the same
 - Seen in: Shopify, Stripe, Intuit QuickBooks
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/custom-role-editor.html (add `?state=empty`, `?state=searching`, `?state=review`, `?state=own-role`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/custom-role-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/custom-role-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/custom-role-editor.html (add `?state=empty`, `?state=searching`, `?state=review`, `?state=own-role`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/custom-role-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/custom-role-editor-phone.jpg)
 
 ## Anatomy
 
@@ -83,15 +83,15 @@ One column. All areas are folded except one, with the number on beside each. The
 
 ## The same job elsewhere
 
-- phone: Folded areas with a count, and a bar for Create role. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- phone: Folded areas with a count, and a bar for Create role. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
 - tablet: Two columns: permissions and comparison. The area links are left out.
 - terminal: Roles as a text file in version control, with a trial run that prints who gains and loses what.
 
 ## Also consider
 
-- [Predefined roles](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
-- [Permission matrix](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
-- [Access level per area](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-levels-by-area.md): Set None, View, Edit or Full for each area of the product.
+- [Predefined roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
+- [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
+- [Access level per area](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-levels-by-area.md): Set None, View, Edit or Full for each area of the product.
 
 ## Tested by agents, not by people
 

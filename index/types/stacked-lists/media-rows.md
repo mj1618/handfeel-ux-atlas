@@ -3,7 +3,7 @@
 
 Rows led by a picture. Press the picture to play or add, the words to open.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Songs, videos, podcasts and lessons, and products that are picked one after another
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Recognised by the picture, and still with room for a full name and a fact; Play or add without leaving the list; More items on a screen than cards, and an order that is easy to follow
 - Costs: Two targets in one row: some press the words and expect it to play; Video rows are tall, about seven on a screen; Needs a picture for nearly every item, and a player that stays while people move around
 - Seen in: daisyUI list with songs, Apple lists with an image at the start
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/media-rows.html (add `?state=playing`, `?state=added`, `?state=no-picture`, `?state=long`, `?state=lost`, `?state=loading`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/media-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/media-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/media-rows.html (add `?state=playing`, `?state=added`, `?state=no-picture`, `?state=long`, `?state=lost`, `?state=loading`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/media-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/media-rows-phone.jpg)
 
 ## Anatomy
 
@@ -83,19 +83,19 @@ The lists stand one under another, from edge to edge. The video picture is 120 p
 
 ## The same job elsewhere
 
-- phone: The same rows; what is playing also lives at the top of the phone when the app is left. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- phone: The same rows; what is playing also lives at the top of the phone when the app is left. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/)
 - tablet: List at the left, the playing item large at the right.
-- tv: Pictures in a rail, the one in focus fills the screen; OK plays it. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: Pictures in a rail, the one in focus fills the screen; OK plays it. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - watch: One picture per screen; press plays, the crown is the volume.
-- car: Large rows with a sleeve, press plays at once, no second target. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- car: Large rows with a sleeve, press plays at once, no second target. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
 - voice: "Play Second Street", without the list.
-- Equivalent to [Article list](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/article-list-rows.md) in Article cards, lists and related articles: One article per row: title and first lines, with a small picture at the side.
+- Equivalent to [Article list](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/article-list-rows.md) in Article cards, lists and related articles: One article per row: title and first lines, with a small picture at the side.
 
 ## Also consider
 
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md): A name, a quiet second line and a fact at the end. Press the row to open it.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- [Watch page with up next list](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
-- [Series page with episodes](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
-- [Audio player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
-- Alternative to [Icon in a tile](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/icon-tile.md) in QR codes, barcodes, date tiles, icon tiles and level marks: An icon on a small coloured shape tells the kind of thing at a glance.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md): A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [Watch page with up next list](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
+- [Series page with episodes](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
+- [Audio player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- Alternative to [Icon in a tile](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/icon-tile.md) in QR codes, barcodes, date tiles, icon tiles and level marks: An icon on a small coloured shape tells the kind of thing at a glance.

@@ -3,7 +3,7 @@
 
 Planned events stand above a Now line and move below it when done.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Records with calls, visits, deliveries and due dates: sales, care, bookings, projects.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Past and next in one look; Finishing something writes the history by itself; Late things stay in sight above the line
 - Costs: The history starts lower on the page; Reading upwards into the future needs a moment; Shows one record only, not your whole day
 - Seen in: Salesforce activity timeline, HubSpot upcoming activities card
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/next-above-past.html (add `?state=due-now`, `?state=overdue`, `?state=moved`, `?state=all-planned`, `?state=nothing-planned`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/next-above-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/next-above-past-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/next-above-past.html (add `?state=due-now`, `?state=overdue`, `?state=moved`, `?state=all-planned`, `?state=nothing-planned`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/previews/next-above-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/previews/next-above-past-phone.jpg)
 
 ## Anatomy
 
@@ -77,21 +77,21 @@ The finish button goes under the text, the menu stays at the top right of each e
 ## The same job elsewhere
 
 - phone: The same, with the next event also as a notification that has Done and Later.
-- watch: The face is now; one way goes into the day ahead, the other into the past. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
+- watch: The face is now; one way goes into the day ahead, the other into the past. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/)
 - car: Only the next event, with Call or Navigate as its one button.
 - voice: "What is next for Harbour Bakery?" and "move the call to tomorrow at nine".
 
 ## Also consider
 
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md): A box on top adds your note or call to the same line as the system events.
-- [Horizontal timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/horizontal-timeline.md): Events sit left to right on a date scale, so gaps between them are visible.
-- [Record page with stage path](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- Alternative to [What happens next page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/what-happens-next.md) in Order confirmation and thank-you pages: A dated list shows every step after the order, and marks the ones you have to do.
-- Alternative to [Order timeline with messages](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-timeline-with-messages.md) in Order detail pages: Parcels, payments, refunds and messages on one dated list, with a box to write.
-- Alternative to [Trip itinerary by day](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/newest-first-with-notes.md): A box on top adds your note or call to the same line as the system events.
+- [Horizontal timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/horizontal-timeline.md): Events sit left to right on a date scale, so gaps between them are visible.
+- [Record page with stage path](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [Agenda list](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- Alternative to [What happens next page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/what-happens-next.md) in Order confirmation and thank-you pages: A dated list shows every step after the order, and marks the ones you have to do.
+- Alternative to [Order timeline with messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/order-timeline-with-messages.md) in Order detail pages: Parcels, payments, refunds and messages on one dated list, with a box to write.
+- Alternative to [Trip itinerary by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
 
 ## Tested by agents, not by people
 

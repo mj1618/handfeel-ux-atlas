@@ -3,7 +3,7 @@
 
 The day stands once on a line between the rows, and stays in view as you scroll.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dividers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Messages, payments, activity and visits in time order
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Rows only need the time; You always see which day you are in; A press takes you to another day
 - Costs: One more row per day; Sticky lines cover a little of the list
 - Seen in: Stream puts a date separator into its message list by itself
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/date-divider.html (add `?state=one-day`, `?state=from-the-start`, `?state=a-year`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/date-divider.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/date-divider-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/dividers/date-divider.html (add `?state=one-day`, `?state=from-the-start`, `?state=a-year`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/dividers/previews/date-divider.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/dividers/previews/date-divider-phone.jpg)
 
 ## Anatomy
 
@@ -68,7 +68,7 @@ The same line. The menu comes up from the bottom of the screen. The date is at l
 
 ## The same job elsewhere
 
-- phone: A small floating date while scrolling, gone a second later. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
+- phone: A small floating date while scrolling, gone a second later. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/)
 - watch: The day as a title above two or three rows.
 - tv: Days as columns or shelves.
 - voice: Yesterday, two messages. Today, three.
@@ -76,8 +76,8 @@ The same line. The menu comes up from the bottom of the screen. The date is at l
 
 ## Also consider
 
-- [Unread divider](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/unread-line.md): A coloured line above the first new message, and a button that takes you to it.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- [Channel message list](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
-- Alternative to [Divider with label](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/divider-with-label.md): A line with a word on it, such as "or", or the name of the next group.
+- [Unread divider](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers/unread-line.md): A coloured line above the first new message, and a button that takes you to it.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
+- [Channel message list](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
+- Alternative to [Divider with label](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers/divider-with-label.md): A line with a word on it, such as "or", or the name of the next group.

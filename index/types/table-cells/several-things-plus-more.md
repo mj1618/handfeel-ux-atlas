@@ -3,7 +3,7 @@
 
 The first few people, tags or links, then a button such as +4 that opens the full list.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-cells.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team members, tags, linked invoices, categories: values with one to twenty items.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every row stays one line, whatever the number; The full list is one press away and does not leave the table
 - Costs: Which items are hidden is a matter of order, not of importance; Faces alone do not say who it is; Hard to compare who is missing between rows
 - Seen in: PatternFly keeps one item and a label with the number hidden, Ant Design groups avatars with a maximum
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/several-things-plus-more.html
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/previews/several-things-plus-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/previews/several-things-plus-more-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/several-things-plus-more.html
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/previews/several-things-plus-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/previews/several-things-plus-more-phone.jpg)
 
 ## Anatomy
 
@@ -66,12 +66,12 @@ Label at the left, items at the right. There is more room per line, so more tags
 
 ## The same job elsewhere
 
-- phone: First item and +N; the list opens as a sheet or on the record page. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- watch: Only the number: "7 people". See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- phone: First item and +N; the list opens as a sheet or on the record page. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- watch: Only the number: "7 people". See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - voice: "Malik, Priya and five more." Then offer the names.
 
 ## Also consider
 
-- [People and avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md): Show who somebody is, and let people get to them.
-- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
-- [Two lines in one cell](https://mj1618.github.io/handfeel-ux-library/index/types/table-cells/two-facts-in-one-cell.md): The main fact on top, a quieter second fact below, so half as many columns are needed.
+- [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md): Show who somebody is, and let people get to them.
+- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+- [Two lines in one cell](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/two-facts-in-one-cell.md): The main fact on top, a quieter second fact below, so half as many columns are needed.

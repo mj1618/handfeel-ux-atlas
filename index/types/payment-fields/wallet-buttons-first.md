@@ -3,7 +3,7 @@
 
 Press a wallet button and approve, or fill in the card form below it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, first-time buyers and one-off payments, where typing a card loses people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No typing at all for people with a wallet; The wallet checks the person, so fewer refusals and checks; The card form is still in sight for everybody else
 - Costs: Buttons differ by device and browser; You must use the look the wallet makers prescribe; Two ways to finish on one screen
 - Seen in: Shopify, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/wallet-buttons-first.html (add `?state=sheet`, `?state=no-wallet`, `?state=loading`, `?state=refused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/wallet-buttons-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/wallet-buttons-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/wallet-buttons-first.html (add `?state=sheet`, `?state=no-wallet`, `?state=loading`, `?state=refused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/wallet-buttons-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/wallet-buttons-first-phone.jpg)
 
 ## Anatomy
 
@@ -75,19 +75,19 @@ The best case: the wallet sheet comes up from the bottom. Buttons are full width
 
 ## The same job elsewhere
 
-- phone: The wallet itself: a stack of cards, the front one is used. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
-- phone: A slide or press that confirms money going out. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
+- phone: The wallet itself: a stack of cards, the front one is used. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/)
+- phone: A slide or press that confirms money going out. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/)
 - watch: Press the side button twice and hold the wrist to the reader.
 - desktop: A code on the screen, approved with the wallet of the phone.
 
 ## Also consider
 
-- [Payment method list](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
-- [Express wallet checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
-- [Saved cards with new card option](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/saved-card-picker.md): Pick a card you used before, renew its date, or add a new one.
-- Alternative to [Buy now button](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/buy-now-button.md) in Add to cart, buy now and pay buttons: Skips the cart: one check of address, card and total, then it is paid.
-- Alternative to [Donation pop-up in steps](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give/donation-pop-up.md) in Donation pages and forms: A small window over the page asks for amount, details and card, one step at a time.
-- Alternative to [Approve in bank app](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/approve-in-bank-app.md): Enter your mobile number, then approve the payment in your own bank app.
+- [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
+- [Express wallet checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
+- [Saved cards with new card option](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/saved-card-picker.md): Pick a card you used before, renew its date, or add a new one.
+- Alternative to [Buy now button](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/buy-now-button.md) in Add to cart, buy now and pay buttons: Skips the cart: one check of address, card and total, then it is paid.
+- Alternative to [Donation pop-up in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/donation-pop-up.md) in Donation pages and forms: A small window over the page asks for amount, details and card, one step at a time.
+- Alternative to [Approve in bank app](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/approve-in-bank-app.md): Enter your mobile number, then approve the payment in your own bank app.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A filled plus in the middle of the tab bar, the same on every screen.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps built around making one thing: posts, expenses, orders, scans, bookings.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press from anywhere in the app; In the middle: good for both hands; Covers nothing
 - Costs: Costs one place in the bar: four remain at most; It looks like a place but is an action; Apple advises against it; Usually only a plus, without words
 - Seen in: Social and payment apps with a create or scan button in the middle, Apple’s guidelines, which advise against actions in a tab bar
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/action-in-tab-bar.html (add `?state=order`, `?state=end`, `?state=form`, `?state=empty`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/previews/action-in-tab-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/previews/action-in-tab-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/action-in-tab-bar.html (add `?state=order`, `?state=end`, `?state=form`, `?state=empty`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/previews/action-in-tab-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/previews/action-in-tab-bar-phone.jpg)
 
 ## Anatomy
 
@@ -69,12 +69,12 @@ This is the phone form.
 
 ## The same job elsewhere
 
-- tablet: A filled button at the top of the sidebar. See [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
-- desktop: A filled button at the top of the sidebar, with a shortcut. See [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
-- phone: One button held and slid to a page or an action. See [Hold-and-Slide Thumb Button](https://mj1618.github.io/handfeel-ux-library/components/phone/thumb-hold-tab-dock/component.json): Hold one button at the bottom of the screen, slide out to a recent tab or page action, and let go to jump there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/thumb-hold-tab-dock/)
+- tablet: A filled button at the top of the sidebar. See [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+- desktop: A filled button at the top of the sidebar, with a shortcut. See [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+- phone: One button held and slid to a page or an action. See [Hold-and-Slide Thumb Button](https://mj1618.github.io/handfeel-ux-atlas/components/phone/thumb-hold-tab-dock/component.json): Hold one button at the bottom of the screen, slide out to a recent tab or page action, and let go to jump there. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/thumb-hold-tab-dock/)
 
 ## Also consider
 
-- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
-- [Floating action button (FAB)](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/floating-action-button.md): One round or rounded button that floats over the bottom right corner of the list.
-- [Speed dial (FAB menu)](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/speed-dial.md): A floating plus that opens three to six named actions above it.
+- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- [Floating action button (FAB)](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/floating-action-button.md): One round or rounded button that floats over the bottom right corner of the list.
+- [Speed dial (FAB menu)](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/speed-dial.md): A floating plus that opens three to six named actions above it.

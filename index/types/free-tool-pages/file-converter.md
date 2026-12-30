@@ -3,7 +3,7 @@
 
 Drop in one file, compare before and after, press Download.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Compress, convert, crop, clean or unlock one file: photos, PDFs, sound, video
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody understands it at once; Before and after side by side builds trust in the result; Can run in the browser, so private files stay private
 - Costs: Large files are slow on an old phone; Every setting you add makes the simple case slower
 - Seen in: Squoosh, CloudConvert, TinyPNG
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/file-converter.html (add `?state=result`, `?state=working`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/file-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/file-converter-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/file-converter.html (add `?state=result`, `?state=working`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/file-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/file-converter-phone.jpg)
 
 ## Anatomy
 
@@ -83,7 +83,7 @@ Pressing the zone opens photos and camera. Picture on top, 300 px high, settings
 
 ## Also consider
 
-- [Many files at once (batch converter)](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/batch-converter.md): Drop a pile of files; each has its own row, its own state and its own download.
-- [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
-- [File upload button](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
-- Alternative to [Two-pane converter, input left, result right](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/two-pane-converter.md): Paste on the left and the converted result stands on the right as you type.
+- [Many files at once (batch converter)](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/batch-converter.md): Drop a pile of files; each has its own row, its own state and its own download.
+- [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
+- [File upload button](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
+- Alternative to [Two-pane converter, input left, result right](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/two-pane-converter.md): Paste on the left and the converted result stands on the right as you type.

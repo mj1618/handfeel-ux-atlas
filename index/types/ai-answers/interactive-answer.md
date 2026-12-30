@@ -3,7 +3,7 @@
 
 The answer is one sentence and a live table you can filter, sort and act on.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: Assistants inside a product: orders, invoices, tickets, stock, bookings
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The next three questions are answered by pressing, not by asking; People act on the answer where they read it; A follow-up changes the table instead of writing everything again
 - Costs: Each kind of answer needs its own built component; The table scrolls away in a long chat; More to look at when one sentence was enough; The words of customers and older periods are not in the table
 - Seen in: Shopify Sidekick (charts from shop figures, report export), AI SDK (a component for each tool result)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/interactive-answer.html (add `?state=answering`, `?state=chosen`, `?state=none-left`, `?state=new-returns`, `?state=no-permission`, `?state=table-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/interactive-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/interactive-answer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/interactive-answer.html (add `?state=answering`, `?state=chosen`, `?state=none-left`, `?state=new-returns`, `?state=no-permission`, `?state=table-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/interactive-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/interactive-answer-phone.jpg)
 
 ## Anatomy
 
@@ -80,20 +80,20 @@ Each row becomes a card: name and number on top, main reason and percent below. 
 
 ## The same job elsewhere
 
-- phone: Rows as cards inside the chat, the action at the foot of the card. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- phone: Rows as cards inside the chat, the action at the foot of the card. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
 - email: A picture of the table with a link that opens it with the same filters.
 - voice: Says the sentence, then offers the first action: “Shall I pause the carafe?”.
 - car: Only the sentence is spoken; the table waits on the phone.
 
 ## Also consider
 
-- [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
-- [Assistant side panel](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
-- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Batch prompt table](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
-- Alternative to [Natural-language report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
-- Alternative to [Answer that shows what changed](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/what-changed-since-last-time.md): Ask the same question again and see then, now and the difference.
+- [AI chat answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
+- [Assistant side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Batch prompt table](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
+- Alternative to [Natural-language report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
+- Alternative to [Answer that shows what changed](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/what-changed-since-last-time.md): Ask the same question again and see then, now and the difference.
 
 ## Tested by agents, not by people
 

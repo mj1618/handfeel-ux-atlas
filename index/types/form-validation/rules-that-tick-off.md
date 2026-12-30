@@ -3,7 +3,7 @@
 
 The rules stand under the field and tick themselves off as you type.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: New passwords, and any single value that must meet three or more rules.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No failed first try; Shows how far off, so the next try is the last; Good news comes at once
 - Costs: Takes about a quarter of a phone screen for one field; Moving ticks can distract; Needs care with screen readers: live lists are easily too chatty
 - Seen in: Password rules shown up front, as recommended by Nielsen Norman Group, U.S. Web Design System had it as a component and is withdrawing it after accessibility tests
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/rules-that-tick-off.html (add `?state=untouched`, `?state=not-met`, `?state=all-met`, `?state=sent-empty`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/rules-that-tick-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/rules-that-tick-off-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/rules-that-tick-off.html (add `?state=untouched`, `?state=not-met`, `?state=all-met`, `?state=sent-empty`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/rules-that-tick-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/rules-that-tick-off-phone.jpg)
 
 ## Anatomy
 
@@ -81,9 +81,9 @@ The same order. The rules sit right under the field, so both are in view above t
 
 ## Also consider
 
-- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
-- [Cross-field validation](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/rules-between-fields.md): When two fields clash, one message joins both and offers ways to settle it.
-- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
+- [Cross-field validation](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/rules-between-fields.md): When two fields clash, one message joins both and offers ways to settle it.
+- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md): Let someone create an account and start using the product quickly.
 
 ## Tested by agents, not by people
 

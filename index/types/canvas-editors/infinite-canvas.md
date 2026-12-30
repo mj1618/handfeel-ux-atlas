@@ -3,7 +3,7 @@
 
 A very large surface with a small map, a list of frames and titles that stay readable.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans, process maps and research boards that several people only read or walk through.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The map shows where you are and moves you with one drag; Next and previous walk through it like slides; From far away only the titles are drawn, large enough to read
 - Costs: Needs frames with names that somebody looks after; The map covers a corner
 - Seen in: GitLab, React Flow
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/infinite-canvas.html (add `?state=far`, `?state=in-a-frame`, `?state=lost`, `?state=help`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/infinite-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/infinite-canvas-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/infinite-canvas.html (add `?state=far`, `?state=in-a-frame`, `?state=lost`, `?state=help`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/infinite-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/infinite-canvas-phone.jpg)
 
 ## Anatomy
 
@@ -68,10 +68,10 @@ Starts with the first frames large enough to press. Next and previous are at the
 
 ## The same job elsewhere
 
-- phone: The same moving and zooming on a map. See [Map controls](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
+- phone: The same moving and zooming on a map. See [Map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
 
 ## Also consider
 
-- [Whiteboard](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/whiteboard.md): An open surface for sticky notes, boxes and arrows that several people move at once.
-- [Map controls](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
-- [Workflow canvas](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+- [Whiteboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/whiteboard.md): An open surface for sticky notes, boxes and arrows that several people move at once.
+- [Map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
+- [Workflow canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.

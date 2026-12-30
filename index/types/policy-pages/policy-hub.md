@@ -3,7 +3,7 @@
 
 One page lists every policy with its purpose, its readers and its date.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies with more than about five documents, or with customers, partners and developers to serve
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One address to give out; People who do not know the name of the document find it by what it is for; One search through all of them; New dates stand out
 - Costs: One press more before you read a long document; Somebody has to keep dates and readers right; Does nothing for a text that is hard to read
 - Seen in: Shopify, Twilio, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/policy-hub.html (add `?state=for-developers`, `?state=searching`, `?state=nothing-found`, `?state=document-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/policy-hub.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/policy-hub-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/policy-hub.html (add `?state=for-developers`, `?state=searching`, `?state=nothing-found`, `?state=document-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/policy-hub.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/policy-hub-phone.jpg)
 
 ## Anatomy
 
@@ -77,18 +77,18 @@ Search, country and reader one below the other, readers as a select. Each row be
 
 ## The same job elsewhere
 
-- phone: In an app: Settings, About, then the same groups as a plain list. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- phone: In an app: Settings, About, then the same groups as a plain list. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - desktop: An About window with links that open the pages in the browser.
 - tv: One row in Settings with a code that opens the hub on the phone.
 
 ## Also consider
 
-- [Policy with table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
-- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- [Simple results list](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/simple-results-list.md) in Search results pages: One list, best match first, with three small menus to narrow it.
-- Alternative to [Cookies page](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/cookies-page.md): Names every cookie by kind, with a Yes or No beside each kind and one Save button.
-- Alternative to [Accessibility statement](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/accessibility-statement.md): What works, what does not yet and what to do instead, and how to tell you.
+- [Policy with table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
+- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Simple results list](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/simple-results-list.md) in Search results pages: One list, best match first, with three small menus to narrow it.
+- Alternative to [Cookies page](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/cookies-page.md): Names every cookie by kind, with a Yes or No beside each kind and one Save button.
+- Alternative to [Accessibility statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/accessibility-statement.md): What works, what does not yet and what to do instead, and how to tell you.
 
 ## Tested by agents, not by people
 

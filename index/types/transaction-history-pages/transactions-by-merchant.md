@@ -3,7 +3,7 @@
 
 One line per payee: how often, usual amount, twelve small bars and what comes next.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Finding forgotten subscriptions, price rises and payments that did not come
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: 1,096 payments become 35 lines; Shows what no list in time order shows: a price that went up, a payment that is missing; Name and category are set once for all payments of a payee
 - Costs: The order in time is gone; Needs clean names: the same shop under two names is two lines; Needs about four payments before it knows a rhythm
 - Seen in: Monzo (spending by merchant, beside categories), Rocket Money (regular charges and price rises)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/transactions-by-merchant.html (add `?state=payee-open`, `?state=price-went-up`, `?state=searched`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/previews/transactions-by-merchant.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/previews/transactions-by-merchant-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/transaction-history-pages/transactions-by-merchant.html (add `?state=payee-open`, `?state=price-went-up`, `?state=searched`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/transaction-history-pages/previews/transactions-by-merchant.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/transaction-history-pages/previews/transactions-by-merchant-phone.jpg)
 
 ## Anatomy
 
@@ -104,16 +104,16 @@ A line has the name, the total of the year, and one quiet line: "Monthly, $129.0
 
 ## The same job elsewhere
 
-- phone: Two lists: what comes next in the coming 30 days, and all payees. A price rise arrives as a notification. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- phone: Two lists: what comes next in the coming 30 days, and all payees. A price rise arrives as a notification. See [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - email: One mail when a price went up or a regular payment did not come, with both figures in the subject.
 - voice: "What do we pay for software every month?" gives the total and the number of subscriptions.
 
 ## Also consider
 
-- [Spending by category](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/spending-by-category.md): Categories with total and bar, largest first. Each opens to show its payments.
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- Alternative to [Payments by person](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/payments-by-person.md) in Banking: accounts, payments and cards: People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
+- [Spending by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/spending-by-category.md): Categories with total and bar, largest first. Each opens to show its payments.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- Alternative to [Payments by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/payments-by-person.md) in Banking: accounts, payments and cards: People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
 
 ## Tested by agents, not by people
 

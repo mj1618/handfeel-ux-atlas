@@ -3,7 +3,7 @@
 
 Fill in a short form on the left and watch the finished invoice on the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Small businesses and freelancers who send now and then and want to be sure of what the customer will see.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No surprise after sending; Shows the invoice, email and payment page; Ordinary form fields, so nothing to learn
 - Costs: Lines open one at a time, slower for long invoices; Everything is on the screen twice; On a phone the preview is behind a button
 - Seen in: Mercury
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/form-beside-the-paper.html (add `?state=empty`, `?state=errors`, `?state=many`, `?state=email`, `?state=payment-page`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/form-beside-the-paper.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/form-beside-the-paper-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/form-beside-the-paper.html (add `?state=empty`, `?state=errors`, `?state=many`, `?state=email`, `?state=payment-page`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/form-beside-the-paper.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/form-beside-the-paper-phone.jpg)
 
 ## Anatomy
 
@@ -82,13 +82,13 @@ Only the form. A bar at the bottom holds the amount due, Preview and Review and 
 
 ## Also consider
 
-- [WYSIWYG invoice editor](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/write-on-the-invoice.md): Click any part of the finished invoice and type there. There is no separate form.
-- [Full-page invoice form](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
-- [Form with live summary](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
-- [Product editor with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/beside-the-shop-page.md) in Product and variant editors: The form on the left, the shop page on the right. It changes while you type.
-- Alternative to [Send invoice panel](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/send-invoice-panel.md): The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
-- Alternative to [Invoice list with detail](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/invoice-list-with-detail.md) in Accounting screens: Invoices on the left; the chosen one beside it, with what is owed and what happened.
-- Alternative to [Print template editor](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
+- [WYSIWYG invoice editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/write-on-the-invoice.md): Click any part of the finished invoice and type there. There is no separate form.
+- [Full-page invoice form](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
+- [Form with live summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
+- [Product editor with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/beside-the-shop-page.md) in Product and variant editors: The form on the left, the shop page on the right. It changes while you type.
+- Alternative to [Send invoice panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/send-invoice-panel.md): The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
+- Alternative to [Invoice list with detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/invoice-list-with-detail.md) in Accounting screens: Invoices on the left; the chosen one beside it, with what is owed and what happened.
+- Alternative to [Print template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 
 ## Tested by agents, not by people
 

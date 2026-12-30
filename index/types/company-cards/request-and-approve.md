@@ -3,7 +3,7 @@
 
 Staff ask for a card or more money with a reason. The boss approves, changes or declines.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-cards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies where people have low limits and ask when they need more
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Low limits are safe, because more is one question away; The reason and the budget stand beside the buttons; Approve another amount avoids a no
 - Costs: Somebody has to answer fast, or people pay with their own money; Two screens to build, and messages between them; Too many small requests mean that the limit is wrong
 - Seen in: Ramp, Revolut Business
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/request-and-approve.html (add `?state=ask`, `?state=another-amount`, `?state=decline`, `?state=approved`, `?state=declined`, `?state=nothing-waiting`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/request-and-approve.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/request-and-approve-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/request-and-approve.html (add `?state=ask`, `?state=another-amount`, `?state=decline`, `?state=approved`, `?state=declined`, `?state=nothing-waiting`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/request-and-approve.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/request-and-approve-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ Two separate screens in real life. The demo has a switch for them. The three ans
 ## The same job elsewhere
 
 - phone: The request comes as a message with reason and amount; it opens the block with the three answers.
-- watch: Reason, amount, Approve or Later. Declining needs words, so it goes to the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- watch: Reason, amount, Approve or Later. Declining needs words, so it goes to the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 - email: The request with facts and a button to the page. Approve needs a sign-in.
 - chat: A card in the team chat with the same three answers, replaced by the result.
 
 ## Also consider
 
-- [Company card list](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/company-card-list.md): All cards in one table with spent and limit. Pick one to freeze it or change its limit.
-- [Auto-approval rules](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
-- [Forward to the person who pays](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/approve-then-pay.md) in Pay an invoice online: Check the invoice, add a note, and send it to a colleague who pays.
+- [Company card list](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/company-card-list.md): All cards in one table with spent and limit. Pick one to freeze it or change its limit.
+- [Auto-approval rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
+- [Forward to the person who pays](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/approve-then-pay.md) in Pay an invoice online: Check the invoice, add a note, and send it to a colleague who pays.

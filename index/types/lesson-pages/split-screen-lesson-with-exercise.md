@@ -3,7 +3,7 @@
 
 Explanation and task on the left, the place to do it on the right, answers at once.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Skills that can be done and checked on a screen: code, queries, spreadsheets, sums, languages, your own software
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Learning and doing happen in the same look; Every mistake gets its own explanation, straight away; Mistakes are harmless, so people try things; "Done" means that it was done
 - Costs: Expensive: each exercise needs its tests, hints and answers; Needs about 1,000 px. On a phone the two sides become a switch; Hard to use as a reference afterwards; People who are stuck leave, if the hints are weak
 - Seen in: SQLBolt, Real Python, Svelte tutorial
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/split-screen-lesson-with-exercise.html (add `?state=wrong`, `?state=hint`, `?state=solution`, `?state=right`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/previews/split-screen-lesson-with-exercise.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/previews/split-screen-lesson-with-exercise-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/split-screen-lesson-with-exercise.html (add `?state=wrong`, `?state=hint`, `?state=solution`, `?state=right`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/split-screen-lesson-with-exercise.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/split-screen-lesson-with-exercise-phone.jpg)
 
 ## Anatomy
 
@@ -84,17 +84,17 @@ A switch under the bar, "Read" and "Work", shows one side at a time. Each step o
 
 ## The same job elsewhere
 
-- tablet: Both sides in landscape, with the keyboard over the lower part. In portrait the task stands above the work. See [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
-- phone: Small exercises as cards, where one press or one short word is enough. See [Card-by-card lesson](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/card-by-card-lesson.md): One small step fills the screen; press Continue, and answer a question now and then.
+- tablet: Both sides in landscape, with the keyboard over the lower part. In portrait the task stands above the work. See [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
+- phone: Small exercises as cards, where one press or one short word is enough. See [Card-by-card lesson](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/card-by-card-lesson.md): One small step fills the screen; press Continue, and answer a question now and then.
 - terminal: The task is printed, the work is done in the shell itself, and a check command answers.
 - desktop: A panel beside the real program that watches the file and ticks off each step.
 
 ## Also consider
 
-- [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
-- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
-- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
-- [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
+- [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
+- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
+- [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
 
 ## Tested by agents, not by people
 

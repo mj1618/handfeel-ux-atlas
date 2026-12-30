@@ -3,7 +3,7 @@
 
 Pick a common repeat made from the date, such as every Tuesday, or open Custom.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Events, tasks, bills, reports: every product where something can repeat.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press for the usual rules; The menu teaches what is possible; Custom stays out of the way
 - Costs: Custom is a second screen; The menu must be made anew for each date
 - Seen in: Google Calendar
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/common-then-custom.html (add `?state=field-alone`, `?state=custom-open`, `?state=end-of-month`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/common-then-custom.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/common-then-custom-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/common-then-custom.html (add `?state=field-alone`, `?state=custom-open`, `?state=end-of-month`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/common-then-custom.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/common-then-custom-phone.jpg)
 
 ## Anatomy
 
@@ -79,9 +79,9 @@ The menu comes up from the bottom with rows of 44 px, and so does Custom, with C
 
 ## Also consider
 
-- [Repeat rule as a sentence](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/rule-as-a-sentence.md): Read the rule as one sentence and change any part of it.
-- [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
-- [Repeat typed in words](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/type-it-in-words.md): Type “every last friday” and see what was understood, with the next dates.
-- Alternative to [Weekday picker](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/weekday-picker.md): Seven buttons, one per day. Press the days you want.
-- Alternative to [This one, later ones or all](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/this-later-or-all.md): On saving, choose how far the change reaches and see the dates it changes.
-- Alternative to [Repeating task, counted from done](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/counted-from-done.md): Finish the task and it sets its own next date, counted from the day it was done.
+- [Repeat rule as a sentence](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/rule-as-a-sentence.md): Read the rule as one sentence and change any part of it.
+- [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
+- [Repeat typed in words](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/type-it-in-words.md): Type “every last friday” and see what was understood, with the next dates.
+- Alternative to [Weekday picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/weekday-picker.md): Seven buttons, one per day. Press the days you want.
+- Alternative to [This one, later ones or all](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/this-later-or-all.md): On saving, choose how far the change reaches and see the dates it changes.
+- Alternative to [Repeating task, counted from done](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/counted-from-done.md): Finish the task and it sets its own next date, counted from the day it was done.

@@ -3,7 +3,7 @@
 
 The box grows as you type and counts. Text over the limit is marked, not cut off.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Messages, descriptions, notes and bios of one to twenty lines, above all where people paste.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A long paste survives whole, so it can be shortened instead of typed again; You see all you wrote without scrolling in a small window; The counter is silent until it matters
 - Costs: Everything below moves down as the box grows; Marking the extra needs a copy of the text behind the box, which must match it exactly; The limit must be checked again on the server, counted in the same way
 - Seen in: GOV.UK Design System (typing past the limit is allowed, and the count can wait for a threshold)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/grows-and-counts.html (add `?state=in-a-form`, `?state=very-long`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/grows-and-counts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/grows-and-counts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/grows-and-counts.html (add `?state=in-a-form`, `?state=very-long`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/grows-and-counts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/grows-and-counts-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ Full width, 16 px text. The box grows to at most 44% of the screen height, so th
 ## The same job elsewhere
 
 - phone: The same box, growing to under half the screen.
-- phone: For a message that is faster to say than to type. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/)
+- phone: For a message that is faster to say than to type. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-atlas/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/hold-slide-lock-voice-note/)
 - watch: Dictate it and read it back; a limit is told as "too long, shorten it on your phone".
 
 ## Also consider
 
-- [Text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
-- [Textarea with templates](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/filled-from-a-template.md): Pick a ready-made text, then press Tab to jump from blank to blank.
-- [Message composers](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
-- [Text and block editors](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
-- Alternative to [Prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
-- Alternative to [Basic rich text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/rich-text-field.md) in Text and block editors: A text box with five buttons on top: bold, italic, two lists and link.
-- Alternative to [Field in several languages](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/one-text-per-language.md): One field keeps a text for each language, and marks what is missing or out of date.
+- [Text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- [Textarea with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/filled-from-a-template.md): Pick a ready-made text, then press Tab to jump from blank to blank.
+- [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
+- [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- Alternative to [Prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- Alternative to [Basic rich text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/rich-text-field.md) in Text and block editors: A text box with five buttons on top: bold, italic, two lists and link.
+- Alternative to [Field in several languages](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/one-text-per-language.md): One field keeps a text for each language, and marks what is missing or out of date.
 
 ## Tested by agents, not by people
 

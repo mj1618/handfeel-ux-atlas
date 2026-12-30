@@ -3,7 +3,7 @@
 
 First choose a type from a short page. The next page asks only what that type needs.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Requests, projects, issues and documents that come in three to about eight types with different fields
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No question that does not apply, so no "leave empty if"; Names, hints and rules can fit the type; Each type has its own address, to link to or to bookmark; No slower than a single column: a website took nine presses in both
 - Costs: One more page before the first field; A form and its hints to maintain for every type; A wrong choice shows only on the form, so changing the type has to be safe
 - Seen in: GitHub (issue templates), Shopify (order documents), Jira Service Management (request types), Salesforce (record types)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/pick-the-kind-first.html (add `?state=website`, `?state=website-care`, `?state=type-changed`, `?state=errors`, `?state=created`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/pick-the-kind-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/pick-the-kind-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/pick-the-kind-first.html (add `?state=website`, `?state=website-care`, `?state=type-changed`, `?state=errors`, `?state=created`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/pick-the-kind-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/pick-the-kind-first-phone.jpg)
 
 ## Anatomy
 
@@ -91,17 +91,17 @@ Two full screens. The rows take the full width and all seven fit without scrolli
 ## The same job elsewhere
 
 - phone: Two screens: a list of large rows, then the form. With four types or fewer the list can be a sheet from the bottom that the New button opens.
-- desktop: "New website project" typed in the command menu skips the page of types and opens the form. See [Multi-step command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/step-by-step-command.md) in Launchers and command menus: Pick a command, and the same box asks for each detail in turn.
-- kiosk: The types lie open as large tiles. One touch, then at most one or two questions. See [Choose a service at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/selects-on-kiosk/component.json): All choices lie open as large tiles; one touch, at most one more question, and your number is printed. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/selects-on-kiosk/)
+- desktop: "New website project" typed in the command menu skips the page of types and opens the form. See [Multi-step command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/step-by-step-command.md) in Launchers and command menus: Pick a command, and the same box asks for each detail in turn.
+- kiosk: The types lie open as large tiles. One touch, then at most one or two questions. See [Choose a service at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/selects-on-kiosk/component.json): All choices lie open as large tiles; one touch, at most one more question, and your number is printed. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/selects-on-kiosk/)
 - voice: "What type of project?" first, with three examples. The answer decides the next questions.
 
 ## Also consider
 
-- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
-- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
-- [Step-by-step product form](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/category-first-steps.md) in Product and variant editors: Choose the category first. It decides which details the next steps ask for.
-- [Template categories sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-categories-sidebar.md) in Template gallery pages: Purposes at the left; the chosen one lists its templates with a line on when to use each.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
+- [Step-by-step product form](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/category-first-steps.md) in Product and variant editors: Choose the category first. It decides which details the next steps ask for.
+- [Template categories sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-categories-sidebar.md) in Template gallery pages: Purposes at the left; the chosen one lists its templates with a line on when to use each.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 
 ## Tested by agents, not by people
 

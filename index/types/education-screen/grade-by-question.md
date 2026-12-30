@@ -3,7 +3,7 @@
 
 One question, all answers. Those that say the same are in one group and get points together.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/education-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tests with short written answers and classes of 15 to several hundred
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Twenty answers become five decisions; The same answer always gets the same points; Shows which question was too hard
 - Costs: A wrong grouping gives wrong points to several people, so groups must be opened and checked; You do not see the student behind the answers; Needs text that a computer can compare
 - Seen in: Gradescope, Moodle
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/grade-by-question.html (add `?state=group-open`, `?state=question-done`, `?state=nothing-alike`, `?state=all-marked`, `?state=released`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/previews/grade-by-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/previews/grade-by-question-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/education-screen/grade-by-question.html (add `?state=group-open`, `?state=question-done`, `?state=nothing-alike`, `?state=all-marked`, `?state=released`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/education-screen/previews/grade-by-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/education-screen/previews/grade-by-question-phone.jpg)
 
 ## Anatomy
 
@@ -81,13 +81,13 @@ The list of questions becomes a select at the top. Each group is a card with its
 
 ## The same job elsewhere
 
-- phone: One group fills the screen, four point buttons at the bottom, then the next. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
-- desktop: For hundreds of answers: check a sample of a group until you can trust the rest. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
-- tablet: Questions left, groups right. An answer is dragged into another group. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
+- phone: One group fills the screen, four point buttons at the bottom, then the next. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
+- desktop: For hundreds of answers: check a sample of a group until you can trust the rest. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/)
+- tablet: Questions left, groups right. An answer is dragged into another group. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/)
 
 ## Also consider
 
-- [Grading workspace](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/grading-workspace.md): One student's work beside the criteria. Give points, comment on the words, go to the next.
-- [Full test with question navigator](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/test-with-question-navigator.md) in Quizzes and tests: One question, beside it a numbered map of all: answered, open, marked. Hand in once.
-- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Grading workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/grading-workspace.md): One student's work beside the criteria. Give points, comment on the words, go to the next.
+- [Full test with question navigator](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/test-with-question-navigator.md) in Quizzes and tests: One question, beside it a numbered map of all: answered, open, marked. Hand in once.
+- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.

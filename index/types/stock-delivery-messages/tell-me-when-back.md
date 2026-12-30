@@ -3,7 +3,7 @@
 
 Sold out turns the buy button into a request for one email about this version.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sizes and colours that come and go, when no date can be promised.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to come back and look; Shows you what people really want; Easy to add beside "Sold out"
 - Costs: No sale today, and many buy elsewhere; Twelve pieces and forty emails: most come too late; Needs an address, and trust that only one email comes
 - Seen in: WooCommerce Back In Stock Notifications
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/tell-me-when-back.html (add `?state=form`, `?state=error`, `?state=asked`, `?state=back`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/previews/tell-me-when-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/previews/tell-me-when-back-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/tell-me-when-back.html (add `?state=form`, `?state=error`, `?state=asked`, `?state=back`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/previews/tell-me-when-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/previews/tell-me-when-back-phone.jpg)
 
 ## Anatomy
 
@@ -80,9 +80,9 @@ Email keyboard opens with the field. In an app, ask for a notification instead o
 
 ## Also consider
 
-- [Back order and pre-order](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/order-now-arrives-later.md): Sold out or not out yet: order today, with the arrival day and payment day shown.
-- [Price and stock watch list](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/price-and-stock-watch-list.md) in Saved items and wish list pages: Shows what each thing cost when saved and costs now, and tells you at your price.
-- [Add to cart button](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/add-to-cart-button.md) in Add to cart, buy now and pay buttons: Says Adding, then Added, and the number on the cart goes up.
-- Alternative to [Abandoned cart email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/left-cart-reminder.md) in Newsletters and promotion emails: Shows the things left in the cart with the total, and one button back to it.
-- Alternative to [New products email with a product grid](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/new-products-email.md) in Newsletters and promotion emails: Six products in two columns, each with a picture, one line and its price.
-- Alternative to [Substitution preferences](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/substitution-preferences.md) in Gifts, tips and other basket choices: One rule for the whole order, and a second choice only for items that often run out.
+- [Back order and pre-order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/order-now-arrives-later.md): Sold out or not out yet: order today, with the arrival day and payment day shown.
+- [Price and stock watch list](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/price-and-stock-watch-list.md) in Saved items and wish list pages: Shows what each thing cost when saved and costs now, and tells you at your price.
+- [Add to cart button](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/add-to-cart-button.md) in Add to cart, buy now and pay buttons: Says Adding, then Added, and the number on the cart goes up.
+- Alternative to [Abandoned cart email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/left-cart-reminder.md) in Newsletters and promotion emails: Shows the things left in the cart with the total, and one button back to it.
+- Alternative to [New products email with a product grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/new-products-email.md) in Newsletters and promotion emails: Six products in two columns, each with a picture, one line and its price.
+- Alternative to [Substitution preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/substitution-preferences.md) in Gifts, tips and other basket choices: One rule for the whole order, and a second choice only for items that often run out.

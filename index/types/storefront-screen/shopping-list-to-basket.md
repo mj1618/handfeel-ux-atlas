@@ -3,7 +3,7 @@
 
 Paste a list in your own words. Each line becomes a product; correct what is wrong.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Groceries, office supplies and hardware: ten or more things that people already have on a list.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One paste instead of a search per product; Amounts such as "2 kg" and "x3" are understood; Doubts are asked about, not guessed
 - Costs: Wrong matches must be spotted by the person; Good matching needs synonyms and care; An empty text field gives newcomers no idea of the range
 - Seen in: Instacart shopping lists, Staples Same-Day
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/shopping-list-to-basket.html (add `?state=empty`, `?state=all-found`, `?state=nothing-found`, `?state=added`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/previews/shopping-list-to-basket.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/previews/shopping-list-to-basket-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/storefront-screen/shopping-list-to-basket.html (add `?state=empty`, `?state=all-found`, `?state=nothing-found`, `?state=added`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/storefront-screen/previews/shopping-list-to-basket.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/storefront-screen/previews/shopping-list-to-basket-phone.jpg)
 
 ## Anatomy
 
@@ -82,15 +82,15 @@ After finding, the list folds to "Your list, 6 lines" with Edit list. The writte
 ## The same job elsewhere
 
 - phone: Paste from a message, or read a photo of a written list, then correct the lines.
-- phone: One line that is asked about when it could mean two things. See [Ask-or-Guess Line](https://mj1618.github.io/handfeel-ux-library/components/phone/ask-or-guess-line/component.json): Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/ask-or-guess-line/)
+- phone: One line that is asked about when it could mean two things. See [Ask-or-Guess Line](https://mj1618.github.io/handfeel-ux-atlas/components/phone/ask-or-guess-line/component.json): Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/ask-or-guess-line/)
 - voice: Say the things one after another; only doubts are asked back.
 - home: The list on the fridge screen is sent to the shop with one press.
 
 ## Also consider
 
-- [Quick order form](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
-- [Product listing with cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/product-listing-with-cart-drawer.md): Filter a grid of products. Add one, and the basket slides in with the total.
-- [Reorder home page](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/reorder-home-page.md): The shop opens with your last order filled in. Change the numbers and send it.
+- [Quick order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
+- [Product listing with cart drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/product-listing-with-cart-drawer.md): Filter a grid of products. Add one, and the basket slides in with the total.
+- [Reorder home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/reorder-home-page.md): The shop opens with your last order filled in. Change the numbers and send it.
 
 ## Tested by agents, not by people
 

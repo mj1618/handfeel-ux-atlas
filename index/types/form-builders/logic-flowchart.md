@@ -3,7 +3,7 @@
 
 The form drawn as boxes, with a line from each answer to what comes next.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Triage, quotes, applications and quizzes where answers lead to different questions or endings.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Dead ends and unreachable questions are visible; Try it lights the way one person takes; The layout is always tidy, nobody arranges boxes
 - Costs: Not for writing questions, it needs an editor beside it; Large forms need zooming; Little use on a phone, so a list has to exist too
 - Seen in: Typeform, Qualtrics
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/logic-flowchart.html (add `?state=one-path`, `?state=selected`, `?state=dead-end`, `?state=path`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/logic-flowchart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/logic-flowchart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/logic-flowchart.html (add `?state=one-path`, `?state=selected`, `?state=dead-end`, `?state=path`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/previews/logic-flowchart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-builders/previews/logic-flowchart-phone.jpg)
 
 ## Anatomy
 
@@ -85,7 +85,7 @@ Opens as the list; the map is one press away and moves with a finger. Settings a
 
 ## Also consider
 
-- [Workflow canvas](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
-- [Vertical step builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
-- [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/drag-and-drop-builder.md): Drag questions from the left onto the real form, and set the chosen one at the right.
+- [Workflow canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+- [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
+- [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/drag-and-drop-builder.md): Drag questions from the left onto the real form, and set the chosen one at the right.

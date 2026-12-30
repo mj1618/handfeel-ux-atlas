@@ -3,7 +3,7 @@
 
 The message appears under a field when you leave it, and goes once it is right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: Most forms where every field has a clear rule of its own.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Fixed while the answer is still in mind; The message is where the eyes are; Can suggest the likely answer in one press
 - Costs: Interrupts people who fill in first and check later; The form grows by a line per message, so Save moves; Useless for a problem that is off the screen
 - Seen in: Cloudscape forms (AWS): on leaving, then on each key while wrong, Shop checkouts reviewed by Baymard
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/beside-each-field.html (add `?state=clean`, `?state=fixed`, `?state=several-wrong`, `?state=server-refused`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/beside-each-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/beside-each-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/beside-each-field.html (add `?state=clean`, `?state=fixed`, `?state=several-wrong`, `?state=server-refused`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/beside-each-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/beside-each-field-phone.jpg)
 
 ## Anatomy
 
@@ -84,19 +84,19 @@ One column, message under its field. Short fields such as postcode may stay two 
 ## The same job elsewhere
 
 - phone: The same, but check on Next on the keyboard too, and keep the message above the keyboard.
-- phone: Card details check each part as it is completed and move on by themselves. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/)
+- phone: Card details check each part as it is completed and move on by themselves. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-atlas/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/single-line-card-field/)
 - voice: Read the value back at once and offer the likely one: I heard 300 days. Did you mean 30?.
 
 ## Also consider
 
-- [Error summary with links](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/list-that-jumps.md): After Save, a list at the top names every problem and links to its field.
-- [Requirements checklist](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/rules-that-tick-off.md): The rules stand under the field and tick themselves off as you type.
-- [Live availability check](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/checks-while-you-type.md) in Text fields: Pause typing and the field says "free" or "taken", and offers free ones.
-- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
-- [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/duplicate-check.md): Existing records that match appear beside the form as you type. Pick one instead.
-- Alternative to [Text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
-- Alternative to [Save and Cancel buttons](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/save-button.md) in Saving changes: Save and Cancel stand under the form. The result appears right beside them.
-- Alternative to [Required and optional marks](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/required-and-optional-marks.md) in Field labels, help text and required marks: A star, the word “optional”, both in words, or one line for the whole form.
+- [Error summary with links](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/list-that-jumps.md): After Save, a list at the top names every problem and links to its field.
+- [Requirements checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/rules-that-tick-off.md): The rules stand under the field and tick themselves off as you type.
+- [Live availability check](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/checks-while-you-type.md) in Text fields: Pause typing and the field says "free" or "taken", and offers free ones.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
+- [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/duplicate-check.md): Existing records that match appear beside the form as you type. Pick one instead.
+- Alternative to [Text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- Alternative to [Save and Cancel buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/save-button.md) in Saving changes: Save and Cancel stand under the form. The result appears right beside them.
+- Alternative to [Required and optional marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels/required-and-optional-marks.md) in Field labels, help text and required marks: A star, the word “optional”, both in words, or one line for the whole form.
 
 ## Tested by agents, not by people
 

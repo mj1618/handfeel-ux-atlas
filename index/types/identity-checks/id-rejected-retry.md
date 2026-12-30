@@ -3,7 +3,7 @@
 
 Shows on your own photo what was wrong, what to change, and another way.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product that checks documents. A part of honest people is refused at first.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People repair the right thing at the first new try; Another way is on the same page; Fewer calls about "failed" checks
 - Costs: Needs exact reasons from the check; Tells cheats what was noticed, so keep fraud reasons general
 - Seen in: Stripe, Airbnb
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/id-rejected-retry.html (add `?state=expired`, `?state=other-name`, `?state=no-tries-left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/id-rejected-retry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/id-rejected-retry-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/id-rejected-retry.html (add `?state=expired`, `?state=other-name`, `?state=no-tries-left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/id-rejected-retry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/id-rejected-retry-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ Both photos stay side by side, small. The button comes right after them, before 
 
 ## Also consider
 
-- [Verification pending](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/verification-pending.md): Shows since when we check, until when, what you can do now and what waits.
-- [ID photo capture](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-photo-capture.md): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
-- [Partial submit with held rows](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
-- Alternative to [Business verification checklist](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/business-verification-checklist.md) in Selling something: What is due now and by when, what can wait, and what you can already do.
+- [Verification pending](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/verification-pending.md): Shows since when we check, until when, what you can do now and what waits.
+- [ID photo capture](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-photo-capture.md): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
+- [Partial submit with held rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
+- Alternative to [Business verification checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/business-verification-checklist.md) in Selling something: What is due now and by when, what can wait, and what you can already do.

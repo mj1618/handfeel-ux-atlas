@@ -3,7 +3,7 @@
 
 Select words or a picture and a small bar of tools appears right above.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/toolbars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Reading and writing pages where formatting, links and comments come now and then.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The page is clean until it is needed; The tools are where the eyes and the pointer already are; No row to make room for
 - Costs: Nobody sees the tools before selecting something; Covers the line above; Needs a second way for keyboard and touch, and for undo, print and all that needs no selection
 - Seen in: Notion, Tiptap, as the bubble menu
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/appears-at-the-selection.html (add `?state=nothing-selected`, `?state=near-edge`, `?state=picture`, `?state=link`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/previews/appears-at-the-selection.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/previews/appears-at-the-selection-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/appears-at-the-selection.html (add `?state=nothing-selected`, `?state=near-edge`, `?state=picture`, `?state=link`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/appears-at-the-selection.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/appears-at-the-selection-phone.jpg)
 
 ## Anatomy
 
@@ -85,11 +85,11 @@ The bar is fixed at the bottom, above the keyboard, because the phone puts its o
 
 ## Also consider
 
-- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
-- [Contextual toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
-- [Right-click context menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/right-click-where-you-are.md) in Menus: Right-click a row, or several selected rows, and the menu opens at the pointer.
-- [Basic toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/basic-toolbar.md): One row of grouped tools above the content. All of them are always in sight.
-- Alternative to [Smart guides](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/smart-guides.md) in Canvas, whiteboard and drawing editors: Lines appear while you drag, when edges, centres or gaps agree, and it snaps there.
+- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
+- [Contextual toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
+- [Right-click context menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/right-click-where-you-are.md) in Menus: Right-click a row, or several selected rows, and the menu opens at the pointer.
+- [Basic toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/basic-toolbar.md): One row of grouped tools above the content. All of them are always in sight.
+- Alternative to [Smart guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/smart-guides.md) in Canvas, whiteboard and drawing editors: Lines appear while you drag, when edges, centres or gaps agree, and it snaps there.
 
 ## Tested by agents, not by people
 

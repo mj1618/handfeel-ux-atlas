@@ -3,7 +3,7 @@
 
 The site never asks. A switch on the settings page brings the browser’s question.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md
 Rebuild it with the product's own components. 
 
 - Best for: Notifications for regular users, tools people live in, and sites that want no pop-ups at all.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody is interrupted, and nearly nobody blocks; On, off and a test in one place; Shows which devices are on
 - Costs: Few people find it by themselves; Useless for things needed now, such as a camera; The switch has to agree with the browser at all times
 - Seen in: HelpDesk: list of browsers with a test, The settings panel and the switch in the page foot described on web.dev
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/settings-switch.html (add `?state=browser-asks`, `?state=on`, `?state=blocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/previews/settings-switch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/previews/settings-switch-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/device-permission-prompts/settings-switch.html (add `?state=browser-asks`, `?state=on`, `?state=blocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/device-permission-prompts/previews/settings-switch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/device-permission-prompts/previews/settings-switch-phone.jpg)
 
 ## Anatomy
 
@@ -72,14 +72,14 @@ The switch fills the width with its words at the left. The side menu becomes a l
 
 ## The same job elsewhere
 
-- phone: A row in the settings that opens the system page for the app. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- phone: A row in the settings that opens the system page for the app. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
 - watch: Follows the phone, with one switch for "also on the watch".
 
 ## Also consider
 
-- [Notification switch list](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
-- [Notification matrix](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/grid-of-kinds.md) in Notification preferences: A table: kinds of notifications down, channels across, a box where they meet.
-- [Pre-permission prompt](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-permission-prompt.md): Your own panel says what for, with Not now. Only a yes brings the browser’s question.
+- [Notification switch list](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
+- [Notification matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/grid-of-kinds.md) in Notification preferences: A table: kinds of notifications down, channels across, a box where they meet.
+- [Pre-permission prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/pre-permission-prompt.md): Your own panel says what for, with Not now. Only a yes brings the browser’s question.
 
 ## Tested by agents, not by people
 

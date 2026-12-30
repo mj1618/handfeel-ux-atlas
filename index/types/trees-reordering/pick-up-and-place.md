@@ -3,7 +3,7 @@
 
 Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md
 Rebuild it with the product's own components. 
 
 - Best for: Moving several rows a long way in lists of 30 to 300, also for people who cannot or do not like to drag
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Rows from different places go together in one move; Free to scroll and look before deciding; Large targets: every gap is as tall as a row
 - Costs: Three presses at least; The list changes its look while placing, which needs a clear way out; Less known than dragging, so the bar has to say what to do
 - Seen in: Kendo UI grid (click-move-click)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/pick-up-and-place.html (add `?state=ticking`, `?state=nothing-ticked`, `?state=one`, `?state=placed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/pick-up-and-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/pick-up-and-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/pick-up-and-place.html (add `?state=ticking`, `?state=nothing-ticked`, `?state=one`, `?state=placed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/previews/pick-up-and-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/previews/pick-up-and-place-phone.jpg)
 
 ## Anatomy
 
@@ -75,18 +75,18 @@ The same two steps and no holding, which makes it steadier than dragging. Gaps a
 ## The same job elsewhere
 
 - phone: The same two taps.
-- tablet: Hold one, tap more, then drop the pile. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
+- tablet: Hold one, tap more, then drop the pile. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/)
 - tv: OK picks up, arrows go from gap to gap, OK sets down.
 - terminal: Cut lines, move the cursor, paste.
-- Equivalent to [Layers panel](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/layers-panel.md) in Canvas, whiteboard and drawing editors: Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.
+- Equivalent to [Layers panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/layers-panel.md) in Canvas, whiteboard and drawing editors: Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.
 
 ## Also consider
 
-- [Numbered position input](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/type-the-position.md): Every row has its number in a field. Type another number to send it there.
-- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
-- [Move-to dialog](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
-- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- Alternative to [Whiteboard with steps](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/workshop-board.md) in Canvas, whiteboard and drawing editors: A board that leads a group: write alone, sort together, vote, then decide who does what.
+- [Numbered position input](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/type-the-position.md): Every row has its number in a field. Type another number to send it there.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
+- [Move-to dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Whiteboard with steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/workshop-board.md) in Canvas, whiteboard and drawing editors: A board that leads a group: write alone, sort together, vote, then decide who does what.
 
 ## Tested by agents, not by people
 

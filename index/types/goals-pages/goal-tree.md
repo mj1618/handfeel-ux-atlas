@@ -3,7 +3,7 @@
 
 Goals as an indented table: open a company goal to see the teams and people below it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies of 30 to 500 people where each team and some people have goals that should serve a company goal.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Many goals in a form everybody knows from files; Choose a person and see only the way from them to the top; A closed goal still says how many below it are behind; Loose goals are listed, not lost
 - Costs: A goal can have only one parent; The numbers are one press away; Deep trees push names to the right on a phone
 - Seen in: GitLab
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/goal-tree.html (add `?state=one-person`, `?state=behind`, `?state=closed`, `?state=one-goal`, `?state=all-connected`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/goal-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/goal-tree-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/goal-tree.html (add `?state=one-person`, `?state=behind`, `?state=closed`, `?state=one-goal`, `?state=all-connected`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goal-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goal-tree-phone.jpg)
 
 ## Anatomy
 
@@ -73,10 +73,10 @@ Rows of two lines: the name, then bar, percentage and state. 18 px per level. Th
 ## The same job elsewhere
 
 - phone: Start from my goals, with the way up as a line of links above each.
-- desktop: The same tree for people and teams. See [Org chart](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.
+- desktop: The same tree for people and teams. See [Org chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.
 
 ## Also consider
 
-- [Goal map with lines between goals](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/goal-map.md): Goals as boxes joined by lines, company on top; drag a loose goal onto the one it helps.
-- [Goals and key results list (OKR)](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/goals-and-key-results.md): Each goal lists its measured results: from, to, now, and whether it is on track.
-- [Org chart](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.
+- [Goal map with lines between goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goal-map.md): Goals as boxes joined by lines, company on top; drag a loose goal onto the one it helps.
+- [Goals and key results list (OKR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goals-and-key-results.md): Each goal lists its measured results: from, to, now, and whether it is on track.
+- [Org chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.

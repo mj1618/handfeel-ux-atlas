@@ -3,7 +3,7 @@
 
 A coloured band and edge say you are in test mode or viewing as a customer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Test data, viewing as a customer, an old version: places where pressing means something else than usual.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody mistakes test for real; The way out is always in the same place; Support sees what the customer sees
 - Costs: Takes 52 px on every page; Behind the band, mails and jobs must be stopped as well
 - Seen in: Stripe, with a banner in a sandbox, Zendesk, with Revert to your identity at the top
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/marked-mode.html (add `?state=view-as`, `?state=ended`, `?state=live`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/marked-mode.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/marked-mode-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/marked-mode.html (add `?state=view-as`, `?state=ended`, `?state=live`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/marked-mode.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/marked-mode-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ The band is 64 px, in two lines, stays on top while scrolling, and Leave is 44 p
 
 ## Also consider
 
-- [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
-- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
-- [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
-- Alternative to [Switch to act for someone](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/switch-to-act-for-someone.md) in Apps and people with access: Choose a person you act for. A bar says so until you switch back, and work is signed for both.
+- [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
+- [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- Alternative to [Switch to act for someone](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/switch-to-act-for-someone.md) in Apps and people with access: Choose a person you act for. A bar says so until you switch back, and work is signed for both.
 
 ## Tested by agents, not by people
 

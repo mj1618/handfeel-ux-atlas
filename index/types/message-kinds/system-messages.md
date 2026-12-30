@@ -3,7 +3,7 @@
 
 Joins, new names, pins and calls as one quiet centred line between the messages.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every group chat, and tickets where the history matters.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The history is in one place; Cannot be mistaken for somebody speaking; Takes one line
 - Costs: Clutters busy rooms unless it is folded; Easily overlooked
 - Seen in: Discord
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/system-messages.html (add `?state=unfolded`, `?state=many-join`, `?state=without-joins`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/system-messages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/system-messages-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/system-messages.html (add `?state=unfolded`, `?state=many-join`, `?state=without-joins`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/system-messages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/system-messages-phone.jpg)
 
 ## Anatomy
 
@@ -65,7 +65,7 @@ The same. The icon runs with the text, and buttons go to their own line.
 
 ## The same job elsewhere
 
-- phone: The same lines. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
+- phone: The same lines. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/)
 - watch: Left out, except a missed call.
 - terminal: Lines starting with --.
 - tablet: The same lines.
@@ -73,5 +73,5 @@ The same. The icon runs with the text, and buttons go to their own line.
 
 ## Also consider
 
-- [Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.

@@ -3,7 +3,7 @@
 
 Read about the event on the left; date, price and button stay in a box on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Paid or limited events on one date: talks, classes, concerts, fairs, one-day conferences
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The price and the button are in view at any point of the page; Everything needed to decide is in one small place; The same box can say sold out, moved, cancelled, over, or show the ticket; Everybody knows it from shops; One more person is one press on the number
 - Costs: On a phone the box pushes the story down, and a bar is needed later on; Several kinds of ticket make the box tall; more than about five need their own step; The programme starts a screen down, so weak for events with many sessions
 - Seen in: Luma (registration box, turns into a wait list), Humanitix (date, venue, tickets, refund policy)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/event-details-with-ticket-box.html (add `?state=few-left`, `?state=sold-out`, `?state=booked`, `?state=moved`, `?state=called-off`, `?state=over`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/previews/event-details-with-ticket-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/previews/event-details-with-ticket-box-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-pages/event-details-with-ticket-box.html (add `?state=few-left`, `?state=sold-out`, `?state=booked`, `?state=moved`, `?state=called-off`, `?state=over`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-pages/previews/event-details-with-ticket-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-pages/previews/event-details-with-ticket-box-phone.jpg)
 
 ## Anatomy
 
@@ -99,21 +99,21 @@ One column: a lower picture, title and lead, then the box at full width, then th
 
 ## The same job elsewhere
 
-- phone: After booking, the ticket goes to the phone’s wallet and comes up near the hall on the day. See [Ticket wallet](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
+- phone: After booking, the ticket goes to the phone’s wallet and comes up near the hall on the day. See [Ticket wallet](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
 - watch: Only the ticket code, with hall and door time, two hours before the start.
-- email: The ticket code, date, place and calendar file in the first screen of the mail. See [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-ticket.md) in Order confirmation and thank-you pages: Your tickets with their codes, or your download, are right on the page.
+- email: The ticket code, date, place and calendar file in the first screen of the mail. See [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-with-ticket.md) in Order confirmation and thank-you pages: Your tickets with their codes, or your download, are right on the page.
 - kiosk: At the door: scan the code or say the name; buy a ticket with a card if there are places.
 
 ## Also consider
 
-- [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/dates-list-for-a-repeating-event.md): One description and a row for every date, each with places left and its own button.
-- [Schedule-first event page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/schedule-first-event-page.md): The programme by time and room fills the page; mark the talks you want.
-- [Seat map picker](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/place-on-a-plan.md) in Booking pages and time slots: Pick a numbered seat, table or desk on a plan of the room, or from a list.
-- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listings: search and pages: Pictures on top, text below, and a box beside it with your dates and the total.
-- [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-ticket.md) in Order confirmation and thank-you pages: Your tickets with their codes, or your download, are right on the page.
-- Alternative to [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/rows-with-counters.md) in Ticket type and quantity pickers: One row for each kind: who it is for, the price, and minus and plus. The total follows.
-- Alternative to [Add to calendar button](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/add-to-calendar.md): One button opens a short menu: your web calendar, a calendar file, or follow all dates.
-- Alternative to [Public booking page](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
+- [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/dates-list-for-a-repeating-event.md): One description and a row for every date, each with places left and its own button.
+- [Schedule-first event page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/schedule-first-event-page.md): The programme by time and room fills the page; mark the talks you want.
+- [Seat map picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/place-on-a-plan.md) in Booking pages and time slots: Pick a numbered seat, table or desk on a plan of the room, or from a list.
+- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listings: search and pages: Pictures on top, text below, and a box beside it with your dates and the total.
+- [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-with-ticket.md) in Order confirmation and thank-you pages: Your tickets with their codes, or your download, are right on the page.
+- Alternative to [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/rows-with-counters.md) in Ticket type and quantity pickers: One row for each kind: who it is for, the price, and minus and plus. The total follows.
+- Alternative to [Add to calendar button](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/add-to-calendar.md): One button opens a short menu: your web calendar, a calendar file, or follow all dates.
+- Alternative to [Public booking page](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
 
 ## Tested by agents, not by people
 

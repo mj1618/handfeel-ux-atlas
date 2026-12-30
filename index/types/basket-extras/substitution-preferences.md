@@ -3,7 +3,7 @@
 
 One rule for the whole order, and a second choice only for items that often run out.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groceries, flowers, parts: anything packed later from changing stock
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press covers every item; Only risky items ask for more; Everybody knows what will happen
 - Costs: Needs good matches per item; A rule set by default can go unnoticed; Wrong matches cost trust
 - Seen in: Kroger, Erewhon, Instacart, Walmart
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/substitution-preferences.html (add `?state=mixed`, `?state=leave-out`, `?state=nothing-at-risk`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/substitution-preferences.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/substitution-preferences-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/substitution-preferences.html (add `?state=mixed`, `?state=leave-out`, `?state=nothing-at-risk`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/substitution-preferences.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/substitution-preferences-phone.jpg)
 
 ## Anatomy
 
@@ -71,12 +71,12 @@ Rule first, items below it. The open item is in the page. With more than 5 match
 
 ## The same job elsewhere
 
-- phone: The matches of an item in a sheet with pictures. See [Select in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/selects-on-phone/component.json): Press a row, slide to the choice and let go; long lists open a page with search and letters. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/selects-on-phone/)
+- phone: The matches of an item in a sheet with pictures. See [Select in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/selects-on-phone/component.json): Press a row, slide to the choice and let go; long lists open a page with search and letters. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/selects-on-phone/)
 - voice: “Oat milk may be sold out. Is almond milk all right?”.
 - kiosk: For the packer: a scan shows what the customer chose instead.
 
 ## Also consider
 
-- [Approve replacements while they pack](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/approve-replacements.md): The packer suggests something else in a chat, and you press yes, another one, or leave it out.
-- [Cart with issue resolution](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/sorts-out-trouble.md) in Shopping carts: What changed since last time stands on top, each with buttons that settle it.
-- [Back in stock alert](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.
+- [Approve replacements while they pack](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/approve-replacements.md): The packer suggests something else in a chat, and you press yes, another one, or leave it out.
+- [Cart with issue resolution](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/sorts-out-trouble.md) in Shopping carts: What changed since last time stands on top, each with buttons that settle it.
+- [Back in stock alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.

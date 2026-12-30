@@ -3,7 +3,7 @@
 
 After the order arrives, choose an amount and move it between the people who helped.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Deliveries, rides, restaurants and salons where several people serve
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People tip for what really happened; Each person is seen and named; Can be ignored without a press
 - Costs: Fewer people tip than at the checkout; The card must stay usable for a week; Naming staff needs their agreement
 - Seen in: Uber
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/tip-after-service.html (add `?state=nothing-chosen`, `?state=other-amount`, `?state=given`, `?state=too-late`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/tip-after-service.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/tip-after-service-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/tip-after-service.html (add `?state=nothing-chosen`, `?state=other-amount`, `?state=given`, `?state=too-late`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/tip-after-service.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/tip-after-service-phone.jpg)
 
 ## Anatomy
 
@@ -74,11 +74,11 @@ Made for it: opens from the delivery message. Four amounts in a row, people belo
 ## The same job elsewhere
 
 - phone: Opened from the notification “Your order is here”.
-- watch: Three amounts and Not now, for one person only. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- watch: Three amounts and Not now, for one person only. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 - tv: Not here. Send it to the phone.
 
 ## Also consider
 
-- [Tip picker](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/tip-picker.md): Press a percent and see at once what it comes to. No tip is one of the choices.
-- [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md): Know that the order worked, what happens next, and keep proof of it.
-- [Order detail pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages.md): Look up one past order: where it is, what it cost, and what can still be done.
+- [Tip picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/tip-picker.md): Press a percent and see at once what it comes to. No tip is one of the choices.
+- [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md): Know that the order worked, what happens next, and keep proof of it.
+- [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md): Look up one past order: where it is, what it cost, and what can still be done.

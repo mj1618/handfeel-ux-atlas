@@ -3,7 +3,7 @@
 
 Choose what you talk into and listen with, with a live meter and a test sound.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with calls, voice notes or dictation on a computer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The meter proves the microphone works; Test sound and recording without a second person; New and lost devices are said at once
 - Costs: Device names come from the system and can be cryptic; Browsers show names only after permission, some no speakers
 - Seen in: Slack huddles
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/microphone-and-speaker-picker.html (add `?state=new-device`, `?state=device-gone`, `?state=no-sound`, `?state=blocked`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/microphone-and-speaker-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/microphone-and-speaker-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/microphone-and-speaker-picker.html (add `?state=new-device`, `?state=device-gone`, `?state=no-sound`, `?state=blocked`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/microphone-and-speaker-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/microphone-and-speaker-picker-phone.jpg)
 
 ## Anatomy
 
@@ -72,11 +72,11 @@ The panel is as wide as the screen, or the list of the system. Two or three devi
 ## The same job elsewhere
 
 - phone: The audio route list of the system: phone, speaker, headset.
-- tv: Sound output in the settings of the player. See [Subtitles and audio on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/selects-on-tv/component.json): Pick subtitles or sound from a list that rises above the button, without stopping the film. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/selects-on-tv/)
+- tv: Sound output in the settings of the player. See [Subtitles and audio on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/selects-on-tv/component.json): Pick subtitles or sound from a list that rises above the button, without stopping the film. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/selects-on-tv/)
 - watch: Earbuds or watch, one tap.
 - car: The car is the headset; one button gives the call back to the phone.
 
 ## Also consider
 
-- [Pre-call device check](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-call-device-check.md) in Device permission prompts: A page before the call shows your picture and sound level, and names what does not work.
-- [Selects](https://mj1618.github.io/handfeel-ux-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
+- [Pre-call device check](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/pre-call-device-check.md) in Device permission prompts: A page before the call shows your picture and sound level, and names what does not work.
+- [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md): Let someone pick one thing, or a few, from a list.

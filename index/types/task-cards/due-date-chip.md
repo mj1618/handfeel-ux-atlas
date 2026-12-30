@@ -3,7 +3,7 @@
 
 A small date button that says Tomorrow, Friday or 5 days late; press it to move the date.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every list, card and detail page of tasks, invoices, follow-ups and other things with a deadline.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to count days; Most new dates take two presses; The same chip works in rows, cards and forms
 - Costs: The words are only right while the page is fresh: they must change at midnight; “Friday” is unclear when a list is printed or sent; Three date states with colour ask for restraint elsewhere
 - Seen in: Todoist, Trello, GitLab
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/due-date-chip.html (add `?state=menu-open`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/due-date-chip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/due-date-chip-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/due-date-chip.html (add `?state=menu-open`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/due-date-chip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/due-date-chip-phone.jpg)
 
 ## Anatomy
 
@@ -72,13 +72,13 @@ The menu is a sheet from the bottom with rows of 44 px. The keyboard opens only 
 
 ## The same job elsewhere
 
-- phone: Swipe the row left for Tomorrow, next week or another day. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
+- phone: Swipe the row left for Tomorrow, next week or another day. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/)
 - watch: One button: Tomorrow. Everything else on the phone.
 - voice: “Move the proposal to Friday.” It answers with the full date.
 
 ## Also consider
 
-- [Quick date menu](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/quick-days.md) in Date and time fields: A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
-- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
-- [Dates and times as text](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text.md): Show when something happened or will happen, so it is understood at once.
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Quick date menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/quick-days.md) in Date and time fields: A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
+- [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md): Show when something happened or will happen, so it is understood at once.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.

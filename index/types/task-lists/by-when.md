@@ -3,7 +3,7 @@
 
 My tasks under Overdue, Today, This week and Later, moved with one key.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: One person with tasks from many projects, customers or orders.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers what to do today; Late tasks cannot hide; A new day takes one key
 - Costs: Worth little without dates; Overdue grows into a pile that people stop reading; Hides who else is involved
 - Seen in: Todoist, Attio
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/by-when.html (add `?state=nothing-late`, `?state=today-done`, `?state=empty`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/by-when.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/by-when-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/by-when.html (add `?state=nothing-late`, `?state=today-done`, `?state=empty`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/by-when.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/by-when-phone.jpg)
 
 ## Anatomy
 
@@ -75,22 +75,22 @@ The same groups with two-line rows. The date button opens the choices, More stan
 
 ## The same job elsewhere
 
-- watch: Up and down walk through the day from now. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
-- phone: Swipe a row to finish it or move it to tomorrow. See [Swipe actions list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
-- home: Ask what is due today and hear the first three. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/)
+- watch: Up and down walk through the day from now. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/)
+- phone: Swipe a row to finish it or move it to tomorrow. See [Swipe actions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
+- home: Ask what is due today and hear the first three. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/)
 
 ## Also consider
 
-- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
-- [Grouped issue list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
-- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- [Task list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
-- [My tasks with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/my-tasks-with-calendar.md) in Project management pages: Your tasks from every project, next to today’s calendar, with the free hours added up.
-- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
-- Alternative to [Quick date menu](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/quick-days.md) in Date and time fields: A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
-- Alternative to [Due date chip and menu](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/due-date-chip.md) in Task cards, due dates and priority: A small date button that says Tomorrow, Friday or 5 days late; press it to move the date.
-- Alternative to [Task assigned email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/task-assigned-email.md) in Transactional emails: Says who gave you which task and until when, shows its text, and has one button to open it.
+- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
+- [Grouped issue list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
+- [My work today](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Task list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
+- [My tasks with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/my-tasks-with-calendar.md) in Project management pages: Your tasks from every project, next to today’s calendar, with the free hours added up.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- Alternative to [Quick date menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/quick-days.md) in Date and time fields: A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
+- Alternative to [Due date chip and menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/due-date-chip.md) in Task cards, due dates and priority: A small date button that says Tomorrow, Friday or 5 days late; press it to move the date.
+- Alternative to [Task assigned email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/task-assigned-email.md) in Transactional emails: Says who gave you which task and until when, shows its text, and has one button to open it.
 
 ## Tested by agents, not by people
 

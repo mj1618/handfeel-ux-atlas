@@ -3,7 +3,7 @@
 
 One question, four large answers, then the score and what it means.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-records.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patients at home or in the waiting room, on a phone, before a visit
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to learn, hard to skip a question; A dangerous answer is acted on at once; Result in words, compared with last time
 - Costs: Slow for more than about 20 questions; No overview until the end
 - Seen in: PHQ-9
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/questionnaire-one-by-one.html (add `?state=intro`, `?state=check`, `?state=result`, `?state=urgent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/questionnaire-one-by-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/questionnaire-one-by-one-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/questionnaire-one-by-one.html (add `?state=intro`, `?state=check`, `?state=result`, `?state=urgent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/questionnaire-one-by-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/questionnaire-one-by-one-phone.jpg)
 
 ## Anatomy
 
@@ -74,10 +74,10 @@ Made for it: answers are 60 px high and fill the width. Key hints go.
 
 - phone: This is the phone form.
 - tablet: Same, handed over in the waiting room, cleared after sending.
-- kiosk: A step of the check-in, with a time-out that clears the screen. See [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/check-in-kiosk.md) in Check-in and waiting: Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
+- kiosk: A step of the check-in, with a time-out that clears the screen. See [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/check-in-kiosk.md) in Check-in and waiting: Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
 
 ## Also consider
 
-- [Questionnaire as a table with a live score](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/questionnaire-score-table.md): All questions in one grid, number keys to answer, score and meaning beside it.
-- [One question at a time](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/one-question-at-a-time.md) in Surveys: One large question fills the screen. Press an answer or its letter and the next one comes.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Questionnaire as a table with a live score](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/questionnaire-score-table.md): All questions in one grid, number keys to answer, score and meaning beside it.
+- [One question at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/one-question-at-a-time.md) in Surveys: One large question fills the screen. Press an answer or its letter and the next one comes.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.

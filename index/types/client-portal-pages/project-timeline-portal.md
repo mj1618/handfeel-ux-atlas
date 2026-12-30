@@ -3,7 +3,7 @@
 
 All steps from start to finish, with dates, photos, today, and what each step needs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Work that takes weeks or months and ends once: building, legal cases, visas, treatment plans, website projects.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "how is it going?" without a call; Each request stands at the step it holds up, so the reason is plain; A moved date comes with its old date and its cause
 - Costs: Delays are in plain sight, so somebody has to keep the dates right; The page gets long, and finished steps push today down; Papers and money that belong to no step are links at the side
 - Seen in: Filevine, Houzz Pro, Buildertrend
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/project-timeline-portal.html (add `?state=late`, `?state=new-project`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/previews/project-timeline-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/previews/project-timeline-portal-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/project-timeline-portal.html (add `?state=late`, `?state=new-project`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/previews/project-timeline-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/previews/project-timeline-portal-phone.jpg)
 
 ## Anatomy
 
@@ -79,20 +79,20 @@ The date moves above the name of the step and the line runs down the left edge. 
 ## The same job elsewhere
 
 - phone: The same line in one column. A notification only when a step ends or a date moves.
-- phone: Lock screen on the day of a visit: who comes, between which hours. See [Progress and status trackers](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- phone: Lock screen on the day of a visit: who comes, between which hours. See [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - watch: Current step, end date and next visit.
 - email: One message per finished step, with a photo and the next date.
 - voice: "Step three of six. The electrician comes on Thursday the seventh. It is on time.".
 
 ## Also consider
 
-- [Portal with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/portal-with-tabs.md): An overview lists what is waiting. Each kind of thing has its own tab with a count.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- [Progress and status trackers](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
-- [Latest status update first](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
-- Alternative to [Deposit and instalments](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/part-payment-schedule.md) in Pay an invoice online: The price as a list of dated payments. The one due now is open, ready to pay.
-- Alternative to [Project timeline with dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
-- Alternative to [Client status report](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/client-status-report.md) in Project management pages: One page behind a link: how it goes, what the client must do, and what comes next.
+- [Portal with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/portal-with-tabs.md): An overview lists what is waiting. Each kind of thing has its own tab with a count.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
+- [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- [Latest status update first](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
+- Alternative to [Deposit and instalments](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/part-payment-schedule.md) in Pay an invoice online: The price as a list of dated payments. The one due now is open, ready to pay.
+- Alternative to [Project timeline with dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
+- Alternative to [Client status report](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/client-status-report.md) in Project management pages: One page behind a link: how it goes, what the client must do, and what comes next.
 
 ## Tested by agents, not by people
 

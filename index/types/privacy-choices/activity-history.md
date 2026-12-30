@@ -3,7 +3,7 @@
 
 What was recorded, day by day. Delete one entry, a day or a period, or pause it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Search, video, music, shopping, maps, assistants: products that remember what people do and use it for suggestions.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One awkward entry goes without losing the rest; People see exactly what is recorded; Pausing stops it without deleting anything
 - Costs: The list itself is sensitive on a shared screen; Deleting must reach suggestions and indexes too; Clearing years by hand is work: pair it with auto-delete
 - Seen in: Google My Activity, Facebook (activity off the site)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/activity-history.html (add `?state=search`, `?state=not-found`, `?state=paused`, `?state=delete-by-date`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/activity-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/activity-history-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/activity-history.html (add `?state=search`, `?state=not-found`, `?state=paused`, `?state=delete-by-date`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/activity-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/activity-history-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ The time goes to the second line of the entry, and the cross stays at the right 
 
 ## The same job elsewhere
 
-- phone: The same days. A swipe to the left deletes one entry; hold one to choose several. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: The same days. A swipe to the left deletes one entry; hold one to choose several. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - voice: “Delete what I said today” is done at once and confirmed with the number.
 - tv: Hold OK on a title in “Continue watching” to remove it from the history.
 
 ## Also consider
 
-- [Auto-delete settings](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/auto-delete.md): Choose how long data is kept, and see at once how much of today’s data goes.
-- [Searchable audit log](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
-- [Transactions grouped by day](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
-- Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/personal-data-overview.md): Every fact kept about you in a row: why, who sees it, and Correct or Delete.
+- [Auto-delete settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/auto-delete.md): Choose how long data is kept, and see at once how much of today’s data goes.
+- [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+- [Transactions grouped by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/personal-data-overview.md): Every fact kept about you in a row: why, who sees it, and Correct or Delete.
 
 ## Tested by agents, not by people
 

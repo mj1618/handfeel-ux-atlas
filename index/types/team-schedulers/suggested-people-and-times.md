@@ -3,7 +3,7 @@
 
 Choose a job and get a short ranked list: this person, at this time, for these reasons.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support desks, clinics and field teams where skills and deadlines decide, and for finding cover on the day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No chart to read: three to five answers; Skills, deadlines and history are weighed each time; A whole sick day is covered in one go; Works the same on a phone
 - Costs: Trust depends on reasons that are true; Hides the picture of the day; Skills and hours have to be kept up to date
 - Seen in: Salesforce Field Service, When I Work
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/suggested-people-and-times.html (add `?state=suggestions`, `?state=nobody-today`, `?state=off-sick`, `?state=assigned`, `?state=all-assigned`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/previews/suggested-people-and-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/previews/suggested-people-and-times-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/suggested-people-and-times.html (add `?state=suggestions`, `?state=nobody-today`, `?state=off-sick`, `?state=assigned`, `?state=all-assigned`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/previews/suggested-people-and-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/previews/suggested-people-and-times-phone.jpg)
 
 ## Anatomy
 
@@ -95,10 +95,10 @@ Two screens: the list, then one job with “All jobs” to go back. Each suggest
 
 ## Also consider
 
-- [Staff day timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/people-across-the-day.md): A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
-- [Meeting time finder](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
-- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- Alternative to [Dispatch map with routes](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/map-and-rounds.md): Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
-- Alternative to [Time zone planner](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/hour-that-suits-all-zones.md): Everyone’s day as a bar of 24 hours, stacked. One handle moves all clocks to find an hour that suits.
-- Alternative to [Routing rules](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/routing-rules.md) in Support inboxes and tickets: A list of rules decides who gets each new ticket: the first one that fits wins.
+- [Staff day timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/people-across-the-day.md): A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
+- [Meeting time finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- Alternative to [Dispatch map with routes](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/map-and-rounds.md): Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
+- Alternative to [Time zone planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/hour-that-suits-all-zones.md): Everyone’s day as a bar of 24 hours, stacked. One handle moves all clocks to find an hour that suits.
+- Alternative to [Routing rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/routing-rules.md) in Support inboxes and tickets: A list of rules decides who gets each new ticket: the first one that fits wins.

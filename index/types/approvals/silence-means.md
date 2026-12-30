@@ -3,7 +3,7 @@
 
 The question says what happens, and when, if nobody answers in time.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Small choices that must not hold up work and can still be changed afterwards: dates, rooms, versions, wording.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Work never stops because of a missing answer; The approver may do nothing if the default is right; The deadline has a reason and a result; Easy to stop with one press or one message
 - Costs: Something can happen that nobody wanted; People on holiday do not see it; Loses its force if used for everything; Needs a time in which it can still be changed
 - Seen in: Apache projects (lazy consensus, usually after 72 hours)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/silence-means.html (add `?state=clock-stopped`, `?state=answered`, `?state=default-used`, `?state=asking`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/silence-means.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/silence-means-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/silence-means.html (add `?state=clock-stopped`, `?state=answered`, `?state=default-used`, `?state=asking`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/silence-means.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/silence-means-phone.jpg)
 
 ## Anatomy
 
@@ -86,16 +86,16 @@ Box first, then the line with three points going down the page, then the cards b
 - watch: “Thursday 7 January unless you say no.” Buttons OK and Wait.
 - email: The sentence is the subject line. Links for each choice open the page, a reply stops the clock.
 - voice: “If you say nothing, I book Thursday. Shall I change it?”.
-- desktop: An agent’s open guesses, sorted by how much depends on each. See [Ripening Question Tray](https://mj1618.github.io/handfeel-ux-library/components/desktop/ripening-question-tray/component.json): See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/ripening-question-tray/)
+- desktop: An agent’s open guesses, sorted by how much depends on each. See [Ripening Question Tray](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ripening-question-tray/component.json): See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ripening-question-tray/)
 
 ## Also consider
 
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Approve with conditions](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approve-with-conditions.md): Say “Yes, if”: tick what must be true, and the order goes out by itself once it is.
-- [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
-- Alternative to [Approve or decline by email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
-- Alternative to [Pay preview before payday](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/pay-preview-before-payday.md) in Pay runs and payslips: Staff see their draft pay two days early and say what is missing while it can be fixed.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Approve with conditions](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approve-with-conditions.md): Say “Yes, if”: tick what must be true, and the order goes out by itself once it is.
+- [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- Alternative to [Approve or decline by email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
+- Alternative to [Pay preview before payday](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-preview-before-payday.md) in Pay runs and payslips: Staff see their draft pay two days early and say what is missing while it can be fixed.
 
 ## Tested by agents, not by people
 

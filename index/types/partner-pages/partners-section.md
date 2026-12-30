@@ -3,7 +3,7 @@
 
 Partner logos, each with one line on what it does for you, and a call to join below.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home and product pages of firms with two to a dozen partners worth naming
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says why the logo is there; Works with two partners; Invites others at the right moment
 - Costs: A line for each to write and check; Takes more room than a strip of logos
 - Seen in: NSW Design System (support list)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/partners-section.html (add `?state=few`, `?state=names-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/partners-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/partners-section-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/partners-section.html (add `?state=few`, `?state=names-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partners-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partners-section-phone.jpg)
 
 ## Anatomy
 
@@ -63,12 +63,12 @@ One row per partner with its line under the logo. The band follows, its button o
 
 ## The same job elsewhere
 
-- phone: A list of partners, each with its own screen. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
+- phone: A list of partners, each with its own screen. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/)
 - print: Last page of a leaflet: logos with one line.
 - tv: On a stand screen: one partner at a time with its line.
 
 ## Also consider
 
-- [Customer logo strip](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
-- [Integrations section](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/integrations-section.md) in Feature sections: A grid of the other tools it works with, each with one line, and a search for your own.
-- [Filterable directory list](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
+- [Customer logo strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
+- [Integrations section](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/integrations-section.md) in Feature sections: A grid of the other tools it works with, each with one line, and a search for your own.
+- [Filterable directory list](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.

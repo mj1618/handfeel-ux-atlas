@@ -3,7 +3,7 @@
 
 Two or three services as cards with price and days, and one request form.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Repairs, lessons, custom work and anything where the customer has to describe something first.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Price, time and what is included can be compared at a glance; The request goes out from the same page, with the right question for each service; Says when the seller is free next; Reviews start with the services, not with the goods
 - Costs: Odd wishes do not fit a package and need a talk; Ready-made goods are below the services, behind one link; The free date and the prices have to be kept up to date
 - Seen in: Clutch: three sizes of a service with what is included and a price, Webflow expert packages: tiers with price and delivery days
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/service-packages-seller-page.html (add `?state=busy`, `?state=asked`, `?state=away`, `?state=new`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/previews/service-packages-seller-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/previews/service-packages-seller-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/service-packages-seller-page.html (add `?state=busy`, `?state=asked`, `?state=away`, `?state=new`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/service-packages-seller-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/service-packages-seller-page-phone.jpg)
 
 ## Anatomy
 
@@ -87,10 +87,10 @@ The cards stand under each other, and only the chosen one shows what is included
 
 ## Also consider
 
-- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
-- [Trust profile](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
-- [Small business website pages](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages.md): See whether a local business does what you need, what it costs and when it is open, then book or go there.
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- [Trust profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
+- [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md): See whether a local business does what you need, what it costs and when it is open, then book or go there.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 
 ## Tested by agents, not by people
 

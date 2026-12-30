@@ -3,7 +3,7 @@
 
 Choose a person you act for. A bar says so until you switch back, and work is signed for both.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants, deputies, carers, parents and advisers who work in other people’s accounts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Never a doubt in whose name one acts; Shows only what was handed over; Both names on everything
 - Costs: Going back is easy to forget; Needs a second view of the product
 - Seen in: NHS App, Gmail
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/switch-to-act-for-someone.html (add `?state=acting`, `?state=asked`, `?state=ended`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/switch-to-act-for-someone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/switch-to-act-for-someone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/connected-app-access/switch-to-act-for-someone.html (add `?state=acting`, `?state=asked`, `?state=ended`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connected-app-access/previews/switch-to-act-for-someone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connected-app-access/previews/switch-to-act-for-someone-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ The bar stays on top with the name and Switch back. Rows are in one column with 
 
 ## Also consider
 
-- [People who can act for me](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/people-who-act-for-me.md): Invite a helper, tick what they may do for you, and set the day it ends.
-- [Mode banner (test or view-as)](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/marked-mode.md) in Account and workspace switchers: A coloured band and edge say you are in test mode or viewing as a customer.
-- [View as another user](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
+- [People who can act for me](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/people-who-act-for-me.md): Invite a helper, tick what they may do for you, and set the day it ends.
+- [Mode banner (test or view-as)](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/marked-mode.md) in Account and workspace switchers: A coloured band and edge say you are in test mode or viewing as a customer.
+- [View as another user](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.

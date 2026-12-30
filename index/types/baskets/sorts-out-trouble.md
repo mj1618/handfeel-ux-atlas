@@ -3,7 +3,7 @@
 
 What changed since last time stands on top, each with buttons that settle it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Carts that are kept for days: office supplies, furniture, groceries, wholesale. Put it on top of the cart page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing turns up as a surprise in the checkout; A sold-out line still ends in a sale; The healthy part can be bought right away
 - Costs: Needs stored prices and live stock; The full total is not known until everything is decided; Somebody has to keep sensible replacements
 - Seen in: Instacart (choose a replacement in the cart), Staples Same Day (the same, by Instacart)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/sorts-out-trouble.html (add `?state=price-up`, `?state=sold-out`, `?state=solved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/sorts-out-trouble.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/sorts-out-trouble-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/sorts-out-trouble.html (add `?state=price-up`, `?state=sold-out`, `?state=solved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/previews/sorts-out-trouble.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/baskets/previews/sorts-out-trouble-phone.jpg)
 
 ## Anatomy
 
@@ -74,19 +74,19 @@ The box comes first and the buttons stack at full width. The bar at the bottom s
 
 ## The same job elsewhere
 
-- phone: A message when stock or price changes, with the same two answers in it. See [Ask-or-Guess Line](https://mj1618.github.io/handfeel-ux-library/components/phone/ask-or-guess-line/component.json): Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/ask-or-guess-line/)
+- phone: A message when stock or price changes, with the same two answers in it. See [Ask-or-Guess Line](https://mj1618.github.io/handfeel-ux-atlas/components/phone/ask-or-guess-line/component.json): Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/ask-or-guess-line/)
 - watch: "Laptop stand sold out. Take black?" with Yes and Leave out.
 - voice: One question at a time, sold-out things first.
 
 ## Also consider
 
-- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
-- [Cart with a need-by date](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/by-arrival-day.md): Say when you need it. The cart shows what comes too late and what fixes it.
-- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
-- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
-- Alternative to [Low stock message](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/low-stock.md) in Stock and delivery date messages: Shows the real number left when few remain, and splits an order that asks for more.
-- Alternative to [Shop notices in the cart](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/shop-notices.md) in Gifts, tips and other basket choices: Messages about stock, price and delivery, each at the line it is about.
-- Alternative to [Substitution preferences](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/substitution-preferences.md) in Gifts, tips and other basket choices: One rule for the whole order, and a second choice only for items that often run out.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
+- [Cart with a need-by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/by-arrival-day.md): Say when you need it. The cart shows what comes too late and what fixes it.
+- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
+- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- Alternative to [Low stock message](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/low-stock.md) in Stock and delivery date messages: Shows the real number left when few remain, and splits an order that asks for more.
+- Alternative to [Shop notices in the cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/shop-notices.md) in Gifts, tips and other basket choices: Messages about stock, price and delivery, each at the line it is about.
+- Alternative to [Substitution preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/substitution-preferences.md) in Gifts, tips and other basket choices: One rule for the whole order, and a second choice only for items that often run out.
 
 ## Tested by agents, not by people
 

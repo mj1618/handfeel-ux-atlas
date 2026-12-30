@@ -5,7 +5,7 @@ Buy in another way than once at the full price, and ask before buying.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 8 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: subscribe and save, repeat delivery, purchase options, selling plans, best offer, haggle, counter offer, offers inbox, auction page, place a bid, proxy bidding, sealed bid, dutch auction, descending price, clock auction, product q&a, ask a question, ask the seller.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -36,42 +36,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Subscribe or buy once (`subscribe-or-once`)
 
 Two choices with their prices: only this time, or again by itself for less. Best for: Things people use up at a steady pace. Avoid when: Things bought once, or a saving too small to matter.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/subscribe-or-once.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/subscribe-or-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/subscribe-or-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/subscribe-or-once.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-or-once.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/subscribe-or-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/subscribe-or-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/subscribe-or-once.html)
 
 ### 2. Product questions and answers (`product-questions`)
 
 Search what others asked. If nobody has, your words become a question to the shop or to owners. Best for: Products with sizes, connections or rules people are unsure about. Avoid when: Simple things, or nobody who answers within days.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/product-questions.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/product-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/product-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/product-questions.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/product-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/product-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/product-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/product-questions.html)
 
 ### 3. Make an offer (`make-an-offer`)
 
 Press an amount below the price, send it, and the seller says yes, no, or names another. Best for: Used and single things, last pieces, and larger orders between businesses. Avoid when: Fixed prices, or sellers who answer after days.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/make-an-offer.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/make-an-offer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/make-an-offer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/make-an-offer.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/make-an-offer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/make-an-offer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/make-an-offer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/make-an-offer.html)
 
 ### 4. Switch to a subscription in the cart (`subscribe-in-cart`)
 
 A switch at the cart line, or one question after paying, turns this into a repeat. Best for: Shops where the product page is full, or most people buy once first. Avoid when: Everybody already knows they want a subscription.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/subscribe-in-cart.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/subscribe-in-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/subscribe-in-cart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/subscribe-in-cart.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-in-cart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/subscribe-in-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/subscribe-in-cart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/subscribe-in-cart.html)
 
 ### 5. Auction page (`auction-page`)
 
 Write the most you would pay. The page bids for you in small steps until time runs out. Best for: Rare, used or collected things with several interested people. Avoid when: Things in stock at a known price.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/auction-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/auction-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/auction-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/auction-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/auction-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/auction-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/auction-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/auction-page.html)
 
 ### 6. Offers inbox for the seller (`offers-inbox`)
 
 All offers per product, best on top. Accept, name another price, or let rules answer. Best for: Sellers and shops with several offers a week. Avoid when: A handful of offers a year: an email with three buttons is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/offers-inbox.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/offers-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/offers-inbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/offers-inbox.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/offers-inbox.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/offers-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/offers-inbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/offers-inbox.html)
 
 ### 7. Sealed bid (`sealed-bid`)
 
 You hand in one secret bid. All are opened together, and the highest wins. Best for: Property, tenders, whole lots and buyers who know the value. Avoid when: People who are new to it, or cheap things.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/sealed-bid.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/sealed-bid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/sealed-bid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/sealed-bid.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/sealed-bid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/sealed-bid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/sealed-bid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/sealed-bid.html)
 
 ### 8. Falling price auction (`falling-price`)
 
 The price starts high and drops every few seconds. The first person to press buys. Best for: Flowers, fish, last tickets, and clearing several equal things fast. Avoid when: Dear things people have to think about, or slow connections.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/falling-price.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/falling-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/falling-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/falling-price.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/falling-price.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/falling-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/falling-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/falling-price.html)
 
 ## Pitfalls
 
@@ -88,6 +88,6 @@ The price starts high and drops every few seconds. The first person to press buy
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-library/index/types/price-displays.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-library/index/types/related-products.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=buying-choices. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=buying-choices. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.json

@@ -3,7 +3,7 @@
 
 Press your picture for your profile, theme, notifications and Sign out.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product people sign in to. Build this one first.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody looks for it top right or bottom left; Keeps rare personal things off the page; Room for a second signed-in account
 - Costs: What is in it stays hidden until opened; Grows into a dumping ground if nobody guards it
 - Seen in: GitHub, with Switch account inside the profile menu
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/your-menu.html (add `?state=closed`, `?state=paused`, `?state=unsaved-work`, `?state=signed-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/your-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/your-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/your-menu.html (add `?state=closed`, `?state=paused`, `?state=unsaved-work`, `?state=signed-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/your-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/your-menu-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ The same menu with rows of 44 px. In a native app it is a page of its own behind
 ## The same job elsewhere
 
 - phone: The picture opens a full page with large rows, and Sign out at the very end.
-- tablet: A shared tablet at a till: four digits change who is working, with no menu. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/)
-- console: Choose who is playing before the home screen, then hold a button to change. See [Sign-in on a game console](https://mj1618.github.io/handfeel-ux-library/components/console/sign-in-on-console/component.json): Pick your picture, press your four buttons, play. Children and guests go straight in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/sign-in-on-console/)
-- watch: No menu: the watch belongs to one account, changed on the phone. See [Sign-in on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/sign-in-on-watch/component.json): One press signs in the account the watch already knows. No typing, and a timer that works before you do. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/sign-in-on-watch/)
+- tablet: A shared tablet at a till: four digits change who is working, with no menu. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/)
+- console: Choose who is playing before the home screen, then hold a button to change. See [Sign-in on a game console](https://mj1618.github.io/handfeel-ux-atlas/components/console/sign-in-on-console/component.json): Pick your picture, press your four buttons, play. Children and guests go straight in. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/console/sign-in-on-console/)
+- watch: No menu: the watch belongs to one account, changed on the phone. See [Sign-in on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/sign-in-on-watch/component.json): One press signs in the account the watch already knows. No typing, and a timer that works before you do. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/sign-in-on-watch/)
 
 ## Also consider
 
-- [Account chooser](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
-- [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
-- [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- [Account chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
+- [Dropdown menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+- [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
 
 ## Tested by agents, not by people
 

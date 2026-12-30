@@ -3,7 +3,7 @@
 
 Three questions in plain words, then three products, each with its reasons.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Buyers who do not know the terms: lighting, mattresses, skin care, laptops, plans, insurance.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works for people who could not use a filter; Reasons make the suggestion believable; Three to choose from in place of forty-eight
 - Costs: Rules have to be written and kept up for every product; Feels slow to people who know what they want; One wrong question and the result is wrong
 - Seen in: Microsoft Surface selector, Bosch Accessory Advisor, Logitech
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/help-me-choose.html (add `?state=ruling-out`, `?state=result`, `?state=why`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/help-me-choose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/help-me-choose-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/help-me-choose.html (add `?state=ruling-out`, `?state=result`, `?state=why`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/help-me-choose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/help-me-choose-phone.jpg)
 
 ## Anatomy
 
@@ -78,16 +78,16 @@ Answers with pictures two in a row, or as rows with the picture at the left when
 - kiosk: The same questions in the shop, and the result shows where the product stands.
 - voice: The same three questions asked aloud, then one suggestion with its reason and "another one".
 - tv: Four large answers, one press of the remote each.
-- Equivalent to [Verdict-first comparison page](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/verdict-first-comparison-page.md) in Comparisons: Says which one is best for whom at the top; table and reasons follow.
+- Equivalent to [Verdict-first comparison page](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/verdict-first-comparison-page.md) in Comparisons: Says which one is best for whom at the top; table and reasons follow.
 
 ## Also consider
 
-- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
-- [Search and product finder](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
-- Alternative to [Picture choice](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/picture-choice.md) in Radio groups and choice cards: Each answer is a picture with its name below. Select one, or several.
-- Alternative to [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
+- [Search and product finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
+- Alternative to [Picture choice](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/picture-choice.md) in Radio groups and choice cards: Each answer is a picture with its name below. Select one, or several.
+- Alternative to [Auto-advance choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
 
 ## Tested by agents, not by people
 

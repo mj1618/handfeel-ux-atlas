@@ -3,7 +3,7 @@
 
 The list is cut into pages, and you press a number or Next.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pagination.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md
 Rebuild it with the product's own components. 
 
 - Best for: Tables, work lists and search results
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Any page is two steps away: press the gap, type the number; A page is a finished piece of work of known size; Next stays under the pointer, one press per page; Every page has an address to share
 - Costs: Rows on two pages cannot be compared; Needs an exact total, which is slow on very large data; New rows at the front push others to the next page; Finding a date means guessing pages: two guesses and two presses on Next, 8 presses in all, to one month in 1,248 orders
 - Seen in: IBM Carbon, GOV.UK, Tremor Blocks
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/pagination/numbered-pages.html (add `?state=middle`, `?state=last`, `?state=one-page`, `?state=slow`, `?state=failed`, `?state=page-gone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/pagination/previews/numbered-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/pagination/previews/numbered-pages-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pagination/numbered-pages.html (add `?state=middle`, `?state=last`, `?state=one-page`, `?state=slow`, `?state=failed`, `?state=page-gone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pagination/previews/numbered-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pagination/previews/numbered-pages-phone.jpg)
 
 ## Anatomy
 
@@ -80,17 +80,17 @@ The bar becomes two 52 px arrow buttons at the edges with "Page 121 of 250" and 
 ## The same job elsewhere
 
 - phone: The compact form at the bottom edge: two arrows and "Page 3 of 250", which opens the page field.
-- eink: Real pages suit a slow screen: flip ahead or pick from a grid of pages while your own place stays pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
-- tablet: For reading in order: turn half a page at a time, so the end of one and the start of the next are both in view. See [Half-Page Score Turn](https://mj1618.github.io/handfeel-ux-library/components/tablet/half-page-score-turn/component.json): Tap once to bring in the top of the next page while you finish the bottom of this one, then again to complete it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/half-page-score-turn/)
+- eink: Real pages suit a slow screen: flip ahead or pick from a grid of pages while your own place stays pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/)
+- tablet: For reading in order: turn half a page at a time, so the end of one and the start of the next are both in view. See [Half-Page Score Turn](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/half-page-score-turn/component.json): Tap once to bring in the top of the next page while you finish the bottom of this one, then again to complete it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/half-page-score-turn/)
 - voice: Reads three to five items, then asks "More?". Nobody says page numbers.
 
 ## Also consider
 
-- [Previous and next only](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/next-and-previous.md): Two buttons, Newer and Older, with the dates you are looking at between them.
-- [Load more button](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/load-more.md): A button at the end adds the next rows under the ones you have.
-- [Previous and next record](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/previous-and-next-record.md): From an open record, go straight to the next one, with "14 of 48" beside it.
-- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
-- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- [Previous and next only](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/next-and-previous.md): Two buttons, Newer and Older, with the dates you are looking at between them.
+- [Load more button](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/load-more.md): A button at the end adds the next rows under the ones you have.
+- [Previous and next record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/previous-and-next-record.md): From an open record, go straight to the next one, with "14 of 48" beside it.
+- [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Copy three short steps with your key filled in; the page shows when your first request arrives.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: APIs, SDKs, tracking, payments, email and anything that begins in the customer’s own code
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Proof that it works, on the same page, within seconds; Nothing to look up: key, address and example fit together; A failed request is explained where people are looking; Works for people who hand the job to a colleague or an agent
 - Costs: Examples for every language have to be kept working; Needs a live signal from your servers to the page; A test key stands in the page, so test and live must be strictly apart
 - Seen in: Stripe, Sentry, Resend, Vercel
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/developer-quickstart.html (add `?state=refused`, `?state=nothing-yet`, `?state=arrived`, `?state=agent`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/developer-quickstart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/developer-quickstart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/developer-quickstart.html (add `?state=refused`, `?state=nothing-yet`, `?state=arrived`, `?state=agent`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/developer-quickstart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/developer-quickstart-phone.jpg)
 
 ## Anatomy
 
@@ -89,8 +89,8 @@ One column, the panel after the last step. When the request arrives while the pa
 
 ## Also consider
 
-- [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
-- [Two-column API reference](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
-- [API key manager](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
-- [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/send-to-helper.md) in Connecting and verifying domains, banks and email: Send a link that shows only these steps. You both see which ones are done.
-- [Waiting for data state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/waiting-for-data.md) in Empty states: Shows that it is connected, when to expect data, and how to test it.
+- [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
+- [Two-column API reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
+- [API key manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
+- [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/send-to-helper.md) in Connecting and verifying domains, banks and email: Send a link that shows only these steps. You both see which ones are done.
+- [Waiting for data state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/waiting-for-data.md) in Empty states: Shows that it is connected, when to expect data, and how to test it.

@@ -3,7 +3,7 @@
 
 Buttons to continue with an account you already have, with the last used one marked.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Consumer products, trials and communities, where joining has to cost nothing.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Joining and signing in are the same press; The address arrives already proven; No password with you
 - Costs: On a new device nothing shows which one they used, so a wrong press is likely; Signing out here does not sign out there, which matters on a shared computer; Another company can close the door, or be down; Some do not want the connection, so an email way must stay
 - Seen in: Slack, Ready-made login blocks, usually above or below an email form
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/providers-first.html (add `?state=last-used`, `?state=refused`, `?state=join`, `?state=other-way`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/providers-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/providers-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/providers-first.html (add `?state=last-used`, `?state=refused`, `?state=join`, `?state=other-way`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/providers-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/providers-first-phone.jpg)
 
 ## Anatomy
 
@@ -82,16 +82,16 @@ The same buttons over the full width. The provider often has its app on the phon
 
 - phone: The system sheet with the accounts of the phone, so no other site is opened.
 - desktop: The app opens the browser for the provider and comes back.
-- tv: Scan a code and choose the account on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
-- Equivalent to [OAuth connection](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
+- tv: Scan a code and choose the account on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
+- Equivalent to [OAuth connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
 
 ## Also consider
 
-- [Email-first sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-first.md): Type your email first, then get the right next step: password, SSO or sign-up.
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
-- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
-- Alternative to [One-tap sign-in card](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/one-tap-card.md): A small card on any page offers the account your browser already has. One press.
-- Alternative to [Account already exists](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/account-exists-already.md) in Sign-in messages: link sent, expired, locked, failed: Says this email signs in another way, takes you there, and can join both ways.
+- [Email-first sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/email-first.md): Type your email first, then get the right next step: password, SSO or sign-up.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
+- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- Alternative to [One-tap sign-in card](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/one-tap-card.md): A small card on any page offers the account your browser already has. One press.
+- Alternative to [Account already exists](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/account-exists-already.md) in Sign-in messages: link sent, expired, locked, failed: Says this email signs in another way, takes you there, and can join both ways.
 
 ## Tested by agents, not by people
 

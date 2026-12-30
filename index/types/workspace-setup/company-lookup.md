@@ -3,7 +3,7 @@
 
 Type your company’s name, pick it, and tax number and address are filled in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounting, banking, invoicing and supplier sign-up in countries with an open business register.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No typing of an 11 digit number; The legal name is spelled as in the register; A closed company is caught before the first invoice
 - Costs: One connection per country, and each can be down; Registered and real address often differ, so people must check; Firms with similar names need a second fact to tell them apart
 - Seen in: ABN Lookup (search by name or number), Companies House (company search)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/company-lookup.html (add `?state=results`, `?state=nothing-found`, `?state=filled-in`, `?state=address-changed`, `?state=closed-company`, `?state=by-hand`, `?state=register-down`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/previews/company-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/previews/company-lookup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/company-lookup.html (add `?state=results`, `?state=nothing-found`, `?state=filled-in`, `?state=address-changed`, `?state=closed-company`, `?state=by-hand`, `?state=register-down`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/previews/company-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/previews/company-lookup-phone.jpg)
 
 ## Anatomy
 
@@ -77,13 +77,13 @@ The results fill the width under the field and long names wrap. The name never e
 
 - phone: The same search; or scan the number on a letter or invoice with the camera.
 - call centre: The agent asks for name and suburb, reads the result back, and picks it.
-- spreadsheet: A column of names or numbers is matched in one go, with the doubtful ones marked. See [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- spreadsheet: A column of names or numbers is matched in one go, with the doubtful ones marked. See [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
 - tablet: The same, results at the left and details at the right.
 
 ## Also consider
 
-- [Search and pick fields](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
-- [Address autocomplete](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
-- [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill.md): Turn an email, card or note into filled fields, and check them.
-- [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md): Let someone prove who they are, know what happens to their data, and carry on.
-- [Organisation details page](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/organisation-details-page.md) in Organisation and branch settings: Company details in four groups, each with its own Save.
+- [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- [Address autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
+- [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md): Turn an email, card or note into filled fields, and check them.
+- [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md): Let someone prove who they are, know what happens to their data, and carry on.
+- [Organisation details page](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/organisation-details-page.md) in Organisation and branch settings: Company details in four groups, each with its own Save.

@@ -3,7 +3,7 @@
 
 A home page section: six promises with icon, heading, two sentences and a figure as proof.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops that win by service, and dear goods from a shop nobody knows.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Room for the condition and for proof; A place to send people who ask "why you?"
 - Costs: Far down the page, so many never see it; Weak without real figures; Six promises dilute the best one
 - Seen in: Shopify themes with a multicolumn section
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/promise-grid-section.html (add `?state=three-promises`, `?state=one-paused`, `?state=terms-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promise-grid-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promise-grid-section-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/promise-grid-section.html (add `?state=three-promises`, `?state=one-paused`, `?state=terms-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promise-grid-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promise-grid-section-phone.jpg)
 
 ## Anatomy
 
@@ -67,5 +67,5 @@ One column with the icon at the left. On a phone leave it at three or four.
 
 ## Also consider
 
-- [Trust badge strip](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promise-strip.md): A row of icons with short promises: free delivery, returns, warranty, payment.
-- [Feature sections](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
+- [Trust badge strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promise-strip.md): A row of icons with short promises: free delivery, returns, warranty, payment.
+- [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.

@@ -3,17 +3,17 @@
 
 Details show when they were last confirmed. Use an old one and it asks if it is still right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. The other options show a number from 2021 exactly like one from yesterday. lemlist has a "Last check" date under a phone number, but somebody must go and mark it. Guru reminds an expert on a schedule. Closest here is customer-profiles/details-to-confirm, a list of up to three questions per call. This has no list: only the value in use asks, in its row or in the order it is needed for. It fails if people press Yes to be rid of it, so it never blocks, and skipping leaves the old date.
+A new idea of this atlas, not seen in a product yet. The other options show a number from 2021 exactly like one from yesterday. lemlist has a "Last check" date under a phone number, but somebody must go and mark it. Guru reminds an expert on a schedule. Closest here is customer-profiles/details-to-confirm, a list of up to three questions per call. This has no list: only the value in use asks, in its row or in the order it is needed for. It fails if people press Yes to be rid of it, so it never blocks, and skipping leaves the old date.
 
 - Best for: Phone numbers, addresses and contacts of customers, suppliers and patients, where a wrong one costs a call, a parcel or an unpaid bill.
 - Avoid when: Customers keep their own details up to date in an account, or the values do not age: tax number, plan, contract dates.
 - Gains: An old value no longer looks like a fresh one; One question, about the value in use, when the answer is at hand; The record gets fresher each time it is used
 - Costs: Every such value needs a date and a source; People can press Yes without knowing; Two lines per value, so fewer fit
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/last-confirmed.html (add `?state=rest`, `?state=changing`, `?state=confirmed`, `?state=in-an-order`, `?state=proved-wrong`, `?state=all-fresh`, `?state=not-saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/last-confirmed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/last-confirmed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/description-lists/last-confirmed.html (add `?state=rest`, `?state=changing`, `?state=confirmed`, `?state=in-an-order`, `?state=proved-wrong`, `?state=all-fresh`, `?state=not-saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/description-lists/previews/last-confirmed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/description-lists/previews/last-confirmed-phone.jpg)
 
 ## Anatomy
 
@@ -91,17 +91,17 @@ Label above value, date below it, the button on the label line. The question ope
 
 - phone: After a call to a saved customer, one card asks whether the number was right.
 - tablet: For drivers: on arrival, "Still the back entrance?" with two large buttons.
-- kiosk: At check-in the visitor sees the stored phone and address and confirms or corrects them. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
+- kiosk: At check-in the visitor sees the stored phone and address and confirms or corrects them. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/)
 - voice: The assistant reads the address back before it places the order, and stores a yes with the date.
 - email: One line in an order confirmation: where it goes, and a link to change it.
 
 ## Also consider
 
-- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md): Click a value to edit it in place. It saves by itself, with Undo in the row.
-- [Key details with show all](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/few-then-all.md): Five key details first, a button to show all 41, and a search box.
-- [Customer details to confirm](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/details-to-confirm.md) in Customer profiles and duplicates: During a call, asks you to check the three details that are old and needed soon.
-- [Field history popover](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/field-history-popover.md) in Change history and audit logs: A clock button beside a value opens its earlier values, with "Use again".
-- Alternative to [Pre-visit check-in form](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/pre-visit-check-in.md) in Health app screens: Before the visit, patients confirm or correct what the clinic knows, one part at a time.
+- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/press-a-value.md): Click a value to edit it in place. It saves by itself, with Undo in the row.
+- [Key details with show all](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/few-then-all.md): Five key details first, a button to show all 41, and a search box.
+- [Customer details to confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/details-to-confirm.md) in Customer profiles and duplicates: During a call, asks you to check the three details that are old and needed soon.
+- [Field history popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/field-history-popover.md) in Change history and audit logs: A clock button beside a value opens its earlier values, with "Use again".
+- Alternative to [Pre-visit check-in form](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/pre-visit-check-in.md) in Health app screens: Before the visit, patients confirm or correct what the clinic knows, one part at a time.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A search field on top narrows the questions as you type and marks the words.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A hundred questions and more, or visitors who arrive with a word: a product, a fee, an error message.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One word and one press, however many questions there are; Finds words inside answers, with the sentence shown before you open it; What people searched for and did not find tells you which answer to write next; Can grow to thousands with the same page
 - Costs: Fails on other words unless you keep a list of them: "smashed" and "damaged", "money gone" and "When is my card charged?"; You must know what to ask. The page does not show what there is; The most work to build and to keep good; On a phone the keyboard covers half of the results; A search that finds the wrong answer looks as sure of itself as one that finds the right one
 - Seen in: Home Chef, IRS frequently asked questions, PrivateAir help centre
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/searchable-faq.html (add `?state=narrowed`, `?state=misspelled`, `?state=nothing-found`, `?state=old-link`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/previews/searchable-faq.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/previews/searchable-faq-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/faq-pages/searchable-faq.html (add `?state=narrowed`, `?state=misspelled`, `?state=nothing-found`, `?state=old-link`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/faq-pages/previews/searchable-faq.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/faq-pages/previews/searchable-faq-phone.jpg)
 
 ## Anatomy
 
@@ -91,20 +91,20 @@ The field stays at the top edge, and typing brings it there so that three result
 
 ## The same job elsewhere
 
-- phone: The field at the top opens the keyboard, results above it. See [Search with autosuggest](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
-- voice: The question is spoken in one’s own words; one answer is said, the next two are offered. See [Search-first help centre](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
+- phone: The field at the top opens the keyboard, results above it. See [Search with autosuggest](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
+- voice: The question is spoken in one’s own words; one answer is said, the next two are offered. See [Search-first help centre](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
 - tv: Typing is slow there: the microphone key first, then the six asked most.
 - car: By voice only, one short answer, the rest is sent to the phone.
-- terminal: Type to narrow at the left, the answer at the right. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
-- Equivalent to [Help widget with search first](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/help-first-widget.md) in Chat widgets and live chat: Opens on a search and articles for this page. A person is one press below.
-- Equivalent to [Search-first community home](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/search-first-community-home.md) in Forum and community home pages: One large search field on top; results show the answer, and asking comes last.
+- terminal: Type to narrow at the left, the answer at the right. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
+- Equivalent to [Help widget with search first](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/help-first-widget.md) in Chat widgets and live chat: Opens on a search and articles for this page. A person is one press below.
+- Equivalent to [Search-first community home](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/search-first-community-home.md) in Forum and community home pages: One large search field on top; results show the answer, and asking comes last.
 
 ## Also consider
 
-- [Search-first help centre](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
-- [Live list filter](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
-- [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-with-topic-sidebar.md): A list of topics stays beside the questions; press one to jump to its group.
-- [Launchers and command menus](https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
+- [Search-first help centre](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
+- [Live list filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
+- [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/faq-with-topic-sidebar.md): A list of topics stays beside the questions; press one to jump to its group.
+- [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
 
 ## Tested by agents, not by people
 

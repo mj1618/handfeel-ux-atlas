@@ -3,7 +3,7 @@
 
 Puts one large search field in the middle, with recent items under it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Thousands of records and people who arrive with a name, a number or a word
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works the same with ten things or a million; No press at all before typing; Nothing to arrange and little to go wrong
 - Costs: Shows nothing new unless somebody asks, and a late task takes three presses; Lives or dies with the quality and speed of the search; Feels bare to people who like to browse
 - Seen in: Glean
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/search-first-home.html (add `?state=typing`, `?state=no-match`, `?state=first-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/search-first-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/search-first-home-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/search-first-home.html (add `?state=typing`, `?state=no-match`, `?state=first-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/search-first-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/search-first-home-phone.jpg)
 
 ## Anatomy
 
@@ -78,16 +78,16 @@ The title stands at the left and the field takes the full width. The keyboard do
 ## The same job elsewhere
 
 - phone: Pull down on any screen to get the same field, with the last things under it.
-- desktop: The same search over any page, by key. See [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- desktop: The same search over any page, by key. See [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - voice: Say the name; with several matches it asks for the kind.
-- terminal: A list that shrinks with every letter, with a preview beside it. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- terminal: A list that shrinks with every letter, with a preview beside it. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 
 ## Also consider
 
-- [Search results pages](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- [Grouped global search](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
-- [AI assistant pages](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
+- [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- [Grouped global search](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
+- [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The device asks for your fingerprint or face. Its PIN and a security key also work.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A second step on people's own devices, approving payments, and opening an app again after a pause.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One touch, under two seconds; No code to steal, forward or read out; Works without signal
 - Costs: Has to be set up on each device first; You do not design the window, so your page must explain it; Anybody who knows the PIN of the device gets in
 - Seen in: Android (system window, PIN of the device as the way out), Windows Hello (face, fingerprint or PIN), Banking apps
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/face-or-finger.html (add `?state=face`, `?state=no-match`, `?state=pin`, `?state=security-key`, `?state=phone-nearby`, `?state=other-ways`, `?state=cancelled`, `?state=passed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/previews/face-or-finger.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/previews/face-or-finger-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/extra-checks/face-or-finger.html (add `?state=face`, `?state=no-match`, `?state=pin`, `?state=security-key`, `?state=phone-nearby`, `?state=other-ways`, `?state=cancelled`, `?state=passed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/extra-checks/previews/face-or-finger.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/extra-checks/previews/face-or-finger-phone.jpg)
 
 ## Anatomy
 
@@ -81,13 +81,13 @@ A sheet from below, close to the sensor. Face needs no press at all. In an app u
 
 ## The same job elsewhere
 
-- phone: The biometric prompt of the system, with a button to the PIN. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
-- watch: On the wrist and unlocked counts; a double press of the side button confirms. See [Sign-in on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/sign-in-on-watch/component.json): One press signs in the account the watch already knows. No typing, and a timer that works before you do. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/sign-in-on-watch/)
-- kiosk: A card or the own phone held against the reader, never a stored fingerprint. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
+- phone: The biometric prompt of the system, with a button to the PIN. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/sign-in-on-phone/)
+- watch: On the wrist and unlocked counts; a double press of the side button confirms. See [Sign-in on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/sign-in-on-watch/component.json): One press signs in the account the watch already knows. No typing, and a timer that works before you do. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/sign-in-on-watch/)
+- kiosk: A card or the own phone held against the reader, never a stored fingerprint. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/)
 
 ## Also consider
 
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
-- [Create a passkey after sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/create-a-passkey.md) in Sign-in: Right after signing in, one offer: replace password and code with one touch next time.
-- [Step-up authentication](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/just-before-it-matters.md): A dialog asks you to confirm it is you, only when you do something risky.
-- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+- [Create a passkey after sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/create-a-passkey.md) in Sign-in: Right after signing in, one offer: replace password and code with one touch next time.
+- [Step-up authentication](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/just-before-it-matters.md): A dialog asks you to confirm it is you, only when you do something risky.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.

@@ -3,7 +3,7 @@
 
 Main fields in a wide column, status, dates and owner in a narrow one beside it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Records that are opened and edited often: products, projects, posts, customers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Status, dates and owner are seen without scrolling; Uses a wide screen without making fields too wide; New and existing records share one page; One value is changed and saved without opening anything else
 - Costs: Two columns to read, so something on the right can be missed; On a phone the side column ends up at the bottom; Somebody has to decide what belongs on which side
 - Seen in: Shopify admin apps (details template)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/two-column-edit-page.html (add `?state=edited`, `?state=invalid`, `?state=new`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/two-column-edit-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/two-column-edit-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/two-column-edit-page.html (add `?state=edited`, `?state=invalid`, `?state=new`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/two-column-edit-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/two-column-edit-page-phone.jpg)
 
 ## Anatomy
 
@@ -83,11 +83,11 @@ One column: details, price, status, dates, organise. The saved status stays at t
 
 ## Also consider
 
-- [Two-column product editor](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/page-with-side-facts.md) in Product and variant editors: What shoppers see on the left. Status, places to sell and grouping on the right.
-- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
-- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
-- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
-- Alternative to [Full event form](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
+- [Two-column product editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/page-with-side-facts.md) in Product and variant editors: What shoppers see on the left. Status, places to sell and grouping on the right.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
+- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- Alternative to [Full event form](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
 
 ## Tested by agents, not by people
 

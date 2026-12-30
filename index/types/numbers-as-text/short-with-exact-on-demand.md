@@ -3,7 +3,7 @@
 
 The page says 1.20M. Point, press or focus shows 1,204,330.40, ready to copy.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tiles, charts, profiles and overviews, where the size matters and not the cents.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read in passing, and it fits a tile or a phone; The exact number is still there, without another page
 - Costs: A column that mixes K and M is hard to compare; Rounded figures do not add up to the total; K, M and B are not clear to everybody, in every language
 - Seen in: Browsers (compact notation of Intl.NumberFormat), Office for National Statistics (effective rounding)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/short-with-exact-on-demand.html (add `?state=exact-numbers`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/previews/short-with-exact-on-demand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/previews/short-with-exact-on-demand-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/short-with-exact-on-demand.html (add `?state=exact-numbers`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/short-with-exact-on-demand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/short-with-exact-on-demand-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ There is no pointing: a tap opens the panel and it stays. The target is 44 px hi
 
 ## Also consider
 
-- [Full numbers, lined up](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/full-and-lined-up.md): Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
-- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
-- [Numbers in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/in-plain-words.md): About 3 in 10, or two weeks of stock, in place of a bare figure.
-- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- [Full numbers, lined up](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/full-and-lined-up.md): Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
+- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- [Numbers in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/in-plain-words.md): About 3 in 10, or two weeks of stock, in place of a bare figure.
+- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.

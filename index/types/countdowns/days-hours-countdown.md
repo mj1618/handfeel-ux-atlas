@@ -3,7 +3,7 @@
 
 Large numbers count down to one moment: 6 days, 09 hours, 19 minutes, 00 seconds.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/countdowns.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The end of an offer, the start of ticket sales, a launch or a conference
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seen at once, and it sets the scale of the wait; Everybody knows it
 - Costs: Pulls the eye away from everything else; Distrusted, because so many are fake; Useless to a screen reader unless there is a sentence too
 - Seen in: Ant Design has it as part of its statistic component, The deceptive patterns list shows apps where it resets at nought
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/days-hours-countdown.html (add `?state=last-hour`, `?state=last-seconds`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/previews/days-hours-countdown.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/previews/days-hours-countdown-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/countdowns/days-hours-countdown.html (add `?state=last-hour`, `?state=last-seconds`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/countdowns/previews/days-hours-countdown.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/countdowns/previews/days-hours-countdown-phone.jpg)
 
 ## Anatomy
 
@@ -75,8 +75,8 @@ The four boxes stay in one row and share the width, with 32 px digits.
 
 ## Also consider
 
-- [Deadline as text](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/deadline-as-text.md): A sentence with the day and the time left: Due Friday 8 January, in 11 days.
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- [Hero sections](https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
-- Alternative to [Coming soon page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/coming-soon-page.md) in Landing pages: Says what is coming and on which day, and offers one email when it opens.
-- Alternative to [Online waiting room before a sale](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/waiting-room-before-a-sale.md) in Check-in and waiting: Wait on one page until the sale opens. Then you get a place and it counts down to your turn.
+- [Deadline as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/deadline-as-text.md): A sentence with the day and the time left: Due Friday 8 January, in 11 days.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
+- Alternative to [Coming soon page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/coming-soon-page.md) in Landing pages: Says what is coming and on which day, and offers one email when it opens.
+- Alternative to [Online waiting room before a sale](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/waiting-room-before-a-sale.md) in Check-in and waiting: Wait on one page until the sale opens. Then you get a place and it counts down to your turn.

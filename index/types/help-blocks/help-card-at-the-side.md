@@ -3,7 +3,7 @@
 
 A card beside the form with the ways to ask and how long each takes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long or costly forms: applications, bank details, checkouts, set-up
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Asking never leaves the form, and nothing typed is lost; The waiting times help people choose; Always in view, before somebody gives up
 - Costs: Takes a third of the width; Three ways have to be staffed; On a phone it is one button, seen less often
 - Seen in: Shopify checkout with a chat app
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/help-card-at-the-side.html (add `?state=asked`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/previews/help-card-at-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/previews/help-card-at-the-side-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-blocks/help-card-at-the-side.html (add `?state=asked`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-blocks/previews/help-card-at-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-blocks/previews/help-card-at-the-side-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ The card moves behind one button under the title, "Need help? Chat takes 3 minut
 
 ## Also consider
 
-- [Docked support panel](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/side-panel-chat.md) in Chat widgets and live chat: Support opens as a column beside the page, so you follow steps while reading.
-- [Help for this page](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-for-this-page.md): A panel opens beside the page with the questions people have there, then a person.
-- [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
-- Alternative to [Need help line](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-line-at-the-end.md): One or two sentences at the end of a page with phone, hours and email.
+- [Docked support panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/side-panel-chat.md) in Chat widgets and live chat: Support opens as a column beside the page, so you follow steps while reading.
+- [Help for this page](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-for-this-page.md): A panel opens beside the page with the questions people have there, then a person.
+- [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- Alternative to [Need help line](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-line-at-the-end.md): One or two sentences at the end of a page with phone, hours and email.

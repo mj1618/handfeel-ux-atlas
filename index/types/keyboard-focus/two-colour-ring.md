@@ -3,7 +3,7 @@
 
 A light and a dark line together, seen on any colour or picture.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Heroes, dark bands, pictures, coloured sections, themes that customers choose
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One rule for every background; No list of special cases; Safe with colours that customers choose
 - Costs: Heavier to look at; On small icons it takes much of the room
 - Seen in: W3C technique C40 describes it with outline and shadow, GOV.UK joins yellow and black for the same reason, Sara Soueidan shows a universal ring in black and white
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/two-colour-ring.html (add `?state=one-colour`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/two-colour-ring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/two-colour-ring-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/two-colour-ring.html (add `?state=one-colour`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/two-colour-ring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/two-colour-ring-phone.jpg)
 
 ## Anatomy
 
@@ -59,11 +59,11 @@ Same ring. Leave 5 px between the button and the edge of the screen.
 
 ## The same job elsewhere
 
-- tv: White frame with a dark shadow over pictures. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
-- car: Thick light frame, seen in sun and at night. See [App layout in a car](https://mj1618.github.io/handfeel-ux-library/components/car/app-shells-on-car/component.json): Four places on top, four large rows below, and what is playing always at the bottom. Never deeper than two steps. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/app-shells-on-car/)
+- tv: White frame with a dark shadow over pictures. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
+- car: Thick light frame, seen in sun and at night. See [App layout in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/app-shells-on-car/component.json): Four places on top, four large rows below, and what is playing always at the bottom. Never deeper than two steps. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/app-shells-on-car/)
 
 ## Also consider
 
-- [Focus ring](https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus/focus-ring.md): A 2 px ring around the control you are on, only for the keyboard.
-- [Hero sections](https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
-- [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md): Take the next step or get in touch, without giving more than needed.
+- [Focus ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/focus-ring.md): A 2 px ring around the control you are on, only for the keyboard.
+- [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
+- [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md): Take the next step or get in touch, without giving more than needed.

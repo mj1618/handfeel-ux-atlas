@@ -3,7 +3,7 @@
 
 Three lines stand above a long record, each with a button to the sentence it came from.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tickets, customers, orders and deals that several people open without having read them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to know or press anything; The same summary for the whole team; The original starts right below
 - Costs: Takes the best place on the page, also from those who know the record; Is written for records nobody reads; Goes out of date with each new message
 - Seen in: HubSpot (record summary card), Zendesk (ticket summary for agents), Gmail (summary on top of long threads)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/summary-card-on-top.html (add `?state=out-of-date`, `?state=updating`, `?state=failed`, `?state=hidden`, `?state=short-conversation`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/previews/summary-card-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/previews/summary-card-on-top-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-summaries/summary-card-on-top.html (add `?state=out-of-date`, `?state=updating`, `?state=failed`, `?state=hidden`, `?state=short-conversation`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-summaries/previews/summary-card-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-summaries/previews/summary-card-on-top-phone.jpg)
 
 ## Anatomy
 
@@ -80,13 +80,13 @@ The same card at full width. Sources wrap below the line and have targets of 44 
 - watch: The first line only, when the message arrives.
 - voice: The three lines are read out, then "Do you want to hear the last message?".
 - email: Two lines at the top of the forwarded thread, marked as written by AI.
-- tablet: The card above the original; with a pinch the text itself folds. See [Pinch to Fold Summary](https://mj1618.github.io/handfeel-ux-library/components/phone/pinch-to-fold-summary/component.json): Pinch an article and it folds up like paper into a short summary; spread to unfold it again. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/pinch-to-fold-summary/)
+- tablet: The card above the original; with a pinch the text itself folds. See [Pinch to Fold Summary](https://mj1618.github.io/handfeel-ux-atlas/components/phone/pinch-to-fold-summary/component.json): Pinch an article and it folds up like paper into a short summary; spread to unfold it again. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/pinch-to-fold-summary/)
 
 ## Also consider
 
-- [Summarize button with side panel](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-on-request.md): Press Summarize and it opens in a panel beside the text, short or detailed.
-- [Structured summary: open, decided, who does what](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-by-question.md): Answers three fixed questions beside the original; press an answer to see its place.
-- [What changed since your last visit](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/what-changed-summary.md): Shows only what is new or different since you last looked, with the old value crossed out.
-- [Summary on top](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/summarised-discussion.md) in Discussion and question pages: A short summary with links to the posts comes first, the discussion follows.
-- Alternative to [Key points box (TL;DR)](https://mj1618.github.io/handfeel-ux-library/index/types/article-parts/key-points-box.md) in Parts of an article: Three to five main points in a tinted box above the text, each with a link to its part.
-- Alternative to [One-line summaries in a list](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/one-line-in-the-list.md): Each row shows what the conversation wants, instead of its first words.
+- [Summarize button with side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-on-request.md): Press Summarize and it opens in a panel beside the text, short or detailed.
+- [Structured summary: open, decided, who does what](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-by-question.md): Answers three fixed questions beside the original; press an answer to see its place.
+- [What changed since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/what-changed-summary.md): Shows only what is new or different since you last looked, with the old value crossed out.
+- [Summary on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/summarised-discussion.md) in Discussion and question pages: A short summary with links to the posts comes first, the discussion follows.
+- Alternative to [Key points box (TL;DR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/key-points-box.md) in Parts of an article: Three to five main points in a tinted box above the text, each with a link to its part.
+- Alternative to [One-line summaries in a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/one-line-in-the-list.md): Each row shows what the conversation wants, instead of its first words.

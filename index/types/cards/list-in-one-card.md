@@ -3,7 +3,7 @@
 
 Many items share one card, with a thin line between the rows.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Five or more items of one kind: invoices, contacts, files, payments
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows about twice as many items as separate cards; Amounts line up, so they can be compared; One title, one count and one button for the whole list
 - Costs: Little room for a second action per row; A row with a long text makes the list uneven
 - Seen in: Bootstrap has a list group made to sit in a card, Nielsen Norman Group finds a list quicker to scan than cards when items are alike
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/list-in-one-card.html (add `?state=show-all`, `?state=loading`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/list-in-one-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/list-in-one-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/list-in-one-card.html (add `?state=show-all`, `?state=loading`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/list-in-one-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/list-in-one-card-phone.jpg)
 
 ## Anatomy
 
@@ -71,17 +71,17 @@ The same rows. The name is cut with dots, amount and date never are. The card ma
 
 ## The same job elsewhere
 
-- phone: Two-line rows from edge to edge. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- tablet: The list on the left, the record on the right. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: Two-line rows from edge to edge. See [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- tablet: The list on the left, the record on the right. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - watch: Three rows, one line each, then Show more.
 - tv: Large rows, one in focus, 5 or 6 in view.
 - voice: Two open invoices. The late one is Shelving, $2,090. Shall I go on?.
 
 ## Also consider
 
-- [Separate cards](https://mj1618.github.io/handfeel-ux-library/index/types/cards/separate-cards.md): Every item has its own card with its own text and buttons.
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- [Line divider](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/line-divider.md) in Dividers and grouping: A thin line between two groups, across or upright.
-- Alternative to [Card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
-- Alternative to [Edge-to-edge card on a phone](https://mj1618.github.io/handfeel-ux-library/index/types/cards/edge-to-edge-on-phone.md): On a wide screen a card; on a phone it fills the width and loses its sides.
+- [Separate cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/separate-cards.md): Every item has its own card with its own text and buttons.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- [Line divider](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers/line-divider.md) in Dividers and grouping: A thin line between two groups, across or upright.
+- Alternative to [Card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
+- Alternative to [Edge-to-edge card on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/edge-to-edge-on-phone.md): On a wide screen a card; on a phone it fills the width and loses its sides.

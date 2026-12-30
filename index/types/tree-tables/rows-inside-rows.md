@@ -3,7 +3,7 @@
 
 Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounts, categories, projects, parts and departments with three to six fixed levels, read on a wide screen.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two branches can be compared in one view; The total and its parts are in the same columns; Opens to any level with one press
 - Costs: Long once several branches are open; You have to know in which branch to look; Names are cut at the deep levels
 - Seen in: Atlassian Design System, MUI X Data Grid, Microsoft Excel (outline), Power BI (matrix)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/rows-inside-rows.html (add `?state=closed`, `?state=all-five-levels`, `?state=months`, `?state=filtered`, `?state=no-match`, `?state=loading-rows`, `?state=failed-rows`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/previews/rows-inside-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/previews/rows-inside-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/tree-tables/rows-inside-rows.html (add `?state=closed`, `?state=all-five-levels`, `?state=months`, `?state=filtered`, `?state=no-match`, `?state=loading-rows`, `?state=failed-rows`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/tree-tables/previews/rows-inside-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/tree-tables/previews/rows-inside-rows-phone.jpg)
 
 ## Anatomy
 
@@ -85,18 +85,18 @@ Name and one figure. A dropdown chooses which figure: all of 2026 or a quarter. 
 
 ## The same job elsewhere
 
-- phone: The same tree with one figure column and a dropdown that changes it. See [Column picker table](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
+- phone: The same tree with one figure column and a dropdown that changes it. See [Column picker table](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
 - tablet: The same table with rows of 48 px; months scroll beside a fixed name column.
 - watch: Only the total and its three largest parts, one level, turned through with the crown.
 - tv: First level only, as large bars with figures; opening rows is no job for a remote.
 
 ## Also consider
 
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
-- [Tree view](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
-- [Expandable financial statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
-- [Drill-down table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/press-a-figure.md): Press a name to split it further, or any figure to see the records behind it. The trail leads back.
-- [Tree opened to the biggest changes](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/opens-where-it-changed.md): Compares two periods and opens the few lines that changed most. The rest is folded into "other" rows.
-- Alternative to [Table with a totals row](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/totals-row.md) in Data tables: Sums and averages stand in a row that stays in view and follows filters and ticked rows.
-- Alternative to [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- Alternative to [Table inside a row](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/table-inside-a-row.md) in Data tables: Open a row and a small table appears under it, with its own headings, total and buttons.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- [Tree view](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
+- [Expandable financial statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
+- [Drill-down table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/press-a-figure.md): Press a name to split it further, or any figure to see the records behind it. The trail leads back.
+- [Tree opened to the biggest changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/opens-where-it-changed.md): Compares two periods and opens the few lines that changed most. The rest is folded into "other" rows.
+- Alternative to [Table with a totals row](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/totals-row.md) in Data tables: Sums and averages stand in a row that stays in view and follows filters and ticked rows.
+- Alternative to [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- Alternative to [Table inside a row](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/table-inside-a-row.md) in Data tables: Open a row and a small table appears under it, with its own headings, total and buttons.

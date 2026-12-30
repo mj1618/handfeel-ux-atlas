@@ -3,7 +3,7 @@
 
 One aim on top, then yearly figures against goals, each with how it was counted.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/about-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Charities, public bodies and companies that publish what they achieve each year.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Claims can be checked, so they are believed; Showing missed goals makes the met ones credible; Gives people a reason to come back next year
 - Costs: Somebody has to count properly every year; A bad year is public; Says what went wrong in a year, but what was done about it stands elsewhere on the page; Slow to say what you sell; Weak and even harmful with vague figures
 - Seen in: Against Malaria Foundation (totals that link to their make-up), GiveDirectly (figures with their method, and a page per year)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/mission-and-impact-page.html (add `?state=source-open`, `?state=year-chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/previews/mission-and-impact-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/previews/mission-and-impact-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/about-pages/mission-and-impact-page.html (add `?state=source-open`, `?state=year-chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/about-pages/previews/mission-and-impact-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/about-pages/previews/mission-and-impact-page-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ The years become a row across the full width. The bar stays, and its parts stand
 ## The same job elsewhere
 
 - phone: The same order in one column, with the years as a row across the screen.
-- desktop: Inside the company: the same goals, up to date each week and with an owner for each. See [Goals scorecard](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- desktop: Inside the company: the same goals, up to date each week and with an owner for each. See [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 - email: The yearly letter to donors: the aim, one figure, one missed goal, a link to the page.
 - tv: On a wall in reception: the aim and the one bar, changed once a year.
 
 ## Also consider
 
-- [Company summary with sections](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
-- [Founder letter page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/founder-letter-page.md): A signed letter in one column says why the company exists; plain facts follow.
-- [Stats strip with sources](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/figures-that-hold.md) in Testimonials and social proof: Four large figures in a row; press "How we count" to see what each one is based on.
-- [Goals scorecard](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
-- Alternative to [Results-first case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
-- Alternative to [Sponsors list with what each pays for](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/sponsors-list.md) in Partner, sponsor and referral pages: A sentence for each sponsor: what it pays for, who it is, and a link.
+- [Company summary with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
+- [Founder letter page](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/founder-letter-page.md): A signed letter in one column says why the company exists; plain facts follow.
+- [Stats strip with sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/figures-that-hold.md) in Testimonials and social proof: Four large figures in a row; press "How we count" to see what each one is based on.
+- [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- Alternative to [Results-first case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
+- Alternative to [Sponsors list with what each pays for](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsors-list.md) in Partner, sponsor and referral pages: A sentence for each sponsor: what it pays for, who it is, and a link.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 All your companies stay in a strip at the left, with a count of what is new in each.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to about ten workspaces that are all live at the same time, such as chat, support and inboxes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press, always in the same place; You see where something new came in; Each one keeps the page you were on
 - Costs: 72 px of width on every page; Two letters are hard to tell apart until you hover or know them; On a phone it is a drawer, and the one press becomes two; You may land on another page than the one you came from
 - Seen in: Slack, with the workspace switcher in the sidebar
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/workspace-rail.html (add `?state=switched`, `?state=nothing-new`, `?state=in-the-drawer`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/workspace-rail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/workspace-rail-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/workspace-rail.html (add `?state=switched`, `?state=nothing-new`, `?state=in-the-drawer`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/workspace-rail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/workspace-rail-phone.jpg)
 
 ## Anatomy
 
@@ -74,9 +74,9 @@ No strip on the page. The top bar shows the picture, name and town of the curren
 
 ## Also consider
 
-- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
-- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
-- [Closable document tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/open-documents.md) in Tabs: Each record you open gets a tab you can close, pin, move and reopen.
+- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
+- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
+- [Closable document tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/open-documents.md) in Tabs: Each record you open gets a tab you can close, pin, move and reopen.
 
 ## Tested by agents, not by people
 

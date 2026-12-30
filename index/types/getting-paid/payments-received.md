@@ -3,7 +3,7 @@
 
 A list of all payments with their status. Open one to see its history, the reason and what to do.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who is paid by card, direct debit or transfer and has to find out what happened to one payment.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: “Where is my money?” is answered in one place, with the reason; Failed and disputed payments stand out from the many that are fine; Refund, receipt and new payment link are where the question comes up
 - Costs: It starts from payments, so it does not show who has not tried to pay; Needs a payment provider that tells you about each change; Status words have to be learned: on the way is not paid
 - Seen in: Stripe, HubSpot, Zoho Books
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/payments-received.html (add `?state=disputed`, `?state=refunding`, `?state=only-failed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/payments-received.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/payments-received-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/payments-received.html (add `?state=disputed`, `?state=refunding`, `?state=only-failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/payments-received.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/payments-received-phone.jpg)
 
 ## Anatomy
 
@@ -82,15 +82,15 @@ The figures scroll sideways. Each payment is a card: customer, invoice and day a
 
 ## The same job elsewhere
 
-- phone: The newest payments, failed ones on top, with a call button. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- watch: A tap on the wrist when a payment fails, with name and amount. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- phone: The newest payments, failed ones on top, with a call button. See [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- watch: A tap on the wrist when a payment fails, with name and amount. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - voice: “Did Harlow and Finch pay?” answers with the amount, the day and the status.
-- tablet: List and payment side by side. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- tablet: List and payment side by side. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 
 ## Also consider
 
-- [Record a payment on an invoice](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/record-payment-on-invoice.md): A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
-- [Transaction list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
-- [Dispute list by deadline](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/dispute-list-by-deadline.md) in Payment disputes and chargebacks: All disputes in one list, the soonest answer date on top, then with the bank, then decided.
-- [Refund by amount](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/refund-by-amount.md) in Returns and refunds: Type an amount or pick a common one, give a reason, and see what you keep.
-- [Payouts](https://mj1618.github.io/handfeel-ux-library/index/types/payouts.md): See what I earned, what is held back and why, and when it reaches my bank.
+- [Record a payment on an invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/record-payment-on-invoice.md): A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
+- [Transaction list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
+- [Dispute list by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/dispute-list-by-deadline.md) in Payment disputes and chargebacks: All disputes in one list, the soonest answer date on top, then with the bank, then decided.
+- [Refund by amount](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-by-amount.md) in Returns and refunds: Type an amount or pick a common one, give a reason, and see what you keep.
+- [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md): See what I earned, what is held back and why, and when it reaches my bank.

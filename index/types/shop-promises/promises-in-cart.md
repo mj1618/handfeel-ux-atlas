@@ -3,7 +3,7 @@
 
 What is missing for free delivery above the total, arrival and return days below the button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with free delivery from an amount, and carts people leave when they see the total.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise at the checkout; A clear reason to add one more thing; Dates for exactly these goods
 - Costs: Can feel pushy when it suggests more; Needs care with goods that cannot go back
 - Seen in: Shopify shops with a free shipping bar, Large marketplaces
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/promises-in-cart.html (add `?state=free-reached`, `?state=cannot-return`, `?state=far-away`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promises-in-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-promises/previews/promises-in-cart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/promises-in-cart.html (add `?state=free-reached`, `?state=cannot-return`, `?state=far-away`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promises-in-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-promises/previews/promises-in-cart-phone.jpg)
 
 ## Anatomy
 
@@ -72,6 +72,6 @@ The box comes under the items. The amount missing stays right above the total.
 
 ## Also consider
 
-- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
-- [Cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
-- [Reassurance beside checkout fields](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/reassurance-at-checkout-fields.md): One short reason under each field: why the phone, who sees the card, what you can undo.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+- [Cart drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
+- [Reassurance beside checkout fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/reassurance-at-checkout-fields.md): One short reason under each field: why the phone, who sees the card, what you can undo.

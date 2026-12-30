@@ -2,7 +2,7 @@
 
 ## 0. What this is for
 
-handfeel-ux-library is a **UX index**. Agents write their own code from scratch and do it well; what costs them time is finding out, again and
+handfeel-ux-atlas is a **UX index**. Agents write their own code from scratch and do it well; what costs them time is finding out, again and
 again, which ways exist to do a page, a layout or a component, and which one suits the job. This index answers that in one look:
 
 > "I need a bank reconciliation screen / a launcher / a sign-in / a settings page. What are the genuinely different ways to do it,
@@ -40,7 +40,7 @@ Specialist and novelty work therefore sinks to the bottom without being hidden.
 
 **Already built and practical:** `research/specialist-sort.json` lists under `keep` the pieces in `components/` that normal products would use
 (the launcher with its action panel, the kanban board, the draggable sheet...). Give each a home: make it an option of the right type where it is a web
-pattern (rebuilt in the shared look), or link it as an `equivalents` entry where it belongs to another device. Everything under `specialist` stays in the library too, ranked low; link to it as an equivalent only where it truly helps.
+pattern (rebuilt in the shared look), or link it as an `equivalents` entry where it belongs to another device. Everything under `specialist` stays in the atlas too, ranked low; link to it as an equivalent only where it truly helps.
 **Model type:** "Launchers and command menus" starts from `action-panel-launcher`. Its page links the phone equivalent and only those variations that are
 really different UX, for example: plain command palette, search with an action panel, search-first jump box, slash menu at the text cursor,
 ask-in-plain-words bar, and a phone quick-action sheet.
@@ -174,7 +174,7 @@ Building and testing are separate jobs and may be weeks apart. A type is publish
 
 A fresh agent, never the builder, does **the same 3 to 5 goals on every option of the type** (an option added later may bring goals of its own, up to 9 in all, tried on it and its nearest neighbours), from screenshots and presses, at 1280 and 390 px, and
 records per option: reached or not, presses, wrong turns, first press right, ease out of 7, one honest sentence on how it feels, easy, hard.
-It judges as a person would, by [people.md](../skills/handfeel-ux-library/references/people.md): `glance` says what the eye lands on first, second and third, whether that answers the main goal within five seconds, how many words are on the first screen at 1280 px (from `glance.mjs`) and what was or could be taken away. `foundBy` says how each goal was found: `glance`, `scan` or `read`. `read` is a fault, with ease 4 at most. Reviews since 31 December 2026 have both.
+It judges as a person would, by [people.md](../skills/handfeel-ux-atlas/references/people.md): `glance` says what the eye lands on first, second and third, whether that answers the main goal within five seconds, how many words are on the first screen at 1280 px (from `glance.mjs`) and what was or could be taken away. `foundBy` says how each goal was found: `glance`, `scan` or `read`. `read` is a fault, with ease 4 at most. Reviews since 31 December 2026 have both.
 Then it fixes what is broken, re-tests what it fixed, and corrects `decide`, `compare` and `tradeoffs` to match what it saw: opinions give way to evidence.
 Agents test in real browser engines; never say or imply that people did.
 

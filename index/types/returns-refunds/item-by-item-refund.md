@@ -3,7 +3,7 @@
 
 Set how many of each item come back, and the refund adds itself up beside them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Shop staff refunding orders with several items, discounts, delivery and stock.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The sum is right with discounts, delivery and fees; Stock is corrected in the same step; The record says which item and why
 - Costs: Slow for a plain goodwill payment; Discounts have to be stored per item when the order is placed; Long on a phone for orders with many items
 - Seen in: Shopify, WooCommerce, Square
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/item-by-item-refund.html (add `?state=nothing-chosen`, `?state=whole-order`, `?state=faulty-item`, `?state=already-refunded`, `?state=card-refused`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/item-by-item-refund.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/item-by-item-refund-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/item-by-item-refund.html (add `?state=nothing-chosen`, `?state=whole-order`, `?state=faulty-item`, `?state=already-refunded`, `?state=card-refused`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/item-by-item-refund.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/item-by-item-refund-phone.jpg)
 
 ## Anatomy
 
@@ -84,10 +84,10 @@ One column. Quantity and amount go under the name, reason takes the full width. 
 
 ## Also consider
 
-- [Refund by amount](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/refund-by-amount.md): Type an amount or pick a common one, give a reason, and see what you keep.
-- [Return inspection](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/return-inspection.md): Check each item as it arrives. Its condition sets the refund and the shelf.
-- [Order detail page](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
-- Alternative to [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/refund-exchange-or-store-credit.md): Three cards side by side show what each way out gives, when, and what it costs.
+- [Refund by amount](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-by-amount.md): Type an amount or pick a common one, give a reason, and see what you keep.
+- [Return inspection](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-inspection.md): Check each item as it arrives. Its condition sets the refund and the shelf.
+- [Order detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
+- Alternative to [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-exchange-or-store-credit.md): Three cards side by side show what each way out gives, when, and what it costs.
 
 ## Tested by agents, not by people
 

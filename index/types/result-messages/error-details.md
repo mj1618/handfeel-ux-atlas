@@ -3,7 +3,7 @@
 
 Plain words first. The code, time and version are folded below, with one button to copy them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/result-messages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Errors that people cannot solve alone, in products with a support team or an IT department
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Support finds the case at once by its reference; The message stays readable for everybody; No screenshots and no "it does not work"
 - Costs: Every error needs a reference that is really in your logs; Somebody has to decide which facts are safe to show
 - Seen in: Stripe (request identifiers), WordPress (Site Health information), Windows (Details button)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/error-details.html (add `?state=folded`, `?state=unfolded`, `?state=fixed`, `?state=named-report`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/error-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/error-details-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/result-messages/error-details.html (add `?state=folded`, `?state=unfolded`, `?state=fixed`, `?state=named-report`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/result-messages/previews/error-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/result-messages/previews/error-details-phone.jpg)
 
 ## Anatomy
 
@@ -79,8 +79,8 @@ One column. Labels stand above their values. The reference goes on its own line 
 
 ## Also consider
 
-- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
-- [Section error with retry](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
-- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
-- [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks.md): Find somebody or something that helps, right where people get stuck.
-- Alternative to [Large result panel](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/result-panel.md): A big coloured box on top of the page says how it ended, with a reference number.
+- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
+- [Section error with retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
+- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md): Find somebody or something that helps, right where people get stuck.
+- Alternative to [Large result panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/result-panel.md): A big coloured box on top of the page says how it ended, with a reference number.

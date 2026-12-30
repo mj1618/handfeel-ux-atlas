@@ -3,7 +3,7 @@
 
 Drag sideways to turn the product and see it from every side.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shoes, bags, tools, cars and furniture that is seen from all sides.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows the form better than single pictures; Fun, and quickly understood; No picture is missing
 - Costs: 24 to 72 pictures per colour to take and load; No close view by itself; Dragging can fight with scrolling
 - Seen in: Shops with Sirv or a 360-degree extension, Shoe and car sites
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/spin-360.html (add `?state=turned`, `?state=loading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/spin-360.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/spin-360-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/spin-360.html (add `?state=turned`, `?state=loading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/previews/spin-360.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/previews/spin-360-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The same, from edge to edge. Slider and sides stand below, near the thumb.
 
 ## Also consider
 
-- [Large pictures in a column](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/large-picture-column.md): All pictures stand large below each other, while price and button stay beside them.
-- [Size comparison](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/size-comparison.md): Shows the product to scale on a person of your height or beside things you know.
-- Alternative to [Gallery with video and 360-degree view](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/pictures-and-video.md) in Product picture galleries: A short film and a turning view stand among the pictures, each clearly marked.
+- [Large pictures in a column](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/large-picture-column.md): All pictures stand large below each other, while price and button stay beside them.
+- [Size comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/size-comparison.md): Shows the product to scale on a person of your height or beside things you know.
+- Alternative to [Gallery with video and 360-degree view](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries/pictures-and-video.md) in Product picture galleries: A short film and a turning view stand among the pictures, each clearly marked.

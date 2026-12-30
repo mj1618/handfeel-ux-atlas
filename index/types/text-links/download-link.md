@@ -3,7 +3,7 @@
 
 Names the file with its type and size, so you know what you get.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-links.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Invoices, forms, manuals, price lists, reports, exports
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise on a slow or paid connection; People choose the format they can open
 - Costs: Type and size have to be kept up to date; The browser decides whether the file opens or is saved
 - Seen in: GOV.UK attachments show type, size and pages, The U.S. Web Design System puts file type and size at the end of the link
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/download-link.html (add `?state=preparing`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/previews/download-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/previews/download-link-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/download-link.html (add `?state=preparing`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/previews/download-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/previews/download-link-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ The whole line is the target, 44 px or more. Formats stay beside each other and 
 
 ## The same job elsewhere
 
-- phone: A press opens a preview, with Share and Save to files. See [File preview with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
+- phone: A press opens a preview, with Share and Save to files. See [File preview with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
 - desktop: Saves to the chosen folder, with Show in folder.
 - tablet: A preview beside the list.
 - tv: No download: a code to scan.
@@ -81,6 +81,6 @@ The whole line is the target, 44 px or more. Formats stay beside each other and 
 
 ## Also consider
 
-- [Export dialog](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/take-it-out.md) in Imports and exports: Choose which rows, columns and file type, and see the first lines of the file.
-- [Inline text link](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/link-in-a-sentence.md): Underlined words inside a sentence that say where they lead.
-- [Scheduled export](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/scheduled-export.md) in Imports and exports: Set the days, time and people once; the file is sent by itself.
+- [Export dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/take-it-out.md) in Imports and exports: Choose which rows, columns and file type, and see the first lines of the file.
+- [Inline text link](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/link-in-a-sentence.md): Underlined words inside a sentence that say where they lead.
+- [Scheduled export](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/scheduled-export.md) in Imports and exports: Set the days, time and people once; the file is sent by itself.

@@ -3,7 +3,7 @@
 
 Three cards after the last line of an article, each with the reason why it is there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blogs, news, help articles and guides: any article people reach from a search engine
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Asks at the moment when the reader is free; The reason makes the three choices different; Works from topics, without a recommendation service
 - Costs: Only seen by people who reach the end; Three weak matches look like advertising
 - Seen in: Wikipedia apps and mobile site: three similar articles, GOV.UK related content
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/related-articles.html (add `?state=one-match`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/related-articles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/related-articles-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/related-articles.html (add `?state=one-match`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/related-articles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/related-articles-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ Rows under each other: reason and title at the left, square picture at the right
 
 ## Also consider
 
-- [Related links beside the text](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/related-links.md): A short list of titles in the side column, and one link between two paragraphs.
-- [Next in the series](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/next-in-the-series.md): Part 3 of 5 stands above the text; previous and next part stand below it.
-- [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md): Take the next step or get in touch, without giving more than needed.
-- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- [Related links beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/related-links.md): A short list of titles in the side column, and one link between two paragraphs.
+- [Next in the series](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/next-in-the-series.md): Part 3 of 5 stands above the text; previous and next part stand below it.
+- [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md): Take the next step or get in touch, without giving more than needed.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.

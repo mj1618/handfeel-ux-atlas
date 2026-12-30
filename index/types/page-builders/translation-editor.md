@@ -3,7 +3,7 @@
 
 Every text of the page in two columns: the original at the left, the translation at the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites and shops in two or more languages, where a page changes after it was translated.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is forgotten: missing and outdated texts are counted; Shows what exactly changed in the original; Machine drafts can be checked quickly
 - Costs: Texts are seen out of the layout, so it needs a preview; Languages have to share one structure; Agreed words and placeholders need care
 - Seen in: Shopify Translate & Adapt: original beside translation, outdated ones are marked, automatic ones are to be reviewed, Weblate: a changed source marks the text as needs editing; Ctrl+Enter saves and goes on; placeholders are checked
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/translation-editor.html (add `?state=missing`, `?state=original-changed`, `?state=machine-draft`, `?state=lost-placeholder`, `?state=not-started`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/translation-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/translation-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/translation-editor.html (add `?state=missing`, `?state=original-changed`, `?state=machine-draft`, `?state=lost-placeholder`, `?state=not-started`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/translation-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/translation-editor-phone.jpg)
 
 ## Anatomy
 
@@ -84,11 +84,11 @@ One column: the original above, the field under it. The tabs scroll sideways. Tw
 - phone: One text at a time: the original above, the field below, Next to do at the bottom. Good for checking drafts.
 - tablet: Two columns without the page, which opens on demand.
 - email: Two texts changed in English, with a link that opens exactly these two.
-- Equivalent to [Field in several languages](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/one-text-per-language.md) in Text fields: One field keeps a text for each language, and marks what is missing or out of date.
+- Equivalent to [Field in several languages](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/one-text-per-language.md) in Text fields: One field keeps a text for each language, and marks what is missing or out of date.
 
 ## Also consider
 
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
-- [Language and region pickers](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers.md): Let someone read in their language, with the right country, currency and time zone.
-- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- Alternative to [Template in several languages](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/several-languages.md) in Message and email templates: Original and translation side by side, with missing and out-of-date languages marked.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md): Let someone read in their language, with the right country, currency and time zone.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Template in several languages](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/several-languages.md) in Message and email templates: Original and translation side by side, with missing and out-of-date languages marked.

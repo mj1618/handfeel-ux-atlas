@@ -3,7 +3,7 @@
 
 A vertical line follows the pointer and one box lists every value of that month.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to about eight lines that people compare on the same date: channels, plans, servers, regions
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: All values and the total in one reading; Any height in the chart works; The order in the box shows who leads
 - Costs: The box is large; Names still have to be matched by colour; More to read when only one value was wanted
 - Seen in: Grafana (All), Highcharts (shared), shadcn/ui
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/one-box-all-series.html (add `?state=nothing-read`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/one-box-all-series.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/one-box-all-series-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/one-box-all-series.html (add `?state=nothing-read`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/one-box-all-series.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/one-box-all-series-phone.jpg)
 
 ## Anatomy
 
@@ -63,12 +63,12 @@ The same, with the box on the side away from the finger. It covers almost half o
 
 ## The same job elsewhere
 
-- phone: The values stand above the chart instead of in a box. See [Values above the chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/values-in-a-fixed-place.md): The legend above the chart holds the numbers, and they change as you point.
-- desktop: Several charts read the same selection. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/)
+- phone: The values stand above the chart instead of in a box. See [Values above the chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/values-in-a-fixed-place.md): The legend above the chart holds the numbers, and they change as you point.
+- desktop: Several charts read the same selection. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/linked-brush-histograms/)
 - tablet: The same, box on the side away from the hand.
 
 ## Also consider
 
-- [Values above the chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/values-in-a-fixed-place.md): The legend above the chart holds the numbers, and they change as you point.
-- [Chart tooltip](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/tooltip-at-the-point.md): Point at a line and a small box over the point gives the month, name and value.
-- [Small multiples](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
+- [Values above the chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/values-in-a-fixed-place.md): The legend above the chart holds the numbers, and they change as you point.
+- [Chart tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/tooltip-at-the-point.md): Point at a line and a small box over the point gives the month, name and value.
+- [Small multiples](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.

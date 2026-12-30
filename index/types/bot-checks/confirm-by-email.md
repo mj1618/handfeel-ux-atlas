@@ -3,7 +3,7 @@
 
 No puzzle: the form is kept, and counts once you press the link we mailed you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New accounts, newsletters, bookings and comments, where a working address is needed anyway
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to solve or see, so nobody is shut out by the test; Proves that the address works and belongs to them; A typing mistake in the address shows at once
 - Costs: A trip to the mailbox, and some do not come back; Mail lands in spam or comes late; Robots with their own mailboxes pass, and strangers can be sent a mail: limit how many
 - Seen in: Mailchimp (double opt-in)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/confirm-by-email.html (add `?state=form`, `?state=address-wrong`, `?state=ran-out`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/confirm-by-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/confirm-by-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/confirm-by-email.html (add `?state=form`, `?state=address-wrong`, `?state=ran-out`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/confirm-by-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/confirm-by-email-phone.jpg)
 
 ## Anatomy
 
@@ -81,10 +81,10 @@ The mail opens in the mail app and the link comes back to a new page, so that pa
 
 ## Also consider
 
-- [Check your email](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/check-your-email.md) in Sign-in messages: link sent, expired, locked, failed: Says which address got the link, sends it again, and lets you correct the address.
-- [Email code verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
-- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
-- [Invisible check in the background](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/unseen-check.md): Nothing to do: the check runs while you type, and only a doubtful visit is asked.
-- Alternative to [Tick box: I am not a robot](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/tick-box-check.md): Press one box. It checks for a second, then shows a tick or a way on.
-- Alternative to [Question: a small sum or a word](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/simple-question.md): One more field asks "What is 7 plus 4?" and takes the answer in figures or words.
-- Alternative to [Picture CAPTCHA: pick the pictures](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/picture-puzzle.md): Pick every picture with a bicycle out of nine, or listen to numbers instead.
+- [Check your email](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/check-your-email.md) in Sign-in messages: link sent, expired, locked, failed: Says which address got the link, sends it again, and lets you correct the address.
+- [Email code verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
+- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
+- [Invisible check in the background](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/unseen-check.md): Nothing to do: the check runs while you type, and only a doubtful visit is asked.
+- Alternative to [Tick box: I am not a robot](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/tick-box-check.md): Press one box. It checks for a second, then shows a tick or a way on.
+- Alternative to [Question: a small sum or a word](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/simple-question.md): One more field asks "What is 7 plus 4?" and takes the answer in figures or words.
+- Alternative to [Picture CAPTCHA: pick the pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/picture-puzzle.md): Pick every picture with a bicycle out of nine, or listen to numbers instead.

@@ -3,7 +3,7 @@
 
 Who they are in a left column, what they did lately beside it, month by month.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Communities where doing counts: open source, forums, freelancers, support, learning together.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Who and what in one view, no press; Shows whether somebody is still active, and how regularly; Three things of their own choice balance the pure order of time; Facts have a fixed place that is learnt after two profiles
 - Costs: A quiet year is on show, which can feel like a judgement; Follow and Message scroll away with the left column; On a phone the checks, the facts and the way to the reviews are folded under one button; Can push people to do things for the sake of the strip
 - Seen in: GitHub
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/profile-sidebar-with-activity.html (add `?state=quiet`, `?state=own`, `?state=new`, `?state=private`, `?state=left`, `?state=company`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/previews/profile-sidebar-with-activity.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/previews/profile-sidebar-with-activity-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/profile-sidebar-with-activity.html (add `?state=quiet`, `?state=own`, `?state=new`, `?state=private`, `?state=left`, `?state=company`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/profile-sidebar-with-activity.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/profile-sidebar-with-activity-phone.jpg)
 
 ## Anatomy
 
@@ -84,16 +84,16 @@ Picture of 72 px beside the name, then line, buttons, counts and people in commo
 
 - phone: Identity first, facts folded, then strip and list in one column.
 - tablet: Portrait narrows the left column to 220 px. Landscape is the same as on a desktop.
-- desktop: For staff looking at a customer: the same two columns, but the facts can be changed. See [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- desktop: For staff looking at a customer: the same two columns, but the facts can be changed. See [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - watch: Not the page: a note when somebody you follow has added something, with Open on phone.
 - terminal: Name and facts as a header, a line of twelve bars, then one line per entry.
 
 ## Also consider
 
-- [Profile header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/profile-header-with-tabs.md): Name and picture on top; projects, services, reviews and more in tabs below.
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- [Single-column feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/single-column-feed.md) in Feed pages: One post under another, newest first, with a clear end after the new ones.
+- [Profile header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/profile-header-with-tabs.md): Name and picture on top; projects, services, reviews and more in tabs below.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
+- [Single-column feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/single-column-feed.md) in Feed pages: One post under another, newest first, with a clear end after the new ones.
 
 ## Tested by agents, not by people
 

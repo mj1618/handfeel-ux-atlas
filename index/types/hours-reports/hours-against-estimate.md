@@ -3,7 +3,7 @@
 
 Logged hours plus hours still needed, on one bar with a line at the estimate.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies and trades that sell projects on an estimate or a fixed price.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Warns before the hours are used up; All estimate lines stand under each other, so large and small projects compare; The people doing the work say what is still needed
 - Costs: Somebody has to update the hours still needed; Hides money: a cheap and a dear hour look the same; Projects without an estimate drop to the end
 - Seen in: Clockify, OpenProject
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/hours-against-estimate.html (add `?state=opened`, `?state=all-within`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/hours-against-estimate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/hours-against-estimate-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/hours-against-estimate.html (add `?state=opened`, `?state=all-within`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/previews/hours-against-estimate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/previews/hours-against-estimate-phone.jpg)
 
 ## Anatomy
 
@@ -68,11 +68,11 @@ Name, bar and verdict under each other. Each task is a small card with the field
 
 ## The same job elsewhere
 
-- phone: When time is logged on a task: "4 hours left. Still right?". See [Log time on a task](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/log-time-on-a-task.md) in Time tracking and timesheets: Type "1h 30m" on the task itself and see what is left of the estimate.
+- phone: When time is logged on a task: "4 hours left. Still right?". See [Log time on a task](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/log-time-on-a-task.md) in Time tracking and timesheets: Type "1h 30m" on the task itself and see what is left of the estimate.
 - tv: Projects over their estimate, on the team screen.
 
 ## Also consider
 
-- [Project budget: spent, promised and left](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/project-budget-page.md) in Goals and project progress: One bar for spent, promised and still to come, then every phase or person as a row.
-- [Progress against time](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/progress-against-time.md) in Goals and project progress: A mark for today on every bar shows which projects have less work done than time gone.
-- [Log time on a task](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/log-time-on-a-task.md) in Time tracking and timesheets: Type "1h 30m" on the task itself and see what is left of the estimate.
+- [Project budget: spent, promised and left](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/project-budget-page.md) in Goals and project progress: One bar for spent, promised and still to come, then every phase or person as a row.
+- [Progress against time](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/progress-against-time.md) in Goals and project progress: A mark for today on every bar shows which projects have less work done than time gone.
+- [Log time on a task](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/log-time-on-a-task.md) in Time tracking and timesheets: Type "1h 30m" on the task itself and see what is left of the estimate.

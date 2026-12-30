@@ -3,7 +3,7 @@
 
 Two lists before the first question: what it does well, to try at once, and what it cannot do.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: An assistant inside a product, at its first use.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The first question is one that works; Limits are known before they hurt; Can be opened again at any time
 - Costs: Takes the room of a clean start page; Must be kept true with every release; Long lists are not read
 - Seen in: UI Patterns (pattern)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/what-it-can-and-cannot-do.html (add `?state=after-first-question`, `?state=opened-again`, `?state=not-connected`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/what-it-can-and-cannot-do.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/what-it-can-and-cannot-do-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/what-it-can-and-cannot-do.html (add `?state=after-first-question`, `?state=opened-again`, `?state=not-connected`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/what-it-can-and-cannot-do.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/what-it-can-and-cannot-do-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ It can first, It cannot below, the box stays at the bottom.
 
 ## Also consider
 
-- [Prompt suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
-- [Prompt home with templates](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
-- [AI disclaimer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-disclaimer.md): A short line that says the AI can be wrong, and best of all names what to check.
-- [AI refusal message](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-refusal-message.md): Says what it will not do and why in one sentence, then offers what works or a person.
+- [Prompt suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
+- [Prompt home with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
+- [AI disclaimer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-disclaimer.md): A short line that says the AI can be wrong, and best of all names what to check.
+- [AI refusal message](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-refusal-message.md): Says what it will not do and why in one sentence, then offers what works or a person.

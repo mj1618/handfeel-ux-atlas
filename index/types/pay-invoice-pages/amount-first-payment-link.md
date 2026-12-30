@@ -3,7 +3,7 @@
 
 The amount in large figures, who asks for it, and one button to pay. Details are folded.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, consumers and small or expected sums: a repair, a lesson, a booking, a link sent by text message.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses with a saved card; Fits one phone screen without scrolling; Who, how much and by when in one look
 - Costs: Lines are folded, so mistakes are found later; The tax number and address of the sender are folded, so the name and phone number must be easy to recognise; Ways to pay are hidden until the first press
 - Seen in: Stripe payment links, PayPal money requests, GOV.UK Pay
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/amount-first-payment-link.html (add `?state=details-open`, `?state=choose-card`, `?state=card-refused`, `?state=waiting`, `?state=paid`, `?state=already-paid`, `?state=link-ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/amount-first-payment-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/amount-first-payment-link-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/amount-first-payment-link.html (add `?state=details-open`, `?state=choose-card`, `?state=card-refused`, `?state=waiting`, `?state=paid`, `?state=already-paid`, `?state=link-ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/amount-first-payment-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/amount-first-payment-link-phone.jpg)
 
 ## Anatomy
 
@@ -84,19 +84,19 @@ This is its home. The button is fixed at the bottom, under the thumb, and the wa
 ## The same job elsewhere
 
 - phone: The page itself, opened from a text message. A wallet on the phone can take the place of the sheet.
-- phone: The card fields in one line that moves on by itself, for somebody without a saved card. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/)
+- phone: The card fields in one line that moves on by itself, for somebody without a saved card. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-atlas/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/single-line-card-field/)
 - watch: The amount and the sender, then a double press of the side button to pay with the wallet.
 - tablet: The same narrow column in the middle, for example handed over after a job at the door.
 - tv: A code to scan. The payment itself happens on the phone.
 - voice: Reads out sender, amount and due day, and sends the link to the phone. It does not take card numbers.
-- Equivalent to [Invoice PDF](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- Equivalent to [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 
 ## Also consider
 
-- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
-- [Express wallet checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
-- [Share checkout with the payer](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
-- Alternative to [Send or request money](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
+- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
+- [Express wallet checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
+- [Share checkout with the payer](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
+- Alternative to [Send or request money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
 
 ## Tested by agents, not by people
 

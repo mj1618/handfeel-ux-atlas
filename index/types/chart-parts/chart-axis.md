@@ -3,7 +3,7 @@
 
 Round numbers up the side and only as many dates as fit, starting at zero or not.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every line and bar chart that has no value on each point
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Values can be judged without pointing; The start of the scale is said in words, so nobody is misled; Fits any width
 - Costs: Only rough values; A scale fitted to the data makes small changes look large
 - Seen in: Carbon (IBM), Highcharts, Grafana
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/chart-axis.html (add `?state=fit-to-the-data`, `?state=bars`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/chart-axis.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/chart-axis-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/chart-axis.html (add `?state=fit-to-the-data`, `?state=bars`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/chart-axis.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/chart-axis-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ The same steps, every second month named. The two switches stand under the title
 
 ## The same job elsewhere
 
-- phone: Two or three steps and the first and last date. See [Trend chart on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/trend-charts-on-phone/component.json): Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/trend-charts-on-phone/)
-- watch: No scale: only the highest, lowest and latest value are written. See [Trend chart on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/trend-charts-on-watch/component.json): Read ahead or behind in words above a small line, then turn the crown to go from point to point. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/trend-charts-on-watch/)
-- tv: Three steps in large type, no reading of points. See [Trend chart on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/trend-charts-on-tv/component.json): See from across the room how far ahead or behind the year is, with two climbing lines and one sentence. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trend-charts-on-tv/)
-- terminal: Steps as text at the left of a character plot. See [Trend chart in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/trend-charts-on-terminal/component.json): Draw a line chart in plain characters, move a cursor along it and zoom with single keys. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/trend-charts-on-terminal/)
+- phone: Two or three steps and the first and last date. See [Trend chart on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/trend-charts-on-phone/component.json): Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/trend-charts-on-phone/)
+- watch: No scale: only the highest, lowest and latest value are written. See [Trend chart on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/trend-charts-on-watch/component.json): Read ahead or behind in words above a small line, then turn the crown to go from point to point. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/trend-charts-on-watch/)
+- tv: Three steps in large type, no reading of points. See [Trend chart on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trend-charts-on-tv/component.json): See from across the room how far ahead or behind the year is, with two climbing lines and one sentence. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trend-charts-on-tv/)
+- terminal: Steps as text at the left of a character plot. See [Trend chart in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/trend-charts-on-terminal/component.json): Draw a line chart in plain characters, move a cursor along it and zoom with single keys. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/trend-charts-on-terminal/)
 
 ## Also consider
 
-- [Log scale switch](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/log-scale.md): A switch makes each step ten times the last, so small and large lines can be compared.
-- [Value labels on the bars](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/value-labels.md) in Chart legends, tooltips and goal lines: The number stands on each bar, so nobody has to point or read a scale.
-- [Line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- [Log scale switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/log-scale.md): A switch makes each step ten times the last, so small and large lines can be compared.
+- [Value labels on the bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/value-labels.md) in Chart legends, tooltips and goal lines: The number stands on each bar, so nobody has to point or read a scale.
+- [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.

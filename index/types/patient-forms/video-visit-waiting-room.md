@@ -3,7 +3,7 @@
 
 Check camera and sound, wait and see how late it is, then the call opens.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patients who join a video visit by link, at a booked time
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Problems show before the visit, not in it; Waiting is honest: how late and how many before you; A phone call is always one press away
 - Costs: One page more before the call; The clinic must keep the delay up to date
 - Seen in: Carepatron, Doxy.me
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/video-visit-waiting-room.html (add `?state=blocked`, `?state=waiting`, `?state=call`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/video-visit-waiting-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/video-visit-waiting-room-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/video-visit-waiting-room.html (add `?state=blocked`, `?state=waiting`, `?state=call`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/video-visit-waiting-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/video-visit-waiting-room-phone.jpg)
 
 ## Anatomy
 
@@ -69,13 +69,13 @@ Own picture on top, checks below. In the call the buttons show icons only and th
 
 ## The same job elsewhere
 
-- phone: The same steps in the browser, no app needed. See [Video call with control bar](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/video-call-with-control-bar.md) in Voice and video calls: Faces above, and one row of labelled buttons at the foot that never moves.
+- phone: The same steps in the browser, no app needed. See [Video call with control bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/video-call-with-control-bar.md) in Voice and video calls: Faces above, and one row of labelled buttons at the foot that never moves.
 - tablet: Two columns, held upright: picture above.
 - tv: A set-top camera for people who cannot use a phone: the call opens after one press.
 
 ## Also consider
 
-- [Video visit with notes beside](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/video-visit-with-notes.md): The patient on the left, your note, the record and messages on the right.
-- [Join page with name and preview](https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up/join-page-with-preview.md) in Joining a call: See yourself, write your name, press Join. No account needed.
-- [Pre-call device check](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-call-device-check.md) in Device permission prompts: A page before the call shows your picture and sound level, and names what does not work.
-- [My place in the queue](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/queue-status-page.md) in Check-in and waiting: A page with your place, the minutes left and when to be back. A text comes when you are next.
+- [Video visit with notes beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-with-notes.md): The patient on the left, your note, the record and messages on the right.
+- [Join page with name and preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/join-page-with-preview.md) in Joining a call: See yourself, write your name, press Join. No account needed.
+- [Pre-call device check](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/pre-call-device-check.md) in Device permission prompts: A page before the call shows your picture and sound level, and names what does not work.
+- [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md) in Check-in and waiting: A page with your place, the minutes left and when to be back. A text comes when you are next.

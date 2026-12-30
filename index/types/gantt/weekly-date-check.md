@@ -3,17 +3,17 @@
 
 Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
-A new idea of this library, not seen in a product yet. In every plan we looked at a wrong date looks as sure as a right one, and somebody has to chase people for news. Here the plan asks: at most five questions, one press each, and only dates that are near. Who says "later" sees the effect on others first, and the lead decides. Closest things: reminders by automation, stand-up bots that ask for text, and status updates on goals. It could fail when people press yes without thinking, or when a later date is punished.
+A new idea of this atlas, not seen in a product yet. In every plan we looked at a wrong date looks as sure as a right one, and somebody has to chase people for news. Here the plan asks: at most five questions, one press each, and only dates that are near. Who says "later" sees the effect on others first, and the lead decides. Closest things: reminders by automation, stand-up bots that ask for text, and status updates on goals. It could fail when people press yes without thinking, or when a later date is punished.
 
 - Best for: A project of five to twenty people where the plan is right on the first day and wrong three weeks later, because only one person looks after it.
 - Avoid when: One person does all the work, dates change by the hour, or the tasks have no dates at all.
 - Gains: A few presses a week keep the plan true; The person sees what "later" does before saying it; The lead sees which dates nobody has confirmed
 - Costs: One more thing asked of people every week; Works only if a "later" is met without blame; Needs a plan with links behind it
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/weekly-date-check.html (add `?state=later`, `?state=all-answered`, `?state=lead-view`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/weekly-date-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/weekly-date-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/weekly-date-check.html (add `?state=later`, `?state=all-answered`, `?state=lead-view`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/weekly-date-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/weekly-date-check-phone.jpg)
 
 ## Anatomy
 
@@ -84,8 +84,8 @@ This is where most people answer. Questions fill the width with buttons of 44 px
 
 ## Also consider
 
-- [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/bars-and-links.md): Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
-- [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/confirm-planned-hours.md) in Time tracking and timesheets: The planned shifts are filled in already. Change only the day that was different.
-- [Hill chart](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/hill-chart.md): Each part of a project is a dot on a hill: up while you work it out, down when it is only doing.
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- Alternative to [Progress against time](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/progress-against-time.md) in Goals and project progress: A mark for today on every bar shows which projects have less work done than time gone.
+- [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/bars-and-links.md): Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
+- [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/confirm-planned-hours.md) in Time tracking and timesheets: The planned shifts are filled in already. Change only the day that was different.
+- [Hill chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/hill-chart.md): Each part of a project is a dot on a hill: up while you work it out, down when it is only doing.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- Alternative to [Progress against time](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/progress-against-time.md) in Goals and project progress: A mark for today on every bar shows which projects have less work done than time gone.

@@ -3,7 +3,7 @@
 
 Drag or type each share; the rest follows, so it is always 100%. Save it for next time.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rent, power, phone and insurance that are shared by the same key every month
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Can never be over or under 100%; A saved split takes one press, or none; The bar shows the shares at a glance
 - Costs: Cents need rounding; The last account cannot be typed, only follows; A wrong saved split repeats every month
 - Seen in: QuickBooks Self-Employed, Ambrook
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/split-by-percent.html (add `?state=three-accounts`, `?state=rounding`, `?state=too-much`, `?state=saved`, `?state=every-time`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/previews/split-by-percent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/previews/split-by-percent-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/split-by-percent.html (add `?state=three-accounts`, `?state=rounding`, `?state=too-much`, `?state=saved`, `?state=every-time`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/split-by-percent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/split-by-percent-phone.jpg)
 
 ## Anatomy
 
@@ -78,5 +78,5 @@ The bar stays and its handles are 28 px wide and as high as the bar; percent and
 
 ## Also consider
 
-- [Split a transaction by amount](https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts/split-by-amount.md): One line per account with its sum; what is left to split is always shown.
-- [Slider with number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
+- [Split a transaction by amount](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/split-by-amount.md): One line per account with its sum; what is left to split is always shown.
+- [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.

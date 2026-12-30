@@ -3,7 +3,7 @@
 
 Choose who takes over the work and when access ends, then remove the person.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where members own customers, orders, projects, files or connections.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No customer or order is left without an owner; Shows what will stop working before it stops; Can be set for the last day and called off until then
 - Costs: Longer than a remove button; The product must know everything a person owns; Needs a plan for parts that cannot be moved
 - Seen in: HubSpot, Google Workspace
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/someone-is-leaving.html (add `?state=scheduled`, `?state=done`, `?state=stopped`, `?state=nothing-to-move`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/someone-is-leaving.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/someone-is-leaving-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/someone-is-leaving.html (add `?state=scheduled`, `?state=done`, `?state=stopped`, `?state=nothing-to-move`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/someone-is-leaving.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/someone-is-leaving-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ One column with each list below its label. The summary comes after the times, an
 
 ## Also consider
 
-- [Reassign before delete](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/move-things-first.md) in Confirmations and undo: You choose where the contents go, then it is deleted.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- [Members table with roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
-- [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
-- Alternative to [Inactive seats clean-up](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/inactive-seats.md) in Seats and licences: People who have not signed in for 60 days, with ask, keep and take back for each.
-- Alternative to [Leave or close a workspace](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/leave-or-close.md) in Organisation and branch settings: Choose to leave alone or close it for all, settle what is still open, then go.
-- Alternative to [Access review](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
+- [Reassign before delete](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/move-things-first.md) in Confirmations and undo: You choose where the contents go, then it is deleted.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- [Members table with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
+- [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
+- Alternative to [Inactive seats clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/inactive-seats.md) in Seats and licences: People who have not signed in for 60 days, with ask, keep and take back for each.
+- Alternative to [Leave or close a workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/leave-or-close.md) in Organisation and branch settings: Choose to leave alone or close it for all, settle what is still open, then go.
+- Alternative to [Access review](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Upload your logo and choose from the colours found in it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: First set-up of branding, by somebody who has a logo file and no codes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to know a code; The page looks like the company after one upload; Works without a server: the picture can be read in the browser
 - Costs: A blurred or photographed logo gives colours that are slightly off; A black logo gives nothing to choose from; The most used colour is not always the brand colour; A code from a designer is one step away, behind a link, and always becomes the main colour first
 - Seen in: Copper (fills in two brand colours from the logo), Duda (up to eight colours from the logo in the theme picker)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/from-logo.html (add `?state=no-logo`, `?state=black-only`, `?state=many-colours`, `?state=wrong-file`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/previews/from-logo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/previews/from-logo-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/from-logo.html (add `?state=no-logo`, `?state=black-only`, `?state=many-colours`, `?state=wrong-file`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/from-logo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/from-logo-phone.jpg)
 
 ## Anatomy
 
@@ -80,10 +80,10 @@ The result is a low strip that sticks to the top: band, amount, button. The drop
 
 ## Also consider
 
-- [Ready-made colour themes](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/ready-made-themes.md): Choose a finished set of four matching colours, then change one if you like.
-- [Set up from your website](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/from-your-website.md) in First-run questions and templates: Enter your web address; name, logo, hours and services are found for you to check.
-- [Brand colour with contrast check](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/contrast-checked.md): Says where text in or on your colour is hard to read, and fixes it in one press.
-- Alternative to [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
+- [Ready-made colour themes](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/ready-made-themes.md): Choose a finished set of four matching colours, then change one if you like.
+- [Set up from your website](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/from-your-website.md) in First-run questions and templates: Enter your web address; name, logo, hours and services are found for you to check.
+- [Brand colour with contrast check](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/contrast-checked.md): Says where text in or on your colour is hard to read, and fixes it in one press.
+- Alternative to [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
 
 ## Tested by agents, not by people
 

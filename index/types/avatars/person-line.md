@@ -3,7 +3,7 @@
 
 A picture or initials, the name beside it, and one detail under it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners, authors, senders and contacts in tables, lists, details and page headers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to know a face or decode initials; Can be read, searched, copied and printed; The same part works in a sentence, a row and a page header
 - Costs: Needs about 200 px for each person; Changing who has it, or calling them, means going to another page
 - Seen in: Workday Canvas (initials stay when the photo fails), Microsoft Fluent (round people, square groups)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/person-line.html (add `?state=no-photos`, `?state=person-page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/previews/person-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/previews/person-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/person-line.html (add `?state=no-photos`, `?state=person-page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/person-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/person-line-phone.jpg)
 
 ## Anatomy
 
@@ -76,20 +76,20 @@ The line keeps both rows and goes under the title of the item at full width. The
 
 ## The same job elsewhere
 
-- phone: The same line is a list row, 56 px high, and the whole row opens the person. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- phone: The same line is a list row, 56 px high, and the whole row opens the person. See [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - watch: First name only, large, with the picture behind or above it; one person per screen.
 - tv: Picture of 96 px with the name under it, so it can be read from the sofa and focused with the remote.
 - email: Name in text and no picture: pictures are blocked in many inboxes.
 
 ## Also consider
 
-- [Assignee picker](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/assignee-picker.md): Press the avatar to search people and give the task to somebody else.
-- [Profile hover card](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/card-on-hover-or-press.md): Hover or press a name to see a small card with role, local time and contact buttons.
-- [Searchable staff directory](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/search-by-what-they-do.md) in Staff directories and org charts: One search over all staff by name, job or topic, with who is working today in each row.
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- Alternative to [Byline and details line](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/byline-and-details-line.md) in Text styles and lists: Who, when, how long and how big in one quiet line that drops its last facts first.
-- Alternative to [Avatar stack with list](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/stack-that-opens.md): Overlapping avatars and “+9”; press them to see, add or remove everybody.
-- Alternative to [Contact card](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-card.md): Picture, name, role and every way to reach one person, always in view.
+- [Assignee picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/assignee-picker.md): Press the avatar to search people and give the task to somebody else.
+- [Profile hover card](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/card-on-hover-or-press.md): Hover or press a name to see a small card with role, local time and contact buttons.
+- [Searchable staff directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/search-by-what-they-do.md) in Staff directories and org charts: One search over all staff by name, job or topic, with who is working today in each row.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Byline and details line](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/byline-and-details-line.md) in Text styles and lists: Who, when, how long and how big in one quiet line that drops its last facts first.
+- Alternative to [Avatar stack with list](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/stack-that-opens.md): Overlapping avatars and “+9”; press them to see, add or remove everybody.
+- Alternative to [Contact card](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-card.md): Picture, name, role and every way to reach one person, always in view.
 
 ## Tested by agents, not by people
 

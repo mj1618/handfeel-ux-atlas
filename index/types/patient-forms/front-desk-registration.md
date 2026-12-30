@@ -3,7 +3,7 @@
 
 One page with everything, and a list of what is needed now and what can follow.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception staff who register people in person or on the phone, many times a day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: All fields in sight, no steps; A patient can be registered with four details; What is missing is remembered for the next visit
 - Costs: Looks heavy to a newcomer; The other person waits while staff type
 - Seen in: OpenEMR, OpenMRS
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/front-desk-registration.html (add `?state=empty`, `?state=duplicate`, `?state=registered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/front-desk-registration.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/front-desk-registration-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/front-desk-registration.html (add `?state=empty`, `?state=duplicate`, `?state=registered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/front-desk-registration.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/front-desk-registration-phone.jpg)
 
 ## Anatomy
 
@@ -70,11 +70,11 @@ One column, the list goes, the foot says how many can follow. Better on a tablet
 ## The same job elsewhere
 
 - tablet: Same page at the bed or door, with the camera for the card.
-- phone: The patient does it alone. See [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/registration-by-link.md): One topic per page on your own phone, saved as you go, checked at the end.
-- kiosk: One topic per page, large, with a time-out. See [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/registration-by-link.md): One topic per page on your own phone, saved as you go, checked at the end.
+- phone: The patient does it alone. See [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/registration-by-link.md): One topic per page on your own phone, saved as you go, checked at the end.
+- kiosk: One topic per page, large, with a time-out. See [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/registration-by-link.md): One topic per page on your own phone, saved as you go, checked at the end.
 
 ## Also consider
 
-- [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/registration-by-link.md): One topic per page on your own phone, saved as you go, checked at the end.
-- [Match check before adding a patient](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/match-before-adding.md) in Patient records and visit notes: As you type a new patient, records of the same person show side by side.
-- [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/duplicate-check.md) in Validation and errors: Existing records that match appear beside the form as you type. Pick one instead.
+- [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/registration-by-link.md): One topic per page on your own phone, saved as you go, checked at the end.
+- [Match check before adding a patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/match-before-adding.md) in Patient records and visit notes: As you type a new patient, records of the same person show side by side.
+- [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/duplicate-check.md) in Validation and errors: Existing records that match appear beside the form as you type. Pick one instead.

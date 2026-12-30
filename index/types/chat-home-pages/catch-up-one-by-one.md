@@ -3,7 +3,7 @@
 
 Unread conversations come one after another: mark as read, or keep for later.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Coming back after a meeting, a day off or a night, above all on a phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two choices per conversation and a visible end; What names you comes first; Undo makes fast decisions safe
 - Costs: You cannot see everything at once; Long conversations still take their time; A mode people have to find
 - Seen in: Slack
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/catch-up-one-by-one.html (add `?state=finished`, `?state=many`, `?state=empty`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/previews/catch-up-one-by-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/previews/catch-up-one-by-one-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/chat-home-pages/catch-up-one-by-one.html (add `?state=finished`, `?state=many`, `?state=empty`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/chat-home-pages/previews/catch-up-one-by-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/chat-home-pages/previews/catch-up-one-by-one-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ The list at the left goes away and the card fills the screen. Swipe right for re
 
 ## Also consider
 
-- [Mentions and replies inbox](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/mentions-inbox.md): One list of messages that name you, answer you or are written only to you.
-- [One message at a time](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/one-at-a-time.md) in Inbox pages: Shows one new message with four large buttons, then the next.
-- [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- [Mentions and replies inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages/mentions-inbox.md): One list of messages that name you, answer you or are written only to you.
+- [One message at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/one-at-a-time.md) in Inbox pages: Shows one new message with four large buttons, then the next.
+- [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.

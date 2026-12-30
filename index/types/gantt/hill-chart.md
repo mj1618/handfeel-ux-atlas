@@ -3,7 +3,7 @@
 
 Each part of a project is a dot on a hill: up while you work it out, down when it is only doing.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A small team on one project of four to eight weeks with new work in it, where the question is what is still unknown.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Tells an unsolved part from one that only takes time; A dot that does not move shows trouble early; Quick to update: move a dot, no percentages
 - Costs: Has to be explained once; The place of a dot is a feeling, not a measure; Says nothing about dates or who has too much
 - Seen in: Basecamp
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/hill-chart.html (add `?state=moved`, `?state=before`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/hill-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/hill-chart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/hill-chart.html (add `?state=moved`, `?state=before`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/hill-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/hill-chart-phone.jpg)
 
 ## Anatomy
 
@@ -84,8 +84,8 @@ The hill is 210 px high and the dots carry numbers that match the list below. Ea
 
 ## Also consider
 
-- [Weekly date check-in](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/weekly-date-check.md): Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
-- [Board with WIP limits](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/with-a-limit.md) in Kanban boards: Each column shows its limit, turns red when over it, and says what to finish first.
-- [Client status report](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/client-status-report.md) in Project management pages: One page behind a link: how it goes, what the client must do, and what comes next.
-- [Now, next, later roadmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/rough-road-map.md): Three columns say what comes first, without promising dates. Customers see the same page.
-- Alternative to [Progress set by hand with a reason](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/progress-set-by-hand.md) in Goals and project progress: Drag a slider to say how far it is; when it falls or looks odd, it asks why.
+- [Weekly date check-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/weekly-date-check.md): Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
+- [Board with WIP limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/with-a-limit.md) in Kanban boards: Each column shows its limit, turns red when over it, and says what to finish first.
+- [Client status report](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/client-status-report.md) in Project management pages: One page behind a link: how it goes, what the client must do, and what comes next.
+- [Now, next, later roadmap](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/rough-road-map.md): Three columns say what comes first, without promising dates. Customers see the same page.
+- Alternative to [Progress set by hand with a reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/progress-set-by-hand.md) in Goals and project progress: Drag a slider to say how far it is; when it falls or looks odd, it asks why.

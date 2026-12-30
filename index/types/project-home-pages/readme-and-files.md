@@ -3,7 +3,7 @@
 
 Folders and files come first, and the readme below them explains where to start.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Code, research, design and contract work, where the files are what the project produces.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The thing itself is in front, one or two presses from the right file; Shows what changed last and who did it; The readme answers which version counts and who to ask; Easy for outsiders to pick up later
 - Costs: Says little about progress; Without a readme it is only a list of folders; The readme sits below the files and can be missed; On a desktop the state and your own tasks start at the lower edge of the screen
 - Seen in: GitHub
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/readme-and-files.html (add `?state=no-readme`, `?state=locked-folders`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/previews/readme-and-files.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/previews/readme-and-files-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/project-home-pages/readme-and-files.html (add `?state=no-readme`, `?state=locked-folders`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/project-home-pages/previews/readme-and-files.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/project-home-pages/previews/readme-and-files-phone.jpg)
 
 ## Anatomy
 
@@ -82,11 +82,11 @@ One row with the state, then the files in rows of two lines with the date at the
 
 ## Also consider
 
-- [Project brief with key links](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/project-brief-with-key-links.md): A written page: why, key links, what counts as done, the plan. Work sits in tabs.
-- [File managers](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
-- [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
-- [Team wiki pages](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
-- Alternative to [Shared files with document requests](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/shared-files-portal.md) in Client portal pages: Missing documents on top, each with its own upload box. Shared folders below.
+- [Project brief with key links](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages/project-brief-with-key-links.md): A written page: why, key links, what counts as done, the plan. Work sits in tabs.
+- [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
+- [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+- Alternative to [Shared files with document requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/shared-files-portal.md) in Client portal pages: Missing documents on top, each with its own upload box. Shared folders below.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A month that marks the days nobody filled in; save one and the next opens.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything due every day: timesheets, daily checks, readings, takings, attendance.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The gaps are the first thing seen; One run fills them all, without going back to the month; The calendar supplies most of the answer
 - Costs: Shows whether something is there, not whether it is right; Needs to know who works on which days; Marks can feel like blame if the wording is careless
 - Seen in: Lanteria HR, Teamwork.com
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/which-days-are-missing.html (add `?state=filling`, `?state=complete`, `?state=future-month`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/which-days-are-missing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/which-days-are-missing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/which-days-are-missing.html (add `?state=filling`, `?state=complete`, `?state=future-month`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/which-days-are-missing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/which-days-are-missing-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ The month fits the width, with short words: “None”, “4”, a tick with “
 
 - phone: A reminder in the evening that opens the sheet for that one day.
 - watch: One question at the end of the day: “7.5 h for today?”, with yes or change.
-- kiosk: Clocking in at the door, so that no gap arises. See [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
+- kiosk: Clocking in at the door, so that no gap arises. See [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
 - panel: A round of readings on a machine, with the missed ones listed first.
 - voice: “Log seven and a half hours for Wednesday” fills the gap.
 
 ## Also consider
 
-- [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
-- [Month view](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
-- [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
-- Alternative to [Weekly timesheet](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
-- Alternative to [Calendar time entry](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/calendar-time-entry.md) in Time tracking and timesheets: Drag over the hours you worked. Your meetings are there already, one press logs them.
-- Alternative to [Editorial content calendar](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/editorial-content-calendar.md) in Content management pages: Four weeks of articles on their go-live days. Empty days are marked and can be filled.
+- [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
+- [Month view](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
+- [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md): Prove it is really you, with something besides a password.
+- Alternative to [Weekly timesheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
+- Alternative to [Calendar time entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/calendar-time-entry.md) in Time tracking and timesheets: Drag over the hours you worked. Your meetings are there already, one press logs them.
+- Alternative to [Editorial content calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/editorial-content-calendar.md) in Content management pages: Four weeks of articles on their go-live days. Empty days are marked and can be filled.
 
 ## Tested by agents, not by people
 

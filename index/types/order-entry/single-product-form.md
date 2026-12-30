@@ -3,7 +3,7 @@
 
 One product, its choices, the amount and the address on one page with a live price.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-entry.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Made-to-order and printed goods, school or team orders, and forms sent as a link.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to search or to add to a basket; The picture shows what will be made; The price for more pieces is visible while choosing
 - Costs: One product per order; Each product needs its own form
 - Seen in: Common Ninja order form
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/single-product-form.html (add `?state=missing`, `?state=sold-out`, `?state=placed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/single-product-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/single-product-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/single-product-form.html (add `?state=missing`, `?state=sold-out`, `?state=placed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/single-product-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/single-product-form-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Picture on top, then the choices. The total and the button stay at the bottom ed
 
 ## Also consider
 
-- [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers.md): Choose the exact version of a product and see which ones can be had.
-- [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
-- [New order form](https://mj1618.github.io/handfeel-ux-library/index/types/order-entry/new-order-form.md): Choose the customer, add products line by line, then choose how it is paid.
+- [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md): Choose the exact version of a product and see which ones can be had.
+- [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- [New order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/new-order-form.md): Choose the customer, add products line by line, then choose how it is paid.

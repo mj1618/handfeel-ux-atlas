@@ -3,7 +3,7 @@
 
 Several people tick one list at once; rows never move, each tick shows who.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: A run-through done together: a server move, an opening, a handover, an event.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Names on steps stop two people doing the same one; No row jumps away under the finger; Works on without a connection
 - Costs: Done rows keep taking space; Needs live updates and rules for two ticks at once; No dates or priorities
 - Seen in: Apple Reminders
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/shared-list-that-holds-still.html (add `?state=added-by-others`, `?state=done-hidden`, `?state=offline`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/shared-list-that-holds-still.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/shared-list-that-holds-still-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/shared-list-that-holds-still.html (add `?state=added-by-others`, `?state=done-hidden`, `?state=offline`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/shared-list-that-holds-still.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/shared-list-that-holds-still-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ Rows are at least 64 px high and the whole row ticks, except the small button. N
 
 ## The same job elsewhere
 
-- car: Fewer, larger rows and no typing while moving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
-- watch: The next open step, ticked on the wrist. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- car: Fewer, larger rows and no typing while moving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
+- watch: The next open step, ticked on the wrist. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/)
 - tv: The list on a wall screen for everybody to see, ticked from phones.
 
 ## Also consider
 
-- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
-- [Checklist grid](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/checklist-grid.md): Customers down the side, the same steps across the top. Tick where they meet.
-- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
-- Alternative to [Tick off a task](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/tick-off-a-task.md) in Task cards, due dates and priority: Press the circle: the line is crossed out, waits a moment with Undo, then joins the finished ones.
-- Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
+- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
+- [Checklist grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/checklist-grid.md): Customers down the side, the same steps across the top. Tick where they meet.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
+- Alternative to [Tick off a task](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/tick-off-a-task.md) in Task cards, due dates and priority: Press the circle: the line is crossed out, waits a moment with Undo, then joins the finished ones.
+- Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
 
 ## Tested by agents, not by people
 

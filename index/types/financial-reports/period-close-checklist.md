@@ -3,7 +3,7 @@
 
 A list of checks with proof under each, and a lock on the month when all are done.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that finish every month or quarter, share the work, and hand figures to somebody else
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody sees what is left and who has it; Checks the software can do are done by itself; Nobody changes figures after they were sent
 - Costs: Real checks need data from many places; Late bills need a way back in; Can turn into ticking without looking
 - Seen in: NetSuite, DualEntry
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/period-close-checklist.html (add `?state=blocked`, `?state=ready`, `?state=closed`, `?state=opened-again`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/previews/period-close-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/previews/period-close-checklist-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/period-close-checklist.html (add `?state=blocked`, `?state=ready`, `?state=closed`, `?state=opened-again`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/period-close-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/period-close-checklist-phone.jpg)
 
 ## Anatomy
 
@@ -86,13 +86,13 @@ One column. The button stands full width under the title. Person and day are lef
 
 ## Also consider
 
-- [Shared onboarding plan](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
-- [Statement tick-off](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
-- [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/variance-review.md): Bars lead from last year’s profit to this one; you write why each large change happened.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- Alternative to [Checklist grid](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
-- Alternative to [Tax returns and due dates](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/returns-and-due-dates.md) in Tax returns: Every return by due date: what to do next, what is lodged, what is paid, and what to set aside.
-- Alternative to [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/bookkeeping-to-do-list.md) in Accounting screens: Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
+- [Shared onboarding plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
+- [Statement tick-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
+- [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/variance-review.md): Bars lead from last year’s profit to this one; you write why each large change happened.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- Alternative to [Checklist grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
+- Alternative to [Tax returns and due dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/returns-and-due-dates.md) in Tax returns: Every return by due date: what to do next, what is lodged, what is paid, and what to set aside.
+- Alternative to [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/bookkeeping-to-do-list.md) in Accounting screens: Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
 
 ## Tested by agents, not by people
 

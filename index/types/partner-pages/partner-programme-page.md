@@ -3,7 +3,7 @@
 
 Pick your kind of partner, see what each side gives, and which level your clients would bring.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software and service firms with resellers, advisers or app makers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each kind reads only its own terms; What we ask stands beside what you get; A real amount instead of “attractive commission”
 - Costs: Terms must be public and kept up; Three kinds are three offers to look after
 - Seen in: Xero (levels side by side), Shopify (kinds of partner), Stripe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/partner-programme-page.html (add `?state=resellers`, `?state=applied`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/partner-programme-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/partner-programme-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/partner-programme-page.html (add `?state=resellers`, `?state=applied`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partner-programme-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partner-programme-page-phone.jpg)
 
 ## Anatomy
 
@@ -66,12 +66,12 @@ The lists stand under each other. In the table the label goes above its three va
 
 ## The same job elsewhere
 
-- phone: Levels as cards to swipe, the slider fixed on top. See [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- phone: Levels as cards to swipe, the slider fixed on top. See [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
 - print: Two pages: give and take, then the table.
 - tablet: At a fair: move the slider together with the visitor.
 
 ## Also consider
 
-- [Partner application with a check first](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/partner-application-page.md): Two questions say at once whether it fits and at which level. Only then come the details.
-- [Filterable directory list](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
-- [Ledger pricing](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/ledger-pricing.md) in Pricing page designs: Every price on one ruled account sheet; write how many beside a line and it adds up your bill.
+- [Partner application with a check first](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/partner-application-page.md): Two questions say at once whether it fits and at which level. Only then come the details.
+- [Filterable directory list](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
+- [Ledger pricing](https://mj1618.github.io/handfeel-ux-atlas/index/types/pricing-page-designs/ledger-pricing.md) in Pricing page designs: Every price on one ruled account sheet; write how many beside a line and it adds up your bill.

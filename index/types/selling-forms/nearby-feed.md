@@ -3,7 +3,7 @@
 
 The newest things within a few kilometres, with distance on each and no search needed.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Used furniture, bikes, tools and gifts between neighbours, where people pick things up.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Something to look at from the first second; Distance is on every card; Free things and gifts have their own button
 - Costs: Hard to find one exact thing; Dull in a small town: widen it by itself
 - Seen in: Rheaply: "New in your area" from place and radius
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/nearby-feed.html (add `?state=no-place-yet`, `?state=free-only`, `?state=nothing-near`, `?state=open-item`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/nearby-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/nearby-feed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/selling-forms/nearby-feed.html (add `?state=no-place-yet`, `?state=free-only`, `?state=nothing-near`, `?state=open-item`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/selling-forms/previews/nearby-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/selling-forms/previews/nearby-feed-phone.jpg)
 
 ## Anatomy
 
@@ -73,12 +73,12 @@ Two cards in a row. The kinds scroll sideways. Sell is a button that stays at th
 
 ## The same job elsewhere
 
-- phone: Its home: the feed, and a map with a sheet behind a button. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- phone: Its home: the feed, and a map with a sheet behind a button. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
 - watch: A note when a saved search finds something within a kilometre.
 - car: None while driving. The pick-up address goes to the navigation.
 
 ## Also consider
 
-- [Marketplace home](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/marketplace-home.md): A large search, categories with pictures, what just came in, and the top sellers.
-- [List first with map toggle](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/list-first-with-map-toggle.md) in Map and list search pages: A full-width list sorted by distance. One button swaps it for the map.
-- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- [Marketplace home](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/marketplace-home.md): A large search, categories with pictures, what just came in, and the top sellers.
+- [List first with map toggle](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/list-first-with-map-toggle.md) in Map and list search pages: A full-width list sorted by distance. One button swaps it for the map.
+- [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.

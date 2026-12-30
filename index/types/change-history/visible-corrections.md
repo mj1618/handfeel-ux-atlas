@@ -3,7 +3,7 @@
 
 The wrong figure stays, struck through, beside the new one, with the reason under it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Timesheets, stock counts, cash books, inspections and care notes after approval.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to open a history to see a correction; Works on paper and in an audit; Each correction has a reason
 - Costs: More to read than clean figures; Every small slip stays visible; Asking for a reason takes a few seconds each time
 - Seen in: Regulated laboratory, medical and safety records, Paper ledgers and logbooks
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/visible-corrections.html (add `?state=nothing-corrected`, `?state=correcting`, `?state=corrected-twice`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/visible-corrections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/visible-corrections-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/visible-corrections.html (add `?state=nothing-corrected`, `?state=correcting`, `?state=corrected-twice`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/visible-corrections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/visible-corrections-phone.jpg)
 
 ## Anatomy
 
@@ -79,10 +79,10 @@ Day and figure on the first line, times and Fix on the second, the reason below 
 
 ## Also consider
 
-- [Field history popover](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/field-history-popover.md): A clock button beside a value opens its earlier values, with "Use again".
-- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
-- Alternative to [Suggested edits](https://mj1618.github.io/handfeel-ux-library/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.
+- [Field history popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/field-history-popover.md): A clock button beside a value opens its earlier values, with "Use again".
+- [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+- Alternative to [Suggested edits](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.
 
 ## Tested by agents, not by people
 

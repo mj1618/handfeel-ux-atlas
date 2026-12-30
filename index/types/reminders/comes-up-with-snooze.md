@@ -3,7 +3,7 @@
 
 When it is due, a card says what it is: open it, mark it done, or get it again in an hour.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/reminders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product that sends reminders to the person who set them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press for a bad moment; Nothing is lost: what is missed stays on the card and in the list; Done is possible without opening anything
 - Costs: Snoozing is easier than doing; Covers part of the page when it comes up
 - Seen in: Gmail, Google Calendar, Todoist
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/comes-up-with-snooze.html (add `?state=snoozed`, `?state=times`, `?state=missed`, `?state=several`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/previews/comes-up-with-snooze.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/previews/comes-up-with-snooze-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/comes-up-with-snooze.html (add `?state=snoozed`, `?state=times`, `?state=missed`, `?state=several`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/comes-up-with-snooze.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/comes-up-with-snooze-phone.jpg)
 
 ## Anatomy
 
@@ -74,13 +74,13 @@ A push message with the same three answers as its buttons. Inside the app the ca
 
 - phone: A push message with Done and In 1 hour as its buttons.
 - tablet: The same card in the top corner.
-- watch: A tap on the wrist, then the title with Done and In 1 hour. See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/)
+- watch: A tap on the wrist, then the title with Done and In 1 hour. See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ux-atlas/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/wrist-touch-messages/)
 - desktop: A system notification with the same answers.
 - voice: "Reminder: call Priya Raman." Answer "done" or "in an hour".
 - car: Spoken while driving, with "remind me when I arrive".
 
 ## Also consider
 
-- [Remind me menu](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/remind-me.md): Press the bell on a task or message and pick later today, tomorrow or next week.
-- [Notification centres](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md): Show people what is new, and take them to it.
-- [Persistent error toast](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/persistent-error-toast.md) in Toasts and undo messages: An error stays until you retry or close it, and is kept in a Messages list.
+- [Remind me menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/remind-me.md): Press the bell on a task or message and pick later today, tomorrow or next week.
+- [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md): Show people what is new, and take them to it.
+- [Persistent error toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/persistent-error-toast.md) in Toasts and undo messages: An error stays until you retry or close it, and is kept in a Messages list.

@@ -3,7 +3,7 @@
 
 Only a few can write, everybody reads, and you see who has not read it yet.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/post-composers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Staff, schools, clubs, tenants: a known group that has to know something.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: News does not drown in chat; You know who does not know yet, and remind only them; People without the app get it by text
 - Costs: Read is not understood; Some people feel watched: say that it is counted; Questions need another place
 - Seen in: Slack, channels with posting permissions, WhatsApp channels, ClassDojo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/announcement-with-read-receipts.html (add `?state=writing`, `?state=who-has-read`, `?state=reader`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/announcement-with-read-receipts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/announcement-with-read-receipts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/announcement-with-read-receipts.html (add `?state=writing`, `?state=who-has-read`, `?state=reader`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/announcement-with-read-receipts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/announcement-with-read-receipts-phone.jpg)
 
 ## Anatomy
 
@@ -87,7 +87,7 @@ The same column. The list of people fills the screen. Readers get a notification
 
 ## Also consider
 
-- [SMS composer](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/sms-composer.md): Counts letters, parts and price while you write a text to many people.
-- [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
-- [Approve and send](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
-- [Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- [SMS composer](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/sms-composer.md): Counts letters, parts and price while you write a text to many people.
+- [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- [Approve and send](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
+- [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.

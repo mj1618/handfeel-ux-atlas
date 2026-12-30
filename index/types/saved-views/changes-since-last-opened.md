@@ -3,7 +3,7 @@
 
 A line says what is new, changed or gone since your last visit, and marks each row.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: Worklists that one person opens daily: unpaid invoices, open deals, tickets, applications, stock running low.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Coming back takes one line to read, not the whole list; Rows that dropped out of the filter are named, with the reason; The old value stands under the new one, on a phone as well; Goes on top of any other way to switch views
 - Costs: Needs a change log, or a stored copy of each view for each person; Somebody has to choose which fields count, or automatic updates flood it; After weeks away nearly everything is new; Adds nothing to finding or arranging views; Two people see different marks in one shared view
 - Seen in: Pipeline CRM, against a chosen date, Smartsheet, for changed cells, Salesforce Pipeline Inspection, for a set period
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/changes-since-last-opened.html (add `?state=only-gone`, `?state=another-date`, `?state=nothing-new`, `?state=first-visit`, `?state=long-away`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/changes-since-last-opened.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/changes-since-last-opened-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/changes-since-last-opened.html (add `?state=only-gone`, `?state=another-date`, `?state=nothing-new`, `?state=first-visit`, `?state=long-away`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/changes-since-last-opened.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/changes-since-last-opened-phone.jpg)
 
 ## Anatomy
 
@@ -94,18 +94,18 @@ The line becomes a block above the cards: the date, the parts over the full widt
 
 ## The same job elsewhere
 
-- phone: The view opens with a block on top, and one notification in the morning: "2 new and 5 gone in My unpaid". See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
-- watch: Only the new rows, one per screen, each with its reason. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
-- tv: Three figures for the team since yesterday: new, changed, gone. No personal marks on a shared screen. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
+- phone: The view opens with a block on top, and one notification in the morning: "2 new and 5 gone in My unpaid". See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
+- watch: Only the new rows, one per screen, each with its reason. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
+- tv: Three figures for the team since yesterday: new, changed, gone. No personal marks on a shared screen. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
 - voice: "Since Thursday, two new and five gone. The new ones are Marigold Cafe Group, whose payment came back, and Garden City Florist.".
 
 ## Also consider
 
-- [Saved views dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
-- [Saved views sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-the-sidebar.md): All views are listed on the left with live counts: favourites, mine and shared.
-- [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/changes-since-last-visit.md) in Record pages and their headers: A line says what others changed since you last opened it, and marks each change.
-- [Show new updates button](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/show-new-updates.md) in Offline, sync and live presence: The list stays still. “Show 7 updates” brings in what others changed, and marks it.
-- [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- [Saved views dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
+- [Saved views sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-in-the-sidebar.md): All views are listed on the left with live counts: favourites, mine and shared.
+- [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/changes-since-last-visit.md) in Record pages and their headers: A line says what others changed since you last opened it, and marks each change.
+- [Show new updates button](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/show-new-updates.md) in Offline, sync and live presence: The list stays still. “Show 7 updates” brings in what others changed, and marks it.
+- [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 
 ## Tested by agents, not by people
 

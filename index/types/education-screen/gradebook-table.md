@@ -3,7 +3,7 @@
 
 Students down the side, assignments across the top. Type a mark, press Enter, go down.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/education-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every teacher with a class: overview, marks from paper, missing work, releasing marks
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole class and the whole term in one look; Fastest way to type in 22 marks; Missing work leads straight to a message to those students
 - Costs: A mark says nothing about the reason; Wide: beyond eight columns it scrolls sideways; A grid with keys, editing and undo is hard to build well
 - Seen in: Canvas, Google Classroom, Moodle
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/gradebook-table.html (add `?state=missing-work`, `?state=release-marks`, `?state=write-to-missing`, `?state=released`, `?state=new-class`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/previews/gradebook-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/previews/gradebook-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/education-screen/gradebook-table.html (add `?state=missing-work`, `?state=release-marks`, `?state=write-to-missing`, `?state=released`, `?state=new-class`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/education-screen/previews/gradebook-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/education-screen/previews/gradebook-table-phone.jpg)
 
 ## Anatomy
 
@@ -82,13 +82,13 @@ One assignment at a time. Pick it at the top, then a list of students, each with
 
 ## The same job elsewhere
 
-- phone: One assignment, all students, a number field each. See [Column picker table](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
-- tablet: The table with a number pad at the side, for marking on paper while walking around. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/)
+- phone: One assignment, all students, a number field each. See [Column picker table](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
+- tablet: The table with a number pad at the side, for marking on paper while walking around. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/)
 - desktop: A spreadsheet file as export and import, for schools that keep their marks elsewhere.
 
 ## Also consider
 
-- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
-- [Always-open input column](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.
-- [Grading workspace](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/grading-workspace.md): One student's work beside the criteria. Give points, comment on the words, go to the next.
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- [Always-open input column](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.
+- [Grading workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/grading-workspace.md): One student's work beside the criteria. Give points, comment on the words, go to the next.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.

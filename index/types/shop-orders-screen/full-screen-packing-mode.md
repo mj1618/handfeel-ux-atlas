@@ -3,7 +3,7 @@
 
 One box fills the screen; press each item as it goes in, print, next box.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: A tablet or an old laptop on the packing table, runs of 10 boxes or more
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No choosing: the next box is always there; Readable from a metre away, and pressed with a whole finger; A missing item stops one box, not the run
 - Costs: You cannot see what comes later or jump to one order; Pressing every item takes time. Without scanning it proves nothing; It needs another page beside it for problems and questions
 - Seen in: ShipHero packing screen (complete one, the next opens)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/full-screen-packing-mode.html (add `?state=start`, `?state=all-in`, `?state=label`, `?state=missing-item`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/previews/full-screen-packing-mode.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/previews/full-screen-packing-mode-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shop-orders-screen/full-screen-packing-mode.html (add `?state=start`, `?state=all-in`, `?state=label`, `?state=missing-item`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shop-orders-screen/previews/full-screen-packing-mode.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shop-orders-screen/previews/full-screen-packing-mode-phone.jpg)
 
 ## Anatomy
 
@@ -83,19 +83,19 @@ The note stands above the items. Tiles are 88 px high with a 72 px picture. Box,
 ## The same job elsewhere
 
 - tablet: Made for it, in landscape on a stand.
-- phone: In the hand while walking, the list of shelves helps more than one box at a time. See [Batch picking list](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
-- watch: The items of this box as a list to tick, with both hands free. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- phone: In the hand while walking, the list of shelves helps more than one box at a time. See [Batch picking list](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
+- watch: The items of this box as a list to tick, with both hands free. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - voice: A headset reads “Shelf C3, fig candle, small, two”. You answer “two”.
-- tv: Box count and time to the courier for everybody at the table. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
+- tv: Box count and time to the courier for everybody at the table. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
 
 ## Also consider
 
-- [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
-- [Batch picking list](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Daily dispatch checklist](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/daily-dispatch-checklist.md): The day in five steps, from stuck orders to counting parcels with the courier.
-- Alternative to [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
-- Alternative to [Driver stop-by-stop view](https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen/driver-stop-by-stop.md) in Logistics and delivery pages: One stop fills the screen: where to go in, what to take, then the proof. The next stop follows by itself.
+- [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
+- [Batch picking list](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Daily dispatch checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/daily-dispatch-checklist.md): The day in five steps, from stuck orders to counting parcels with the courier.
+- Alternative to [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
+- Alternative to [Driver stop-by-stop view](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/driver-stop-by-stop.md) in Logistics and delivery pages: One stop fills the screen: where to go in, what to take, then the proof. The next stop follows by itself.
 
 ## Tested by agents, not by people
 

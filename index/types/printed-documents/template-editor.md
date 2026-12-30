@@ -3,7 +3,7 @@
 
 Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where each business sends its own invoices, quotes or slips and wants its own words and columns.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A template that breaks on long invoices is noticed before it is saved; Real names and amounts instead of sample text; No code, and nothing the law needs can be switched off
 - Costs: Only what you offer can be changed: some will ask for free layout; Every option multiplies what has to be tested; On a phone, the setting and its effect are never on screen together
 - Seen in: QuickBooks Online, Stripe, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/template-editor.html (add `?state=one-page-more`, `?state=does-not-fit`, `?state=longest-names`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/template-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/template-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/template-editor.html (add `?state=one-page-more`, `?state=does-not-fit`, `?state=longest-names`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/template-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/template-editor-phone.jpg)
 
 ## Anatomy
 
@@ -82,14 +82,14 @@ Settings first, then the four invoices, which scroll sideways, then the page, wh
 - phone: A list of the parts with switches, and the page behind a Preview button.
 - tablet: The page fills the screen; settings slide over it from the left.
 - desktop: The page in a second window, or a real test print beside the keyboard.
-- Equivalent to [Artboard with pages](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.
+- Equivalent to [Artboard with pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.
 
 ## Also consider
 
-- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
-- [Invoice PDF](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
-- [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
-- [Page builders and publishing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md): Make a web page without code, and put it online.
+- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+- [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
+- [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md): Make a web page without code, and put it online.
 
 ## Tested by agents, not by people
 

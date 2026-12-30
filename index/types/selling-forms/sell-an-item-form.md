@@ -3,7 +3,7 @@
 
 One page with photos, title, condition, price and delivery, and the buyer's view beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces for everything, and people who sell often.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every field is in view and can be filled in any order; The preview shows what a buyer sees while you write; An old sale can be copied, so the tenth chair takes a minute
 - Costs: The longest of the four for a first-timer; Nobody helps with title or price
 - Seen in: eBay: a listing form with photos, condition, item details, price and delivery, and drafts, eBay: photos are kept for a similar listing
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/sell-an-item-form.html (add `?state=empty`, `?state=copied`, `?state=errors`, `?state=listed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/sell-an-item-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/sell-an-item-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/selling-forms/sell-an-item-form.html (add `?state=empty`, `?state=copied`, `?state=errors`, `?state=listed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/selling-forms/previews/sell-an-item-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/selling-forms/previews/sell-an-item-form-phone.jpg)
 
 ## Anatomy
 
@@ -77,14 +77,14 @@ One column, photos three in a row, no preview at the side. The camera opens from
 
 ## The same job elsewhere
 
-- phone: The same form in one column. Photos come from the camera. See [Form fields on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/text-fields-on-phone/component.json): Each field brings the keyboard it needs, Next goes on to the next one, and the field you type in stays in view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/text-fields-on-phone/)
+- phone: The same form in one column. Photos come from the camera. See [Form fields on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/text-fields-on-phone/component.json): Each field brings the keyboard it needs, Next goes on to the next one, and the field you type in stays in view. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/text-fields-on-phone/)
 - tablet: Form and preview beside each other.
 - voice: Say the description while you hold the thing. The words land in the text field.
 
 ## Also consider
 
-- [Photo first, filled in for you](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/photo-first-listing.md): Take a photo. Title, category, text and price are written for you to check.
-- [Two-column product editor](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/page-with-side-facts.md) in Product and variant editors: What shoppers see on the left. Status, places to sell and grouping on the right.
-- [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/copy-and-change.md) in Product and variant editors: Copy a similar product, then see what must differ and what still fits the old one.
-- Alternative to [Match the catalogue](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/match-the-catalogue.md): Find the exact product by name or barcode, then add only its condition and your price.
-- Alternative to [One question per screen](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/one-question-per-screen.md): Six short questions, one at a time, then an overview before it goes up for sale.
+- [Photo first, filled in for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/photo-first-listing.md): Take a photo. Title, category, text and price are written for you to check.
+- [Two-column product editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/page-with-side-facts.md) in Product and variant editors: What shoppers see on the left. Status, places to sell and grouping on the right.
+- [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/copy-and-change.md) in Product and variant editors: Copy a similar product, then see what must differ and what still fits the old one.
+- Alternative to [Match the catalogue](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/match-the-catalogue.md): Find the exact product by name or barcode, then add only its condition and your price.
+- Alternative to [One question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/one-question-per-screen.md): Six short questions, one at a time, then an overview before it goes up for sale.

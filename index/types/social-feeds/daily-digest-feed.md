@@ -3,7 +3,7 @@
 
 Once a day, one finished page: open questions, the best posts, the rest as titles.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Busy members, company news and quiet communities where nobody wants to check all day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: It has a real end, and says how long it takes; Puts unanswered questions in front of everybody once a day; The same content works as an email
 - Costs: Answers come up to a day late, and one group alone cannot be read; Somebody or some rule decides what is on top; Dull on days with three posts, long after a week away
 - Seen in: Discourse (activity summary email)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/daily-digest-feed.html (add `?state=missed-days`, `?state=nothing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/daily-digest-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/daily-digest-feed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/daily-digest-feed.html (add `?state=missed-days`, `?state=nothing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/daily-digest-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/daily-digest-feed-phone.jpg)
 
 ## Anatomy
 
@@ -80,9 +80,9 @@ The list of days becomes two buttons on top, "Day before" and "Day after". The l
 
 ## Also consider
 
-- [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
-- [AI summary inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
-- [Compact headline feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
+- [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- [AI summary inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
+- [Compact headline feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
 
 ## Tested by agents, not by people
 

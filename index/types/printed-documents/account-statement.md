@@ -3,7 +3,7 @@
 
 Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers with several invoices a month, tenants, members, patients and suppliers who settle once a month.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "what do I owe and why" on one paper; Shows payments too, so arguments end sooner; The slip brings the reference back with the money
 - Costs: One payment that is not recorded makes the whole page wrong; Goes out of date the day it is printed; The slip takes a quarter of the page and is little used where everybody pays by bank
 - Seen in: QuickBooks Online
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/account-statement.html (add `?state=unpaid-only`, `?state=whole-year`, `?state=in-credit`, `?state=nothing-in-period`, `?state=ends-before-today`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/account-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/account-statement-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/account-statement.html (add `?state=unpaid-only`, `?state=whole-year`, `?state=in-credit`, `?state=nothing-in-period`, `?state=ends-before-today`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/account-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/account-statement-phone.jpg)
 
 ## Anatomy
 
@@ -79,15 +79,15 @@ Customer and period each take a full row. The page is shown whole and opens to r
 
 ## The same job elsewhere
 
-- phone: All open invoices with tick boxes, and one payment for the ones you choose. See [Statement with several invoices](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
-- web: The live list, always up to date, with search and filters. See [Transaction history pages](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
+- phone: All open invoices with tick boxes, and one payment for the ones you choose. See [Statement with several invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
+- web: The live list, always up to date, with search and filters. See [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
 - voice: "You owe 3,302 dollars, 1,915 of it is late. Shall I send the statement?".
 
 ## Also consider
 
-- [Invoice PDF](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
-- [Statement with several invoices](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
-- [Aged receivables table](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
+- [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- [Statement with several invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
+- [Aged receivables table](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
 
 ## Tested by agents, not by people
 

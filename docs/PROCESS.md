@@ -41,7 +41,7 @@ node scripts/find.mjs --list category
 
 **1. Research and invent, in parallel.** Give every agent a different territory: a form factor, a domain, or a kind of problem. Overlap costs little here, because the curator removes it.
 
-**2. Curate, one agent.** It scores usefulness and reads all candidates of the wave and the existing library, drops near-duplicates, and cuts the rest into batches. `research/backlog.json` is the first wave's result and shows the format. It needs the whole picture, so do not split this step.
+**2. Curate, one agent.** It scores usefulness and reads all candidates of the wave and the existing atlas, drops near-duplicates, and cuts the rest into batches. `research/backlog.json` is the first wave's result and shows the format. It needs the whole picture, so do not split this step.
 
 **3. Build, in parallel.** One agent per batch.
 

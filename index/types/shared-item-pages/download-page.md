@@ -3,7 +3,7 @@
 
 A list of files with their sizes, and one button that takes them all.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large files, many files, and kinds a browser cannot show
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see how much it is before they start; One press for everything, or single files; A lost connection costs one file, not all
 - Costs: Nothing can be looked at before downloading; On a phone, large files are hard to keep and find
 - Seen in: WeTransfer
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/download-page.html (add `?state=downloading`, `?state=failed`, `?state=finished`, `?state=one-file`, `?state=many-files`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/download-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/download-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/download-page.html (add `?state=downloading`, `?state=failed`, `?state=finished`, `?state=one-file`, `?state=many-files`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/previews/download-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/previews/download-page-phone.jpg)
 
 ## Anatomy
 
@@ -73,7 +73,7 @@ Fills the screen. The list scrolls with the page, and the button with the last d
 
 ## Also consider
 
-- [Shared file page with top bar](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/shared-file-page.md): The document is on the page at once. A slim bar says who shared it and has Download.
-- [Background upload queue](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
-- [File managers](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
-- Alternative to [File details, then the button](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/file-details.md) in Download pages: A page for one document: cover, kind, size, pages and date, with a look inside before you take it.
+- [Shared file page with top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/shared-file-page.md): The document is on the page at once. A slim bar says who shared it and has Download.
+- [Background upload queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
+- [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
+- Alternative to [File details, then the button](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/file-details.md) in Download pages: A page for one document: cover, kind, size, pages and date, with a look inside before you take it.

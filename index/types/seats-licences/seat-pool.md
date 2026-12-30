@@ -3,7 +3,7 @@
 
 Seats bought, in use and free on top; give or take back a seat in each row below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans sold as a number of seats, for teams of five and more.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Free seats are visible before anybody buys more; Giving a free seat is one press and costs nothing; Buying and reducing both show today and each month
 - Costs: Two jobs to keep in mind: seats and people; Free seats cost money until somebody notices; Needs a rule for reductions in the middle of a period
 - Seen in: Bitwarden, GPT for Work, Replit
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/seat-pool.html (add `?state=all-taken`, `?state=fewer-planned`, `?state=no-one-yet`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/seat-pool.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/seat-pool-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/seat-pool.html (add `?state=all-taken`, `?state=fewer-planned`, `?state=no-one-yet`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/previews/seat-pool.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/previews/seat-pool-phone.jpg)
 
 ## Anatomy
 
@@ -79,9 +79,9 @@ The numbers stay on one line. Each person becomes a card with the button at the 
 
 ## Also consider
 
-- [Members table with roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
-- [Inactive seats clean-up](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/inactive-seats.md): People who have not signed in for 60 days, with ask, keep and take back for each.
-- [Invite with seat price](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/invite-with-price.md): Type the addresses and see what they add today and each month before you send.
-- Alternative to [Seat types per person](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-types.md): Set Full, Light or View for each person, and see what they lose and what the bill becomes.
-- Alternative to [Redeem a code](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/redeem-code.md) in Subscription changes: pause, renew, reactivate, redeem: Enter a code or open its link, see what changes on your bill, then use it.
-- Alternative to [Floating licences](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/floating-licences.md): A few licences shared by many: see who has one, take a free one or wait in line.
+- [Members table with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
+- [Inactive seats clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/inactive-seats.md): People who have not signed in for 60 days, with ask, keep and take back for each.
+- [Invite with seat price](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/invite-with-price.md): Type the addresses and see what they add today and each month before you send.
+- Alternative to [Seat types per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/seat-types.md): Set Full, Light or View for each person, and see what they lose and what the bill becomes.
+- Alternative to [Redeem a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/redeem-code.md) in Subscription changes: pause, renew, reactivate, redeem: Enter a code or open its link, see what changes on your bill, then use it.
+- Alternative to [Floating licences](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/floating-licences.md): A few licences shared by many: see who has one, take a free one or wait in line.

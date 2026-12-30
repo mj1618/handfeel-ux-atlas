@@ -3,7 +3,7 @@
 
 Each group has a short explanation on the left and its fields on the right.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Settings, set-up and records that are made a few times a year
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "what happens if I fill this in?" beside the question; Easy to scan: read the left, find the section; A section can be closed to some people without breaking the page
 - Costs: A third of the width goes to text; The text has to be written well and kept true; On a phone the text pushes the fields down
 - Seen in: Tremor Blocks (form layouts 2 and 3)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/explained-sections.html (add `?state=filled`, `?state=restricted`, `?state=errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/explained-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/explained-sections-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/explained-sections.html (add `?state=filled`, `?state=restricted`, `?state=errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/explained-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/explained-sections-phone.jpg)
 
 ## Anatomy
 
@@ -88,12 +88,12 @@ Each text moves above its fields, under the heading. Pairs become single fields.
 
 ## Also consider
 
-- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
-- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- [Edit one section at a time](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
-- Alternative to [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
-- Alternative to [Section edit mode](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
-- Alternative to [Labels beside the fields](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/labels-beside-fields.md) in Field labels, help text and required marks: Labels stand in a column on the left, the fields in a column on the right.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Edit one section at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
+- Alternative to [Grouped description list](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- Alternative to [Section edit mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
+- Alternative to [Labels beside the fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels/labels-beside-fields.md) in Field labels, help text and required marks: Labels stand in a column on the left, the fields in a column on the right.
 
 ## Tested by agents, not by people
 

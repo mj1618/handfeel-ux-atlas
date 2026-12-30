@@ -3,7 +3,7 @@
 
 The page title on the left, one main button on the right, the rest in a menu.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md
 Rebuild it with the product's own components. 
 
 - Best for: Nearly every page: lists, settings, anything with one obvious thing to start.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The lowest header: the list starts at once; Any number of actions, because they fold instead of wrapping; The same place on every page
 - Costs: Says nothing about what needs attention; Scrolls away: from far down the list you go back up to act; Actions in the menu are out of sight
 - Seen in: Atlassian Design System, GitHub Primer, Carbon for IBM Products
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/title-and-action.html (add `?state=with-breadcrumb`, `?state=no-permission`, `?state=many-actions`, `?state=long-title`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/previews/title-and-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/previews/title-and-action-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/page-headers/title-and-action.html (add `?state=with-breadcrumb`, `?state=no-permission`, `?state=many-actions`, `?state=long-title`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/page-headers/previews/title-and-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/page-headers/previews/title-and-action-phone.jpg)
 
 ## Anatomy
 
@@ -77,20 +77,20 @@ Title and count on the left, menu and main button on the right, all in one 40 px
 
 ## The same job elsewhere
 
-- phone: In a native app the name is a large title that shrinks into the bar while scrolling. The main action sits in the bar, or floats above the list if it is used all day. See [Phone navigation](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
+- phone: In a native app the name is a large title that shrinks into the bar while scrolling. The main action sits in the bar, or floats above the list if it is used all day. See [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
 - tablet: The same row, with two plain buttons in landscape and none in portrait.
 - watch: The name in the small line beside the time. The main action is the first or the last row of the list.
 - tv: A name without a button. The action is the first item of the row, because the focus starts there.
 
 ## Also consider
 
-- [Page header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-with-tabs.md): Title and tabs in one block. The main button changes with the tab you are on.
-- [Page header with key figures](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-with-figures.md): Up to four counts under the title. Press one to filter the list to those rows.
-- [Sticky header that shrinks](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/shrinks-and-stays.md): Scroll down and the header stays on top as one slim line with the main button.
-- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
-- Alternative to [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/ranked-actions.md) in Buttons: One filled button for the main action, outlined and plain ones for the rest.
-- Alternative to [Section heading with action](https://mj1618.github.io/handfeel-ux-library/index/types/section-headings/heading-with-action.md) in Section and card headings: The name of the section on the left, one button for it on the right.
-- Alternative to [Basic toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/basic-toolbar.md) in Toolbars and menu bars: One row of grouped tools above the content. All of them are always in sight.
+- [Page header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/title-with-tabs.md): Title and tabs in one block. The main button changes with the tab you are on.
+- [Page header with key figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/title-with-figures.md): Up to four counts under the title. Press one to filter the list to those rows.
+- [Sticky header that shrinks](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/shrinks-and-stays.md): Scroll down and the header stays on top as one slim line with the main button.
+- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+- Alternative to [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/ranked-actions.md) in Buttons: One filled button for the main action, outlined and plain ones for the rest.
+- Alternative to [Section heading with action](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-headings/heading-with-action.md) in Section and card headings: The name of the section on the left, one button for it on the right.
+- Alternative to [Basic toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/basic-toolbar.md) in Toolbars and menu bars: One row of grouped tools above the content. All of them are always in sight.
 
 ## Tested by agents, not by people
 

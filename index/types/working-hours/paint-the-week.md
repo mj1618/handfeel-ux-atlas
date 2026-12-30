@@ -3,7 +3,7 @@
 
 Drag over a grid of the week to open hours, and drag over open hours to close them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/working-hours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: Patchy weeks: tutors, volunteers, part-time staff, support cover.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The shape of the week is visible at a glance; One stroke sets several days; Works with a finger, with the whole week on a phone
 - Costs: Half-hour steps, whole hours on a phone; anything finer needs the small form, day by day; Drawing has to be found out, so it needs a line of text; Much work to build well: strokes, keys, undo
 - Seen in: Zendesk, Preply, Cafetalk
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/paint-the-week.html (add `?state=drawing`, `?state=booked-outside`, `?state=exact-times`, `?state=closed-all-week`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/paint-the-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/paint-the-week-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/paint-the-week.html (add `?state=drawing`, `?state=booked-outside`, `?state=exact-times`, `?state=closed-all-week`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/paint-the-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/paint-the-week-phone.jpg)
 
 ## Anatomy
 
@@ -82,16 +82,16 @@ All seven days stay side by side, one hour in each cell, so the week fits on one
 ## The same job elsewhere
 
 - phone: One day at a time with taller rows, when seven columns are too narrow for the fingers.
-- tablet: The same drawing for a group, with everybody’s overlap beside it. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ux-library/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/availability-paint-heatmap/)
-- desktop: Two grids side by side, for finding a time that suits a group. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ux-library/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/availability-paint-heatmap/)
+- tablet: The same drawing for a group, with everybody’s overlap beside it. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/availability-paint-heatmap/)
+- desktop: Two grids side by side, for finding a time that suits a group. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/availability-paint-heatmap/)
 
 ## Also consider
 
-- [Weekly hours form](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
-- [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
-- [Jobs by weekly availability](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/jobs-by-weekly-availability.md) in Job board and careers pages: Tick when you are free, and see each job’s shifts against your week.
-- Alternative to [Preferred days and times first](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/your-times-first.md) in Booking pages and time slots: Tick the days and hours that suit you; only free times that fit are listed, soonest first.
-- Alternative to [Availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/polls/paint-free-hours.md) in Polls and date polls: Drag over the hours you are free. The darkest hours suit the most people.
+- [Weekly hours form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
+- [Week time grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
+- [Jobs by weekly availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/jobs-by-weekly-availability.md) in Job board and careers pages: Tick when you are free, and see each job’s shifts against your week.
+- Alternative to [Preferred days and times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/your-times-first.md) in Booking pages and time slots: Tick the days and hours that suit you; only free times that fit are listed, soonest first.
+- Alternative to [Availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/paint-free-hours.md) in Polls and date polls: Drag over the hours you are free. The darkest hours suit the most people.
 
 ## Tested by agents, not by people
 

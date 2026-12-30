@@ -3,7 +3,7 @@
 
 The phone stays in place while you scroll, and its screen changes with every part of the story.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps used through a day or a trip, where each moment needs another screen: travel, sport, sailing, delivery, care.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows five or six screens without a gallery or a video; Explains cause and effect: this happens, the app shows that; The person sets the pace and can go back
 - Costs: Needs real, drawn screens and careful scroll code; Long: price and questions come after six screens of scrolling; On a small phone, picture and text share one screen, so texts must be short
 - Seen in: Flighty: a phone in the middle and a bar with Preflight, At the airport, After landing and Download, Halide: a phone that moves into view with the scroll before the example photos, Family: one phone screen per feature, each beside its own short text
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/screens-that-scroll.html (add `?state=under-keel`, `?state=anchored`, `?state=wrong-number`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/previews/screens-that-scroll.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/previews/screens-that-scroll-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/app-download-designs/screens-that-scroll.html (add `?state=under-keel`, `?state=anchored`, `?state=wrong-number`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/app-download-designs/previews/screens-that-scroll.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/app-download-designs/previews/screens-that-scroll-phone.jpg)
 
 ## Anatomy
 
@@ -90,8 +90,8 @@ At 390 px the hero comes first. Then the phone sticks to the upper 54 percent of
 
 ## Also consider
 
-- [Phone on a colour field](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/phone-in-colour-field.md): One big phone on one flat, loud colour, and the colour changes with what is on the screen.
-- [Dark product landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
-- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
-- Alternative to [Sporty app page](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/sporty-app-page.md): The page is a swimming pool: huge slanted type, and a swimmer who swims down the lane as you scroll.
-- Alternative to [Wall of widgets page](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/widget-wall-page.md): The whole page is one wall of coloured widgets; tap the ones you want and they land on the phone.
+- [Phone on a colour field](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs/phone-in-colour-field.md): One big phone on one flat, loud colour, and the colour changes with what is on the screen.
+- [Dark product landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
+- Alternative to [Sporty app page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs/sporty-app-page.md): The page is a swimming pool: huge slanted type, and a swimmer who swims down the lane as you scroll.
+- Alternative to [Wall of widgets page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs/widget-wall-page.md): The whole page is one wall of coloured widgets; tap the ones you want and they land on the phone.

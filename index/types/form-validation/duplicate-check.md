@@ -3,7 +3,7 @@
 
 Existing records that match appear beside the form as you type. Pick one instead.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: New customers, contacts, suppliers, products or tickets, made by people who do not search first.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Stops a duplicate before the typing is done; Says why it matches, so one look settles it; What is new goes into the existing record, not into a second one
 - Costs: Needs a fast search with rules tuned to your own data; Weak matches teach people to ignore it, and Save still goes through; Can reveal records a person should not know about; Takes a column beside the form, or pushes fields down on a phone
 - Seen in: Linear: similar issues under the new issue form, YouTrack: similar issues listed while the summary is typed, HubSpot: an email that exists cannot be added twice, Salesforce: duplicate rules that warn or block before saving
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/duplicate-check.html (add `?state=empty`, `?state=no-match`, `?state=one-match`, `?state=same-email`, `?state=not-the-same`, `?state=no-access`, `?state=add-what-is-new`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/duplicate-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/duplicate-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/duplicate-check.html (add `?state=empty`, `?state=no-match`, `?state=one-match`, `?state=same-email`, `?state=not-the-same`, `?state=no-access`, `?state=add-what-is-new`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/duplicate-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/duplicate-check-phone.jpg)
 
 ## Anatomy
 
@@ -100,11 +100,11 @@ The box stands under the field that brought the match and stays there as long as
 
 ## Also consider
 
-- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
-- [Combobox with create option](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
-- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
-- Alternative to [New patient form at the front desk](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/front-desk-registration.md) in Patient registration and requests: One page with everything, and a list of what is needed now and what can follow.
-- Alternative to [Match check before adding a patient](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/match-before-adding.md) in Patient records and visit notes: As you type a new patient, records of the same person show side by side.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
+- [Combobox with create option](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
+- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
+- Alternative to [New patient form at the front desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/front-desk-registration.md) in Patient registration and requests: One page with everything, and a list of what is needed now and what can follow.
+- Alternative to [Match check before adding a patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/match-before-adding.md) in Patient records and visit notes: As you type a new patient, records of the same person show side by side.
 
 ## Tested by agents, not by people
 

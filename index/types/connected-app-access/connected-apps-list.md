@@ -3,7 +3,7 @@
 
 Every app that can use my account: what it sees and changes, its last use, and Remove access.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that lets other apps sign in to an account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers “who is in my account” in one look; Unused apps are on top, ready to go; Says what stops before it stops
 - Costs: Shows one person’s apps only; It is all or nothing per app
 - Seen in: Google, GitHub
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/connected-apps-list.html (add `?state=details`, `?state=all-in-use`, `?state=removal-fails`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/connected-apps-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/connected-apps-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/connected-app-access/connected-apps-list.html (add `?state=details`, `?state=all-in-use`, `?state=removal-fails`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connected-app-access/previews/connected-apps-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connected-app-access/previews/connected-apps-list-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ Rows in one column with the two buttons side by side under the text. The questio
 
 ## Also consider
 
-- [Active sessions list](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
-- [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/one-yes-with-plain-rights.md) in Allow an app to use your account (OAuth consent): One page says who asks, what it can and cannot do, then Allow or Cancel.
-- [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
-- Alternative to [App access for the whole company](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/company-app-access.md): All apps people have let in, one row each, with a rule for new ones and requests to approve.
+- [Active sessions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/one-yes-with-plain-rights.md) in Allow an app to use your account (OAuth consent): One page says who asks, what it can and cannot do, then Allow or Cancel.
+- [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- Alternative to [App access for the whole company](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/company-app-access.md): All apps people have let in, one row each, with a rule for new ones and requests to approve.

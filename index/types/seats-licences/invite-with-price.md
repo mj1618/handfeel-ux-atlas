@@ -3,7 +3,7 @@
 
 Type the addresses and see what they add today and each month before you send.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans that charge per person, without a pool.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody finds out the price from the bill; One step for inviting and paying; Addresses that cost nothing are marked
 - Costs: The bill grows a little with each invitation; Open invitations need a credit or a refund; Asks everybody who invites to think about money
 - Seen in: Linear, Slack
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/invite-with-price.html (add `?state=empty`, `?state=mixed`, `?state=card-declined`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/invite-with-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/invite-with-price-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/invite-with-price.html (add `?state=empty`, `?state=mixed`, `?state=card-declined`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/previews/invite-with-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/previews/invite-with-price-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Addresses first, the sum box right below them. The button is as wide as the scre
 
 ## Also consider
 
-- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
-- [Seat pool](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-pool.md): Seats bought, in use and free on top; give or take back a seat in each row below.
-- [Plan change with proration](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
+- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
+- [Seat pool](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/seat-pool.md): Seats bought, in use and free on top; give or take back a seat in each row below.
+- [Plan change with proration](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.

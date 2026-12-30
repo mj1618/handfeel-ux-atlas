@@ -3,7 +3,7 @@
 
 Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: People with two to six live chats at once, and long cases that are open all day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Several customers at once, without losing a half-written reply; A new message shows on its tab, wherever you are; The conversation gets more width than with three panes; Works like the tabs of a browser
 - Costs: The queue is out of sight while you answer; Open tabs pile up and have to be closed; More than about six do not fit and go into a menu; Time left is only visible in the open ticket and in the list
 - Seen in: Zendesk (ticket tabs in the Agent Workspace)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/tickets-in-tabs.html (add `?state=many`, `?state=list`, `?state=none-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/tickets-in-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/tickets-in-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/support-inboxes/tickets-in-tabs.html (add `?state=many`, `?state=list`, `?state=none-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/support-inboxes/previews/tickets-in-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/support-inboxes/previews/tickets-in-tabs-phone.jpg)
 
 ## Anatomy
 
@@ -82,11 +82,11 @@ No strip. A bar holds a list button and the name of the open ticket with the num
 
 ## Also consider
 
-- [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/three-pane-support-inbox.md): Waiting tickets at the left, the conversation in the middle, customer and order at the right.
-- [Docked windows](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
-- [Tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md): Switch between sections of the same page or record.
-- Alternative to [Full ticket page](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/full-ticket-page.md) in Help desk pages: One case fills the page: open tasks on top, then the whole history, with details beside it.
-- Alternative to [Live chat console](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/live-chat-console.md) in Help desk pages: Up to four chats side by side, each with its own reply box and a clock for who waits.
+- [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/three-pane-support-inbox.md): Waiting tickets at the left, the conversation in the middle, customer and order at the right.
+- [Docked windows](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
+- [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md): Switch between sections of the same page or record.
+- Alternative to [Full ticket page](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/full-ticket-page.md) in Help desk pages: One case fills the page: open tasks on top, then the whole history, with details beside it.
+- Alternative to [Live chat console](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/live-chat-console.md) in Help desk pages: Up to four chats side by side, each with its own reply box and a clock for who waits.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Pick an approved text, fill in the blanks, see the message, send it to the customer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: WhatsApp and text messages that a business starts: deliveries, reminders, call-backs.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The message gets through; Same wording from everybody; Blanks filled from the record
 - Costs: Wording cannot be changed on the spot; Approval takes up to a day; Each message costs money
 - Seen in: WhatsApp Business Platform, Twilio
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/approved-message-template.html (add `?state=blank-missing`, `?state=choosing`, `?state=in-review`, `?state=rejected`, `?state=sent`, `?state=window-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/approved-message-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/approved-message-template-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/approved-message-template.html (add `?state=blank-missing`, `?state=choosing`, `?state=in-review`, `?state=rejected`, `?state=sent`, `?state=window-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/approved-message-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/approved-message-template-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ One column: chosen template as a button that opens the list, then the fields, th
 
 ## Also consider
 
-- [Saved replies](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
-- [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
-- [Transactional emails](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
+- [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
+- [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.

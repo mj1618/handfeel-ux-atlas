@@ -3,7 +3,7 @@
 
 Pick a card you used before, renew its date, or add a new one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers who sign in and pay again: shops, bookings, subscriptions, travel.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press for most people; Expired cards are repaired with a date and a code, not sixteen digits; Shows clearly which card will be charged
 - Costs: Needs an account and consent to keep cards; Similar cards are told apart by four digits only; Old cards pile up unless they are easy to remove
 - Seen in: Stripe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/saved-card-picker.html (add `?state=code`, `?state=new-date`, `?state=new-card`, `?state=many`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/saved-card-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/saved-card-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/saved-card-picker.html (add `?state=code`, `?state=new-date`, `?state=new-card`, `?state=many`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/saved-card-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/saved-card-picker-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ The same list at full width, rows at least 60 px high. The menu keeps its 44 px 
 
 ## The same job elsewhere
 
-- phone: Cards overlap like in a wallet, and the front one is the default. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
+- phone: Cards overlap like in a wallet, and the front one is the default. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/)
 - watch: The default card fills the screen; turn the crown for the next, press the side button to pay.
 - car: Uses the default card and asks for one yes. Choosing another card waits until the car stands.
 
 ## Also consider
 
-- [Card details form](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/stacked-card-form.md): Number, expiry, security code and name, each in its own labelled field.
-- [Payment method manager](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/cards-on-file.md) in Billing, payment methods and cancelling: A list of saved cards that says which one is charged next and which one is the backup.
-- [Returning customer checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/returning-customer-checkout.md) in Checkouts: Address, delivery and card are filled in from last time. Check three lines and pay.
-- [Saved address picker](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
-- Alternative to [Payment method list](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
-- Alternative to [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/wallet-buttons-first.md): Press a wallet button and approve, or fill in the card form below it.
+- [Card details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/stacked-card-form.md): Number, expiry, security code and name, each in its own labelled field.
+- [Payment method manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/cards-on-file.md) in Billing, payment methods and cancelling: A list of saved cards that says which one is charged next and which one is the backup.
+- [Returning customer checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/returning-customer-checkout.md) in Checkouts: Address, delivery and card are filled in from last time. Check three lines and pay.
+- [Saved address picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
+- Alternative to [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
+- Alternative to [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/wallet-buttons-first.md): Press a wallet button and approve, or fill in the card form below it.
 
 ## Tested by agents, not by people
 

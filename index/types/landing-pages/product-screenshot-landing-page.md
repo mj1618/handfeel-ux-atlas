@@ -3,7 +3,7 @@
 
 A large product picture fills the first screen, and each section shows another part.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Software with a screen that explains itself: planners, editors, dashboards, inboxes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No guessing: visitors judge the thing, not the adjectives; Little text to write, and little to translate; Three moments explain a process that one picture cannot
 - Costs: Pictures get old with every release, somebody has to redo them; A wide screen cannot be read on a phone, so you need a second picture; Weak at "why should I trust you" and at terms; A picture this real makes people press its buttons, so the main one has to answer
 - Seen in: Linear (product screen under the headline, one piece per part), Navattic (screens of the product between short lines)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/product-screenshot-landing-page.html (add `?state=picture-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/product-screenshot-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/product-screenshot-landing-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-pages/product-screenshot-landing-page.html (add `?state=picture-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-pages/previews/product-screenshot-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/landing-pages/previews/product-screenshot-landing-page-phone.jpg)
 
 ## Anatomy
 
@@ -90,12 +90,12 @@ The text is left-aligned and the button takes the full width. The three moments 
 
 ## Also consider
 
-- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
-- [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/interactive-demo-landing-page.md): The first screen is a working tool you can use without an account.
-- [Hero with product screenshot](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/see-it-at-work.md) in Hero sections: Headline and button on top, a large picture of the product below that plays on request.
-- [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/feature-tabs-with-screenshot.md) in Feature sections: Press a feature on the left and the large picture on the right changes.
-- Alternative to [Alternating feature rows](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/alternating-feature-rows.md) in Feature sections: Text and picture side by side, one feature per row, changing sides.
-- Alternative to [Dark product landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
+- [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/interactive-demo-landing-page.md): The first screen is a working tool you can use without an account.
+- [Hero with product screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/see-it-at-work.md) in Hero sections: Headline and button on top, a large picture of the product below that plays on request.
+- [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/feature-tabs-with-screenshot.md) in Feature sections: Press a feature on the left and the large picture on the right changes.
+- Alternative to [Alternating feature rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/alternating-feature-rows.md) in Feature sections: Text and picture side by side, one feature per row, changing sides.
+- Alternative to [Dark product landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Type a company number and the register shows whose it is and fills the name.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Invoicing, supplier and customer records, buying as a business.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You see at once if it is the right company; The name on invoices is the official one; Closed companies are noticed before you pay them
 - Costs: Each country needs its own register and format; Registers are slow or down at times; Some countries have no public register
 - Seen in: Stripe (tax ID with checks at EU and UK registers), GOV.UK (check a VAT number), ABN Lookup
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/tax-number-field.html (add `?state=try-it`, `?state=private-person`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/previews/tax-number-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/previews/tax-number-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/id-number-fields/tax-number-field.html (add `?state=try-it`, `?state=private-person`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/id-number-fields/previews/tax-number-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/id-number-fields/previews/tax-number-field-phone.jpg)
 
 ## Anatomy
 
@@ -78,11 +78,11 @@ The same in one column. Number keyboard. The answer stands right under the field
 ## The same job elsewhere
 
 - phone: The same field. Read the number from a photo of the invoice.
-- desktop: Search by name and take the number from the register. See [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
+- desktop: Search by name and take the number from the register. See [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
 - terminal: One command: number in, name and status out.
 
 ## Also consider
 
-- [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
-- [National ID number field](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/national-id-field.md): One box that groups the number as printed and says when a digit is wrong.
-- [Billing details form](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/billing-details.md) in Billing, payment methods and cancelling: Company, tax number, address and billing emails, with the next invoice beside them.
+- [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
+- [National ID number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/national-id-field.md): One box that groups the number as printed and says when a digit is wrong.
+- [Billing details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/billing-details.md) in Billing, payment methods and cancelling: Company, tax number, address and billing emails, with the next invoice beside them.

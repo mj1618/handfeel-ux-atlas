@@ -3,7 +3,7 @@
 
 One container that makes plain HTML from an editor look right, without classes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-styles.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Text from a CMS, Markdown, an editor in the product, or imported emails
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Anything people write looks like the rest of the product; One place to change it; Old texts get the new look by themselves
 - Costs: Has to cover every tag, also in strange orders; Your own components inside it pick up its styles by mistake
 - Seen in: Tailwind Typography calls it prose and offers five sizes, USWDS has a prose class for plain tags
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/styled-editor-content.html (add `?state=awkward-content`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/styled-editor-content.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/styled-editor-content-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/styled-editor-content.html (add `?state=awkward-content`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/styled-editor-content.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/styled-editor-content-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ One column, 16 px. Tables scroll sideways inside their box. In the demo a switch
 
 ## Also consider
 
-- [Long reading text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/long-reading-text.md): Larger text, more space between lines and a narrow column for reading.
-- [Markdown editor with preview](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/markdown-with-preview.md) in Text and block editors: Type plain text with symbols such as ## on the left, and see the page on the right.
-- [Basic rich text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/rich-text-field.md) in Text and block editors: A text box with five buttons on top: bold, italic, two lists and link.
-- [Three-column docs](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
+- [Long reading text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/long-reading-text.md): Larger text, more space between lines and a narrow column for reading.
+- [Markdown editor with preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/markdown-with-preview.md) in Text and block editors: Type plain text with symbols such as ## on the left, and see the page on the right.
+- [Basic rich text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/rich-text-field.md) in Text and block editors: A text box with five buttons on top: bold, italic, two lists and link.
+- [Three-column docs](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.

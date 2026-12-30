@@ -3,7 +3,7 @@
 
 Changes as a short list by topic, old and new value side by side, money first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md
 Rebuild it with the product's own components. 
 
 - Best for: Contracts, quotes, terms and policies that come back changed to a busy person.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The new price is seen first, not on page 7; Wording changes are out of the way in one press; All answers go back together, with reasons
 - Costs: Somebody or something must write good topic names; A wrong summary is worse than none, so the clause must be there; The flow of the text is lost
 - Seen in: River contract redline summary, LegalOn redline summaries
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/summary-of-changes.html (add `?state=clause-open`, `?state=declined-with-message`, `?state=all-decided`, `?state=reply`, `?state=sent`, `?state=no-summary`, `?state=no-changes`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/previews/summary-of-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/previews/summary-of-changes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/summary-of-changes.html (add `?state=clause-open`, `?state=declined-with-message`, `?state=all-decided`, `?state=reply`, `?state=sent`, `?state=no-summary`, `?state=no-changes`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/summary-of-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/summary-of-changes-phone.jpg)
 
 ## Anatomy
 
@@ -84,17 +84,17 @@ Each change is a block: topic, values, meaning, then Decline and Accept across t
 - phone: One block for each change, with the values readable without opening it. Eleven of them are a long scroll.
 - watch: "11 changes, fee $2,450 to $2,300". Read there, decide elsewhere.
 - voice: Reads the topics with old and new value in the same order, and takes accept, decline or a message.
-- terminal: A short list of what will be different, with yes, no or a remark. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- terminal: A short list of what will be different, with yes, no or a remark. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 
 ## Also consider
 
-- [Track changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Quote with change requests](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
-- [Compare versions side by side](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
-- Alternative to [Changes since last approval](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/changes-since-last-approval.md) in Approvals: A repeat request shows only what differs from the last yes. If nothing does, it is one line.
-- Alternative to [What changed since your last visit](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/what-changed-summary.md) in AI summaries: Shows only what is new or different since you last looked, with the old value crossed out.
-- Alternative to [What changed since you last read](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/changed-since-you-read.md) in Last updated and content freshness: A short list of what is new for you, with each change marked in the text.
+- [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Quote with change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
+- [Compare versions side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
+- Alternative to [Changes since last approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/changes-since-last-approval.md) in Approvals: A repeat request shows only what differs from the last yes. If nothing does, it is one line.
+- Alternative to [What changed since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/what-changed-summary.md) in AI summaries: Shows only what is new or different since you last looked, with the old value crossed out.
+- Alternative to [What changed since you last read](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/changed-since-you-read.md) in Last updated and content freshness: A short list of what is new for you, with each change marked in the text.
 
 ## Tested by agents, not by people
 

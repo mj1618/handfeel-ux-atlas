@@ -3,7 +3,7 @@
 
 A dialog to search, tick products and versions, or scan them, then add all at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-entry.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any task that needs a set of products: an order, a discount, a bundle, a collection, a stock transfer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Several products in one visit; Products and versions told apart by picture, code and stock; The page behind stays as it was until Add
 - Costs: One more window; Amounts are set afterwards, except when scanning
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/product-picker.html (add `?state=scan`, `?state=nothing-found`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/product-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/product-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/product-picker.html (add `?state=scan`, `?state=nothing-found`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/product-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/product-picker-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ Fills the screen. Category moves under the search. Add stays at the bottom edge.
 
 ## Also consider
 
-- [New order form](https://mj1618.github.io/handfeel-ux-library/index/types/order-entry/new-order-form.md): Choose the customer, add products line by line, then choose how it is paid.
-- [Product picker](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/pick-from-price-list.md) in Repeating rows and line items: Products on the left, the quote on the right; press Add to put one on it.
-- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
-- [Dialogs](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
+- [New order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/new-order-form.md): Choose the customer, add products line by line, then choose how it is paid.
+- [Product picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/pick-from-price-list.md) in Repeating rows and line items: Products on the left, the quote on the right; press Add to put one on it.
+- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+- [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md): Let someone finish one short job without leaving the page.

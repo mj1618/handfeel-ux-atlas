@@ -3,7 +3,7 @@
 
 Comments hang at their second: faces on the time line, the talk beside the video.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/video-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Screen recordings for colleagues, review of a video before it goes out, training where people ask questions
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to write "at 4:30 you say"; The faces show where people had questions; The owner sees what is still not answered; Works with hours or days between question and answer
 - Costs: Other people's remarks distract from the film; Nothing to look a moment up in: only the time line and its preview; Crowded over the time line from about 30 comments; Looks sad when it is empty; Somebody has to answer and keep order
 - Seen in: Loom, Frame.io
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/player-with-timed-comments.html (add `?state=playing`, `?state=writing`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/previews/player-with-timed-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/previews/player-with-timed-comments-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/player-with-timed-comments.html (add `?state=playing`, `?state=writing`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/player-with-timed-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/player-with-timed-comments-phone.jpg)
 
 ## Anatomy
 
@@ -94,9 +94,9 @@ The player with its faces stays at the top, the list scrolls below, and the comm
 
 ## Also consider
 
-- [Player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-transcript.md): Everything that is said stands beside the video. Search it, press a sentence, hear it.
-- [Pinned annotations](https://mj1618.github.io/handfeel-ux-library/index/types/comments/on-the-exact-spot.md) in Comments and mentions: Click a spot on a picture or page to leave a numbered pin with a comment.
-- [Webinar registration page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
+- [Player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-transcript.md): Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- [Pinned annotations](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/on-the-exact-spot.md) in Comments and mentions: Click a spot on a picture or page to leave a numbered pin with a comment.
+- [Webinar registration page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
 
 ## Tested by agents, not by people
 

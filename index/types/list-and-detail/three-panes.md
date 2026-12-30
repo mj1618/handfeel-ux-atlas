@@ -3,7 +3,7 @@
 
 Folders, then the list, then the item, all side by side.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md
 Rebuild it with the product's own components. 
 
 - Best for: Shared inboxes, mail and any work where items move from folder to folder
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: All folders and their counts are in sight; Moving an item is a drag, a menu or one key; Panes can be put away one at a time
 - Costs: Needs 1060 px before all three fit; The item gets little more than half of the window; Three places can have the focus; On a phone it is three screens deep; Search looks in one folder first
 - Seen in: Outlook (folders, list and reading pane), SAP UI5 (flexible column layout)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/three-panes.html (add `?state=two-panes`, `?state=one-pane`, `?state=none-chosen`, `?state=empty-folder`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/previews/three-panes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/previews/three-panes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/three-panes.html (add `?state=two-panes`, `?state=one-pane`, `?state=none-chosen`, `?state=empty-folder`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/previews/three-panes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/previews/three-panes-phone.jpg)
 
 ## Anatomy
 
@@ -77,21 +77,21 @@ Three screens: folders, list, item. It opens on the list of New. Each has one wa
 
 ## The same job elsewhere
 
-- phone: Three screens, one deeper than the other, each with its own way back. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/)
-- tablet: Folders slide in over the list and item. See [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
-- foldable: List and item when it is open, folders one swipe away. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/)
-- desktop: Panes in a row that slide sideways when there is no room. See [Scrolling Tile Strip](https://mj1618.github.io/handfeel-ux-library/components/desktop/scrolling-tile-strip/component.json): Tile windows in columns on an endless sideways strip, so opening one more never shrinks the ones you are using. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/scrolling-tile-strip/)
-- Equivalent to [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- Equivalent to [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
+- phone: Three screens, one deeper than the other, each with its own way back. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-atlas/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/predictive-back-peek/)
+- tablet: Folders slide in over the list and item. See [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+- foldable: List and item when it is open, folders one swipe away. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/offscreen-app-canvas/)
+- desktop: Panes in a row that slide sideways when there is no room. See [Scrolling Tile Strip](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/scrolling-tile-strip/component.json): Tile windows in columns on an endless sideways strip, so opening one more never shrinks the ones you are using. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/scrolling-tile-strip/)
+- Equivalent to [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- Equivalent to [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
 
 ## Also consider
 
-- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
-- [Resizable split panes](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/dividers-you-can-move.md): Drag the line between two panes to make one wider; hide what you do not need.
-- [Inbox pages](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
-- [Sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
-- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
-- Alternative to [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
+- [Resizable split panes](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/dividers-you-can-move.md): Drag the line between two panes to make one wider; hide what you do not need.
+- [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
+- [Sidebar layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
+- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
+- Alternative to [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 
 ## Tested by agents, not by people
 

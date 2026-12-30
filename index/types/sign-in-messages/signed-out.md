@@ -3,7 +3,7 @@
 
 Confirms that you are out, says why, and offers Sign in again.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, health, staff systems, shared computers, and every sign-out people did not ask for.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see that it worked; Names the reason when it was not their doing; The place to clean up a shared computer
 - Costs: One more page after somebody has left; Nobody reads much here
 - Seen in: HM Revenue & Customs services, with a page after a timeout that says what happened to the answers
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/signed-out.html (add `?state=forgotten`, `?state=company-account`, `?state=quiet-time`, `?state=by-someone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/signed-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/signed-out-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/signed-out.html (add `?state=forgotten`, `?state=company-account`, `?state=quiet-time`, `?state=by-someone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/signed-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/signed-out-phone.jpg)
 
 ## Anatomy
 
@@ -68,11 +68,11 @@ The same card, edge to edge with 16 px of air. Buttons fill the width and stand 
 ## The same job elsewhere
 
 - phone: No page of its own: the sign-in screen with one line of reason on top.
-- kiosk: It forgets the person by itself and shows the start for the next one. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
-- tablet: The lock screen of the till is the signed-out page. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/)
+- kiosk: It forgets the person by itself and shows the start for the next one. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/)
+- tablet: The lock screen of the till is the signed-out page. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/)
 
 ## Also consider
 
-- [Session timeout warning](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/about-to-sign-out.md) in Password reset and session timeout: A countdown asks if you are still there before it signs you out.
-- [Screen lock with PIN](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
-- [Keep me signed in on this device](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/remember-this-device.md) in Sign-in: After sign-in it asks: stay signed in here for 30 days, or only this time?
+- [Session timeout warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/about-to-sign-out.md) in Password reset and session timeout: A countdown asks if you are still there before it signs you out.
+- [Screen lock with PIN](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
+- [Keep me signed in on this device](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/remember-this-device.md) in Sign-in: After sign-in it asks: stay signed in here for 30 days, or only this time?

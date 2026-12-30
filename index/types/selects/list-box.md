@@ -3,7 +3,7 @@
 
 The list is always open in a box of fixed height; pick one row, or tick several.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: 5 to 50 options that people read through, on desk screens with room, for one answer or several
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press, not two: there is nothing to open; People see what there is, and what is chosen, all the time; Fast with the keyboard: arrows, letters, Shift for a stretch
 - Costs: Takes 200 to 320 px of the form for one question; A scrolling box inside a scrolling page: a finger can get stuck in it; Picks further down are out of sight, so the count has to say how many
 - Seen in: React Aria
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/list-box.html (add `?state=nothing-chosen`, `?state=error`, `?state=disabled`, `?state=all-chosen`, `?state=failed-to-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/previews/list-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/previews/list-box-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/selects/list-box.html (add `?state=nothing-chosen`, `?state=error`, `?state=disabled`, `?state=all-chosen`, `?state=failed-to-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/selects/previews/list-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/selects/previews/list-box-phone.jpg)
 
 ## Anatomy
 
@@ -77,18 +77,18 @@ The same box with rows of 44 px or more. Keep it under half the screen, so there
 
 ## The same job elsewhere
 
-- phone: Radio buttons or checkboxes in the page itself, so that only one thing scrolls. See [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- phone: Radio buttons or checkboxes in the page itself, so that only one thing scrolls. See [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
 - tablet: The same box with 44 px rows, beside what it changes.
 - tv: The usual list there: always open, up and down move, OK chooses.
-- terminal: A list under the question. Space ticks, Enter goes on. See [Select prompt in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/selects-on-terminal/component.json): Move with the arrows or type to filter; Enter folds the question into one line with your answer. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/selects-on-terminal/)
-- kiosk: Large buttons on the whole screen, without scrolling. See [Choose a service at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/selects-on-kiosk/component.json): All choices lie open as large tiles; one touch, at most one more question, and your number is printed. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/selects-on-kiosk/)
-- watch: The whole screen is the list, turned with the crown. See [Select on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/selects-on-watch/component.json): Turn the crown to change the value in place, or tap it to pick from the full list, with the last used on top. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/selects-on-watch/)
+- terminal: A list under the question. Space ticks, Enter goes on. See [Select prompt in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/selects-on-terminal/component.json): Move with the arrows or type to filter; Enter folds the question into one line with your answer. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/selects-on-terminal/)
+- kiosk: Large buttons on the whole screen, without scrolling. See [Choose a service at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/selects-on-kiosk/component.json): All choices lie open as large tiles; one touch, at most one more question, and your number is printed. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/selects-on-kiosk/)
+- watch: The whole screen is the list, turned with the crown. See [Select on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/selects-on-watch/component.json): Turn the crown to change the value in place, or tap it to pick from the full list, with the last used on top. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/selects-on-watch/)
 
 ## Also consider
 
-- [Native select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/system-list.md): A styled field that opens the device's own list.
-- [Select with descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/selects/rich-rows.md): Each option shows a second line, a price, or why it is unavailable.
-- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
-- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
-- [Transfer list](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
-- [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- [Native select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/system-list.md): A styled field that opens the device's own list.
+- [Select with descriptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/rich-rows.md): Each option shows a second line, a price, or why it is unavailable.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- [Transfer list](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
+- [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.

@@ -3,7 +3,7 @@
 
 The round picture with Change and Remove; a chosen photo is positioned in a circle.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Account settings, staff lists, contacts: one picture of one person.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows it; A photo that is too wide or off centre can still be used; Shows how it will look small before saving
 - Costs: A dialog for what is often a perfect photo already; Many people never do it, so initials still have to look good
 - Seen in: GitHub (Edit, Upload a photo, crop, set), Slack (Upload photo, crop, save, remove), Google Account (rotate, crop, save)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/profile-picture-upload.html (add `?state=positioning`, `?state=choosing-a-file`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/previews/profile-picture-upload.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/previews/profile-picture-upload-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/profile-picture-upload.html (add `?state=positioning`, `?state=choosing-a-file`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/profile-picture-upload.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/profile-picture-upload-phone.jpg)
 
 ## Anatomy
 
@@ -84,9 +84,9 @@ The dialog fills the screen, the previews go, and dragging and pinching do the w
 
 ## Also consider
 
-- [Initials or avatar builder](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/initials-or-avatar-builder.md): No photo needed: pick letters and a colour, or put a small figure together from parts.
-- [Image frame with drag to reposition](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/drag-to-reposition-frame.md): The empty frame has the real shape; drop a picture in and drag it until it sits right.
-- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
-- [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
-- Alternative to [Take a photo with the camera](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/take-a-photo.md): Opens the camera inside the field, with a frame to aim, then Retake or Use this photo.
-- Alternative to [Picture found from email or website](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/picture-from-email-or-website.md): Type an email or web address and the photo or logo appears by itself, ready to keep or remove.
+- [Initials or avatar builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/initials-or-avatar-builder.md): No photo needed: pick letters and a colour, or put a small figure together from parts.
+- [Image frame with drag to reposition](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/drag-to-reposition-frame.md): The empty frame has the real shape; drop a picture in and drag it until it sits right.
+- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
+- [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
+- Alternative to [Take a photo with the camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/take-a-photo.md): Opens the camera inside the field, with a frame to aim, then Retake or Use this photo.
+- Alternative to [Picture found from email or website](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/picture-from-email-or-website.md): Type an email or web address and the photo or logo appears by itself, ready to keep or remove.

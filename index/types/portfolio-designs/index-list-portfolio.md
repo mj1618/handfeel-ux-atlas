@@ -3,7 +3,7 @@
 
 The work is a list of large titles; pointing at one shows it and colours the page.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with many finished pieces that have names: book and record designers, illustrators, writers, film editors, architects.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Twelve pieces fit in one and a half screens, and a new one is a line of text; The picture beside the list is large, because only one is shown at a time; Order by year, title or kind gives three ways in without a filter panel
 - Costs: A visitor sees one picture at first and has to move to see more; Weak titles or dull client names make a weak page; Every piece needs its own light ground colour that keeps text readable
 - Seen in: Experimental Jetset: archive in one typewriter face with dates over every item, filters, and a switch between image and text, OMA: projects as a list of bold titles with one small picture each, and a switch between list and map, Bureau Borsche: projects named in plain capital lines laid over the pictures
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/index-list-portfolio.html (add `?state=open`, `?state=too-soon`, `?state=asked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/index-list-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/index-list-portfolio-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-designs/index-list-portfolio.html (add `?state=open`, `?state=too-soon`, `?state=asked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-designs/previews/index-list-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-designs/previews/index-list-portfolio-phone.jpg)
 
 ## Anatomy
 
@@ -86,8 +86,8 @@ At 390 px the object column goes. Every line has a small cover on the right; the
 
 ## Also consider
 
-- [Gallery wall portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/gallery-wall-portfolio.md): Paintings hang at true scale in rooms with floors, visitors and wall labels.
-- [Raw brutalist portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/brutalist-portfolio.md): Giant default type, ruled tables and raw blocks, with drawings to scale as the page edges.
-- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
-- Alternative to [Dark cinema portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/dark-cinema-portfolio.md): Wide film stills glow on a black page, and a bar you drag shows each one before and after.
-- Alternative to [Desk with scattered work](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/desk-scatter-portfolio.md): The work lies loose on a cutting mat, seen from above; pick a piece up, or press it to read about it.
+- [Gallery wall portfolio](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs/gallery-wall-portfolio.md): Paintings hang at true scale in rooms with floors, visitors and wall labels.
+- [Raw brutalist portfolio](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs/brutalist-portfolio.md): Giant default type, ruled tables and raw blocks, with drawings to scale as the page edges.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- Alternative to [Dark cinema portfolio](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs/dark-cinema-portfolio.md): Wide film stills glow on a black page, and a bar you drag shows each one before and after.
+- Alternative to [Desk with scattered work](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs/desk-scatter-portfolio.md): The work lies loose on a cutting mat, seen from above; pick a piece up, or press it to read about it.

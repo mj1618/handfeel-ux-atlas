@@ -3,7 +3,7 @@
 
 Says why the link no longer works and lets you ask the sender for a new one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product whose links can end, be switched off or be deleted
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People know in one line what happened and what to do; The sender gets one clear request instead of a puzzled email
 - Costs: Naming the document tells a stranger that it existed; Senders get requests they have to answer
 - Seen in: Dropbox, WeTransfer
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/link-expired-page.html (add `?state=withdrawn`, `?state=deleted`, `?state=broken-link`, `?state=asked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/link-expired-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/link-expired-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/link-expired-page.html (add `?state=withdrawn`, `?state=deleted`, `?state=broken-link`, `?state=asked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/previews/link-expired-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/previews/link-expired-page-phone.jpg)
 
 ## Anatomy
 
@@ -73,7 +73,7 @@ The same column without the card border, from the top of the screen. Fields and 
 
 ## Also consider
 
-- [No-access page with request](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
-- [404 page with suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-found-with-ways-on.md) in Error and no-access pages: Offers the page closest to the address you typed, then a search box.
-- [Request access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
-- Alternative to [Password-protected download](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/password-download.md) in Download pages: The link shows who sent the files; a password opens the list and the Download buttons.
+- [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- [404 page with suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-found-with-ways-on.md) in Error and no-access pages: Offers the page closest to the address you typed, then a search box.
+- [Request access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
+- Alternative to [Password-protected download](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/password-download.md) in Download pages: The link shows who sent the files; a password opens the list and the Download buttons.

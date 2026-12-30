@@ -3,7 +3,7 @@
 
 A bar shows how much more to spend for the next reward, with products that get you there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Free delivery limits and steps such as $20 off over $200.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The rule explains itself; Turns "$40 short" into two or three real choices; Works in the basket and in the header too
 - Costs: Can push people to buy what they send back; Steps must be few and far apart; Must follow every change at once
 - Seen in: WooCommerce Cart Goals, Basket panels of many fashion and beauty shops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/spend-and-save.html (add `?state=empty`, `?state=first-goal`, `?state=all-reached`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/spend-and-save.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/spend-and-save-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/promotion-sections/spend-and-save.html (add `?state=empty`, `?state=first-goal`, `?state=all-reached`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/promotion-sections/previews/spend-and-save.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/promotion-sections/previews/spend-and-save-phone.jpg)
 
 ## Anatomy
 
@@ -75,9 +75,9 @@ The bar stays, the rewards become a list below it: name on the left, amount on t
 
 ## Also consider
 
-- [Cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
-- [Basket add-ons](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/basket-add-ons.md) in Related products and add-ons: Up to three small extras under a line in the basket, each added with one press.
-- [Mix and match bundle](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/mix-and-match-bundle.md): Fill three empty places with any products and pay one price for the set.
-- Alternative to [Promo code field](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.
-- Alternative to [Announcement bar](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/announcement-bar.md): One line above the header on every page, with an arrow to the next message.
-- Alternative to [Quantity discount](https://mj1618.github.io/handfeel-ux-library/index/types/price-displays/cheaper-by-quantity.md) in Prices and sale badges: A small table of prices by quantity; your step is marked, the next one is named.
+- [Cart drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
+- [Basket add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/basket-add-ons.md) in Related products and add-ons: Up to three small extras under a line in the basket, each added with one press.
+- [Mix and match bundle](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/mix-and-match-bundle.md): Fill three empty places with any products and pay one price for the set.
+- Alternative to [Promo code field](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.
+- Alternative to [Announcement bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/announcement-bar.md): One line above the header on every page, with an arrow to the next message.
+- Alternative to [Quantity discount](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/cheaper-by-quantity.md) in Prices and sale badges: A small table of prices by quantity; your step is marked, the next one is named.

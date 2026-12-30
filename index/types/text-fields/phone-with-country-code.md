@@ -3,7 +3,7 @@
 
 A country menu with its dial code sits in front of the number. Typing + changes it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Contacts, sign-ups, deliveries and text messages in products with customers in several countries.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The country is in sight, and one press on the code corrects it. The digits stay; A code nobody remembers is found by the name of the country; The example, the grouping and the check follow the country; Every number is stored in full, ready to call or text from anywhere
 - Costs: Public service guidance prefers one plain box, and warns that a number that is rewritten confuses some people; Two controls and a list of more than 200 countries for one answer, and one more Tab stop; A wrong first country is not always noticed: 021 123 4567 from New Zealand also passes as Australian; Rules for each country go out of date: take them from a maintained library
 - Seen in: intl-tel-input (country list with search, example number, formatting while typing), eBay (its design system updates the country when a number with a code is pasted), U.S. Department of Veterans Affairs (country box and number box, checked together), GOV.UK takes the other view: one box, any format, no masks, no rewriting
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/phone-with-country-code.html (add `?state=searching`, `?state=no-matches`, `?state=in-a-form`, `?state=with-errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/phone-with-country-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/phone-with-country-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/phone-with-country-code.html (add `?state=searching`, `?state=no-matches`, `?state=in-a-form`, `?state=with-errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/phone-with-country-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/phone-with-country-code-phone.jpg)
 
 ## Anatomy
 
@@ -92,18 +92,18 @@ The box takes the full width and brings the telephone keyboard, which has a +. T
 
 ## The same job elsewhere
 
-- phone: The same box with the telephone keyboard. The number of this phone or a contact is offered above the keys. See [Form fields on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/text-fields-on-phone/component.json): Each field brings the keyboard it needs, Next goes on to the next one, and the field you type in stays in view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/text-fields-on-phone/)
+- phone: The same box with the telephone keyboard. The number of this phone or a contact is offered above the keys. See [Form fields on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/text-fields-on-phone/component.json): Each field brings the keyboard it needs, Next goes on to the next one, and the field you type in stays in view. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/text-fields-on-phone/)
 - tablet: The same box, with the list beside it as on a desktop and the number keys on the screen.
-- kiosk: The country as a large button above a number pad, with the four most common countries shown at once. See [Typing at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/text-fields-on-kiosk/component.json): Large keys that are always there for a name and a receipt address, and a way on without typing. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/text-fields-on-kiosk/)
+- kiosk: The country as a large button above a number pad, with the four most common countries shown at once. See [Typing at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/text-fields-on-kiosk/component.json): Large keys that are always there for a name and a receipt address, and a way on without typing. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/text-fields-on-kiosk/)
 - voice: Asks for the country only when the number does not fit the caller's own, then reads the full number back in groups.
 
 ## Also consider
 
-- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/tidies-what-you-type.md): Type or paste it any way you like. When you leave the box, it is written neatly.
-- [Text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Address and place fields](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md): Let someone give a correct address with little typing.
-- Alternative to [Input with a button or menu](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/field-with-attached-button.md): A button or a small menu is joined to the box, so both look and work as one thing.
+- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/tidies-what-you-type.md): Type or paste it any way you like. When you leave the box, it is written neatly.
+- [Text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.
+- Alternative to [Input with a button or menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/field-with-attached-button.md): A button or a small menu is joined to the box, so both look and work as one thing.
 
 ## Tested by agents, not by people
 

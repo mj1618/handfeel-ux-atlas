@@ -3,7 +3,7 @@
 
 Results get their own page, with filters, sorting and a link to share.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, catalogues and archives where many hits need comparing
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Room for filters, pictures and details; Can be linked, reloaded and reached with Back; Copes with thousands of hits
 - Costs: Leaves the page you were on; Slowest to a known item; Filters need clean product data
 - Seen in: Shopify, Google Drive, Slack
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/results-page.html (add `?state=filtered`, `?state=none`, `?state=misspelt`, `?state=slow`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/results-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/results-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/results-page.html (add `?state=filtered`, `?state=none`, `?state=misspelt`, `?state=slow`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/results-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/results-page-phone.jpg)
 
 ## Anatomy
 
@@ -81,19 +81,19 @@ The heading comes first, then Filters and sorting side by side. Filters open ful
 
 ## The same job elsewhere
 
-- phone: Filters in a full-screen sheet with the count on its button. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- phone: Filters in a full-screen sheet with the count on its button. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
 - tv: A grid of large covers, with the letters at the left and no filters.
 - tablet: Filters in a side panel that opens over the list in portrait.
 - voice: The number, the top three, then "narrow it by price or maker?".
 
 ## Also consider
 
-- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
-- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/suggests-as-you-type.md): A panel under the field suggests searches and shows top products as you type.
-- Alternative to [Simple results list](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/simple-results-list.md) in Search results pages: One list, best match first, with three small menus to narrow it.
-- Alternative to [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- Alternative to [Grouped global search](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/everything-by-kind.md): One search over customers, orders, items and suppliers, grouped by kind.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/suggests-as-you-type.md): A panel under the field suggests searches and shows top products as you type.
+- Alternative to [Simple results list](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/simple-results-list.md) in Search results pages: One list, best match first, with three small menus to narrow it.
+- Alternative to [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- Alternative to [Grouped global search](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/everything-by-kind.md): One search over customers, orders, items and suppliers, grouped by kind.
 
 ## Tested by agents, not by people
 

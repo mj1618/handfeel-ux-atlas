@@ -3,7 +3,7 @@
 
 Shows who invited you and to what. You only choose a password.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Team products, families, clients and anybody who is brought in by somebody else
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the person and the reason, so it does not look like spam; One field to fill in; The address is proven by opening the message; Lands in the right place with the right role
 - Costs: Many ways to go wrong: run out, used, another account; Somebody has to send it first; Tied to one address, and people have several
 - Seen in: Slack
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/by-invitation.html (add `?state=has-account`, `?state=expired`, `?state=wrong-account`, `?state=already-in`, `?state=joined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/by-invitation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/by-invitation-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-up/by-invitation.html (add `?state=has-account`, `?state=expired`, `?state=wrong-account`, `?state=already-in`, `?state=joined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-up/previews/by-invitation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-up/previews/by-invitation-phone.jpg)
 
 ## Anatomy
 
@@ -86,12 +86,12 @@ The halves stack, the letter first. Keep it to one screen: who, what, note, role
 
 ## Also consider
 
-- [Sign-up with team discovery](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/finds-your-team.md): After you confirm your work email, it lists the teams you can join.
-- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
-- [Invite link and domain join](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
-- Alternative to [Email with one button](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
-- Alternative to [Pending invitations list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/pending-invites.md) in Team members and invitations: Everybody who has not accepted yet, with Send again, Copy link and Cancel in each row.
-- Alternative to [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
+- [Sign-up with team discovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/finds-your-team.md): After you confirm your work email, it lists the teams you can join.
+- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
+- [Invite link and domain join](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+- Alternative to [Email with one button](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
+- Alternative to [Pending invitations list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/pending-invites.md) in Team members and invitations: Everybody who has not accepted yet, with Send again, Copy link and Cancel in each row.
+- Alternative to [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Four columns from Expected to To pay show where everybody is and how long they wait.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Clinics, vets, garages and salons where people wait, change rooms and pay at the end
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Waiting time is in plain sight, longest on top; Free and busy rooms are places on the board; The whole team sees the same thing, also on a screen on the wall
 - Costs: Only true if everybody presses when something happens; Shows the next hour, and cannot book, move or refill a time; Needs about 1,000 px for all four columns
 - Seen in: Digitail Flowboard (stages, time in stage, staff screen), SKED front desk (lobby and a column per room)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/visit-status-board.html (add `?state=long-wait`, `?state=screen`, `?state=closing`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/previews/visit-status-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/previews/visit-status-board-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/booking-screen/visit-status-board.html (add `?state=long-wait`, `?state=screen`, `?state=closing`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/booking-screen/previews/visit-status-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/booking-screen/previews/visit-status-board-phone.jpg)
 
 ## Anatomy
 
@@ -77,19 +77,19 @@ One column at a time. Four large figures on top are the switch: Expected, Waitin
 
 ## The same job elsewhere
 
-- phone: One column at a time, for the person who treats and walks around. See [Board on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/)
-- tablet: Four columns in landscape on the desk or by the door. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
-- tv: The Screen view on the wall of the staff room. Nothing to press, short names. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
-- watch: “Hannah has waited 10 min” with one button: Coming. See [Board on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/)
-- eink: A sign beside each door: Free, or busy until 11:00. See [Board on e-paper](https://mj1618.github.io/handfeel-ux-library/components/eink/kanban-on-eink/component.json): A board on paper: tick cards with a pen or finger, and they move when you turn the page. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/kanban-on-eink/)
+- phone: One column at a time, for the person who treats and walks around. See [Board on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/kanban-on-phone/)
+- tablet: Four columns in landscape on the desk or by the door. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/)
+- tv: The Screen view on the wall of the staff room. Nothing to press, short names. See [Board on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/kanban-on-tv/)
+- watch: “Hannah has waited 10 min” with one button: Coming. See [Board on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/kanban-on-watch/)
+- eink: A sign beside each door: Free, or busy until 11:00. See [Board on e-paper](https://mj1618.github.io/handfeel-ux-atlas/components/eink/kanban-on-eink/component.json): A board on paper: tick cards with a pen or finger, and they move when you turn the page. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/kanban-on-eink/)
 
 ## Also consider
 
-- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
-- [Board with WIP limits](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/with-a-limit.md) in Kanban boards: Each column shows its limit, turns red when over it, and says what to finish first.
-- [Front desk check-in list](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/front-desk.md): A large list of who comes next, with Here, Form and Paid as buttons in each row.
-- [Resource day schedule](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
-- [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- [Board with WIP limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/with-a-limit.md) in Kanban boards: Each column shows its limit, turns red when over it, and says what to finish first.
+- [Front desk check-in list](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/front-desk.md): A large list of who comes next, with Here, Form and Paid as buttons in each row.
+- [Resource day schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
+- [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
 
 ## Tested by agents, not by people
 

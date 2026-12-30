@@ -5,7 +5,7 @@ Give out cards, set limits, collect receipts and stop a card.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: corporate cards, company card control, card issuing, spend limits, freeze card, virtual cards, expense tracker, spending, expense claims, strong customer authentication, 3D Secure approval, trusted device approval, payment approval in app.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Company card list (`company-card-list`)
 
 All cards in one table with spent and limit. Pick one to freeze it or change its limit. Best for: Whoever runs the cards of a company: owner, office manager, bookkeeper. Avoid when: One person has one card: a card page is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/company-card-list.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/company-card-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/company-card-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/company-card-list.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/company-card-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/company-card-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/company-card-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/company-card-list.html)
 
 ### 2. Expense list (`expense-list`)
 
 Every cost as a row with kind, receipt and state. Figures on top filter what is missing. Best for: Whoever checks and books costs each week or at the end of the month. Avoid when: People send a few receipts a year: a claim form is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/expense-list.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/expense-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/expense-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/expense-list.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/expense-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/expense-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/expense-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/expense-list.html)
 
 ### 3. Card page for the holder (`my-card`)
 
 Your own card: what is left, a Freeze button, and the receipts you still owe. Best for: Everybody who was given a card by their company, mostly on a phone. Avoid when: You have to look after the cards of others.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/my-card.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/my-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/my-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/my-card.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/my-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/my-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/my-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/my-card.html)
 
 ### 4. Card request and approval (`request-and-approve`)
 
 Staff ask for a card or more money with a reason. The boss approves, changes or declines. Best for: Companies where people have low limits and ask when they need more. Avoid when: Two people share an office and trust: set a sensible limit once.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/request-and-approve.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/request-and-approve.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/request-and-approve-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/request-and-approve.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/request-and-approve.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/request-and-approve.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/request-and-approve-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/request-and-approve.html)
 
 ### 5. Approve a payment: full screen (`approve-payment-full-screen`)
 
 An online purchase opens one full screen: amount, shop, Approve, or I am not buying this. Best for: Banks and card apps that must confirm online payments, above all large or unusual ones. Avoid when: Small everyday payments at known shops: a notification is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/approve-payment-full-screen.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/approve-payment-full-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/approve-payment-full-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/approve-payment-full-screen.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/approve-payment-full-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/approve-payment-full-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/approve-payment-full-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/approve-payment-full-screen.html)
 
 ### 6. Approve a payment: notification (`approve-payment-notification`)
 
 A notification with amount and shop, answered right there: Approve or Not me. Best for: Small everyday online purchases, on an unlocked phone or computer. Avoid when: Large or unusual payments: they need the full screen.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/approve-payment-notification.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/approve-payment-notification.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/approve-payment-notification-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/approve-payment-notification.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/approve-payment-notification.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/approve-payment-notification.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/previews/approve-payment-notification-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/company-cards/approve-payment-notification.html)
 
 ## Pitfalls
 
@@ -71,6 +71,6 @@ A notification with amount and shop, answered right there: Approve or Not me. Be
 
 ## Often used with it
 
-[Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses.md), [Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md)
+[Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=company-cards. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/company-cards.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=company-cards. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards.json

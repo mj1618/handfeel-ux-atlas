@@ -3,7 +3,7 @@
 
 One row per group, one column per step; cells far below the others are red.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding the device, source, plan or country behind a weak step.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two to twenty groups in one view; Points at the odd cell by itself; Exact figures, easy to copy
 - Costs: No picture of the whole funnel shrinking; Needs a moment to see what each percentage is of; Many small groups give many empty statements
 - Seen in: Google Analytics, Amplitude, PostHog, Mixpanel
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/funnel-breakdown-table.html (add `?state=by-source`, `?state=by-team-size`, `?state=cell-open`, `?state=of-all`, `?state=sorted`, `?state=time-left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/funnel-breakdown-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/funnel-breakdown-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/funnel-breakdown-table.html (add `?state=by-source`, `?state=by-team-size`, `?state=cell-open`, `?state=of-all`, `?state=sorted`, `?state=time-left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/funnel-breakdown-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/funnel-breakdown-table-phone.jpg)
 
 ## Anatomy
 
@@ -82,9 +82,9 @@ One step at a time. A select names the step, below it every group is a row with 
 
 ## Also consider
 
-- [Funnel chart](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-chart.md): One bar per step, shorter each time, with the number lost written between them.
-- [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
-- [Explain a selected dip](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/explain-a-selected-dip.md) in Analytics screens: Drag over the odd days on the chart; the page shows which group was different then.
-- [Heatmap Outlier Explainer](https://mj1618.github.io/handfeel-ux-library/components/desktop/heatmap-outlier-explainer/component.json): Draw a box around a strange patch on a latency heatmap and see which fields make those requests different. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/heatmap-outlier-explainer/)
-- Alternative to [Breakdown table with bars](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/breakdown-table.md) in Chart controls: type, time step, breakdown and records: A table under the chart lists every part with a bar; unfold it further and tick rows to draw them.
-- Alternative to [Journey report with people per step](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/journey-people-report.md) in Customer journey builders: A table of steps with who waits, who went on and who left; open a step to see the people.
+- [Funnel chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-chart.md): One bar per step, shorter each time, with the number lost written between them.
+- [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
+- [Explain a selected dip](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/explain-a-selected-dip.md) in Analytics screens: Drag over the odd days on the chart; the page shows which group was different then.
+- [Heatmap Outlier Explainer](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/heatmap-outlier-explainer/component.json): Draw a box around a strange patch on a latency heatmap and see which fields make those requests different. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/heatmap-outlier-explainer/)
+- Alternative to [Breakdown table with bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/breakdown-table.md) in Chart controls: type, time step, breakdown and records: A table under the chart lists every part with a bar; unfold it further and tick rows to draw them.
+- Alternative to [Journey report with people per step](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/journey-people-report.md) in Customer journey builders: A table of steps with who waits, who went on and who left; open a step to see the people.

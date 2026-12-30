@@ -3,7 +3,7 @@
 
 One button opens all departments at the left and everything in them at the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with several departments and 30 to 300 categories.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Reaches any shelf from any page; Shows how large the shop is; Leaves the top bar free for search
 - Costs: Hidden until somebody presses the button; Names only, no pictures or prices; A long list to read if groups are unclear
 - Seen in: Mega menus and fly-outs described by Nielsen Norman Group
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/category-menu-panel.html (add `?state=other-department`, `?state=one-level-down`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/category-menu-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/category-menu-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/category-menu-panel.html (add `?state=other-department`, `?state=one-level-down`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/category-menu-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/category-menu-panel-phone.jpg)
 
 ## Anatomy
 
@@ -71,13 +71,13 @@ The full screen, one level at a time: departments, then groups, then categories.
 
 ## The same job elsewhere
 
-- phone: One level per screen, or a tab "Shop" in the bar at the bottom. See [Phone navigation](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
+- phone: One level per screen, or a tab "Shop" in the bar at the bottom. See [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
 - tablet: The same two columns, opened with a tap, no hover.
 - tv: Departments at the left edge, moved with the arrow keys, categories beside them.
 - voice: Say the category by name, without the path.
 
 ## Also consider
 
-- [Mega menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
-- [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/dropdown-menus.md) in Navbars: A few links on top. Those with an arrow open a short menu right under them.
-- [Category page with subcategory tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/subcategory-tiles.md): A picture tile for each subcategory, View all beside the title, and a few products below.
+- [Mega menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+- [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/dropdown-menus.md) in Navbars: A few links on top. Those with an arrow open a short menu right under them.
+- [Category page with subcategory tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/subcategory-tiles.md): A picture tile for each subcategory, View all beside the title, and a few products below.

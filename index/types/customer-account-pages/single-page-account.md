@@ -3,7 +3,7 @@
 
 All sections on one page. Press Change to edit a line in place.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Memberships, newsletters and small shops with a handful of things to look after
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press opens any line for editing, and there is no page to come back from; The browser's own search finds every word; Easy to print, to explain on the phone and to build; People see what the shop knows about them
 - Costs: Long, above all on a phone; Nothing stands out unless it is in trouble; An order opened in the middle pushes the rest down; Every new feature makes it longer
 - Seen in: Shopify customer accounts (profile page), Skio customer portal
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/single-page-account.html (add `?state=editing`, `?state=saved`, `?state=all-orders`, `?state=payment-failed`, `?state=no-orders`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/previews/single-page-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/previews/single-page-account-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/customer-account-pages/single-page-account.html (add `?state=editing`, `?state=saved`, `?state=all-orders`, `?state=payment-failed`, `?state=no-orders`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/customer-account-pages/previews/single-page-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/customer-account-pages/previews/single-page-account-phone.jpg)
 
 ## Anatomy
 
@@ -86,16 +86,16 @@ The section name goes above its content. Label and value stand on top of each ot
 
 ## The same job elsewhere
 
-- phone: Fold every section to one row with its value. A row opens a page of its own. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- desktop: For a small membership the same sections fit in a panel over the site, so people never leave what they read. See [Settings dialog](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/in-a-window.md) in Settings pages: Settings open in a dialog, and the page behind shows each change at once.
-- email: The link at the end of a newsletter opens Email preferences with that kind already switched off. See [Unsubscribe page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
+- phone: Fold every section to one row with its value. A row opens a page of its own. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- desktop: For a small membership the same sections fit in a panel over the site, so people never leave what they read. See [Settings dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/in-a-window.md) in Settings pages: Settings open in a dialog, and the page behind shows each change at once.
+- email: The link at the end of a newsletter opens Email preferences with that kind already switched off. See [Unsubscribe page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
 
 ## Also consider
 
-- [Account cards](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/account-card-hub.md): One card per section shows its current value and one quick action.
-- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
-- [Form with section descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
-- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
+- [Account cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/account-card-hub.md): One card per section shows its current value and one quick action.
+- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
+- [Form with section descriptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
+- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
 
 ## Tested by agents, not by people
 

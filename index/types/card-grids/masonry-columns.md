@@ -3,7 +3,7 @@
 
 Uncropped pictures of any height fill columns without gaps.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Photo libraries, mood boards, notes and inspiration, where the picture is the point
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing is cropped; No empty space under short pictures; Pleasant for looking around
 - Costs: No rows, so it is unclear what comes next; Slow for finding one item; Placing needs a script until browsers can do it
 - Seen in: Pinterest, Adobe React Spectrum
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/masonry-columns.html (add `?state=odd-shapes`, `?state=loading`, `?state=lost`, `?state=one`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/masonry-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/masonry-columns-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/masonry-columns.html (add `?state=odd-shapes`, `?state=loading`, `?state=lost`, `?state=one`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/previews/masonry-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/previews/masonry-columns-phone.jpg)
 
 ## Anatomy
 
@@ -73,20 +73,20 @@ Two columns, 12 px apart. The photo in full fills the screen and stands in its m
 
 ## The same job elsewhere
 
-- phone: Two columns that go on while you scroll. See [Masonry picture feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/masonry-picture-feed.md) in Feed pages: A wall of pictures in columns; press one to read it, or save it for later.
+- phone: Two columns that go on while you scroll. See [Masonry picture feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/masonry-picture-feed.md) in Feed pages: A wall of pictures in columns; press one to read it, or save it for later.
 - tablet: Three or four columns; pinch to change their number.
 - tv: Rows of equal height instead, because arrow keys need rows.
-- desktop: Rows of equal height grouped by day, when people look for a date. See [Photo timeline by date](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/photo-timeline-by-date.md) in Media library pages: All pictures in the order they were taken, day by day, with a year rail to jump along.
+- desktop: Rows of equal height grouped by day, when people look for a date. See [Photo timeline by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/photo-timeline-by-date.md) in Media library pages: All pictures in the order they were taken, day by day, with a year rail to jump along.
 
 ## Also consider
 
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
-- [Carousel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/row-that-slides.md) in File viewers, galleries and players: A row of cards that slides sideways; the last one is cut off to show there is more.
-- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
-- [Masonry picture feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/masonry-picture-feed.md) in Feed pages: A wall of pictures in columns; press one to read it, or save it for later.
-- Alternative to [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ux-library/index/types/images/image-in-a-fixed-shape.md) in Images and captions: The picture is cut to a set shape and keeps its place while it loads or fails.
-- Alternative to [12-column grid and equal columns](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/column-grid.md) in Page layouts, grids and sections: Parts line up on shared column lines, three, four or six in a row.
-- Alternative to [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
+- [Carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/row-that-slides.md) in File viewers, galleries and players: A row of cards that slides sideways; the last one is cut off to show there is more.
+- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
+- [Masonry picture feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/masonry-picture-feed.md) in Feed pages: A wall of pictures in columns; press one to read it, or save it for later.
+- Alternative to [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/image-in-a-fixed-shape.md) in Images and captions: The picture is cut to a set shape and keeps its place while it loads or fails.
+- Alternative to [12-column grid and equal columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/column-grid.md) in Page layouts, grids and sections: Parts line up on shared column lines, three, four or six in a row.
+- Alternative to [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
 
 ## Tested by agents, not by people
 

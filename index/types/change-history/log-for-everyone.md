@@ -3,7 +3,7 @@
 
 One list of everything everybody did, narrowed by name, kind of change and date.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Security, support and audits: questions about people, access and records you cannot name yet.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Finds an act when the record is unknown; Also shows sign-ins, exports and access; Goes to an auditor as a file
 - Costs: Far from the record, and nothing can be put back from here; Too much to read without a filter; Storage, speed and access rights need real work
 - Seen in: GitHub organisation audit log, Notion workspace audit log, QuickBooks Online audit log
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/log-for-everyone.html (add `?state=filtered`, `?state=entry-open`, `?state=export`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/log-for-everyone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/log-for-everyone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/log-for-everyone.html (add `?state=filtered`, `?state=entry-open`, `?state=export`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/log-for-everyone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/log-for-everyone-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ Search over the full width, the menus below it. Each entry has name and time on 
 ## The same job elsewhere
 
 - phone: Works for looking up one act. Exports and long reading are left to the desk.
-- terminal: Raw entries with a bar for each stretch of time, and a jump to the next failure. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
+- terminal: Raw entries with a bar for each stretch of time, and a jump to the next failure. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/)
 - watch: Only an alert for what matters: "5 wrong passwords for Luca Moretti".
 
 ## Also consider
 
-- [Record history panel](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
-- [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/repeats-folded.md) in Activity and timelines: The same event many times in a row becomes one line with a count.
-- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
-- [What I changed today](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/what-i-changed-today.md): A list of your own changes today on every record, with "Put back" in each row.
-- Alternative to [Activity history with delete](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/activity-history.md) in Privacy settings and data requests: What was recorded, day by day. Delete one entry, a day or a period, or pause it.
-- Alternative to [Automation run history](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
-- Alternative to [Sign-in log with risk](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/sign-in-log-with-risk.md) in Company security settings: Everyone’s sign-ins in a table. Odd ones are marked, and open with the reasons.
+- [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
+- [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/repeats-folded.md) in Activity and timelines: The same event many times in a row becomes one line with a count.
+- [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- [What I changed today](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/what-i-changed-today.md): A list of your own changes today on every record, with "Put back" in each row.
+- Alternative to [Activity history with delete](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/activity-history.md) in Privacy settings and data requests: What was recorded, day by day. Delete one entry, a day or a period, or pause it.
+- Alternative to [Automation run history](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
+- Alternative to [Sign-in log with risk](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/sign-in-log-with-risk.md) in Company security settings: Everyone’s sign-ins in a table. Odd ones are marked, and open with the reasons.
 
 ## Tested by agents, not by people
 

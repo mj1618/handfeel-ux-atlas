@@ -3,7 +3,7 @@
 
 Press the avatar to search people and give the task to somebody else.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md
 Rebuild it with the product's own components. 
 
 - Best for: Task lists, tickets, deals and orders that change hands often
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses, or one key and three letters, without leaving the list; Shows who is away and how much each person has before you choose; Undo makes a wrong choice cheap
 - Costs: The name no longer leads to the person: no phone or message from the row, and the role only in the open list; Easy to change by mistake, so Undo is not optional; Every row carries a control, which makes a read-only list busier than it needs to be
 - Seen in: Linear
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/assignee-picker.html (add `?state=closed`, `?state=nobody-found`, `?state=view-only`, `?state=cannot-save`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/previews/assignee-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/previews/assignee-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/assignee-picker.html (add `?state=closed`, `?state=nobody-found`, `?state=view-only`, `?state=cannot-save`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/assignee-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/assignee-picker-phone.jpg)
 
 ## Anatomy
 
@@ -77,18 +77,18 @@ The name is a bordered 44 px button across the row. The panel comes from the bot
 
 ## The same job elsewhere
 
-- phone: The list opens as a sheet from the bottom, with the search on top. See [Searchable menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
+- phone: The list opens as a sheet from the bottom, with the search on top. See [Searchable menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
 - watch: Offer three people at most, as answers in the notification: "Give it to Ravi".
 - voice: "Give the sign-in error to Ravi." Say the task and the name back before saving.
 - desktop: With a launcher, "Assign to" is one of the actions on the found item.
 
 ## Also consider
 
-- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-line.md): A picture or initials, the name beside it, and one detail under it.
-- [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
-- [Searchable menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
-- [Bulk edit form](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
-- Alternative to [Team picker](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/team-picker.md) in Search and pick fields: Choose a whole team: yours first, with its size, and teams inside teams.
+- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-line.md): A picture or initials, the name beside it, and one detail under it.
+- [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
+- [Searchable menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
+- [Bulk edit form](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+- Alternative to [Team picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/team-picker.md) in Search and pick fields: Choose a whole team: yours first, with its size, and teams inside teams.
 
 ## Tested by agents, not by people
 

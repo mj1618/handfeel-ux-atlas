@@ -3,7 +3,7 @@
 
 The statement with last year, last month or the plan beside it, and large changes marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
 Rebuild it with the product's own components. 
 
 - Best for: Monthly reviews by an owner, manager or board who ask what is different this time
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what is unusual without any reading of single figures; One sentence sums up the change; Same frame for last year, month before, plan and twelve months
 - Costs: Four figures per line are a lot for newcomers; A limit hides many small changes that add up; Says what changed, not why
 - Seen in: Odoo, Xero
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/comparative-statement.html (add `?state=month-before`, `?state=plan`, `?state=twelve-months`, `?state=opened`, `?state=only-marked`, `?state=nothing-to-compare`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/previews/comparative-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/previews/comparative-statement-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/comparative-statement.html (add `?state=month-before`, `?state=plan`, `?state=twelve-months`, `?state=opened`, `?state=only-marked`, `?state=nothing-to-compare`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/comparative-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/comparative-statement-phone.jpg)
 
 ## Anatomy
 
@@ -84,18 +84,18 @@ Each line becomes two rows: name and this period on top, the other period and th
 
 - phone: Two rows per line. Show only marked lines first, with a way to all of them.
 - tablet: Same table. In portrait the percentage goes before the sum does.
-- tv: Net profit and the three largest changes only, for a meeting room. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
+- tv: Net profit and the three largest changes only, for a meeting room. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
 - email: The sentence and the marked lines, with a link to the rest.
 
 ## Also consider
 
-- [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/variance-review.md): Bars lead from last year’s profit to this one; you write why each large change happened.
-- [Expandable financial statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/expandable-financial-statement.md): A profit and loss where every line opens in place, down to its entries and the document.
-- [Period comparison picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/against-another-period.md) in Date ranges and periods: Two pickers side by side: the period, and the one it is compared with.
-- [Bar chart with targets](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
-- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
-- Alternative to [Budget vs actual table](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
-- Alternative to [13-week cash flow table](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/thirteen-week-table.md) in Budgets and cash forecasts: Weeks across, money in and out down the side; press a figure to see or move its payments.
+- [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/variance-review.md): Bars lead from last year’s profit to this one; you write why each large change happened.
+- [Expandable financial statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/expandable-financial-statement.md): A profit and loss where every line opens in place, down to its entries and the document.
+- [Period comparison picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/against-another-period.md) in Date ranges and periods: Two pickers side by side: the period, and the one it is compared with.
+- [Bar chart with targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- Alternative to [Budget vs actual table](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
+- Alternative to [13-week cash flow table](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/thirteen-week-table.md) in Budgets and cash forecasts: Weeks across, money in and out down the side; press a figure to see or move its payments.
 
 ## Tested by agents, not by people
 

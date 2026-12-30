@@ -3,7 +3,7 @@
 
 The first screen is a wall of full crates with hand-painted price tickets; your bag is a scale.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fresh and seasonal goods sold by weight or piece: fruit and vegetables, fish, cheese, flowers, plants, farm boxes, delis.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You are shopping in the first screen: five prices and five Add buttons are already there; Colour comes from the goods, so the page changes with the season and never looks like another shop; Honest advice on what to leave builds trust that offers do not
 - Costs: Needs a good picture of every article, all from the same angle and in the same light; Painted lettering only works for short words; long names need the plain face; What is good today must be written new every day, or the idea collapses
 - Seen in: Natoora: produce fills the first picture edge to edge, few words, seasonality as the reason to buy, Harris Farm Markets: departments shown as piles of fruit and vegetables, blunt painted capitals, Oddbox: strong flat ground, an open box of produce and a small form beside it
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/market-stall-shop.html (add `?state=errors`, `?state=ordered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/previews/market-stall-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/previews/market-stall-shop-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/shop-home-designs/market-stall-shop.html (add `?state=errors`, `?state=ordered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/shop-home-designs/previews/market-stall-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/shop-home-designs/previews/market-stall-shop-phone.jpg)
 
 ## Anatomy
 
@@ -91,6 +91,6 @@ At 390 px the board with the headline comes first with peaches showing round it,
 
 ## Also consider
 
-- [Handmade craft shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/craft-shop.md): The page is one woven blanket: threads at the top, cloth, colour stripes, and fringe at the end.
-- [Dense catalogue shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/catalogue-shop.md): A printed parts catalogue: thirty line drawings with numbers and prices, and yellow for what you picked.
-- [Warm local business page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
+- [Handmade craft shop](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs/craft-shop.md): The page is one woven blanket: threads at the top, cloth, colour stripes, and fringe at the end.
+- [Dense catalogue shop](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs/catalogue-shop.md): A printed parts catalogue: thirty line drawings with numbers and prices, and yellow for what you picked.
+- [Warm local business page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.

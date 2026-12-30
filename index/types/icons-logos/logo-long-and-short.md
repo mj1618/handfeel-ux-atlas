@@ -3,7 +3,7 @@
 
 Mark and name where there is room, the mark alone where there is not.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Your own logo in header, sidebar, sign-in, invoices and emails
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Stays sharp and readable at every width; Right on light, dark and coloured ground
 - Costs: Four to six files to make and keep; The mark alone says nothing to a first visitor
 - Seen in: Atlassian supplies full logos and marks, for light and dark ground, Atlassian uses the mark alone only when the context is clear
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/logo-long-and-short.html (add `?state=narrow`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/previews/logo-long-and-short.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/previews/logo-long-and-short-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/logo-long-and-short.html (add `?state=narrow`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/logo-long-and-short.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/logo-long-and-short-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Full logo if it fits beside two buttons, otherwise the mark. On the sign-in page
 
 ## Also consider
 
-- [Browser tab icon (favicon)](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/browser-tab-icon.md): The small icon in the browser tab, with a dot or sign when something is new.
-- [Company logo with fallback](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/partner-logo-with-fallback.md): Logos of other firms in equal boxes, with two letters when there is none.
-- [Navbars](https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md): See where you are and get to the main pages, search and your account.
+- [Browser tab icon (favicon)](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/browser-tab-icon.md): The small icon in the browser tab, with a dot or sign when something is new.
+- [Company logo with fallback](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/partner-logo-with-fallback.md): Logos of other firms in equal boxes, with two letters when there is none.
+- [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md): See where you are and get to the main pages, search and your account.

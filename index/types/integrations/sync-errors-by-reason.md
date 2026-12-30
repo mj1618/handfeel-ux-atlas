@@ -3,7 +3,7 @@
 
 Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Invoices, orders and contacts that go to a strict system, looked after by office staff.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nine failed orders become three questions; The repair is on the page, not in the other system; Separates what needs a person from what repairs itself
 - Costs: Every cause needs its own text and its own repair; Unknown errors fall into a group that helps little; Shows only what failed, not what was never sent
 - Seen in: HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/sync-errors-by-reason.html (add `?state=after-sending`, `?state=very-many`, `?state=nothing-left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/sync-errors-by-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/sync-errors-by-reason-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/sync-errors-by-reason.html (add `?state=after-sending`, `?state=very-many`, `?state=nothing-left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/sync-errors-by-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/sync-errors-by-reason-phone.jpg)
 
 ## Anatomy
 
@@ -86,12 +86,12 @@ Boxes stand below each other. The field and the button are full width. Each orde
 
 ## Also consider
 
-- [Compare both systems](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/compare-both-sides.md): Put both systems side by side and see which records are missing or different.
-- [Webhook delivery log](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/what-was-sent.md): Every message sent to another system: open it, read the answer, send it again.
-- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- Alternative to [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
-- Alternative to [Settings of one connection](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/connection-settings.md): One page per connection: what is synced, which way, how often, and how the last run went.
-- Alternative to [Connect a social or store channel](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/connect-a-sales-channel.md): Four steps on one page: sign in there, choose the page, choose the products, publish.
+- [Compare both systems](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/compare-both-sides.md): Put both systems side by side and see which records are missing or different.
+- [Webhook delivery log](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/what-was-sent.md): Every message sent to another system: open it, read the answer, send it again.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- Alternative to [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
+- Alternative to [Settings of one connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connection-settings.md): One page per connection: what is synced, which way, how often, and how the last run went.
+- Alternative to [Connect a social or store channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connect-a-sales-channel.md): Four steps on one page: sign in there, choose the page, choose the products, publish.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Two handles under a bar chart that shows how many items sit at each price.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Filtering many products, homes or bookings by price, size or date.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows where the items are, so the first range is sensible; The count on the button prevents empty results; Handles for exploring, boxes for exact limits
 - Costs: The most work here: bars, handles, boxes and count must agree; The busy end of the track is cramped; Needs a count for every bar
 - Seen in: Blue Nile (typed price boxes beside the slider), Disney Store (a price slider that gives cheap items more room)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/range-over-stock.html (add `?state=all`, `?state=none-left`, `?state=crossed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/range-over-stock.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/range-over-stock-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/range-over-stock.html (add `?state=all`, `?state=none-left`, `?state=crossed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/range-over-stock.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/range-over-stock-phone.jpg)
 
 ## Anatomy
 
@@ -76,15 +76,15 @@ In a sheet from the bottom with the button fixed under it. Handles are 24 px in 
 
 ## The same job elsewhere
 
-- phone: The same bars in a sheet, with the count on the button that closes it. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
-- desktop: Several charts for analysts: a range on one redraws the others. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/)
+- phone: The same bars in a sheet, with the count on the button that closes it. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- desktop: Several charts for analysts: a range on one redraws the others. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/linked-brush-histograms/)
 - voice: "There are 155 between 20 and 80 dollars. Shall I read the cheapest?".
 
 ## Also consider
 
-- [Slider with number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
-- [Quick filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/one-press-chips.md) in Filters: Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
+- [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- [Quick filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/one-press-chips.md) in Filters: Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
 
 ## Tested by agents, not by people
 

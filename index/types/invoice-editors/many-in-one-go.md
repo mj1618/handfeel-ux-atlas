@@ -3,7 +3,7 @@
 
 Bill all customers together: look at the few odd ones first, then send the rest.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: A monthly run for dozens or hundreds of customers with plans, fees or rents, checked by one person.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Attention goes to the few that need it; Last month beside this month shows mistakes; Failures come with the way to fix them
 - Costs: Needs rules for what counts as odd; A single customer takes one more press than in a form; Sending needs progress, stopping and a result
 - Seen in: QuickBooks, Xero
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/many-in-one-go.html (add `?state=all-ready`, `?state=sending`, `?state=result`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/many-in-one-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/many-in-one-go-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/many-in-one-go.html (add `?state=all-ready`, `?state=sending`, `?state=result`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/many-in-one-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/many-in-one-go-phone.jpg)
 
 ## Anatomy
 
@@ -80,18 +80,18 @@ Odd ones become cards with their buttons across the full width. The table become
 
 ## The same job elsewhere
 
-- phone: Go through the odd ones one at a time, approve or hold back, then one button for the rest. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: Go through the odd ones one at a time, approve or hold back, then one button for the rest. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - tablet: The table fits lying down. The odd ones first, with large buttons.
 - watch: Only the result: 46 sent, 2 need you.
 
 ## Also consider
 
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Recurring invoice](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/by-itself-every-month.md): Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.
-- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
-- [Invoice from unbilled work](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/from-work-done.md): Tick the hours, products and costs not billed yet, and the invoice writes itself.
-- Alternative to [Send invoice panel](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/send-invoice-panel.md): The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
-- Alternative to [Batch print](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/batch-print.md) in Printed documents and PDFs: Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Recurring invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/by-itself-every-month.md): Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.
+- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
+- [Invoice from unbilled work](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/from-work-done.md): Tick the hours, products and costs not billed yet, and the invoice writes itself.
+- Alternative to [Send invoice panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/send-invoice-panel.md): The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
+- Alternative to [Batch print](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/batch-print.md) in Printed documents and PDFs: Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A strip of icons. Rest the pointer on it and the full menu opens over the page.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wide tables, boards and dashboards used all day at a desk with a mouse, where people change page a few times an hour.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The page keeps 187 more pixels and never moves; Words and numbers appear without a press; Pin it, and it is an ordinary sidebar
 - Costs: It opens when nobody asked, if the pointer rests there by accident; While it is open it covers the left edge of the page; Touch has no resting: the first tap only opens it
 - Seen in: GitLab (a hidden sidebar comes out over the page, and can be locked)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/opens-while-you-point.html (add `?state=open`, `?state=pinned`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/opens-while-you-point.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/opens-while-you-point-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/sidebars/opens-while-you-point.html (add `?state=open`, `?state=pinned`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/sidebars/previews/opens-while-you-point.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/sidebars/previews/opens-while-you-point-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ No strip and no resting: a Menu button in the top bar opens a drawer with all wo
 
 ## The same job elsewhere
 
-- phone: A drawer behind a Menu button. Nothing can rest on a phone. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+- phone: A drawer behind a Menu button. Nothing can rest on a phone. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
 - tablet: The strip stays; the first tap opens it, the second one chooses.
-- tv: The column widens to words as soon as focus enters it, and closes when focus leaves. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
-- spatial: The strip opens when you look at it for a moment. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ux-library/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/gaze-expand-tab-rail/)
+- tv: The column widens to words as soon as focus enters it, and closes when focus leaves. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
+- spatial: The strip opens when you look at it for a moment. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ux-atlas/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/spatial/gaze-expand-tab-rail/)
 
 ## Also consider
 
-- [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folds-to-icons.md): One click shrinks the menu to icons. Hover an icon to see its name.
-- [Grouped sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/grouped-list.md): Every page in a few named groups, always open.
-- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.
+- [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/folds-to-icons.md): One click shrinks the menu to icons. Hover an icon to see its name.
+- [Grouped sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/grouped-list.md): Every page in a few named groups, always open.
+- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.

@@ -3,7 +3,7 @@
 
 One table for the week: jobs down, days across, type the hours.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Office and agency work billed or costed by project, filled in once a day or on Friday.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The whole week and its gaps in one view; Very fast with the keyboard; Easy to correct at any time
 - Costs: Hours are remembered, not measured; Seven columns do not fit a phone, so it needs a second layout; Many small jobs make many rows
 - Seen in: Clockify, Harvest
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/fill-in-the-week.html (add `?state=empty`, `?state=copied`, `?state=odd`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/fill-in-the-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/fill-in-the-week-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/fill-in-the-week.html (add `?state=empty`, `?state=copied`, `?state=odd`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/fill-in-the-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/fill-in-the-week-phone.jpg)
 
 ## Anatomy
 
@@ -86,19 +86,19 @@ Under 960 px the table becomes one day at a time: a strip of seven days with the
 
 - phone: One day at a time: a strip of days with totals, then a field per job.
 - tablet: The same table with 48 px rows and a number pad for lengths.
-- watch: Only today and one job: turn the crown to set the length. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
+- watch: Only today and one job: turn the crown to set the length. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/)
 - voice: "Two hours on the library refit yesterday", repeated back before it is saved.
 
 ## Also consider
 
-- [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/confirm-planned-hours.md): The planned shifts are filled in already. Change only the day that was different.
-- [Calendar time entry](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/calendar-time-entry.md): Drag over the hours you worked. Your meetings are there already, one press logs them.
-- [Timer with idle correction](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
-- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
-- [Calendar of missing entries](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.
-- Alternative to [Duration field](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/how-long.md) in Date and time fields: Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
-- Alternative to [Invoice from unbilled work](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/from-work-done.md) in Invoice editors: Tick the hours, products and costs not billed yet, and the invoice writes itself.
-- Alternative to [Log time on a task](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/log-time-on-a-task.md): Type "1h 30m" on the task itself and see what is left of the estimate.
+- [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/confirm-planned-hours.md): The planned shifts are filled in already. Change only the day that was different.
+- [Calendar time entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/calendar-time-entry.md): Drag over the hours you worked. Your meetings are there already, one press logs them.
+- [Timer with idle correction](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- [Calendar of missing entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.
+- Alternative to [Duration field](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/how-long.md) in Date and time fields: Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
+- Alternative to [Invoice from unbilled work](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/from-work-done.md) in Invoice editors: Tick the hours, products and costs not billed yet, and the invoice writes itself.
+- Alternative to [Log time on a task](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/log-time-on-a-task.md): Type "1h 30m" on the task itself and see what is left of the estimate.
 
 ## Tested by agents, not by people
 

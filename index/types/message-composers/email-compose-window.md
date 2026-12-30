@@ -3,7 +3,7 @@
 
 A window in the corner with To, Subject and text, while the page behind stays usable.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 - Best for: Writing a new email from a record: order, deal, customer. You look things up while you write
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The page behind can be read and used, so numbers are looked up and not remembered; Everything an email needs: several people, copy, subject, formatting, files; Folds down to a bar, so an unfinished email waits without being lost
 - Costs: It covers a quarter of the page; on a phone it covers all of it; Much to build: address tokens, drafts, formatting, windows; Several open emails get confusing, so only one is unfolded at a time
 - Seen in: Salesforce Lightning Design System (docked composer: fold, enlarge, several), Front (email composer with formatting bar), Outlook (asks when “attached” has no file)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/email-compose-window.html (add `?state=folded`, `?state=large`, `?state=missing-file`, `?state=many-recipients`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/email-compose-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/email-compose-window-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/email-compose-window.html (add `?state=folded`, `?state=large`, `?state=missing-file`, `?state=many-recipients`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/email-compose-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/email-compose-window-phone.jpg)
 
 ## Anatomy
 
@@ -84,21 +84,21 @@ The window covers the screen: bar at the top, Send at the bottom above the keybo
 ## The same job elsewhere
 
 - phone: A full-screen page with To, Subject and text. Swipe it down to a bar and look something up behind it.
-- tablet: The same window at two thirds of the width, or the reply opened under the message. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
-- foldable: Half folded: the message on the upper half, writing on the lower. See [Inbox on a foldable phone](https://mj1618.github.io/handfeel-ux-library/components/foldable/mail-inbox-on-foldable/component.json): Flat: list and message side by side. Half folded on a table: read on the upper half, act and type on the lower. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/mail-inbox-on-foldable/)
-- terminal: The headers as fields above the text, or the editor of your choice. See [Inbox in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/mail-inbox-on-terminal/component.json): Limit the list with a few letters, tag what is left, and archive all of it with one key. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/mail-inbox-on-terminal/)
-- eink: Written by hand under the letter and sent when the device connects. See [Inbox on an e-ink tablet](https://mj1618.github.io/handfeel-ux-library/components/eink/mail-inbox-on-eink/component.json): Mail as paper: tick to archive, write the reply by hand under the letter, and send it all when you connect. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/mail-inbox-on-eink/)
+- tablet: The same window at two thirds of the width, or the reply opened under the message. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/)
+- foldable: Half folded: the message on the upper half, writing on the lower. See [Inbox on a foldable phone](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/mail-inbox-on-foldable/component.json): Flat: list and message side by side. Half folded on a table: read on the upper half, act and type on the lower. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/mail-inbox-on-foldable/)
+- terminal: The headers as fields above the text, or the editor of your choice. See [Inbox in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/mail-inbox-on-terminal/component.json): Limit the list with a few letters, tag what is left, and archive all of it with one key. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/mail-inbox-on-terminal/)
+- eink: Written by hand under the letter and sent when the device connects. See [Inbox on an e-ink tablet](https://mj1618.github.io/handfeel-ux-atlas/components/eink/mail-inbox-on-eink/component.json): Mail as paper: tick to archive, write the reply by hand under the letter, and send it all when you connect. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/mail-inbox-on-eink/)
 
 ## Also consider
 
-- [Floating window (non-modal)](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/floats-beside-the-work.md) in Dialogs: A small window you can move and minimise while you keep using the page.
-- [Docked windows](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
-- [Auto-growing chat input](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/line-that-grows.md): One line that grows as you type. Enter sends, Shift+Enter starts a new line.
-- [Reply and internal note composer](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/reply-or-note.md): One box, two sides: a reply the customer gets, or a tinted note only the team sees.
-- [Toast with undo](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
-- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/with-attachments.md): Photos and files stand above the text while they upload, and show in the conversation once sent.
-- Alternative to [To, Cc and Bcc fields](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/to-cc-and-bcc.md): Addresses become chips as you type or paste. Wrong ones turn red. Cc and Bcc open when asked for.
-- Alternative to [Send later and undo send](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/when-and-how.md): An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
+- [Floating window (non-modal)](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/floats-beside-the-work.md) in Dialogs: A small window you can move and minimise while you keep using the page.
+- [Docked windows](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
+- [Auto-growing chat input](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/line-that-grows.md): One line that grows as you type. Enter sends, Shift+Enter starts a new line.
+- [Reply and internal note composer](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/reply-or-note.md): One box, two sides: a reply the customer gets, or a tinted note only the team sees.
+- [Toast with undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
+- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/with-attachments.md): Photos and files stand above the text while they upload, and show in the conversation once sent.
+- Alternative to [To, Cc and Bcc fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/to-cc-and-bcc.md): Addresses become chips as you type or paste. Wrong ones turn red. Cc and Bcc open when asked for.
+- Alternative to [Send later and undo send](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/when-and-how.md): An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
 
 ## Tested by agents, not by people
 

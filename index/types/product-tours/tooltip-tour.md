@@ -3,7 +3,7 @@
 
 A small card points at one thing after another; press Next to go on.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-tours.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two or three useful things on one busy page that people overlook.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows exactly where things are; Over in half a minute; Everybody knows how it works
 - Costs: Mostly clicked through and forgotten; Teaches places, not tasks; Breaks quietly when the page changes
 - Seen in: Intercom, Atlassian, Salesforce, Recurly
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/tooltip-tour.html (add `?state=invite`, `?state=below-the-fold`, `?state=target-missing`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/tooltip-tour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/tooltip-tour-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/tooltip-tour.html (add `?state=invite`, `?state=below-the-fold`, `?state=target-missing`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/previews/tooltip-tour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/previews/tooltip-tour-phone.jpg)
 
 ## Anatomy
 
@@ -81,8 +81,8 @@ The card sits at the bottom across the screen, without an arrow. The target is s
 
 ## Also consider
 
-- [Contextual hint](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/one-hint-when-needed.md): After you do something the slow way three times, one tip shows the faster way.
-- [Interactive walkthrough](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/learn-by-doing.md): Each step waits until you do the real thing, and what you make is yours.
-- [Hotspots on new features](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/hotspot.md): A small dot marks something new; press the dot to read what it does.
-- [Help popover](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
-- [First-use empty state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+- [Contextual hint](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/one-hint-when-needed.md): After you do something the slow way three times, one tip shows the faster way.
+- [Interactive walkthrough](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/learn-by-doing.md): Each step waits until you do the real thing, and what you make is yours.
+- [Hotspots on new features](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/hotspot.md): A small dot marks something new; press the dot to read what it does.
+- [Help popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+- [First-use empty state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.

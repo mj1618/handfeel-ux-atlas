@@ -3,7 +3,7 @@
 
 Shows why and since when under the badge. Press it for details and the next step.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything that waits: orders on hold, tickets, approvals
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers why before anybody asks; Forgotten items show themselves by their date; The next step is one press away
 - Costs: Takes two lines, so fewer rows fit; Somebody has to give the reason: ask for it when the status is set; The day to come back is in the panel, not in the list
 - Seen in: Zendesk splits waiting into Pending (for the customer) and On-hold (for somebody else)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/state-with-reason.html (add `?state=open`, `?state=long-text`, `?state=no-reason`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/state-with-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/state-with-reason-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/status-labels/state-with-reason.html (add `?state=open`, `?state=long-text`, `?state=no-reason`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/status-labels/previews/state-with-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/status-labels/previews/state-with-reason-phone.jpg)
 
 ## Anatomy
 
@@ -73,17 +73,17 @@ Name on the first line, badge on the second, reason on the third at full width. 
 
 ## The same job elsewhere
 
-- phone: For one thing under way, the same state and reason sit in the pill at the top of the phone. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- phone: For one thing under way, the same state and reason sit in the pill at the top of the phone. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/)
 - watch: State and reason fill the screen, with the next step as the only button.
 - email: State and reason make the subject line: Order 1047 is waiting for stock until Wednesday.
 - voice: Say the state, the reason and the expected date in one sentence, then offer the next step.
 
 ## Also consider
 
-- [Status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/quiet-dot-and-word.md): A small coloured label, or a dot and a word, that says what state something is in.
-- [Status dropdown badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/change-from-the-label.md): The badge is a menu button: press it and pick the next status.
-- [Approval chain tracker](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
-- Alternative to [Watch status with review date](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/watching-with-a-plan.md): Says what is watched and until when. Then it changes to Decide now.
+- [Status badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/quiet-dot-and-word.md): A small coloured label, or a dot and a word, that says what state something is in.
+- [Status dropdown badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/change-from-the-label.md): The badge is a menu button: press it and pick the next status.
+- [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
+- Alternative to [Watch status with review date](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/watching-with-a-plan.md): Says what is watched and until when. Then it changes to Decide now.
 
 ## Tested by agents, not by people
 

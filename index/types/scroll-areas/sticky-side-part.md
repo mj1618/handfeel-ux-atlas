@@ -3,7 +3,7 @@
 
 The summary, bar or heading stays in place while the rest scrolls past.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Totals beside a long list, the main button of a long form, and headings of a grouped list
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The total or the button is always in reach; No scrolling back to compare; Two lines of CSS, no script
 - Costs: Takes room for good, most of all on a phone; Can cover what has the focus; More than one of them crowds the page
 - Seen in: Checkouts with an order summary beside the form, GitHub Primer panes can be sticky, Lists of contacts and payments with letters or days on top
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/sticky-side-part.html (add `?state=top-bar`, `?state=headings-that-stay`, `?state=bottom-bar`, `?state=taller-than-window`, `?state=end-of-section`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/previews/sticky-side-part.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/previews/sticky-side-part-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/sticky-side-part.html (add `?state=top-bar`, `?state=headings-that-stay`, `?state=bottom-bar`, `?state=taller-than-window`, `?state=end-of-section`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/sticky-side-part.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/sticky-side-part-phone.jpg)
 
 ## Anatomy
 
@@ -67,17 +67,17 @@ No room at the side: the panel becomes a bar at the bottom with total and button
 
 ## The same job elsewhere
 
-- phone: A bar at the bottom with the total and the button. See [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/sticky-bottom-bar.md) in Main action on a phone: A bar fixed at the bottom with one wide button, and room for the amount beside it.
+- phone: A bar at the bottom with the total and the button. See [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/sticky-bottom-bar.md) in Main action on a phone: A bar fixed at the bottom with one wide button, and room for the amount beside it.
 - tablet: Panel beside the list when held sideways, bar at the bottom when upright.
-- watch: One button that hugs the edge of the screen. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- watch: One button that hugs the edge of the screen. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/)
 - tv: A fixed column at the right that takes focus with one press.
 - kiosk: Total and Pay always at the bottom, at hand height.
 
 ## Also consider
 
-- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
-- [Sticky header that shrinks](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/sticky-bottom-bar.md) in Main action on a phone: A bar fixed at the bottom with one wide button, and room for the amount beside it.
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
-- Alternative to [Back to top button](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/back-to-top-button.md): After two screens a button appears that jumps to the top, and back again.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- [Sticky header that shrinks](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/sticky-bottom-bar.md) in Main action on a phone: A bar fixed at the bottom with one wide button, and room for the amount beside it.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- Alternative to [Back to top button](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/back-to-top-button.md): After two screens a button appears that jumps to the top, and back again.

@@ -3,7 +3,7 @@
 
 The form turns into a short thank-you in the same spot, and the page around it stays.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short forms on a page with other content: contact, question, sign-up for news, report a problem
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody loses their place; Quickest to read and to build; The page can react: the reported item is marked
 - Costs: Gone after a reload; Easy to miss when the form was longer than the screen; No room for dates, steps and choices
 - Seen in: HubSpot forms, Airtable forms
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/thanks-in-place.html (add `?state=form`, `?state=not-sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/previews/thanks-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/previews/thanks-in-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/thanks-in-place.html (add `?state=form`, `?state=not-sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/previews/thanks-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/previews/thanks-in-place-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The box stands under the page content at full width. After sending, the message 
 
 ## Also consider
 
-- [Page with a reference](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/page-with-a-reference.md): A page says it is sent, gives a number to keep, and says what happens by which day.
-- [Alert box](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
-- [Inline confirmation](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/inline-confirmation.md) in Toasts and undo messages: No toast: the row or button you pressed says it worked, with Undo beside it.
-- Alternative to [Submit another](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/send-another.md): A short "sent" stands above an empty form that keeps the values you would repeat.
+- [Page with a reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/page-with-a-reference.md): A page says it is sent, gives a number to keep, and says what happens by which day.
+- [Alert box](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
+- [Inline confirmation](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/inline-confirmation.md) in Toasts and undo messages: No toast: the row or button you pressed says it worked, with Undo beside it.
+- Alternative to [Submit another](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/send-another.md): A short "sent" stands above an empty form that keeps the values you would repeat.

@@ -3,7 +3,7 @@
 
 Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Known problems that a team lives with until the real repair
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A known problem stops shouting without being forgotten; Getting worse still reaches you; Everybody sees what was accepted, by whom and until when
 - Costs: Needs a number: yes-or-no problems can only be muted until a day; A limit set too high hides real trouble; One more thing to explain than a plain mute
 - Seen in: Sentry
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/quiet-until-worse.html (add `?state=silenced`, `?state=within-limit`, `?state=back-louder`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/quiet-until-worse.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/quiet-until-worse-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/quiet-until-worse.html (add `?state=silenced`, `?state=within-limit`, `?state=back-louder`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/quiet-until-worse.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/quiet-until-worse-phone.jpg)
 
 ## Anatomy
 
@@ -75,14 +75,14 @@ The chart gets lower, the two fields and the button stand below each other at fu
 ## The same job elsewhere
 
 - phone: From the push message: Mute until worse, with the suggested limit and day.
-- watch: One press on the alert: “Quiet up to 6.0”, without choosing. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- watch: One press on the alert: “Quiet up to 6.0”, without choosing. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
 - voice: “Tell me again if replies take more than six hours.”.
 
 ## Also consider
 
-- [Alert threshold with history preview](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/threshold-with-history.md): Drag the limit over the last 14 days and see how often it would have alerted you.
-- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
-- [Dismiss with scope](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/no-with-a-scope.md) in Work queues and triage: Press No thanks, then choose how far it goes: this time, until October, or always.
-- [Do not disturb schedule](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/quiet-times.md) in Notification preferences: Set the days and hours notifications may arrive; the rest waits.
-- Alternative to [Contextual sidebar items](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/there-when-needed.md) in Sidebars: An item appears in the menu only while something is waiting in it.
-- Alternative to [Watch status with review date](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/watching-with-a-plan.md) in Status badges and tags: Says what is watched and until when. Then it changes to Decide now.
+- [Alert threshold with history preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/threshold-with-history.md): Drag the limit over the last 14 days and see how often it would have alerted you.
+- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
+- [Dismiss with scope](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/no-with-a-scope.md) in Work queues and triage: Press No thanks, then choose how far it goes: this time, until October, or always.
+- [Do not disturb schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/quiet-times.md) in Notification preferences: Set the days and hours notifications may arrive; the rest waits.
+- Alternative to [Contextual sidebar items](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/there-when-needed.md) in Sidebars: An item appears in the menu only while something is waiting in it.
+- Alternative to [Watch status with review date](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/watching-with-a-plan.md) in Status badges and tags: Says what is watched and until when. Then it changes to Decide now.

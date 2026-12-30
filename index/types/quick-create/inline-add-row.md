@@ -3,7 +3,7 @@
 
 “+ Add task” is the last line of the list. Type there, press Enter, type the next.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-create.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tasks, lines, subtasks, board cards: short things that are added several at a time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The fastest way to add five things; You see where it will stand; Takes date and group from its place
 - Costs: Only works on the page with the list; Details come later, or never
 - Seen in: Jira
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/inline-add-row.html (add `?state=closed`, `?state=empty`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/previews/inline-add-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/previews/inline-add-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/quick-create/inline-add-row.html (add `?state=closed`, `?state=empty`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/quick-create/previews/inline-add-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/quick-create/previews/inline-add-row-phone.jpg)
 
 ## Anatomy
 
@@ -72,13 +72,13 @@ Name on the first line, date and person on the second. The row stays above the k
 
 - phone: The same row above the keyboard, with Next on the Enter key.
 - tablet: Write with a pencil on the empty line.
-- watch: Say it; it joins the list that is open. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
+- watch: Say it; it joins the list that is open. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/)
 - terminal: A command with the text behind it, once per line.
 
 ## Also consider
 
-- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/type-and-tick.md) in Task lists and task pages: Type a task with its date in one line, press Enter, tick it when done.
-- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- [Quick add in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/quick-add-in-plain-words.md): Type name, date and person in one line. What was understood is marked.
-- Alternative to [Quick create dialog](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/quick-create-dialog.md): Two to four fields over the page you are on, then Create, or Create and open.
-- Alternative to [Create task dialog](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation/create-task-dialog.md) in Create task and create project forms: A small dialog with a title and a description; person, date and priority are chips below.
+- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/type-and-tick.md) in Task lists and task pages: Type a task with its date in one line, press Enter, tick it when done.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Quick add in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/quick-add-in-plain-words.md): Type name, date and person in one line. What was understood is marked.
+- Alternative to [Quick create dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/quick-create-dialog.md): Two to four fields over the page you are on, then Create, or Create and open.
+- Alternative to [Create task dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/create-task-dialog.md) in Create task and create project forms: A small dialog with a title and a description; person, date and priority are chips below.

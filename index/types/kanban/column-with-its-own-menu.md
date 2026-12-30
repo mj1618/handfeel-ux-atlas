@@ -3,7 +3,7 @@
 
 The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Boards whose columns belong to the team: names, order and colours change as the work changes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A board is set up where it is used, without a settings page; Count and total are seen before any card is read; A folded column makes room and still takes part
 - Costs: Anyone who may edit can rename a column for everybody; Two ways to add a task need clear places; The menu grows quickly: ten items is the limit
 - Seen in: Trello, GitHub Projects, Preline
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/column-with-its-own-menu.html (add `?state=menu-open`, `?state=renaming`, `?state=same-name`, `?state=adding-on-top`, `?state=all-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/previews/column-with-its-own-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/previews/column-with-its-own-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/column-with-its-own-menu.html (add `?state=menu-open`, `?state=renaming`, `?state=same-name`, `?state=adding-on-top`, `?state=all-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/previews/column-with-its-own-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/previews/column-with-its-own-menu-phone.jpg)
 
 ## Anatomy
 
@@ -88,14 +88,14 @@ Columns are 84% of the width and snap. The plus and the dots are 40 px or more. 
 
 ## The same job elsewhere
 
-- phone: One column fills the screen; its menu is a sheet from the title. See [Board on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/)
-- tablet: The same head with larger targets; hold it to drag the column. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
+- phone: One column fills the screen; its menu is a sheet from the title. See [Board on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/kanban-on-phone/)
+- tablet: The same head with larger targets; hold it to drag the column. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/kanban-on-tablet/)
 
 ## Also consider
 
-- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
-- [Board with WIP limits](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/with-a-limit.md): Each column shows its limit, turns red when over it, and says what to finish first.
-- [Swimlane board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/rows-by-person.md): Statuses across, people down. Drop a card in another row to give it to them.
-- [Pipeline board](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
-- [Grouped issue list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/issue-list.md) in Task lists and task pages: One line per task, grouped by status, with every field changed in the row.
-- Alternative to [Lists and projects sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/lists-and-projects-sidebar.md) in Task lists and task pages: All your lists down the side with open counts: Today on top, then folders and projects with a colour.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
+- [Board with WIP limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/with-a-limit.md): Each column shows its limit, turns red when over it, and says what to finish first.
+- [Swimlane board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/rows-by-person.md): Statuses across, people down. Drop a card in another row to give it to them.
+- [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
+- [Grouped issue list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/issue-list.md) in Task lists and task pages: One line per task, grouped by status, with every field changed in the row.
+- Alternative to [Lists and projects sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/lists-and-projects-sidebar.md) in Task lists and task pages: All your lists down the side with open counts: Today on top, then folders and projects with a colour.

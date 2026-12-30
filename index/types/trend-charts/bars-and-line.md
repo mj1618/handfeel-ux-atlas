@@ -3,7 +3,7 @@
 
 Bars for one number, a line for another, on the same months, each with its own named scale.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: An amount and its rate for the same months: sales and margin, orders and average order, hours and cost. Also actual bars with a plan line.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two related numbers for the same month in one look; Bars and line are told apart without colour; Takes the space of one chart
 - Costs: Two scales have to be read, and named; People see a meaning where the line meets a bar; there is none; Room for two numbers only; The line can hide the tops of bars
 - Seen in: Power BI (line and column charts)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/bars-and-line.html (add `?state=point-read`, `?state=two-charts`, `?state=same-scale`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/bars-and-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/bars-and-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/bars-and-line.html (add `?state=point-read`, `?state=two-charts`, `?state=same-scale`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/bars-and-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/bars-and-line-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Also consider
 
-- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
-- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
-- [Small multiples](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
-- [Bar chart with targets](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
+- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
+- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
+- [Small multiples](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
+- [Bar chart with targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.

@@ -3,7 +3,7 @@
 
 Up to four chats side by side, each with its own reply box and a clock for who waits.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: People on chat duty who hold two to four short conversations at once
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody waits unseen behind a tab; You read the next question while the first customer types; A chat that gets too long carries on by email
 - Costs: Narrow columns, little room for the order; Tiring: agree on a limit and on breaks; Easy to write to the wrong person if columns move; A last "thank you" starts the clock again, until you end the chat
 - Seen in: LiveChat with Super Agent
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/live-chat-console.html (add `?state=new-chat`, `?state=four-chats`, `?state=customer-left`, `?state=chat-ended`, `?state=no-chats`, `?state=not-taking`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/previews/live-chat-console.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/previews/live-chat-console-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/live-chat-console.html (add `?state=new-chat`, `?state=four-chats`, `?state=customer-left`, `?state=chat-ended`, `?state=no-chats`, `?state=not-taking`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/live-chat-console.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/live-chat-console-phone.jpg)
 
 ## Anatomy
 
@@ -80,16 +80,16 @@ One chat fills the screen. The others are tabs on top with name and waiting time
 
 ## The same job elsewhere
 
-- phone: The customer’s side of the same chat. For the agent: one chat, others as tabs. See [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/bot-to-human.md) in Chat widgets and live chat: A bot asks short questions, looks things up, then passes it all to a person.
+- phone: The customer’s side of the same chat. For the agent: one chat, others as tabs. See [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/bot-to-human.md) in Chat widgets and live chat: A bot asks short questions, looks things up, then passes it all to a person.
 - tablet: Two columns lying down, the rest as tabs.
-- watch: "Somebody waits in the chat" with Take it or Pass on. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- watch: "Somebody waits in the chat" with Take it or Pass on. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
 
 ## Also consider
 
-- [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/three-pane-agent-workspace.md): Queue, conversation and order side by side; an exchange or refund goes out with the reply.
-- [Ticket workspace with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/tickets-in-tabs.md) in Support inboxes and tickets: Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
-- [Chat bubbles](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
-- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+- [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/three-pane-agent-workspace.md): Queue, conversation and order side by side; an exchange or refund goes out with the reply.
+- [Ticket workspace with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/tickets-in-tabs.md) in Support inboxes and tickets: Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
+- [Chat bubbles](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
+- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
 
 ## Tested by agents, not by people
 

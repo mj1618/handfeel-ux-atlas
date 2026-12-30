@@ -3,7 +3,7 @@
 
 Shows a large tile for every app, with a count of what waits inside.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Suites of separate apps, and people who come rarely or use one or two of them
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Plain to somebody who comes twice a year; No side menu, so each app gets the whole width; Shows what a person may use, and how to get the rest
 - Costs: One more press on most visits: the tile, then the thing; Says that something waits, but little about what; Large tiles hold little: past about 20 it needs search
 - Seen in: Okta, SAP Fiori
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/app-launcher-tiles.html (add `?state=no-access`, `?state=counts-missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/app-launcher-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/app-launcher-tiles-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/app-launcher-tiles.html (add `?state=no-access`, `?state=counts-missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/app-launcher-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/app-launcher-tiles-phone.jpg)
 
 ## Anatomy
 
@@ -73,15 +73,15 @@ Two columns. The line on what is inside is left out, the icon, the name and what
 ## The same job elsewhere
 
 - phone: The home screen of the phone does this job. A suite with one phone app starts with the same two columns.
-- tv: One row of large tiles, moved through with the arrows of the remote. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: One row of large tiles, moved through with the arrows of the remote. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - tablet: On a shared tablet at a counter: large tiles and nothing else, back here after each task.
 
 ## Also consider
 
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
-- [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
-- [Launchers and command menus](https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
-- [App launcher grid](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/app-launcher.md) in Launchers and command menus: Press the nine-dot button and pick an app from a grid of icons.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+- [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
+- [App launcher grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/app-launcher.md) in Launchers and command menus: Press the nine-dot button and pick an app from a grid of icons.
 
 ## Tested by agents, not by people
 

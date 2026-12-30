@@ -3,7 +3,7 @@
 
 Type what you want in plain words; it becomes filters you can see and correct.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: People who know what they want and not what the fields are called, or many fields and rare visits
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No fields to learn: one line sets three or four filters; The result is ordinary chips, so it can be checked and fixed by hand; Teaches the fields as a side effect
 - Costs: Slower than one press for simple filters, and there is a wait; It can misread or skip words, and people may not check; Needs a language model or a good set of rules, and a fallback when it is away
 - Seen in: Ramp (AI search on tables), Linear (filter with AI)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/ask-in-words.html (add `?state=understood`, `?state=asked`, `?state=nothing`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/ask-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/ask-in-words-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/ask-in-words.html (add `?state=understood`, `?state=asked`, `?state=nothing`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/ask-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/ask-in-words-phone.jpg)
 
 ## Anatomy
 
@@ -85,17 +85,17 @@ The line fills the width and the keyboard's own key says Search. Long sentences 
 - voice: Say the sentence. The answer repeats the filters and the number: "Software customers over £5,000 a year: 30. Shall I read the first three?".
 - phone: The same line, usually filled by dictation.
 - car: Voice only, and at most three results read out.
-- Equivalent to [Search with filter tokens](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
+- Equivalent to [Search with filter tokens](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
 
 ## Also consider
 
-- [Query language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/typed-query.md): Type field:value in one line, with suggestions and errors at the exact word.
-- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
-- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
-- [AI answers and sources](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
-- [Sentence filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/a-sentence.md): The filter is a readable sentence, and its underlined words are menus.
-- Alternative to [Natural-language report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
-- Alternative to [AI rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
+- [Query language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/typed-query.md): Type field:value in one line, with suggestions and errors at the exact word.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
+- [Sentence filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/a-sentence.md): The filter is a readable sentence, and its underlined words are menus.
+- Alternative to [Natural-language report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
+- Alternative to [AI rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
 
 ## Tested by agents, not by people
 

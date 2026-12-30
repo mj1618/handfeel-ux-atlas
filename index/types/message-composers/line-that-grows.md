@@ -3,7 +3,7 @@
 
 One line that grows as you type. Enter sends, Shift+Enter starts a new line.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 - Best for: Team chat, order chat and customer chat: short messages, many a day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The fastest: type, Enter, done; Takes one line of the screen until there is more to say; Nothing gets lost: offline, too long, not sent or left unfinished, the text stays
 - Costs: Enter sends. People who come from email send half a message once; One line looks like “be brief”, so long answers get squeezed; No subject, no copy to others, hardly any formatting
 - Seen in: Slack (Enter sends, files, drafts kept by themselves), Front (chat composer with its own Enter setting)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/line-that-grows.html (add `?state=in-use`, `?state=offline`, `?state=not-sent`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/line-that-grows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/line-that-grows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/line-that-grows.html (add `?state=in-use`, `?state=offline`, `?state=not-sent`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/line-that-grows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/line-that-grows-phone.jpg)
 
 ## Anatomy
 
@@ -84,21 +84,21 @@ The box is fixed at the bottom, above the keyboard. Enter on the on-screen keybo
 
 ## The same job elsewhere
 
-- phone: The same line above the keyboard. With an empty box the arrow can be a microphone: hold to talk, let go to send. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/)
-- watch: No box: ready phrases that fit the message, or speech shown as text first. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- phone: The same line above the keyboard. With an empty box the arrow can be a microphone: hold to talk, let go to send. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-atlas/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/hold-slide-lock-voice-note/)
+- watch: No box: ready phrases that fit the message, or speech shown as text first. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/)
 - tablet: The same line at the bottom of the conversation pane. With a keyboard attached, Enter sends as on a computer.
-- car: Voice only. The reply is read back and can be stopped for five seconds. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/)
-- console: Text by stick and buttons; ready answers come first. See [Daisywheel Text Entry](https://mj1618.github.io/handfeel-ux-library/components/console/daisywheel-text-entry/component.json): Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/daisywheel-text-entry/)
+- car: Voice only. The reply is read back and can be stopped for five seconds. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/mail-inbox-on-car/)
+- console: Text by stick and buttons; ready answers come first. See [Daisywheel Text Entry](https://mj1618.github.io/handfeel-ux-atlas/components/console/daisywheel-text-entry/component.json): Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/console/daisywheel-text-entry/)
 
 ## Also consider
 
-- [Prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
-- [Text fields](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
-- [Reply and internal note composer](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/reply-or-note.md): One box, two sides: a reply the customer gets, or a tinted note only the team sees.
-- [Email compose window](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
-- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/with-attachments.md): Photos and files stand above the text while they upload, and show in the conversation once sent.
-- Alternative to [Comment box, for members and guests](https://mj1618.github.io/handfeel-ux-library/index/types/comments/comment-box.md) in Comments and mentions: One line that opens into a text box with Comment and Cancel. Guests add their name below it.
-- Alternative to [New message: choose people, then write](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/start-a-conversation.md): Pick one or more people by name at the top. If you talked before, that conversation comes up.
+- [Prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- [Reply and internal note composer](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/reply-or-note.md): One box, two sides: a reply the customer gets, or a tinted note only the team sees.
+- [Email compose window](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
+- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/with-attachments.md): Photos and files stand above the text while they upload, and show in the conversation once sent.
+- Alternative to [Comment box, for members and guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/comment-box.md) in Comments and mentions: One line that opens into a text box with Comment and Cancel. Guests add their name below it.
+- Alternative to [New message: choose people, then write](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/start-a-conversation.md): Pick one or more people by name at the top. If you talked before, that conversation comes up.
 
 ## Tested by agents, not by people
 

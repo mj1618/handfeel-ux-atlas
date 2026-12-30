@@ -3,7 +3,7 @@
 
 Press a picture in the text: drag its edge, choose its place, type a caption, describe it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Posts, help pages, product texts and wiki pages in which pictures stand between the paragraphs
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Size and place are set on the picture, where the result can be seen; The description is asked for when the writer still knows what the picture is for; A count at the foot finds old pictures without a description
 - Costs: Free sizes make pages uneven. Offer steps that catch the edge; A suggested description sounds sure and can be wrong, so somebody has to read it; Text beside a picture gets narrow, and on a phone it cannot stay beside it
 - Seen in: WordPress, CKEditor
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/picture-in-the-text.html (add `?state=add`, `?state=wrong-file`, `?state=describe`, `?state=suggested`, `?state=full-width`, `?state=none-missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/picture-in-the-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/picture-in-the-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/picture-in-the-text.html (add `?state=add`, `?state=wrong-file`, `?state=describe`, `?state=suggested`, `?state=full-width`, `?state=none-missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/picture-in-the-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/picture-in-the-text-phone.jpg)
 
 ## Anatomy
 
@@ -91,7 +91,7 @@ Pictures always take the full width of the text, whatever was chosen; the bar sa
 
 ## Also consider
 
-- [Block editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
-- [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
-- [File picker dialog](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
-- [Media library pages](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages.md): Find the right picture, see if it may be used, and put it to work.
+- [Block editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [File picker dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
+- [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md): Find the right picture, see if it may be used, and put it to work.

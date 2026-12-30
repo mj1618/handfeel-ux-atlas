@@ -3,7 +3,7 @@
 
 Tick what you do not eat once; each dish then says yes, no and why, or yes with a change.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/food-menus.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places where many guests have an allergy or a diet, and where every recipe is known in detail.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One choice answers the question for every dish; Shows dishes that work with a small change, which a plain filter hides; The allergy goes to the kitchen with the order
 - Costs: Needs complete data: ingredients, traces and what can be left out; People may trust it more than the kitchen can promise; Struck-through dishes make the menu look shorter
 - Seen in: PlugTide digital menu
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/hide-what-i-cannot-eat.html (add `?state=nothing-chosen`, `?state=only-what-fits`, `?state=dish-with-a-change`, `?state=strong-allergy`, `?state=almost-nothing-left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/hide-what-i-cannot-eat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/hide-what-i-cannot-eat-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/hide-what-i-cannot-eat.html (add `?state=nothing-chosen`, `?state=only-what-fits`, `?state=dish-with-a-change`, `?state=strong-allergy`, `?state=almost-nothing-left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/hide-what-i-cannot-eat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/hide-what-i-cannot-eat-phone.jpg)
 
 ## Anatomy
 
@@ -82,6 +82,6 @@ The panel becomes one button that sticks to the top and names what is chosen: "W
 
 ## Also consider
 
-- [Menu with a section bar](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/menu-with-section-bar.md): One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
-- [Take out and add ingredients](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/take-out-and-add.md): Starts from the finished dish: untick what you do not want, add what you do, and read it back.
-- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- [Menu with a section bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/menu-with-section-bar.md): One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
+- [Take out and add ingredients](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/take-out-and-add.md): Starts from the finished dish: untick what you do not want, add what you do, and read it back.
+- [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.

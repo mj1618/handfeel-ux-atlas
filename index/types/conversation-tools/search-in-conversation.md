@@ -3,7 +3,7 @@
 
 Type a word and step from match to match with arrows, inside the open chat.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any chat with more than a few weeks of messages: teams, customers, groups.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The match is shown with the messages around it; Works with a word, a person or a date; Everybody knows it from the browser
 - Costs: One match at a time, no overview; Older messages must be loaded on the way
 - Seen in: Telegram
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/search-in-conversation.html (add `?state=no-matches`, `?state=by-person`, `?state=date`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/search-in-conversation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/search-in-conversation-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/conversation-tools/search-in-conversation.html (add `?state=no-matches`, `?state=by-person`, `?state=date`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/conversation-tools/previews/search-in-conversation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/conversation-tools/previews/search-in-conversation-phone.jpg)
 
 ## Anatomy
 
@@ -72,13 +72,13 @@ The field and the close button fill the first row. Count, arrows, person and cal
 
 ## The same job elsewhere
 
-- phone: The same bar with the arrows above the keyboard. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
-- tablet: The same bar over the open chat. See [Chat on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/)
+- phone: The same bar with the arrows above the keyboard. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/)
+- tablet: The same bar over the open chat. See [Chat on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/message-threads-on-tablet/)
 - watch: Say the word, get the newest match.
 - voice: "What did Rosa say about the printer?" reads the newest match.
 - terminal: / to search, n and N to step.
 
 ## Also consider
 
-- [Message search with filters](https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools/message-search-with-filters.md): Search all conversations; from:, in: and after: narrow it, results show who said it where.
-- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- [Message search with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/message-search-with-filters.md): Search all conversations; from:, in: and after: narrow it, results show who said it where.
+- [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.

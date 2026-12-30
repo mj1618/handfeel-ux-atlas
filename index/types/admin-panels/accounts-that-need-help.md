@@ -3,7 +3,7 @@
 
 Failed payments, stuck trials and quiet firms, each with why and the next step in the row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Subscription products with a person who looks after customers, from about 50 accounts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Only accounts with a problem, never all of them; The reason and the date are in the row; The next step is one press, with the text ready
 - Costs: Rules must be right, or people stop looking; Needs data on use, payments and errors; Says little about accounts that are fine
 - Seen in: Vitally, Stripe, Microsoft 365 Lighthouse
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/accounts-that-need-help.html (add `?state=one-reason`, `?state=some-done`, `?state=part-failed`, `?state=nobody`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/previews/accounts-that-need-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/previews/accounts-that-need-help-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/accounts-that-need-help.html (add `?state=one-reason`, `?state=some-done`, `?state=part-failed`, `?state=nobody`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/accounts-that-need-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/accounts-that-need-help-phone.jpg)
 
 ## Anatomy
 
@@ -76,13 +76,13 @@ Each row is a card: firm, what happened, date and price, then the step and Later
 
 ## The same job elsewhere
 
-- phone: One account at a time with Call as the large button. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- phone: One account at a time with Call as the large button. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
 - watch: One notice in the morning: how many, and the first name with its date.
 - voice: “Who needs help today?” reads three firms with reason and date.
 
 ## Also consider
 
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [To-do cards and insights](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
-- [Customer accounts list (tenants)](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/customer-accounts-list.md): One row per client firm: plan, state, seats used, monthly price and last activity.
-- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
+- [Customer accounts list (tenants)](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/customer-accounts-list.md): One row per client firm: plan, state, seats used, monthly price and last activity.
+- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.

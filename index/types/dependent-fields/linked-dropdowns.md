@@ -3,7 +3,7 @@
 
 The second list waits for the first, then shows only what fits.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Country and state, category and subcategory, department and team, make and model.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A long list becomes a short one; Pairs that cannot exist cannot be chosen; Works with the ordinary list of every phone and browser
 - Costs: Nobody can start with the second answer, even when they know it; Every level is one more press; Lists from a server make people wait in the middle of a form
 - Seen in: Microsoft Power Apps (dependent drop-down lists), Salesforce (dependent picklists), Jira and other trackers (cascading fields)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/linked-dropdowns.html (add `?state=three-levels`, `?state=first-changed`, `?state=loading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/linked-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/linked-dropdowns-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/linked-dropdowns.html (add `?state=three-levels`, `?state=first-changed`, `?state=loading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/previews/linked-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/previews/linked-dropdowns-phone.jpg)
 
 ## Anatomy
 
@@ -79,15 +79,15 @@ One below the other, each opening the list of the phone. The greyed field stays 
 
 ## The same job elsewhere
 
-- phone: Each level opens the list of the phone; the second row stays grey until the first is answered. See [Select in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/selects-on-phone/component.json): Press a row, slide to the choice and let go; long lists open a page with search and letters. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/selects-on-phone/)
-- watch: Two lists after each other: choosing in the first opens the second. See [Select on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/selects-on-watch/component.json): Turn the crown to change the value in place, or tap it to pick from the full list, with the last used on top. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/selects-on-watch/)
-- tv: Two columns; moving right goes into the list that fits. See [Subtitles and audio on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/selects-on-tv/component.json): Pick subtitles or sound from a list that rises above the button, without stopping the film. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/selects-on-tv/)
-- kiosk: One question per screen with large buttons, and the first answer on top as a way back. See [Choose a service at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/selects-on-kiosk/component.json): All choices lie open as large tiles; one touch, at most one more question, and your number is printed. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/selects-on-kiosk/)
+- phone: Each level opens the list of the phone; the second row stays grey until the first is answered. See [Select in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/selects-on-phone/component.json): Press a row, slide to the choice and let go; long lists open a page with search and letters. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/selects-on-phone/)
+- watch: Two lists after each other: choosing in the first opens the second. See [Select on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/selects-on-watch/component.json): Turn the crown to change the value in place, or tap it to pick from the full list, with the last used on top. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/selects-on-watch/)
+- tv: Two columns; moving right goes into the list that fits. See [Subtitles and audio on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/selects-on-tv/component.json): Pick subtitles or sound from a list that rises above the button, without stopping the film. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/selects-on-tv/)
+- kiosk: One question per screen with large buttons, and the first answer on top as a way back. See [Choose a service at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/selects-on-kiosk/component.json): All choices lie open as large tiles; one touch, at most one more question, and your number is printed. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/selects-on-kiosk/)
 - voice: "Which state in Australia?" The second question already names the first answer.
 
 ## Also consider
 
-- [Cascading select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/column-by-column.md) in Selects: Pick a level and the next one opens in a column beside it.
-- [Tree select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/tree-in-a-list.md) in Selects: A folder tree inside a dropdown; pick any level, wide or exact.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Autofill from a chosen record](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/autofill-from-record.md): Choose a customer and their email, terms and address fill in, each still open to change.
+- [Cascading select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/column-by-column.md) in Selects: Pick a level and the next one opens in a column beside it.
+- [Tree select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/tree-in-a-list.md) in Selects: A folder tree inside a dropdown; pick any level, wide or exact.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Autofill from a chosen record](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/autofill-from-record.md): Choose a customer and their email, terms and address fill in, each still open to change.

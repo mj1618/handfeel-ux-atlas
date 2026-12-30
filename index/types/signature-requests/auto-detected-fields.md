@@ -3,7 +3,7 @@
 
 The places to sign are found for you. Go through them and say yes or no.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts from others that already have lines for signature, name and date
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Eight answers in place of eight placements; You look at every place once, in order; Good on a phone: one question at a time
 - Costs: People can say yes without looking; A place that was not found has to be noticed by you
 - Seen in: Dropbox Sign
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/auto-detected-fields.html (add `?state=looking`, `?state=not-sure`, `?state=change`, `?state=all-checked`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/auto-detected-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/auto-detected-fields-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/auto-detected-fields.html (add `?state=looking`, `?state=not-sure`, `?state=change`, `?state=all-checked`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/auto-detected-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/auto-detected-fields-phone.jpg)
 
 ## Anatomy
 
@@ -80,5 +80,5 @@ The question sits at the bottom with its three buttons. The page above moves so 
 
 ## Also consider
 
-- [Drag and drop signature fields](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/place-signature-fields.md): Choose a signer, then drag signature, date and text onto the page.
-- [Signature template with roles](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/signature-template-with-roles.md): Fields belong to roles such as Customer. Each time you only fill in names and amounts.
+- [Drag and drop signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/place-signature-fields.md): Choose a signer, then drag signature, date and text onto the page.
+- [Signature template with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signature-template-with-roles.md): Fields belong to roles such as Customer. Each time you only fill in names and amounts.

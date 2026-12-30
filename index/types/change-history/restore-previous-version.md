@@ -3,7 +3,7 @@
 
 Pick a version from a list, see the record as it was, and restore all or some fields.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Pages, documents, products, templates and set-ups that are edited often.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the whole thing as it was on a day; Good later edits survive, because you choose the fields; Takes away the fear of editing
 - Costs: People must work out the right version from a list of dates; Looking at the past can be mistaken for the present; A full copy or replay of every version must be kept
 - Seen in: Google Docs version history, Contentful versions, Figma version history
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/restore-previous-version.html (add `?state=some-fields`, `?state=whole-record`, `?state=restored`, `?state=view-only`, `?state=now`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/restore-previous-version.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/restore-previous-version-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/restore-previous-version.html (add `?state=some-fields`, `?state=whole-record`, `?state=restored`, `?state=view-only`, `?state=now`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/restore-previous-version.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/restore-previous-version-phone.jpg)
 
 ## Anatomy
 
@@ -74,18 +74,18 @@ The versions open in a sheet from "Other versions". The restore button is fixed 
 
 - phone: One version at a time, the list in a sheet, restore at the thumb.
 - tablet: Version list as a narrow column in landscape, a sheet in portrait.
-- terminal: Choose single changed lines to take back. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/)
+- terminal: Choose single changed lines to take back. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/)
 
 ## Also consider
 
-- [Compare versions side by side](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/compare-versions.md): Each version is a column and each field a row, so differences show along the row.
-- [Record history panel](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
-- [Draft and publish](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
-- [Undo an import or bulk change](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/undo-bulk-change.md): Choose a past import, see what each record goes back to, and put hundreds back at once.
-- [Version history](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
-- Alternative to [List of backups](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/backup-list-and-restore.md) in Storage, backups and deletion: When the last good backup was made and tried out, and every earlier one to restore.
-- Alternative to [Undo history](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/undo-list.md): A list of every step since you opened the page. Press one to go back to it.
-- Alternative to [Restore selected records](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/restore-selected-records.md) in Storage, backups and deletion: Compares a backup with now. Tick the records that should come back.
+- [Compare versions side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/compare-versions.md): Each version is a column and each field a row, so differences show along the row.
+- [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
+- [Draft and publish](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
+- [Undo an import or bulk change](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/undo-bulk-change.md): Choose a past import, see what each record goes back to, and put hundreds back at once.
+- [Version history](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
+- Alternative to [List of backups](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/backup-list-and-restore.md) in Storage, backups and deletion: When the last good backup was made and tried out, and every earlier one to restore.
+- Alternative to [Undo history](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/undo-list.md): A list of every step since you opened the page. Press one to go back to it.
+- Alternative to [Restore selected records](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/restore-selected-records.md) in Storage, backups and deletion: Compares a backup with now. Tick the records that should come back.
 
 ## Tested by agents, not by people
 

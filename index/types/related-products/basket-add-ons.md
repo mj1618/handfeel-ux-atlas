@@ -3,7 +3,7 @@
 
 Up to three small extras under a line in the basket, each added with one press.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/related-products.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
 Rebuild it with the product's own components. 
 
 - Best for: Cheap things that are easily forgotten: oil, gloves, cables, gift wrap, batteries. No more than about a tenth of the main price.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Seen by everybody who is about to buy; No other page: the basket and its total stay in view; Tied to one line, so it is clear what each extra is for
 - Costs: Every extra delays the way to the checkout; Too late for things that change which product is right; Pushes the other lines down
 - Seen in: WooCommerce (cross-sells in the cart), Argos (batteries after adding a wireless mouse)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/basket-add-ons.html (add `?state=added`, `?state=size-missing`, `?state=hidden`, `?state=just-sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/basket-add-ons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/basket-add-ons-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/related-products/basket-add-ons.html (add `?state=added`, `?state=size-missing`, `?state=hidden`, `?state=just-sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/related-products/previews/basket-add-ons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/related-products/previews/basket-add-ons-phone.jpg)
 
 ## Anatomy
 
@@ -82,12 +82,12 @@ The group takes the full width under its line. Price on top of the button at the
 
 ## Also consider
 
-- [Frequently bought together](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/frequently-bought-together.md): This product plus two or three others with tick boxes, one total and one button.
-- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
-- [Cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
-- [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md) in Order confirmation and thank-you pages: After the order facts comes one extra that you add or decline with one press.
-- Alternative to [Spend and save progress bar](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/spend-and-save.md) in Promotion and sale sections: A bar shows how much more to spend for the next reward, with products that get you there.
-- Alternative to [Required accessory check](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/required-accessory-check.md): Lists what the product cannot run without; for each, add one that fits or say you have it.
+- [Frequently bought together](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/frequently-bought-together.md): This product plus two or three others with tick boxes, one total and one button.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+- [Cart drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
+- [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md) in Order confirmation and thank-you pages: After the order facts comes one extra that you add or decline with one press.
+- Alternative to [Spend and save progress bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/spend-and-save.md) in Promotion and sale sections: A bar shows how much more to spend for the next reward, with products that get you there.
+- Alternative to [Required accessory check](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/required-accessory-check.md): Lists what the product cannot run without; for each, add one that fits or say you have it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Choose a past import, see what each record goes back to, and put hundreds back at once.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with imports, bulk edits, syncs or automatic rules.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Repairs hundreds of records in a minute; Later work by people is kept and listed; Can bring back only the field that went wrong
 - Costs: Every import must store what it replaced; Cannot take back what has already left, such as emails or payslips; All or nothing per field: one record cannot be left out or picked
 - Seen in: HubSpot Restore CRM changes, HubSpot restore, from a record's property history
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/undo-bulk-change.html (add `?state=choose-change`, `?state=one-field`, `?state=changed-since`, `?state=running`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/undo-bulk-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/undo-bulk-change-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/undo-bulk-change.html (add `?state=choose-change`, `?state=one-field`, `?state=changed-since`, `?state=running`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/undo-bulk-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/undo-bulk-change-phone.jpg)
 
 ## Anatomy
 
@@ -80,13 +80,13 @@ Fields first, then the figures, then one card per value with old and new below e
 
 ## Also consider
 
-- [Import preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
-- [Restore previous version](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/restore-previous-version.md): Pick a version from a list, see the record as it was, and restore all or some fields.
-- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
-- Alternative to [What I changed today](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/what-i-changed-today.md): A list of your own changes today on every record, with "Put back" in each row.
-- Alternative to [Review changes by kind](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/changes-by-kind.md) in Imports and exports: Changes to records you already have are grouped by kind; tick the kinds to save.
-- Alternative to [Point-in-time restore](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/point-in-time-restore.md) in Storage, backups and deletion: Choose the minute before it went wrong, check it beside the live one, then switch.
+- [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- [Restore previous version](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/restore-previous-version.md): Pick a version from a list, see the record as it was, and restore all or some fields.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- Alternative to [What I changed today](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/what-i-changed-today.md): A list of your own changes today on every record, with "Put back" in each row.
+- Alternative to [Review changes by kind](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/changes-by-kind.md) in Imports and exports: Changes to records you already have are grouped by kind; tick the kinds to save.
+- Alternative to [Point-in-time restore](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/point-in-time-restore.md) in Storage, backups and deletion: Choose the minute before it went wrong, check it beside the live one, then switch.
 
 ## Tested by agents, not by people
 

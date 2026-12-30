@@ -3,7 +3,7 @@
 
 It is deleted at once, and the row offers Undo.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Things people remove often and that can be put back: rows, messages, drafts, files.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press for the usual case, however often it is done; Mistakes are repaired after they are noticed, which is when people notice them; Works for one or for many with the same message
 - Costs: You must build a real way back: a soft delete, a list to restore from and a date for the final erasure; Says nothing about what else is affected; People who miss the line have to know about the list of deleted things
 - Seen in: Notion keeps deleted pages in a trash they can be restored from, Gmail keeps deleted messages for 30 days, IBM Carbon asks for no confirmation when a deletion is easy to undo, Front lets a sent message be undone for a short time
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/do-it-and-offer-undo.html (add `?state=undone`, `?state=many`, `?state=failed`, `?state=expired`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/do-it-and-offer-undo-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/do-it-and-offer-undo.html (add `?state=undone`, `?state=many`, `?state=failed`, `?state=expired`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/previews/do-it-and-offer-undo-phone.jpg)
 
 ## Anatomy
 
@@ -76,22 +76,22 @@ The table becomes a two-line list with a 40 px bin that takes touches in 44 px. 
 
 ## The same job elsewhere
 
-- phone: Swipe the row to archive or delete it, with Undo shown afterwards. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: Swipe the row to archive or delete it, with Undo shown afterwards. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - desktop: The Edit menu and Ctrl+Z name the act: "Undo Delete Mobile app", and the system bin is the list to restore from.
 - watch: One tap clears it, then a full-width Undo button takes the place of the card for a few seconds.
 - voice: "Deleted Mobile app. Say undo to bring it back." The word works until the next request.
 
 ## Also consider
 
-- [Toast with undo](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
-- [Confirm only when unusual](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/ask-only-when-unusual.md): Ordinary deletions go at once. It asks only when something is unusual, and shows what.
-- [Trash with restore](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/bin-with-days.md) in File managers: A list of deleted files with the days left, and Put back on every row.
-- [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/wait-then-gone.md): It is erased on a set date, and anyone can stop it until then.
-- [Popover confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/ask-beside-the-button.md): A small question opens right at the delete button.
-- [Reassign before delete](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/move-things-first.md): You choose where the contents go, then it is deleted.
-- Alternative to [Save and Cancel buttons](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/save-button.md) in Saving changes: Save and Cancel stand under the form. The result appears right beside them.
-- Alternative to [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
-- Alternative to [Message beside the button](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
+- [Toast with undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
+- [Confirm only when unusual](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/ask-only-when-unusual.md): Ordinary deletions go at once. It asks only when something is unusual, and shows what.
+- [Trash with restore](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/bin-with-days.md) in File managers: A list of deleted files with the days left, and Put back on every row.
+- [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/wait-then-gone.md): It is erased on a set date, and anyone can stop it until then.
+- [Popover confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/ask-beside-the-button.md): A small question opens right at the delete button.
+- [Reassign before delete](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/move-things-first.md): You choose where the contents go, then it is deleted.
+- Alternative to [Save and Cancel buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/save-button.md) in Saving changes: Save and Cancel stand under the form. The result appears right beside them.
+- Alternative to [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- Alternative to [Message beside the button](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
 
 ## Tested by agents, not by people
 

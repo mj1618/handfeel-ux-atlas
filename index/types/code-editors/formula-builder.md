@@ -3,7 +3,7 @@
 
 Pick a ready-made formula, or build one from steps that each show the value so far.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where many people want a margin, a due date or a label, and few have typed a formula.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to spell and no brackets; Every step shows what it did to a real invoice; The formula is shown too, so people can learn it or copy it
 - Costs: Slower than typing for those who can; Only one chain of steps, no nesting
 - Seen in: Metabase
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/formula-builder.html (add `?state=label`, `?state=does-not-work`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/formula-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/formula-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/formula-builder.html (add `?state=label`, `?state=does-not-work`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/formula-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/formula-builder-phone.jpg)
 
 ## Anatomy
 
@@ -65,10 +65,10 @@ Ready-made formulas become a row that scrolls sideways. Each step is a card with
 
 ## The same job elsewhere
 
-- phone: Conditions as rows of short choices. See [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
+- phone: Conditions as rows of short choices. See [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
 
 ## Also consider
 
-- [Formula editor](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/formula-editor.md): Type a formula with suggestions, read it back in words, and see it work on real rows.
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
-- [Calculated field](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/calculated-field.md) in Fields that depend on other fields: The answer stands as text, not in a box, and changes as you type in the fields above.
+- [Formula editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-editor.md): Type a formula with suggestions, read it back in words, and see it work on real rows.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
+- [Calculated field](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/calculated-field.md) in Fields that depend on other fields: The answer stands as text, not in a box, and changes as you type in the fields above.

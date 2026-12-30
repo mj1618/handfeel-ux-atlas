@@ -3,7 +3,7 @@
 
 A page says it is sent, gives a number to keep, and says what happens by which day.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Applications, claims, requests and complaints that a person answers later
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers "did it arrive, and when do I hear" in one look; Works as proof: copy, print, email; Simple to build
 - Costs: What was sent is not shown; A dead end unless it links back to where people came from; The dates must be kept by real people
 - Seen in: GOV.UK services, NHS online services
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/page-with-a-reference.html (add `?state=form`, `?state=not-sent`, `?state=copy-bounced`, `?state=opened-again`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/previews/page-with-a-reference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/previews/page-with-a-reference-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/page-with-a-reference.html (add `?state=form`, `?state=not-sent`, `?state=copy-bounced`, `?state=opened-again`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/previews/page-with-a-reference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-sent-pages/previews/page-with-a-reference-phone.jpg)
 
 ## Anatomy
 
@@ -77,13 +77,13 @@ One column. The Copy button goes under the number, the steps stay a list, and th
 
 - phone: The same page full screen, with the main button at the bottom and a share button for the reference.
 - kiosk: Large number, printed slip, and the form starts again by itself after 20 seconds.
-- email: The same facts by email: reference, date, and a link back to this page. See [Email with one button](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
+- email: The same facts by email: reference, date, and a link back to this page. See [Email with one button](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
 
 ## Also consider
 
-- [Copy of your answers](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/copy-of-the-answers.md): Shows everything you sent, line by line, with Change on each line until a set time.
-- [Request page with status](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/request-page.md): You land on the page of your new request, where the status and all messages will stand.
-- [What happens next page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/what-happens-next.md) in Order confirmation and thank-you pages: A dated list shows every step after the order, and marks the ones you have to do.
-- Alternative to [Thank-you message in place of the form](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/thanks-in-place.md): The form turns into a short thank-you in the same spot, and the page around it stays.
-- Alternative to [Instant decision](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/result-at-once.md): The answer follows in seconds: approved, declined or sent to a person, with the reason.
-- Alternative to [Submit another](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/send-another.md): A short "sent" stands above an empty form that keeps the values you would repeat.
+- [Copy of your answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/copy-of-the-answers.md): Shows everything you sent, line by line, with Change on each line until a set time.
+- [Request page with status](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/request-page.md): You land on the page of your new request, where the status and all messages will stand.
+- [What happens next page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/what-happens-next.md) in Order confirmation and thank-you pages: A dated list shows every step after the order, and marks the ones you have to do.
+- Alternative to [Thank-you message in place of the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/thanks-in-place.md): The form turns into a short thank-you in the same spot, and the page around it stays.
+- Alternative to [Instant decision](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/result-at-once.md): The answer follows in seconds: approved, declined or sent to a person, with the reason.
+- Alternative to [Submit another](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/send-another.md): A short "sent" stands above an empty form that keeps the values you would repeat.

@@ -3,7 +3,7 @@
 
 One bar per step, shorter each time, with the number lost written between them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-ups, trials, checkouts, applications and sales stages: three to seven steps in a fixed order.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood without explaining; Each loss has a size and a place to press; Shows who still has time instead of calling them lost
 - Costs: One period at a time, so a slow decline is easy to miss; Says where, not why; Small late steps look alike
 - Seen in: Amplitude, PostHog, Google Analytics, Attio
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/funnel-chart.html (add `?state=loss-open`, `?state=compared`, `?state=still-running`, `?state=with-visits`, `?state=too-few`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/funnel-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/funnel-chart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/funnel-chart.html (add `?state=loss-open`, `?state=compared`, `?state=still-running`, `?state=with-visits`, `?state=too-few`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/funnel-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/funnel-chart-phone.jpg)
 
 ## Anatomy
 
@@ -86,16 +86,16 @@ Bars lie down, one below the other: name on the left, share and count on the rig
 - phone: Lying bars with a row for each loss between them; a tap opens the split below.
 - tablet: The upright chart, with the details beside it in landscape.
 - watch: Only the last figure and the largest loss: 17% paid, most stop at inviting.
-- tv: Upright bars with shares, the largest loss named, nothing to press. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: Upright bars with shares, the largest loss named, nothing to press. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: Says the last share, then the largest loss with its number, then offers the next step.
 - email: A table with one row per step, a bar drawn as a coloured cell, and the finding above it as text.
 
 ## Also consider
 
-- [Funnel breakdown table](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-breakdown-table.md): One row per group, one column per step; cells far below the others are red.
-- [Conversion rate over time](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/conversion-over-time.md): Each step as a line by week, with a grey band for the usual ups and downs.
-- [Funnel analysis page](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/funnel-analysis-page.md) in Analytics screens: Steps from top to bottom; press a loss to see who stopped there and what they saw last.
-- [Pipeline board](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
-- Alternative to [Funnel drop-off list](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-drop-off-list.md): Pick a step to list the people who stopped there, with the last thing they did.
-- Alternative to [Funnel what-if sliders](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-what-if.md): Drag one step up to its best month and see how many more customers that would bring.
+- [Funnel breakdown table](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-breakdown-table.md): One row per group, one column per step; cells far below the others are red.
+- [Conversion rate over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/conversion-over-time.md): Each step as a line by week, with a grey band for the usual ups and downs.
+- [Funnel analysis page](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/funnel-analysis-page.md) in Analytics screens: Steps from top to bottom; press a loss to see who stopped there and what they saw last.
+- [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
+- Alternative to [Funnel drop-off list](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-drop-off-list.md): Pick a step to list the people who stopped there, with the last thing they did.
+- Alternative to [Funnel what-if sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-what-if.md): Drag one step up to its best month and see how many more customers that would bring.

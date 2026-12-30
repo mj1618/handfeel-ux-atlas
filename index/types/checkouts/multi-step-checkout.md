@@ -3,7 +3,7 @@
 
 Details, delivery and payment are separate pages, with the steps shown on top.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders with more to decide: gifts, time slots, long addresses, large sums, first purchases.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each page asks for one kind of thing and has room for extras; A mistake shows up on the page where it was made; You can see at which step people leave
 - Costs: Two more presses, and a wait at each one; People cannot see what is still to come; Going back and forth must work perfectly, also with the browser’s Back button
 - Seen in: Shopify (three-page layout)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/multi-step-checkout.html (add `?state=details`, `?state=payment`, `?state=refused`, `?state=address-problem`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/multi-step-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/multi-step-checkout-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/multi-step-checkout.html (add `?state=details`, `?state=payment`, `?state=refused`, `?state=address-problem`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/previews/multi-step-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/previews/multi-step-checkout-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ The steps shrink to lines, with words only on the present one: "2 Delivery". The
 
 ## The same job elsewhere
 
-- phone: One question per screen, moving on by itself after a choice. See [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- phone: One question per screen, moving on by itself after a choice. See [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - tablet: The same steps. Upright, the summary moves on top as a folded line.
 - voice: Read the settled address and total aloud, and ask for one yes. Leave new addresses and cards to a screen.
 - kiosk: Large buttons, one decision per screen, and a clear way to start again.
 
 ## Also consider
 
-- [Accordion checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/accordion-checkout.md): All steps on one page, one open at a time. Finished ones fold to a line.
-- [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- Alternative to [Add-ons with a running total](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/add-ons-with-total.md) in Booking payment, extras and rules: A step with longer time, add-ons and things to take. The total and end time follow.
-- Alternative to [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/ticket-checkout-with-timer.md) in Traveller details and places: Date, seats, names, pay. The summary shows how long your seats are kept.
-- Alternative to [Cart grouped by seller](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/split-by-seller.md) in Shopping carts: Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
+- [Accordion checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/accordion-checkout.md): All steps on one page, one open at a time. Finished ones fold to a line.
+- [One-page checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- Alternative to [Add-ons with a running total](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/add-ons-with-total.md) in Booking payment, extras and rules: A step with longer time, add-ons and things to take. The total and end time follow.
+- Alternative to [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/ticket-checkout-with-timer.md) in Traveller details and places: Date, seats, names, pay. The summary shows how long your seats are kept.
+- Alternative to [Cart grouped by seller](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/split-by-seller.md) in Shopping carts: Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
 
 ## Tested by agents, not by people
 

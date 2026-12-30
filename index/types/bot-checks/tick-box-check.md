@@ -3,7 +3,7 @@
 
 Press one box. It checks for a second, then shows a tick or a way on.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-up, contact and comment forms that need one visible step, and as the fallback of an invisible check
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows it, and it takes one press; Nothing to read, see or solve; Works with keyboard and screen reader
 - Costs: Everybody pays, also the many who needed no check; Fails more often in private windows and behind VPNs, with no fault of the person; Trained robots press it too
 - Seen in: Google reCAPTCHA v2, Cloudflare Turnstile (when a visit is doubtful), Mailchimp sign-up forms
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/tick-box-check.html (add `?state=checking`, `?state=passed`, `?state=forgotten`, `?state=ran-out`, `?state=not-sure`, `?state=did-not-load`, `?state=link-instead`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/tick-box-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/tick-box-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/tick-box-check.html (add `?state=checking`, `?state=passed`, `?state=forgotten`, `?state=ran-out`, `?state=not-sure`, `?state=did-not-load`, `?state=link-instead`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/tick-box-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/tick-box-check-phone.jpg)
 
 ## Anatomy
 
@@ -81,12 +81,12 @@ Full width, 80 px high. The mark on the right stays small; the words wrap before
 - phone: In an app nobody is asked: the app store's device check proves a real phone. On the web the same check, full width.
 - kiosk: Leave it out. Somebody stands in front of it.
 - voice: On a phone line: "Press 5 to go on".
-- tv: Do not ask on the TV. Show a code to use on a phone. See [Device code: type a code from a TV or terminal](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/code-from-another-device.md) in Allow an app to use your account (OAuth consent): The TV shows a short code; type it here, compare, then allow.
+- tv: Do not ask on the TV. Show a code to use on a phone. See [Device code: type a code from a TV or terminal](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/code-from-another-device.md) in Allow an app to use your account (OAuth consent): The TV shows a short code; type it here, compare, then allow.
 
 ## Also consider
 
-- [Invisible check in the background](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/unseen-check.md): Nothing to do: the check runs while you type, and only a doubtful visit is asked.
-- [Confirm by email (double opt-in)](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/confirm-by-email.md): No puzzle: the form is kept, and counts once you press the link we mailed you.
-- [Picture CAPTCHA: pick the pictures](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/picture-puzzle.md): Pick every picture with a bicycle out of nine, or listen to numbers instead.
-- Alternative to [Full-page check before the site](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/full-page-check.md): A page of its own says "Checking" for 3 seconds, then takes you where you were going.
-- Alternative to [Slider CAPTCHA: push the piece into the gap](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/slider-puzzle.md): Drag a slider until the puzzle piece sits in the gap of the picture.
+- [Invisible check in the background](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/unseen-check.md): Nothing to do: the check runs while you type, and only a doubtful visit is asked.
+- [Confirm by email (double opt-in)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/confirm-by-email.md): No puzzle: the form is kept, and counts once you press the link we mailed you.
+- [Picture CAPTCHA: pick the pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/picture-puzzle.md): Pick every picture with a bicycle out of nine, or listen to numbers instead.
+- Alternative to [Full-page check before the site](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/full-page-check.md): A page of its own says "Checking" for 3 seconds, then takes you where you were going.
+- Alternative to [Slider CAPTCHA: push the piece into the gap](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/slider-puzzle.md): Drag a slider until the puzzle piece sits in the gap of the picture.

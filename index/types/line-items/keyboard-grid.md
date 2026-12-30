@@ -3,7 +3,7 @@
 
 A table you type straight into; Enter starts the next line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Invoices, orders, bills and journals entered daily at a desk, with 3 to 200 lines
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Few keys per line, and the hands stay on them; All lines and all figures compare at a glance; Rows copied from a spreadsheet can be pasted straight in
 - Costs: The keys have to be learned; No room for notes or rare fields; Needs a different form on a phone, where pasting is not announced
 - Seen in: PandaDoc, HubSpot, Ramp
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/keyboard-grid.html (add `?state=typing`, `?state=many`, `?state=line-error`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/keyboard-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/keyboard-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/keyboard-grid.html (add `?state=typing`, `?state=many`, `?state=line-error`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/previews/keyboard-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/previews/keyboard-grid-phone.jpg)
 
 ## Anatomy
 
@@ -89,20 +89,20 @@ Under 800 px the grid is replaced by a list: name, “12 × 285.00, 10% off”, 
 
 ## The same job elsewhere
 
-- phone: A readable list; one line at a time opens in place or in a sheet. See [Expandable line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/line-opens-in-full.md): Each line is one short row; press it to open all its fields.
-- tablet: With a finger, pressing Add beside an item beats typing in small cells. See [Product picker](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/pick-from-price-list.md): Products on the left, the quote on the right; press Add to put one on it.
+- phone: A readable list; one line at a time opens in place or in a sheet. See [Expandable line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/line-opens-in-full.md): Each line is one short row; press it to open all its fields.
+- tablet: With a finger, pressing Add beside an item beats typing in small cells. See [Product picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/pick-from-price-list.md): Products on the left, the quote on the right; press Add to put one on it.
 - voice: One line in a sentence: “twelve office chairs”. It repeats item, number and price, and waits for yes or a correction.
 
 ## Also consider
 
-- [Expandable line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/line-opens-in-full.md): Each line is one short row; press it to open all its fields.
-- [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/sections-and-extras.md): Lines are grouped under headings with subtotals; some can be optional extras.
-- [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
-- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
-- [Split a total with amount remaining](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/split-a-total.md): Type the total first, then share it over lines until “Left to place” is $0.00.
-- Alternative to [First-use empty state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
-- Alternative to [Full-page invoice form](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/full-page-form.md) in Invoice editors: Fill in customer, dates and a wide table of lines on one page, then review and send.
-- Alternative to [Quick add row](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/quick-add-row.md) in Editable tables: An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
+- [Expandable line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/line-opens-in-full.md): Each line is one short row; press it to open all its fields.
+- [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/sections-and-extras.md): Lines are grouped under headings with subtotals; some can be optional extras.
+- [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- [Split a total with amount remaining](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/split-a-total.md): Type the total first, then share it over lines until “Left to place” is $0.00.
+- Alternative to [First-use empty state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+- Alternative to [Full-page invoice form](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/full-page-form.md) in Invoice editors: Fill in customer, dates and a wide table of lines on one page, then review and send.
+- Alternative to [Quick add row](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/quick-add-row.md) in Editable tables: An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
 
 ## Tested by agents, not by people
 

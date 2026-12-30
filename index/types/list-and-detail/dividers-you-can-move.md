@@ -3,7 +3,7 @@
 
 Drag the line between two panes to make one wider; hide what you do not need.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools people use for hours, where the list, the text and a calendar or preview each need space in turn
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everyone gets the split they need; A wider pane shows more: columns in the list, a second month; Hiding gives the whole window to one pane; Widths are remembered
 - Costs: Every pane has to work at every width; A line without a visible handle is easy to overlook; A hidden pane can be forgotten; Nothing to drag on a phone, where it is only a list and an item with two tabs
 - Seen in: SAP UI5 (flexible column layout), W3C (window splitter pattern)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/dividers-you-can-move.html (add `?state=list-wide`, `?state=folded`, `?state=dates-wide`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/previews/dividers-you-can-move.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/previews/dividers-you-can-move-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/dividers-you-can-move.html (add `?state=list-wide`, `?state=folded`, `?state=dates-wide`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/previews/dividers-you-can-move.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/previews/dividers-you-can-move-phone.jpg)
 
 ## Anatomy
 
@@ -82,19 +82,19 @@ No lines to drag. The list is one screen. The item is the next, with two tabs, M
 
 ## The same job elsewhere
 
-- tablet: Two apps or panes with a handle between them and a few fixed splits. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/)
-- foldable: The fold is the divider. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/)
-- desktop: Whole windows share the screen and slide instead of shrinking. See [Scrolling Tile Strip](https://mj1618.github.io/handfeel-ux-library/components/desktop/scrolling-tile-strip/component.json): Tile windows in columns on an endless sideways strip, so opening one more never shrinks the ones you are using. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/scrolling-tile-strip/)
-- phone: Two tabs take the place of two panes. See [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
-- Equivalent to [Board with backlog panel](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/backlog-beside-board.md) in Kanban boards: A ranked list of later work sits beside the board. Send tasks over when ready.
+- tablet: Two apps or panes with a handle between them and a few fixed splits. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/offscreen-app-canvas/)
+- foldable: The fold is the divider. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/offscreen-app-canvas/)
+- desktop: Whole windows share the screen and slide instead of shrinking. See [Scrolling Tile Strip](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/scrolling-tile-strip/component.json): Tile windows in columns on an endless sideways strip, so opening one more never shrinks the ones you are using. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/scrolling-tile-strip/)
+- phone: Two tabs take the place of two panes. See [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- Equivalent to [Board with backlog panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/backlog-beside-board.md) in Kanban boards: A ranked list of later work sits beside the board. Send tasks over when ready.
 
 ## Also consider
 
-- [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md): Folders, then the list, then the item, all side by side.
-- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
-- [Docked bottom panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/docked-below.md) in Drawers and sheets: Opens under the table at full width. Drag the edge to change its height.
-- [Layout with right side panel](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
-- Alternative to [Collapsible side panel](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/folds-to-a-thin-bar.md) in Properties and side panels: The panel folds to a thin bar of icons; press one to open that part.
+- [Three-pane layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/three-panes.md): Folders, then the list, then the item, all side by side.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
+- [Docked bottom panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/docked-below.md) in Drawers and sheets: Opens under the table at full width. Drag the edge to change its height.
+- [Layout with right side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
+- Alternative to [Collapsible side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/folds-to-a-thin-bar.md) in Properties and side panels: The panel folds to a thin bar of icons; press one to open that part.
 
 ## Tested by agents, not by people
 

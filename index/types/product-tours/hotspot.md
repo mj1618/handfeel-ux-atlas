@@ -3,7 +3,7 @@
 
 A small dot marks something new; press the dot to read what it does.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-tours.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small new features on a page people already know, wanted by some of them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Never in the way; Read in the place where it is used; Little to build
 - Costs: Many people never press it; Several dots look like clutter; A dot alone does not say what it is
 - Seen in: Appcues, AdRoll
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/hotspot.html (add `?state=closed`, `?state=one-used`, `?state=nothing-new`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/hotspot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/hotspot-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/hotspot.html (add `?state=closed`, `?state=one-used`, `?state=nothing-new`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/previews/hotspot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/previews/hotspot-phone.jpg)
 
 ## Anatomy
 
@@ -75,8 +75,8 @@ The card comes up at the bottom of the screen and the dot stays in view. The dot
 
 ## Also consider
 
-- [What’s new panel](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/what-is-new.md): A count in the top bar opens a short dated list of changes, each with Try it.
-- [Contextual hint](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/one-hint-when-needed.md): After you do something the slow way three times, one tip shows the faster way.
-- [Tooltip tour](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/tooltip-tour.md): A small card points at one thing after another; press Next to go on.
-- [Help popover](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
-- Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/announcement-dialog.md): One big piece of news in the middle of the screen, with a picture and one button.
+- [What’s new panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/what-is-new.md): A count in the top bar opens a short dated list of changes, each with Try it.
+- [Contextual hint](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/one-hint-when-needed.md): After you do something the slow way three times, one tip shows the faster way.
+- [Tooltip tour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/tooltip-tour.md): A small card points at one thing after another; press Next to go on.
+- [Help popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+- Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/announcement-dialog.md): One big piece of news in the middle of the screen, with a picture and one button.

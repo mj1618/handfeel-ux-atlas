@@ -3,7 +3,7 @@
 
 See the real invoice or email, and click any part of it to change its settings.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Settings with a visible result: invoices, receipts, emails, a checkout, a booking page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No label to guess: you click the thing you saw; The result is visible before anything is saved; One change shows everything it moves, such as tax and total; Several parts are corrected in one visit with one Save
 - Costs: Settings with no visible result need a list beside the preview; Every case needs its own sample: overdue, paid, large order; A setting can reach further than the page you look at, so each panel must say so; The preview must be built from the same code as the real thing; On a phone the invoice and the sheet share the screen, and a change takes one tap more
 - Seen in: Shopify checkout and accounts editor, WordPress customizer, Hostinger Reach email editor
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/click-the-preview.html (add `?state=all-parts`, `?state=changed`, `?state=overdue`, `?state=from-the-order`, `?state=never-shown`, `?state=locked`, `?state=phone-size`, `?state=wrong-value`, `?state=save-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/click-the-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/click-the-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/click-the-preview.html (add `?state=all-parts`, `?state=changed`, `?state=overdue`, `?state=from-the-order`, `?state=never-shown`, `?state=locked`, `?state=phone-size`, `?state=wrong-value`, `?state=save-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/click-the-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/click-the-preview-phone.jpg)
 
 ## Anatomy
 
@@ -90,21 +90,21 @@ The invoice is on top, redrawn in one column so that it stays readable. Every pa
 
 ## The same job elsewhere
 
-- phone: For a quick change a list of values is faster; the preview with a sheet is for checking the look. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md): Each row shows what a setting is set to now. Press it to change that one thing.
-- tablet: In landscape the same two panes, with pencils in place of hover. In portrait the sheet from below. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
-- foldable: Half folded: the result stands on the upper half, its settings lie on the lower half. See [Settings on a foldable](https://mj1618.github.io/handfeel-ux-library/components/foldable/settings-pages-on-foldable/component.json): Half folded, your timetable stands on the upper half while you change how it looks on the lower half. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/settings-pages-on-foldable/)
-- tv: The picture itself is the preview, and the panel at the right changes it. See [Settings on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/settings-pages-on-tv/component.json): A panel at the right; the picture beside it already shows the choice you are pointing at. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/settings-pages-on-tv/)
+- phone: For a quick change a list of values is faster; the preview with a sheet is for checking the look. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md): Each row shows what a setting is set to now. Press it to change that one thing.
+- tablet: In landscape the same two panes, with pencils in place of hover. In portrait the sheet from below. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/settings-pages-on-tablet/)
+- foldable: Half folded: the result stands on the upper half, its settings lie on the lower half. See [Settings on a foldable](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/settings-pages-on-foldable/component.json): Half folded, your timetable stands on the upper half while you change how it looks on the lower half. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/settings-pages-on-foldable/)
+- tv: The picture itself is the preview, and the panel at the right changes it. See [Settings on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/settings-pages-on-tv/component.json): A panel at the right; the picture beside it already shows the choice you are pointing at. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/settings-pages-on-tv/)
 
 ## Also consider
 
-- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
-- [Settings dialog](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/in-a-window.md): Settings open in a dialog, and the page behind shows each change at once.
-- [Searchable settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
-- [WYSIWYG invoice editor](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/write-on-the-invoice.md) in Invoice editors: Click any part of the finished invoice and type there. There is no separate form.
-- [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
-- Alternative to [Details with invoice preview](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/details-with-invoice-preview.md) in Organisation and branch settings: Type a detail and see it change on a sample invoice, email or packing slip.
-- Alternative to [Live preview with a real customer](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/edit-beside-a-real-record.md) in Message and email templates: Write on the left, and see on the right what one chosen customer gets, as you type.
-- Alternative to [Section-based page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/section-builder.md) in Page builders and publishing: Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
+- [Settings dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/in-a-window.md): Settings open in a dialog, and the page behind shows each change at once.
+- [Searchable settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
+- [WYSIWYG invoice editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/write-on-the-invoice.md) in Invoice editors: Click any part of the finished invoice and type there. There is no separate form.
+- [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+- Alternative to [Details with invoice preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/details-with-invoice-preview.md) in Organisation and branch settings: Type a detail and see it change on a sample invoice, email or packing slip.
+- Alternative to [Live preview with a real customer](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/edit-beside-a-real-record.md) in Message and email templates: Write on the left, and see on the right what one chosen customer gets, as you type.
+- Alternative to [Section-based page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/section-builder.md) in Page builders and publishing: Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
 
 ## Tested by agents, not by people
 

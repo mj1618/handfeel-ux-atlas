@@ -5,7 +5,7 @@ Let someone fit more or less on the screen, and remember it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: density, density toggle, compact mode, comfortable mode, cozy, row height, row size, display options, view options, display settings, appearance settings, text size, font size, zoom, information density, spacing.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Density switch on the table (`density-switch`)
 
 Compact, Standard or Comfortable: one press above the table changes the rows. Best for: One or two big tables that people read and work in for hours. Avoid when: The toolbar is already full, or the table seldom has more than ten rows.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/density-switch.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/density-switch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/density-switch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/density-switch.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/density-switch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/density-switch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/density-switch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/density-switch.html)
 
 ### 2. Display menu (`display-menu`)
 
 One Display button holds density, grouping, order and columns. Best for: Tables and lists that people arrange in different ways: tasks, deals, invoices, tickets. Avoid when: Density is the only thing to set, or people sort all day from the column heads.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/display-menu.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/display-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/display-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/display-menu.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/display-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/display-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/display-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/display-menu.html)
 
 ### 3. Density for the whole product (`density-for-the-whole-product`)
 
 Choose it once in the account menu, and every page, form and list follows. Best for: Tools that are open all day and have many dense pages: accounting, support, mail, operations. Avoid when: Only one table is dense, or your components do not take their sizes from shared values.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/density-for-the-whole-product.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/density-for-the-whole-product.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/density-for-the-whole-product-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/density-for-the-whole-product.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/density-for-the-whole-product.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/density-for-the-whole-product.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/density-for-the-whole-product-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/density-for-the-whole-product.html)
 
 ### 4. Row height by lines of text (`row-height-by-lines`)
 
 Choose how many lines each row shows: 1, 2, 4 or all of it. Best for: Tables with notes, descriptions, answers or pictures that people read in the table. Avoid when: Every cell is one short value: then taller rows only add empty space.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/row-height-by-lines.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/row-height-by-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/row-height-by-lines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/row-height-by-lines.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/row-height-by-lines.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/row-height-by-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/row-height-by-lines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/row-height-by-lines.html)
 
 ### 5. Display settings with a preview (`display-settings-with-preview`)
 
 A settings page where a sample list shows each change before you save. Best for: Products used by people with different eyes and screens, with text size, spacing and lines to set. Avoid when: There is only one thing to choose: a switch beside the content is quicker.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/display-settings-with-preview.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/display-settings-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/display-settings-with-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/display-settings-with-preview.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/display-settings-with-preview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/display-settings-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/display-settings-with-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/display-settings-with-preview.html)
 
 ### 6. Zoom control (`zoom-control`)
 
 Minus, slider and plus under the sheet make everything in it smaller or larger. Best for: Sheets, plans, timelines and boards that are wider than the screen. Avoid when: It is an ordinary list: small text is a poor way to get more rows.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/zoom-control.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/zoom-control.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/zoom-control-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/zoom-control.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/zoom-control.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/zoom-control.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/previews/zoom-control-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/display-density/zoom-control.html)
 
 ## Pitfalls
 
@@ -73,6 +73,6 @@ Minus, slider and plus under the sheet make everything in it smaller or larger. 
 
 ## Often used with it
 
-[Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md), [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches.md)
+[Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=display-density. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/display-density.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=display-density. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density.json

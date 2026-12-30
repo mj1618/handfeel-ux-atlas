@@ -3,7 +3,7 @@
 
 Everything you saved in one list, with today's price and a buy button on each row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most shops: people save a handful of things and come back to buy one
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn, name or sort; Price, stock and the button are in one glance per item; What cannot be bought is apart, but not lost
 - Costs: A heap after a year; Rivals are not next to each other; No sign of what each thing was for
 - Seen in: Etsy favourites, Amazon Lists, IKEA favourites
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/saved-list-with-add-to-basket.html (add `?state=empty`, `?state=signed-out`, `?state=many`, `?state=could-not-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/previews/saved-list-with-add-to-basket.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/previews/saved-list-with-add-to-basket-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/saved-items-pages/saved-list-with-add-to-basket.html (add `?state=empty`, `?state=signed-out`, `?state=many`, `?state=could-not-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/saved-items-pages/previews/saved-list-with-add-to-basket.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/saved-items-pages/previews/saved-list-with-add-to-basket-phone.jpg)
 
 ## Anatomy
 
@@ -81,20 +81,20 @@ One column: picture 88 px at the left, name, stock, price and difference beside 
 
 ## The same job elsewhere
 
-- phone: Rows with picture and price. Swipe left removes with Undo, swipe right puts it in the basket, and both are also buttons. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- tablet: The list at the left, the open product at the right instead of a drawer. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- phone: Rows with picture and price. Swipe left removes with Undo, swipe right puts it in the basket, and both are also buttons. See [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- tablet: The list at the left, the open product at the right instead of a drawer. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - watch: Only for the visit to the shop: saved items with their aisle, ticked off one by one.
-- tv: Films and series saved for later: a row of pictures on the home screen, OK plays, hold OK removes. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
+- tv: Films and series saved for later: a row of pictures on the home screen, OK plays, hold OK removes. See [List on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stacked-lists-on-tv/)
 - voice: "You saved 14 things. Three got cheaper. The Halden chair is 60 dollars less. Shall I put it in your basket?".
 - email: At most one reminder: what changed since the last visit, each with its own link.
 
 ## Also consider
 
-- [Named collections](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/named-collections.md): Saved things sit in lists you name, each shown as a card with four pictures.
-- [Price and stock watch list](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/price-and-stock-watch-list.md): Shows what each thing cost when saved and costs now, and tells you at your price.
-- [Purchased items list](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- Alternative to [Save for later in the cart](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/save-for-later.md) in Gifts, tips and other basket choices: Put a line below the cart. It stays there, out of the total, until you want it.
+- [Named collections](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/named-collections.md): Saved things sit in lists you name, each shown as a card with four pictures.
+- [Price and stock watch list](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/price-and-stock-watch-list.md): Shows what each thing cost when saved and costs now, and tells you at your price.
+- [Purchased items list](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Save for later in the cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/save-for-later.md) in Gifts, tips and other basket choices: Put a line below the cart. It stays there, out of the total, until you want it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Say how long you want to be away; get dates that use the fewest leave days and fit the team.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/leave.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: "I need ten days off some time this spring." People with free dates, and teams where requests are often turned down.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No guessing: every date shown has enough leave and enough people; Holidays and own days off are used, so ten days off can cost two; Few dates come back declined
 - Costs: Dates you already have in mind may not be in the list, even when they would fit; Everybody is steered to the same good weeks, so who asks first wins; Only good for whole stretches, not half days; Needs the team's leave and a minimum. Without them it is just a holiday calculator
 - Seen in: Annual Leave (iOS app), SmartCalculator leave optimizer
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/suggested-leave-dates.html (add `?state=two-weeks-in-summer`, `?state=nothing-fits`, `?state=too-few-people-shown`, `?state=requested`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/previews/suggested-leave-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/previews/suggested-leave-dates-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/suggested-leave-dates.html (add `?state=two-weeks-in-summer`, `?state=nothing-fits`, `?state=too-few-people-shown`, `?state=requested`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/suggested-leave-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/suggested-leave-dates-phone.jpg)
 
 ## Anatomy
 
@@ -81,10 +81,10 @@ Length on top, the two months beside each other. The strip takes the full width;
 
 ## Also consider
 
-- [Year calendar leave planner](https://mj1618.github.io/handfeel-ux-library/index/types/leave/year-calendar-leave-planner.md): The whole year on one page: drag over days, add several leaves, request them together.
-- [Leave request with balance](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-request-with-balance.md): A short form; beside it the days it costs, what is left, and who else is away.
-- [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
-- Alternative to [Leave balance over time](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-balance-over-time.md): A line shows the balance day by day: earned, taken, and what ends with the leave year.
+- [Year calendar leave planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/year-calendar-leave-planner.md): The whole year on one page: drag over days, add several leaves, request them together.
+- [Leave request with balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-request-with-balance.md): A short form; beside it the days it costs, what is left, and who else is away.
+- [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
+- Alternative to [Leave balance over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-balance-over-time.md): A line shows the balance day by day: earned, taken, and what ends with the leave year.
 
 ## Tested by agents, not by people
 

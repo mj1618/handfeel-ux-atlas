@@ -5,7 +5,7 @@ Keep robots out of a form without making people prove much.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: CAPTCHA, reCAPTCHA, hCaptcha, Turnstile, I am not a robot, I am human, verify you are human, human verification, bot protection, spam protection, anti-spam, challenge page, honeypot, proof of work.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Tick box: I am not a robot (`tick-box-check`)
 
 Press one box. It checks for a second, then shows a tick or a way on. Best for: Sign-up, contact and comment forms that need one visible step, and as the fallback of an invisible check. Avoid when: Most visits can be checked in the background, or the form is used by the same people every day.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/tick-box-check.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/tick-box-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/tick-box-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/tick-box-check.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/tick-box-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/tick-box-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/tick-box-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/tick-box-check.html)
 
 ### 2. Invisible check in the background (`unseen-check`)
 
 Nothing to do: the check runs while you type, and only a doubtful visit is asked. Best for: Every public form with many honest visitors: sign-up, contact, checkout, comments. Avoid when: You have to show an auditor or a visitor that everybody was checked, or you cannot say on the page what is measured.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/unseen-check.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/unseen-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/unseen-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/unseen-check.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/unseen-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/unseen-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/unseen-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/unseen-check.html)
 
 ### 3. Confirm by email (double opt-in) (`confirm-by-email`)
 
 No puzzle: the form is kept, and counts once you press the link we mailed you. Best for: New accounts, newsletters, bookings and comments, where a working address is needed anyway. Avoid when: The person has to go on at once, such as in a checkout, or the form does not ask for an address.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/confirm-by-email.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/confirm-by-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/confirm-by-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/confirm-by-email.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/confirm-by-email.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/confirm-by-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/confirm-by-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/confirm-by-email.html)
 
 ### 4. Full-page check before the site (`full-page-check`)
 
 A page of its own says "Checking" for 3 seconds, then takes you where you were going. Best for: A site under attack, pages that get scraped, ticket and sneaker sales. Avoid when: A single form gets spam. Check the form, not the whole visit.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/full-page-check.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/full-page-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/full-page-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/full-page-check.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/full-page-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/full-page-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/full-page-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/full-page-check.html)
 
 ### 5. Question: a small sum or a word (`simple-question`)
 
 One more field asks "What is 7 plus 4?" and takes the answer in figures or words. Best for: Contact and comment forms of small sites with a little spam and no outside service. Avoid when: Somebody attacks you on purpose, visitors speak many languages, or it guards a sign-in.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/simple-question.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/simple-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/simple-question-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/simple-question.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/simple-question.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/simple-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/simple-question-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/simple-question.html)
 
 ### 6. Picture CAPTCHA: pick the pictures (`picture-puzzle`)
 
 Pick every picture with a bicycle out of nine, or listen to numbers instead. Best for: The second step for a doubtful visit, where robots are worth stopping: free trials, tickets, vouchers. Avoid when: It would be shown to everybody, or in front of a sign-in without another way.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/picture-puzzle.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/picture-puzzle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/picture-puzzle-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/picture-puzzle.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/picture-puzzle.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/picture-puzzle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/picture-puzzle-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/picture-puzzle.html)
 
 ### 7. Slider CAPTCHA: push the piece into the gap (`slider-puzzle`)
 
 Drag a slider until the puzzle piece sits in the gap of the picture. Best for: The second step for a doubtful visit, mostly on phones, where one drag beats nine presses. Avoid when: Many visitors use a keyboard or a screen reader, or it guards a sign-in without another way.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/slider-puzzle.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/slider-puzzle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/slider-puzzle-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/slider-puzzle.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/slider-puzzle.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/slider-puzzle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/previews/slider-puzzle-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/bot-checks/slider-puzzle.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ Drag a slider until the puzzle piece sits in the gap of the picture. Best for: T
 
 ## Often used with it
 
-[Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md), [Sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages.md)
+[Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=bot-checks. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=bot-checks. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks.json

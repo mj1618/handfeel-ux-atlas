@@ -3,7 +3,7 @@
 
 Tickets about the same fault are linked, and one answer goes to all of them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Outages, wrong charges, a late courier: one cause and many people who write.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Ten or a thousand people get an answer in the time of one; Everybody hears the same facts; Each email still has the right name, order and amount; Later reports get the same answer with one press
 - Costs: A wrongly linked ticket gets a wrong answer; A mistake in the text reaches everybody; A second question in a ticket is easily lost; It is no inbox: no other tickets, no passing on. It needs one of the others around it
 - Seen in: Zendesk (problem and incident tickets), Intercom (tracker tickets)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/linked-incident-tickets.html (add `?state=suspected`, `?state=answered`, `?state=cannot-fill`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/linked-incident-tickets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/linked-incident-tickets-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/support-inboxes/linked-incident-tickets.html (add `?state=suspected`, `?state=answered`, `?state=cannot-fill`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/support-inboxes/previews/linked-incident-tickets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/support-inboxes/previews/linked-incident-tickets-phone.jpg)
 
 ## Anatomy
 
@@ -80,10 +80,10 @@ Two views with a switch: Answer, and "Tickets 10, 2 to check". The preview stand
 
 ## Also consider
 
-- [Ticket table for managers](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
-- [Service status pages](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
-- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
+- [Ticket table for managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
+- [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
 
 ## Tested by agents, not by people
 

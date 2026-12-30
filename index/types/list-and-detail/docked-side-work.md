@@ -3,7 +3,7 @@
 
 Small windows at the bottom edge stay open while you go from page to page.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md
 Rebuild it with the product's own components. 
 
 - Best for: Call notes and replies written while looking things up on other pages
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A draft stays open while you check a price or a date; Two jobs can be open side by side; Works on top of any page, no new layout
 - Costs: Windows cover the bottom right of the page; Small: not for long texts or many fields; Forgotten windows pile up; On a phone only one can be seen; The page under it still goes from list to item and back
 - Seen in: Salesforce (docked composer), Salesforce (docked utility bar)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/docked-side-work.html (add `?state=minimised`, `?state=two-open`, `?state=answered-meanwhile`, `?state=nothing-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/previews/docked-side-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/previews/docked-side-work-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/docked-side-work.html (add `?state=minimised`, `?state=two-open`, `?state=answered-meanwhile`, `?state=nothing-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/previews/docked-side-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/previews/docked-side-work-phone.jpg)
 
 ## Anatomy
 
@@ -80,20 +80,20 @@ A window fills the screen, and the phone's own Back minimises it. Minimised, all
 
 ## The same job elsewhere
 
-- phone: A bar at the bottom or a notification that brings the unfinished job back. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/)
-- tablet: A second app in a narrow window beside the first. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/)
+- phone: A bar at the bottom or a notification that brings the unfinished job back. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ux-atlas/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/peek-hold-notifications/)
+- tablet: A second app in a narrow window beside the first. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/foldable/offscreen-app-canvas/)
 - desktop: A small window that stays on top, such as the controls of a running call.
 - car: The call stays as one line at the edge of the map.
-- Equivalent to [Return to draft bar](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/return-to-draft-bar.md) in Breadcrumbs and page contents: Leave a half-filled form to fix something, and a bar takes you back to it.
+- Equivalent to [Return to draft bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/return-to-draft-bar.md) in Breadcrumbs and page contents: Leave a half-filled form to fix something, and a bar takes you back to it.
 
 ## Also consider
 
-- [Layout with right side panel](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
-- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
-- [Saving changes](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
-- Alternative to [Email compose window](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/email-compose-window.md) in Message composers: A window in the corner with To, Subject and text, while the page behind stays usable.
-- Alternative to [Ticket workspace with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/tickets-in-tabs.md) in Support inboxes and tickets: Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
+- [Layout with right side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
+- [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- Alternative to [Email compose window](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/email-compose-window.md) in Message composers: A window in the corner with To, Subject and text, while the page behind stays usable.
+- Alternative to [Ticket workspace with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/tickets-in-tabs.md) in Support inboxes and tickets: Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Orders without a van at the left, every van drawn with its pallets at the right. Choose an order and see where it fits.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Planning tomorrow for 3 to 30 vans with limits on pallets, weight, cold and promised times
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Weight, space and time are checked before the order is in the van; A van that cannot take it says why; The loading order comes with the plan
 - Costs: Every order needs a true weight and pallet count; Arrival times are estimates until the traffic is known; On a phone the effect on each van is words, not a drawing
 - Seen in: Dynamics 365, CartonCloud, Infor LN, Shipwell
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/load-planning-by-vehicle.html (add `?state=choosing`, `?state=van-open`, `?state=late`, `?state=all-planned`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/previews/load-planning-by-vehicle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/previews/load-planning-by-vehicle-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/load-planning-by-vehicle.html (add `?state=choosing`, `?state=van-open`, `?state=late`, `?state=all-planned`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/previews/load-planning-by-vehicle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/previews/load-planning-by-vehicle-phone.jpg)
 
 ## Anatomy
 
@@ -82,17 +82,17 @@ A switch between Orders and Vans. Pressing an order opens a sheet with all vans,
 
 ## The same job elsewhere
 
-- tablet: Orders at the left, vans at the right, dragged with a finger. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
-- panel: At the dock: the loading list of one van, in the order in which pallets go in. See [Checklist on a machine panel](https://mj1618.github.io/handfeel-ux-library/components/panel/task-lists-on-panel/component.json): Start a machine step by step: it ticks what it can sense, you confirm what only a person can see. [Demo](https://mj1618.github.io/handfeel-ux-library/components/panel/task-lists-on-panel/)
-- phone: Orders one by one, with the best van as the short swipe. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- tablet: Orders at the left, vans at the right, dragged with a finger. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/)
+- panel: At the dock: the loading list of one van, in the order in which pallets go in. See [Checklist on a machine panel](https://mj1618.github.io/handfeel-ux-atlas/components/panel/task-lists-on-panel/component.json): Start a machine step by step: it ticks what it can sense, you confirm what only a person can see. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/panel/task-lists-on-panel/)
+- phone: Orders one by one, with the best van as the short swipe. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 
 ## Also consider
 
-- [Dock door schedule](https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen/dock-door-schedule.md): Doors side by side by the hour, with a list of trucks that wait, are late or come next and one button for each.
-- [Week capacity grid](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
-- [Suggested staff and times](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
-- [Route planner with stops](https://mj1618.github.io/handfeel-ux-library/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
-- [Orders and dispatch](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling.md): Get every order packed, sent and settled on time, and notice the few that need a decision.
+- [Dock door schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/dock-door-schedule.md): Doors side by side by the hour, with a list of trucks that wait, are late or come next and one button for each.
+- [Week capacity grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
+- [Suggested staff and times](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
+- [Route planner with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
+- [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md): Get every order packed, sent and settled on time, and notice the few that need a decision.
 
 ## Tested by agents, not by people
 

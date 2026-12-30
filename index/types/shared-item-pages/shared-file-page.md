@@ -3,7 +3,7 @@
 
 The document is on the page at once. A slim bar says who shared it and has Download.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Documents, plans, reports, photos and folders that anybody with the link may read
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing between the link and the content; Sender, message and end date are one press away; Works the same for one file and for a folder
 - Costs: A forwarded link works for everybody; You learn how often it was opened, not by whom
 - Seen in: Dropbox, Notion (public pages)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/shared-file-page.html (add `?state=folder`, `?state=no-preview`, `?state=view-only`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/shared-file-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/shared-file-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/shared-file-page.html (add `?state=folder`, `?state=no-preview`, `?state=view-only`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/previews/shared-file-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/previews/shared-file-page-phone.jpg)
 
 ## Anatomy
 
@@ -77,9 +77,9 @@ The bar keeps name, sender and the menu. Page number and a filled Download sit i
 
 ## Also consider
 
-- [Download page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/download-page.md): A list of files with their sizes, and one button that takes them all.
-- [Password-protected page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/password-protected-page.md): Says what it is and who sent it, then asks for the one password they gave you.
-- [File preview with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
-- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
-- Alternative to [View first, sign in to comment](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/view-then-sign-in-to-comment.md): Read everything freely. Only posting a comment asks who you are, and your words are kept.
-- Alternative to [Make a copy page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/make-a-copy-page.md): Read the original, then put your own copy in your account and change that.
+- [Download page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/download-page.md): A list of files with their sizes, and one button that takes them all.
+- [Password-protected page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/password-protected-page.md): Says what it is and who sent it, then asks for the one password they gave you.
+- [File preview with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
+- Alternative to [View first, sign in to comment](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/view-then-sign-in-to-comment.md): Read everything freely. Only posting a comment asks who you are, and your words are kept.
+- Alternative to [Make a copy page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/make-a-copy-page.md): Read the original, then put your own copy in your account and change that.

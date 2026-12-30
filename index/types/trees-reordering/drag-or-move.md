@@ -3,7 +3,7 @@
 
 Drag a row by its handle, or press the arrows to move it up or down.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to about 30 things whose order people decide: products on a page, steps, columns, questions, photos
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known by everybody, the result is seen while moving; Works with a mouse, a finger, single presses and the keyboard; Undo makes trying safe
 - Costs: Far moves are slow: scrolling while holding, or many presses; One row at a time; Every new item has to be put in place by hand
 - Seen in: Shopify collections, Atlassian Design, Adobe Commerce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/drag-or-move.html (add `?state=lifted`, `?state=by-keyboard`, `?state=moved`, `?state=not-saved`, `?state=sorted-by-rule`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/drag-or-move.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/drag-or-move-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/drag-or-move.html (add `?state=lifted`, `?state=by-keyboard`, `?state=moved`, `?state=not-saved`, `?state=sorted-by-rule`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/previews/drag-or-move.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/trees-reordering/previews/drag-or-move-phone.jpg)
 
 ## Anatomy
 
@@ -85,23 +85,23 @@ Handle with a 44 px target at the left, number, name, price and the more button;
 
 ## The same job elsewhere
 
-- phone: New things are dropped straight into their place; for the order itself the same handle and menu. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/)
-- tablet: Hold one with a finger and tap more to carry a pile. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
+- phone: New things are dropped straight into their place; for the order itself the same handle and menu. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-atlas/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/drag-to-place-add-button/)
+- tablet: Hold one with a finger and tap more to carry a pile. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/)
 - watch: Choose a row, then turn the crown to move it, tap to set it down.
 - tv: Press and hold on a tile, move it with the arrows, press again.
 - terminal: J and K move the marked line down and up.
-- Equivalent to [Transfer list](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
+- Equivalent to [Transfer list](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
 
 ## Also consider
 
-- [Numbered position input](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/type-the-position.md): Every row has its number in a field. Type another number to send it there.
-- [Pin to top, sort the rest](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pin-and-sort-the-rest.md): Pin a few items at the top in your own order. A rule sorts everything below.
-- [Select rows, then click where they go](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-up-and-place.md): Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
-- [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/nested-drag.md): Drag up or down to change the order, and right to put a row inside the one above.
-- [Customizable sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
-- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
-- Alternative to [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/drag-and-drop-builder.md) in Form and field builders: Drag questions from the left onto the real form, and set the chosen one at the right.
-- Alternative to [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/course-outline.md) in Course builders: Sections and lessons in one list. Type to add, drag to move, publish what is ready.
+- [Numbered position input](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/type-the-position.md): Every row has its number in a field. Type another number to send it there.
+- [Pin to top, sort the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pin-and-sort-the-rest.md): Pin a few items at the top in your own order. A rule sorts everything below.
+- [Select rows, then click where they go](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pick-up-and-place.md): Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
+- [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/nested-drag.md): Drag up or down to change the order, and right to put a row inside the one above.
+- [Customizable sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- Alternative to [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/drag-and-drop-builder.md) in Form and field builders: Drag questions from the left onto the real form, and set the chosen one at the right.
+- Alternative to [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-outline.md) in Course builders: Sections and lessons in one list. Type to add, drag to move, publish what is ready.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Set fee steps by time before, and a card or deposit. Beside it stands what clients will read.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any booking product where the business makes its own rules: salons, clinics, studios, rentals, restaurants.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The owner reads the policy as the client will, with dates and dollars; Finds rules that contradict each other; Says when a deposit does not cover the fee
 - Costs: More to understand than a list of ready policies; Free steps allow harsh rules
 - Seen in: Square, Fresha, ABC Glofox
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/cancellation-policy-editor.html (add `?state=deposit`, `?state=simple`, `?state=free-always`, `?state=steps-out-of-order`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/cancellation-policy-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/cancellation-policy-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/cancellation-policy-editor.html (add `?state=deposit`, `?state=simple`, `?state=free-always`, `?state=steps-out-of-order`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/previews/cancellation-policy-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/previews/cancellation-policy-editor-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ One column. Each step puts its part under the time. What clients see comes after
 
 ## Also consider
 
-- [Card on file, charged only for a no-show](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/card-on-file.md): Pay nothing today. A bar with real dates shows what a late cancel costs, then you leave a card.
-- [Booking rules with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/rules-with-preview.md) in Opening hours and booking rules: Change notice, gaps or limits and see at once which times patients lose or gain.
-- [Bookable services](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/bookable-services.md) in Opening hours and booking rules: A list of what people can book, each with length, price and a switch, beside what customers see.
-- [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- [Card on file, charged only for a no-show](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/card-on-file.md): Pay nothing today. A bar with real dates shows what a late cancel costs, then you leave a card.
+- [Booking rules with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/rules-with-preview.md) in Opening hours and booking rules: Change notice, gaps or limits and see at once which times patients lose or gain.
+- [Bookable services](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/bookable-services.md) in Opening hours and booking rules: A list of what people can book, each with length, price and a switch, beside what customers see.
+- [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.

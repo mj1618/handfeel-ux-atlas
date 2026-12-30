@@ -3,7 +3,7 @@
 
 All products show at once; a strip of subcategories above them narrows the grid in place.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fashion and home shops with up to a few hundred products per category, mostly on phones.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No page between menu and products; Changing from duvets to pillows takes one press; Made from the product data, nothing to write
 - Costs: A mixed grid says little about the range; Long names do not fit in a chip; The ninth chip is off the screen on a phone
 - Seen in: IKEA (a few picks, then all 481 products on the page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/subcategory-chips.html (add `?state=one-kind`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/subcategory-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/subcategory-chips-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/subcategory-chips.html (add `?state=one-kind`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/subcategory-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/subcategory-chips-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ The strip scrolls sideways with the fourth chip cut off. Two products across. So
 
 ## Also consider
 
-- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Category page with subcategory tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/subcategory-tiles.md): A picture tile for each subcategory, View all beside the title, and a few products below.
-- [Menu with sticky categories](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
-- Alternative to [Category page with a product row per subcategory](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/shelves-per-subcategory.md): One row of products for each subcategory, each with See all, and a bar that jumps to a row.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Category page with subcategory tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/subcategory-tiles.md): A picture tile for each subcategory, View all beside the title, and a few products below.
+- [Menu with sticky categories](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
+- Alternative to [Category page with a product row per subcategory](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/shelves-per-subcategory.md): One row of products for each subcategory, each with See all, and a bar that jumps to a row.

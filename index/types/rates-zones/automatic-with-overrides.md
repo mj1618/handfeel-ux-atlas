@@ -3,7 +3,7 @@
 
 Say where you are registered; the tax rates fill themselves in, and you add only exceptions.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
 Rebuild it with the product's own components. 
 
 - Best for: Sales tax, VAT and GST in shops, invoicing and subscriptions that sell in more than one country.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody types or updates a tax rate; Exceptions stand out, with the automatic rate beside them; Two taxes on one line need no set-up
 - Costs: You depend on a paid or maintained source of rates, and correct it one product group at a time; People may read it as advice on whether to register; An old override quietly hides a new automatic rate
 - Seen in: Shopify, Stripe Tax
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/automatic-with-overrides.html (add `?state=two-taxes`, `?state=adding`, `?state=start-collecting`, `?state=override-not-needed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/previews/automatic-with-overrides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/previews/automatic-with-overrides-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/rates-zones/automatic-with-overrides.html (add `?state=two-taxes`, `?state=adding`, `?state=start-collecting`, `?state=override-not-needed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/rates-zones/previews/automatic-with-overrides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/rates-zones/previews/automatic-with-overrides-phone.jpg)
 
 ## Anatomy
 
@@ -77,15 +77,15 @@ Rows keep country and rate on one line, with the number of overrides below. The 
 ## The same job elsewhere
 
 - phone: The same rows, one country open at a time.
-- tablet: Countries on the left, the open one on the right. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- tablet: Countries on the left, the open one on the right. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - kiosk: A till only shows the tax it applied on the receipt; rates are set elsewhere.
 - voice: “Do we charge tax on books in the UK?” is answered with the rate and whether it is an override.
 
 ## Also consider
 
-- [Effective-dated rates](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/from-a-date.md): Every rate is a line in time: plan the next one now, and old orders keep theirs.
-- [Zones with rates](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/places-with-rates.md): Countries are grouped into zones, each with its prices; places in no zone are listed last.
-- Alternative to [Branch comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/branch-comparison-table.md) in Organisation and branch settings: Settings down the side, branches across. Shaded cells differ from the main setting.
+- [Effective-dated rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/from-a-date.md): Every rate is a line in time: plan the next one now, and old orders keep theirs.
+- [Zones with rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/places-with-rates.md): Countries are grouped into zones, each with its prices; places in no zone are listed last.
+- Alternative to [Branch comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/branch-comparison-table.md) in Organisation and branch settings: Settings down the side, branches across. Shaded cells differ from the main setting.
 
 ## Tested by agents, not by people
 

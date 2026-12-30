@@ -3,7 +3,7 @@
 
 Five stars in a row. Press one to give your score, press another to change it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ratings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: One score inside a form, and the average shown on products, people and places
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known by everybody; One press, small, fits in a form or a table row; The same stars show the average
 - Costs: No reason for the score; Most scores land on 5 or 1, so averages sit close together; People disagree on what 3 means unless a word says it
 - Seen in: WooCommerce, ServiceM8, Mantine and Ant Design, as a ready component, W3C example of a rating radio group
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/star-rating.html (add `?state=chosen`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/star-rating.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/star-rating-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/star-rating.html (add `?state=chosen`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/star-rating.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/star-rating-phone.jpg)
 
 ## Anatomy
 
@@ -86,13 +86,13 @@ The same row: five targets of 44 px fit in 220 px. There is no hover, so the wor
 
 ## Also consider
 
-- [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
-- [Was this helpful](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/helpful-or-not.md): Yes and No under the content. Only No opens a short question.
-- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
-- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
-- Alternative to [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/reviews-with-spread.md): The average, a bar for each star, and the reviews. Press a bar to read only those.
-- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/agree-or-disagree-scale.md) in Radio groups and choice cards: One statement and a row of points from Strongly disagree to Strongly agree. Press one.
-- Alternative to [Multi-criteria rating](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/several-qualities.md): A short table: rate each named quality from 1 to 5, or say you are not sure.
+- [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
+- [Was this helpful](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/helpful-or-not.md): Yes and No under the content. Only No opens a short question.
+- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- Alternative to [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/reviews-with-spread.md): The average, a bar for each star, and the reviews. Press a bar to read only those.
+- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/agree-or-disagree-scale.md) in Radio groups and choice cards: One statement and a row of points from Strongly disagree to Strongly agree. Press one.
+- Alternative to [Multi-criteria rating](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/several-qualities.md): A short table: rate each named quality from 1 to 5, or say you are not sure.
 
 ## Tested by agents, not by people
 

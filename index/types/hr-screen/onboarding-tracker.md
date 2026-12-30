@@ -3,7 +3,7 @@
 
 A column per new starter, a row per task. The head of each column says if the person can start.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: HR with 2 to 8 people starting in the same weeks, and tasks spread over several departments
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: What stops somebody from starting is said at the top; The same task is compared across all starters; Dates set themselves from the first day
 - Costs: More than about 8 starters need sideways scrolling; The starter does not see this page and needs a list of their own
 - Seen in: Workable, Gusto
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/onboarding-tracker.html (add `?state=only-open`, `?state=all-on-track`, `?state=no-starters`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/previews/onboarding-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/previews/onboarding-tracker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/hr-screen/onboarding-tracker.html (add `?state=only-open`, `?state=all-on-track`, `?state=no-starters`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/hr-screen/previews/onboarding-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/hr-screen/previews/onboarding-tracker-phone.jpg)
 
 ## Anatomy
 
@@ -76,13 +76,13 @@ One starter at a time. Names are tabs on top, with a red number for late tasks. 
 
 ## The same job elsewhere
 
-- phone: One starter per tab. The starter gets their own part as a short list. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
+- phone: One starter per tab. The starter gets their own part as a short list. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/)
 - email: Each owner gets only their own tasks for the week, with a “Done” link in the message.
-- watch: For a team lead on the first day: tour, fire exits, introduce the buddy. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
+- watch: For a team lead on the first day: tour, fire exits, introduce the buddy. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/)
 
 ## Also consider
 
-- [Checklist grid](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
-- [Shared onboarding plan](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
-- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/musts-then-extras.md) in Setup checklists: Three required steps, then “You can start now”, with the optional ones kept quiet below.
-- [Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- [Checklist grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
+- [Shared onboarding plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
+- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/musts-then-extras.md) in Setup checklists: Three required steps, then “You can start now”, with the optional ones kept quiet below.
+- [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.

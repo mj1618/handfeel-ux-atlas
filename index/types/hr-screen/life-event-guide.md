@@ -3,7 +3,7 @@
 
 Say what is changing, such as a baby or a move. Get every date and form in one private plan.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Events that touch leave, pay, papers and several people at once
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People start from what happened, not from a form’s name; Dates can be tried out before anybody knows; It is clear who is told what
 - Costs: Every event needs its rules written and kept up to date; Used rarely, so it must be easy to find from search and from the profile
 - Seen in: Workday, Boston University, William & Mary
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/life-event-guide.html (add `?state=shared`, `?state=moving-house`, `?state=short-notice`, `?state=nothing-chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/previews/life-event-guide.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/previews/life-event-guide-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/hr-screen/life-event-guide.html (add `?state=shared`, `?state=moving-house`, `?state=short-notice`, `?state=nothing-chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/hr-screen/previews/life-event-guide.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/hr-screen/previews/life-event-guide-phone.jpg)
 
 ## Anatomy
 
@@ -84,7 +84,7 @@ The list of events is the first page, the plan the second with a way back. Facts
 
 ## Also consider
 
-- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Leave request with balance](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-request-with-balance.md) in Leave and absence: A short form; beside it the days it costs, what is left, and who else is away.
-- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Leave request with balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-request-with-balance.md) in Leave and absence: A short form; beside it the days it costs, what is left, and who else is away.
+- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.

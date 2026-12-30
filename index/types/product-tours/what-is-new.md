@@ -3,7 +3,7 @@
 
 A count in the top bar opens a short dated list of changes, each with Try it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-tours.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that change every few weeks and are used every day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Interrupts nobody; All changes in one place, also later; From reading to trying in one press
 - Costs: Many people never open it; Needs somebody who writes it; One more count competing for attention
 - Seen in: DelightChat, AdRoll, GitLab
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/what-is-new.html (add `?state=unread`, `?state=older-news`, `?state=nothing-new`, `?state=did-not-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/what-is-new.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/what-is-new-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/what-is-new.html (add `?state=unread`, `?state=older-news`, `?state=nothing-new`, `?state=did-not-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/previews/what-is-new.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/previews/what-is-new-phone.jpg)
 
 ## Anatomy
 
@@ -80,8 +80,8 @@ A gift icon with the count in the top bar. The panel comes up as a sheet of up t
 
 ## Also consider
 
-- [Changelog stream by date](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
-- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
-- [Hotspots on new features](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/hotspot.md): A small dot marks something new; press the dot to read what it does.
-- [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/announcement-dialog.md): One big piece of news in the middle of the screen, with a picture and one button.
-- [Dismissible announcement bar](https://mj1618.github.io/handfeel-ux-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
+- [Changelog stream by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
+- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- [Hotspots on new features](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/hotspot.md): A small dot marks something new; press the dot to read what it does.
+- [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/announcement-dialog.md): One big piece of news in the middle of the screen, with a picture and one button.
+- [Dismissible announcement bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.

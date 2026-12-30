@@ -3,7 +3,7 @@
 
 The full text is on the page with its main points on top. Accept works once you reach the end.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Staff rules, contracts, medical and financial services, software for whole companies
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The text was in front of the person: strong proof; The main points are read by most; Declining is a real answer
 - Costs: Slow, and scrolling is not reading; Must work with keyboard, zoom and screen readers; Long text on a phone is tiring
 - Seen in: Microsoft Entra terms of use (must be opened first), Clickwrap installers of desktop software (Wikipedia)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/read-then-accept.html (add `?state=at-the-end`, `?state=accepted`, `?state=declined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/read-then-accept.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/read-then-accept-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/read-then-accept.html (add `?state=at-the-end`, `?state=accepted`, `?state=declined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/read-then-accept.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/read-then-accept-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ No frame: the page itself scrolls, and the foot with progress, Decline and Accep
 
 ## Also consider
 
-- [Terms checkbox](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/terms-checkbox.md): One empty box with links to the text. If it is forgotten, the error says what is missing.
-- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
-- [Type your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/type-signature.md) in Signature fields: Type your name and see it as a signature. Choose a style if you like.
-- Alternative to [Consent form with signature](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.
+- [Terms checkbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/terms-checkbox.md): One empty box with links to the text. If it is forgotten, the error says what is missing.
+- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
+- [Type your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/type-signature.md) in Signature fields: Type your name and see it as a signature. Choose a style if you like.
+- Alternative to [Consent form with signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.

@@ -3,7 +3,7 @@
 
 Tick the features you want and watch the total add up.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with modules that only some customers need, such as payroll, payments or a second location.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People pay for what they use and can see why the total is what it is; Adding one thing later is a small step, not a jump to a higher plan; The same page works for buying and for changing
 - Costs: More decisions than picking one of three; Easy to end up dearer than a plan would have been, so watch the total; Add-ons that need each other must be handled; The bill grows with every line, so on a wide screen the button under it moves down
 - Seen in: Tremor Blocks: add-ons with a price and activation, Intercom: add-ons next to the plan
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/base-plus-add-ons.html (add `?state=nothing-added`, `?state=needs-another`, `?state=change`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/previews/base-plus-add-ons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/previews/base-plus-add-ons-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/base-plus-add-ons.html (add `?state=nothing-added`, `?state=needs-another`, `?state=change`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/base-plus-add-ons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/base-plus-add-ons-phone.jpg)
 
 ## Anatomy
 
@@ -84,11 +84,11 @@ One column with the bill at the end. A bar at the bottom shows the number of ext
 
 ## Also consider
 
-- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
-- [Pricing calculator](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/say-how-much-you-use.md): Enter your team size and see the cheapest plan and its full price.
-- [Plan change with proration](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/change-with-the-sum.md): Pick another plan and see what you pay today, what you pay next and what you lose.
-- Alternative to [Service packages](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/packages-section.md) in Services sections and pages: Two to four fixed bundles side by side, each with its price and all that is in it.
-- Alternative to [One pick per need, with total](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/one-pick-per-need.md) in Saved items and wish list pages: Saved things sort themselves by need; pick one of each and see the total.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
+- [Pricing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/say-how-much-you-use.md): Enter your team size and see the cheapest plan and its full price.
+- [Plan change with proration](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/change-with-the-sum.md): Pick another plan and see what you pay today, what you pay next and what you lose.
+- Alternative to [Service packages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/packages-section.md) in Services sections and pages: Two to four fixed bundles side by side, each with its price and all that is in it.
+- Alternative to [One pick per need, with total](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/one-pick-per-need.md) in Saved items and wish list pages: Saved things sort themselves by need; pick one of each and see the total.
 
 ## Tested by agents, not by people
 

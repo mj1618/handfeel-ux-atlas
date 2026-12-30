@@ -3,17 +3,17 @@
 
 Paste codes and new values in any order, and each value finds its own row.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Tables put pasted values down by position; updating by code needs a file import or a separate tool. Closest: Adobe’s campaign view takes pasted rows into an input box and finds items by numeric ID, and Google Ads Editor imports pasted text as proposed changes. New: an ordinary paste is recognised by code or name and laid over the same table as old and new, with doubts asked on the spot. It fails when codes are reused or names are vague, so only exact matches go through by themselves.
+A new idea of this atlas, not seen in a product yet. Tables put pasted values down by position; updating by code needs a file import or a separate tool. Closest: Adobe’s campaign view takes pasted rows into an input box and finds items by numeric ID, and Google Ads Editor imports pasted text as proposed changes. New: an ordinary paste is recognised by code or name and laid over the same table as old and new, with doubts asked on the spot. It fails when codes are reused or names are vague, so only exact matches go through by themselves.
 
 - Best for: Price lists, stock counts and rates that arrive as a spreadsheet or email with codes, about 5 to 500 rows at a time.
 - Avoid when: The records have no code and no unique name, the list creates new records, or it has thousands of rows (use a file import).
 - Gains: A missing or extra line shifts nothing; Old and new stand side by side in the table before anything is written; No file, no template and no column set-up for 30 prices; Unknown rows are named, so they can go back to the sender
 - Costs: Needs a code or name that is unique, and lists often have their own; One more step than a plain paste, even when the order was right; A wrong code that exists still changes the wrong product: only old and new show it; The person has to notice which kind of paste is taking place; On a phone the list has to be pasted into a box first
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/paste-and-match.html (add `?state=untouched`, `?state=by-name`, `?state=by-position`, `?state=changed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/paste-and-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/paste-and-match-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/paste-and-match.html (add `?state=untouched`, `?state=by-name`, `?state=by-position`, `?state=changed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/paste-and-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/paste-and-match-phone.jpg)
 
 ## Anatomy
 
@@ -99,18 +99,18 @@ A table has no paste key there, so "Paste a list" opens a box; the result comes 
 
 ## The same job elsewhere
 
-- phone: A box to paste into, then a card for each product with old and new. See [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
+- phone: A box to paste into, then a card for each product with old and new. See [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
 - tablet: The same table with a finger: Paste a list on top, questions with large buttons.
 - desktop: The same in a native window; Paste and Match stands in the Edit menu beside Paste.
 - terminal: A command reads the list from the clipboard, prints old and new with the unknown codes, and writes after a yes.
 
 ## Also consider
 
-- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/like-a-spreadsheet.md): Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
-- [Batch edits with review](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/change-now-apply-later.md): Changes are collected and marked, reviewed as old and new, then applied together.
-- [Paste a list to select rows](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/paste-a-list.md) in Bulk actions: Paste order numbers from an email: matching rows are ticked, missing ones are named.
-- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md): Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- [Batch edits with review](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/change-now-apply-later.md): Changes are collected and marked, reviewed as old and new, then applied together.
+- [Paste a list to select rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/paste-a-list.md) in Bulk actions: Paste order numbers from an email: matching rows are ticked, missing ones are named.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 
 ## Tested by agents, not by people
 

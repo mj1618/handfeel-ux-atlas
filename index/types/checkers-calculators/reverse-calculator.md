@@ -3,7 +3,7 @@
 
 Type the result you can live with and see which inputs would get you there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: A fixed budget or date: what can I buy for $3,400 a month, how much must I save, when must I start.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Starts from what people know: their limit; No trial and error to hit an amount; Shows which way out is realistic and which is not
 - Costs: Changes one input at a time; mixing takes a few rounds; People can miss that the figures stand for themselves, not together; Some answers do not exist, and each needs its own words
 - Seen in: NerdWallet (affordability), Investor.gov, Microsoft Excel (Goal Seek)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/reverse-calculator.html (add `?state=fits`, `?state=room-to-spare`, `?state=out-of-reach`, `?state=too-low`, `?state=shorter-loan`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/reverse-calculator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/reverse-calculator-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/reverse-calculator.html (add `?state=fits`, `?state=room-to-spare`, `?state=out-of-reach`, `?state=too-low`, `?state=shorter-loan`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/reverse-calculator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/reverse-calculator-phone.jpg)
 
 ## Anatomy
 
@@ -81,10 +81,10 @@ The panel comes first, with the field at full width. Each input is a block: name
 
 ## Also consider
 
-- [Quote that fits a budget](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/fit-to-budget.md) in Quotes and approvals by customers: Type what you can spend, and see which lines change and what you give up.
-- [Affordability check](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/affordability-check.md) in Budgets and cash forecasts: Type what something costs; it says yes, no, or the first day you can pay for it.
-- [Calculator with live result](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/calculator-with-live-result.md): Fields start with typical values; the answer beside them changes as you type or drag.
-- [Compare two scenarios](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/scenario-comparison.md): Keep one case, change something in the other, and read the difference between them.
+- [Quote that fits a budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/fit-to-budget.md) in Quotes and approvals by customers: Type what you can spend, and see which lines change and what you give up.
+- [Affordability check](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/affordability-check.md) in Budgets and cash forecasts: Type what something costs; it says yes, no, or the first day you can pay for it.
+- [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md): Fields start with typical values; the answer beside them changes as you type or drag.
+- [Compare two scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/scenario-comparison.md): Keep one case, change something in the other, and read the difference between them.
 
 ## Tested by agents, not by people
 

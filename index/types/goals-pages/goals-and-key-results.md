@@ -3,7 +3,7 @@
 
 Each goal lists its measured results: from, to, now, and whether it is on track.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A company or team with three to seven goals for a quarter or half-year, looked at every two weeks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The number itself is on the page, not only a percentage; A mark for today shows who is behind without a calculation; Checking in takes one figure, one choice and one sentence; Only what is behind has colour
 - Costs: Goes stale when nobody checks in; The link between goals of different teams is not visible; Long once there are more than about 15 results
 - Seen in: GitLab, Linear
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/goals-and-key-results.html (add `?state=check-in`, `?state=needs-attention`, `?state=open-result`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/goals-and-key-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/goals-and-key-results-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/goals-and-key-results.html (add `?state=check-in`, `?state=needs-attention`, `?state=open-result`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goals-and-key-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goals-and-key-results-phone.jpg)
 
 ## Anatomy
 
@@ -79,11 +79,11 @@ One column. Name and number share the first line, the bar runs over the full wid
 ## The same job elsewhere
 
 - phone: The list as cards, and a notice on the day a check-in is due that opens the number field.
-- tv: One result per screen in turn, with the number and the line for today. See [Trend chart on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/trend-charts-on-tv/component.json): See from across the room how far ahead or behind the year is, with two climbing lines and one sentence. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trend-charts-on-tv/)
-- desktop: A scorecard for figures the system measures itself, worst first, without check-ins. See [Goals scorecard](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- tv: One result per screen in turn, with the number and the line for today. See [Trend chart on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trend-charts-on-tv/component.json): See from across the room how far ahead or behind the year is, with two climbing lines and one sentence. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trend-charts-on-tv/)
+- desktop: A scorecard for figures the system measures itself, worst first, without check-ins. See [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 
 ## Also consider
 
-- [Goal tree from company to person](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/goal-tree.md): Goals as an indented table: open a company goal to see the teams and people below it.
-- [Goals and OKR tracker](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/goals-and-how-they-go.md) in Gantt charts, roadmaps and goals: Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
-- [Goals scorecard](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- [Goal tree from company to person](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goal-tree.md): Goals as an indented table: open a company goal to see the teams and people below it.
+- [Goals and OKR tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/goals-and-how-they-go.md) in Gantt charts, roadmaps and goals: Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
+- [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.

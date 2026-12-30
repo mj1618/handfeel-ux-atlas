@@ -3,7 +3,7 @@
 
 “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work on the move: site visits, stock counts, deliveries, tills, notes on a phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Work goes on without a signal; People see what is safe and what has not left yet; A refused change can be repaired instead of lost
 - Costs: The most work: storage, order, repeats, refusals; Others do not see your changes until you are back; Old changes can clash with newer ones
 - Seen in: Gmail: an Outbox for messages written offline, Notion: an indicator that confirms the sync, Square: payments taken offline and processed later
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/waiting-to-send.html (add `?state=sending`, `?state=one-refused`, `?state=all-sent`, `?state=online`, `?state=nothing-waiting`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/waiting-to-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/waiting-to-send-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/waiting-to-send.html (add `?state=sending`, `?state=one-refused`, `?state=all-sent`, `?state=online`, `?state=nothing-waiting`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/waiting-to-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/waiting-to-send-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ The same line under the title, full width. In the rows only Undo stays at the en
 ## The same job elsewhere
 
 - phone: Made for the phone: the same line, plus a system notification if changes wait for more than a day.
-- tablet: The till counts sales kept on the device and warns before the time limit for cards. See [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale.md): Ring up a sale for the person at the counter, take the money, and close the cash drawer.
+- tablet: The till counts sales kept on the device and warns before the time limit for cards. See [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md): Ring up a sale for the person at the counter, take the money, and close the cash drawer.
 - watch: One small clock on the thing you ticked. The phone sends it later.
 - car: Say it once: “I will send it when there is a signal.”.
-- Equivalent to [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
-- Equivalent to [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
+- Equivalent to [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
+- Equivalent to [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
 
 ## Also consider
 
-- [Offline banner](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/offline-banner.md): A line at the top says you are offline, what still works, and when it tries again.
-- [Optimistic update](https://mj1618.github.io/handfeel-ux-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
-- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
-- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
-- Alternative to [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- [Offline banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/offline-banner.md): A line at the top says you are offline, what still works, and when it tries again.
+- [Optimistic update](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- Alternative to [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.

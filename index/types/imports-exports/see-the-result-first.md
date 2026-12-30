@@ -3,7 +3,7 @@
 
 See the finished list before saving, with new, changed and troubled rows marked.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: People who fear breaking the list they have, and files that update existing records.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One screen, no steps; Old and new value side by side before anything changes; A wrong column is easy to see among real rows
 - Costs: Wide tables need room; A wrong guess fills the table with errors at first; On a phone, columns are behind a button, not at the headings; With hundreds of changed rows, a repeated mistake is easy to miss
 - Seen in: Pipedrive, Twenty
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/see-the-result-first.html (add `?state=problems`, `?state=choose`, `?state=done`, `?state=same-file`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/see-the-result-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/see-the-result-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/imports-exports/see-the-result-first.html (add `?state=problems`, `?state=choose`, `?state=done`, `?state=same-file`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/imports-exports/previews/see-the-result-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/imports-exports/previews/see-the-result-first-phone.jpg)
 
 ## Anatomy
 
@@ -88,13 +88,13 @@ Rows become cards: name, company, email and phone, then the rest on one line. Wr
 
 ## Also consider
 
-- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- [Review changes by kind](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/changes-by-kind.md): Changes to records you already have are grouped by kind; tick the kinds to save.
-- [Sample record mapping](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/sample-record-mapping.md): Check three finished records and fix what is wrong; all rows follow.
-- [Batch edits with review](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
-- Alternative to [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- Alternative to [Bulk edit form](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
-- Alternative to [Import result page](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/what-came-in.md): See how many rows were added, updated, skipped or left out, open each list, or undo it all.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Review changes by kind](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/changes-by-kind.md): Changes to records you already have are grouped by kind; tick the kinds to save.
+- [Sample record mapping](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/sample-record-mapping.md): Check three finished records and fix what is wrong; all rows follow.
+- [Batch edits with review](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
+- Alternative to [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- Alternative to [Bulk edit form](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+- Alternative to [Import result page](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/what-came-in.md): See how many rows were added, updated, skipped or left out, open each list, or undo it all.
 
 ## Tested by agents, not by people
 

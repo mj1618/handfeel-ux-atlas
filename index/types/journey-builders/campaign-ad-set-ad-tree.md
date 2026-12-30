@@ -3,7 +3,7 @@
 
 Campaigns hold ad sets, ad sets hold ads; choose one in the tree and edit it beside.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Specialists who compare audiences and ads, with a budget to share between them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what belongs to what, with switches at each level; Duplicating an audience or an ad takes a second; Changes wait in one list and are published together
 - Costs: Three words to learn: campaign, ad set, ad; A switch above can stop everything below it; Hard to use on a phone
 - Seen in: LinkedIn, Google Ads, HighLevel
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/campaign-ad-set-ad-tree.html (add `?state=ad-open`, `?state=set-budgets`, `?state=changes`, `?state=new`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/previews/campaign-ad-set-ad-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/previews/campaign-ad-set-ad-tree-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/campaign-ad-set-ad-tree.html (add `?state=ad-open`, `?state=set-budgets`, `?state=changes`, `?state=new`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/previews/campaign-ad-set-ad-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/journey-builders/previews/campaign-ad-set-ad-tree-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ The tree fills the screen. A row opens its settings as a page with Back. Publish
 
 ## Also consider
 
-- [Ad campaign on one page](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/ad-campaign-one-page.md): Goal, people, budget and ad on one page, with the ad and an estimate beside them.
-- [Nested AND/OR groups](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/nested-groups.md) in Rule and condition builders: Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
-- [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
+- [Ad campaign on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/ad-campaign-one-page.md): Goal, people, budget and ad on one page, with the ad and an estimate beside them.
+- [Nested AND/OR groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/nested-groups.md) in Rule and condition builders: Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
+- [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.

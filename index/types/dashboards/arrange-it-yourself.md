@@ -3,7 +3,7 @@
 
 Add, move, resize and remove widgets until the dashboard suits you.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: Different roles in one product, and people who have it open all day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One page serves many roles; People keep what they use and drop the rest; New widgets can be added without a redesign
 - Costs: Most people never change it, so the default still has to be right; Colleagues see different pages, which makes help harder; Dragging, sizes, phone order and undo are a lot to build; A widget says that a number moved. The reason is on another page
 - Seen in: Azure portal, Grafana
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/arrange-it-yourself.html (add `?state=editing`, `?state=adding`, `?state=reset`, `?state=empty`, `?state=no-access`, `?state=part-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/arrange-it-yourself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/arrange-it-yourself-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/arrange-it-yourself.html (add `?state=editing`, `?state=adding`, `?state=reset`, `?state=empty`, `?state=no-access`, `?state=part-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/previews/arrange-it-yourself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/previews/arrange-it-yourself-phone.jpg)
 
 ## Anatomy
 
@@ -77,19 +77,19 @@ Two columns for small widgets, one for all others. Customising becomes a plain l
 
 ## The same job elsewhere
 
-- phone: Pull a widget’s corner and it changes to the next layout that fits. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/)
-- phone: Drag the add button to the place where the new thing should go. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/)
+- phone: Pull a widget’s corner and it changes to the next layout that fits. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ux-atlas/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/breakpoint-widget-resizer/)
+- phone: Drag the add button to the place where the new thing should go. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-atlas/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/drag-to-place-add-button/)
 - tablet: The same grid, two columns upright. Long press lifts a block, a second finger scrolls.
 - watch: A list of small widgets in an order that is set on the phone.
 
 ## Also consider
 
-- [Dashboard with tabs by area](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/dashboard-with-tabs-by-area.md): One tab per area, such as Money or Teachers, under one shared period.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
-- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/choose-the-parts.md) in Report builders: Pick a measure, a split and filters in a side panel; the chart follows at once.
-- Alternative to [Widget home](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/widget-home.md) in App home pages: Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
-- Alternative to [Chart card with title and menu](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/card-with-title-and-menu.md) in Chart cards: Title and period at the top left, one menu at the top right, and the chart below.
-- Alternative to [Pinned and recent reports](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/pinned-and-recent-reports.md) in Report library pages: The few you use are tiles with their latest figure. The rest is behind search.
+- [Dashboard with tabs by area](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/dashboard-with-tabs-by-area.md): One tab per area, such as Money or Teachers, under one shared period.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/choose-the-parts.md) in Report builders: Pick a measure, a split and filters in a side panel; the chart follows at once.
+- Alternative to [Widget home](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/widget-home.md) in App home pages: Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
+- Alternative to [Chart card with title and menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/card-with-title-and-menu.md) in Chart cards: Title and period at the top left, one menu at the top right, and the chart below.
+- Alternative to [Pinned and recent reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/pinned-and-recent-reports.md) in Report library pages: The few you use are tiles with their latest figure. The rest is behind search.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A numbered list with scores on top, then a short review of each.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Review sites, shop magazines and lists of tools, with five to fifteen things
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Skim the list or read it all; Room for many; Good and bad points beside each other; Found by people who search for "best"
 - Costs: The order is an opinion that looks like a fact; Long, and a lot of work to keep current; Two entries far apart are hard to compare; A fact the review leaves out cannot be looked up; Sends people away to buy: nothing is chosen on the page
 - Seen in: Reviewed (all picks on top, longer reviews with pros and cons), Which? (contents, best picks, how it was tested, what to avoid)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/ranked-roundup-page.html (add `?state=jumped`, `?state=filtered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/ranked-roundup-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/ranked-roundup-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/ranked-roundup-page.html (add `?state=jumped`, `?state=filtered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/ranked-roundup-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/ranked-roundup-page-phone.jpg)
 
 ## Anatomy
 
@@ -77,10 +77,10 @@ The table becomes two-line rows without pictures: name and score, below best for
 
 ## Also consider
 
-- [Verdict-first comparison page](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
-- [Article and blog post pages](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
-- [Product list with specs](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
-- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md): Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Verdict-first comparison page](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
+- [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
+- [Product list with specs](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md): Each thing is a column, each fact is a line; a switch hides what is the same.
 
 ## Tested by agents, not by people
 

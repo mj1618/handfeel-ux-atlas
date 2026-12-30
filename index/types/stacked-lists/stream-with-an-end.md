@@ -3,7 +3,7 @@
 
 New posts wait behind a button, and the end tells you that you are up to date.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Team news, announcements and class or customer updates that are read, not worked off
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing moves while you read; A clear moment to stop; Reading, liking and answering happen in place
 - Costs: Two or three posts per screen, so it is slow for looking something up; The newest posts are one press away, not on show; Needs a stored reading place per person
 - Seen in: Instagram, Salesforce feeds
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/stream-with-an-end.html (add `?state=reading`, `?state=end`, `?state=loading`, `?state=offline`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/stream-with-an-end.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/stream-with-an-end-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/stream-with-an-end.html (add `?state=reading`, `?state=end`, `?state=loading`, `?state=offline`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/stream-with-an-end.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/stream-with-an-end-phone.jpg)
 
 ## Anatomy
 
@@ -87,13 +87,13 @@ Posts run from edge to edge with a gap of page colour between them. The pill sta
 
 ## Also consider
 
-- [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
-- [Load more button](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/load-more.md) in Pagination and loading more: A button at the end adds the next rows under the ones you have.
-- [Single-column feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/single-column-feed.md) in Feed pages: One post under another, newest first, with a clear end after the new ones.
-- Alternative to [Updated 4 minutes ago, with refresh](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/updated-ago-with-refresh.md) in Last updated and content freshness: The age of the figures counts up beside a Refresh button.
-- Alternative to [Previous and next only](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/next-and-previous.md) in Pagination and loading more: Two buttons, Newer and Older, with the dates you are looking at between them.
-- Alternative to [Team activity feed](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/team-activity-feed.md) in App home pages: Shows what your colleagues changed since your last visit, by project.
+- [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+- [Load more button](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/load-more.md) in Pagination and loading more: A button at the end adds the next rows under the ones you have.
+- [Single-column feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/single-column-feed.md) in Feed pages: One post under another, newest first, with a clear end after the new ones.
+- Alternative to [Updated 4 minutes ago, with refresh](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/updated-ago-with-refresh.md) in Last updated and content freshness: The age of the figures counts up beside a Refresh button.
+- Alternative to [Previous and next only](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/next-and-previous.md) in Pagination and loading more: Two buttons, Newer and Older, with the dates you are looking at between them.
+- Alternative to [Team activity feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/team-activity-feed.md) in App home pages: Shows what your colleagues changed since your last visit, by project.
 
 ## Tested by agents, not by people
 

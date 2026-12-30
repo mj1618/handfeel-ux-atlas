@@ -3,7 +3,7 @@
 
 All disputes in one list, the soonest answer date on top, then with the bank, then decided.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The start page for disputes in any product that takes cards.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The next date is always on top; What waits, what is with the bank and what is over are never mixed; Shows what winning and losing cost
 - Costs: Says little about whether to fight; Two presses to the work itself
 - Seen in: Stripe, Shopify, Square
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/dispute-list-by-deadline.html (add `?state=nothing-open`, `?state=missed`, `?state=many`, `?state=none-ever`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/previews/dispute-list-by-deadline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/previews/dispute-list-by-deadline-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/payment-disputes/dispute-list-by-deadline.html (add `?state=nothing-open`, `?state=missed`, `?state=many`, `?state=none-ever`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/payment-disputes/previews/dispute-list-by-deadline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/payment-disputes/previews/dispute-list-by-deadline-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ Rows become cards: customer and amount, reason, then days left. The panel fills 
 
 ## Also consider
 
-- [Accept or challenge page](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/accept-or-challenge.md): What the customer says beside what your order shows, then two choices with what each costs.
-- [Automatic dispute responses](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/automatic-dispute-rules.md): Rules answer the clear disputes for you; you see what goes out next and can step in.
-- Alternative to [Payments received](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/payments-received.md) in Payments in and reminders: A list of all payments with their status. Open one to see its history, the reason and what to do.
+- [Accept or challenge page](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/accept-or-challenge.md): What the customer says beside what your order shows, then two choices with what each costs.
+- [Automatic dispute responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/automatic-dispute-rules.md): Rules answer the clear disputes for you; you see what goes out next and can step in.
+- Alternative to [Payments received](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payments-received.md) in Payments in and reminders: A list of all payments with their status. Open one to see its history, the reason and what to do.

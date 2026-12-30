@@ -3,7 +3,7 @@
 
 The facts and two buttons, Approve and Decline. One more press on a page confirms.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Purchases, leave, access and expenses, for managers who approve a few times a month and rarely sign in.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Decided from the phone in three presses: open, Approve, confirm; All facts for the decision in one place, also as proof later; The question to the requester is one press away
 - Costs: Facts can change after sending, so the page has to check again; A forwarded email carries the buttons along; Two buttons that only open pages disappoint people who expect it to be done
 - Seen in: Microsoft Power Automate: approve in the email, comment, confirm, Precoro: approve or reject a purchase order from the notification
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/approval-email.html (add `?state=access-request`, `?state=last-day`, `?state=confirm-yes`, `?state=confirm-no`, `?state=already-answered`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/approval-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/approval-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/approval-email.html (add `?state=access-request`, `?state=last-day`, `?state=confirm-yes`, `?state=confirm-no`, `?state=already-answered`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/previews/approval-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/previews/approval-email-phone.jpg)
 
 ## Anatomy
 
@@ -83,19 +83,19 @@ The two buttons stand below each other across the width, Approve on top, 12 px a
 
 ## The same job elsewhere
 
-- phone: The two answers in the notification. The amount is confirmed with the face or a code. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
-- watch: Amount, name and two answers, for small sums only. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
-- web page: The full page of the request, when the email is not enough. See [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- phone: The two answers in the notification. The amount is confirmed with the face or a code. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/)
+- watch: Amount, name and two answers, for small sums only. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
+- web page: The full page of the request, when the email is not enough. See [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 
 ## Also consider
 
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Default on no response](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/silence-means.md) in Approvals: The question says what happens, and when, if nobody answers in time.
-- [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
-- [Comment email you can reply to](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
-- Alternative to [Task assigned email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/task-assigned-email.md): Says who gave you which task and until when, shows its text, and has one button to open it.
-- Alternative to [Card with facts and buttons](https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds/card-with-buttons.md) in Special messages in a chat: A message with a question, the facts and buttons; the answer stays in the card.
-- Alternative to [Meeting invitation in the inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/invitation-with-answers.md) in Inbox pages: The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Default on no response](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/silence-means.md) in Approvals: The question says what happens, and when, if nobody answers in time.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- [Comment email you can reply to](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+- Alternative to [Task assigned email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/task-assigned-email.md): Says who gave you which task and until when, shows its text, and has one button to open it.
+- Alternative to [Card with facts and buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/card-with-buttons.md) in Special messages in a chat: A message with a question, the facts and buttons; the answer stays in the card.
+- Alternative to [Meeting invitation in the inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/invitation-with-answers.md) in Inbox pages: The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash.
 
 ## Tested by agents, not by people
 

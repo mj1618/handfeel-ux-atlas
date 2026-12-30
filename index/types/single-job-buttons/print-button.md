@@ -3,7 +3,7 @@
 
 Opens the print window with a clean version: no menus, no backgrounds.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Invoices, packing slips, tickets, reports, recipes, policies
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Tells people that a clean version exists; The right paper with the right parts; Also makes a PDF
 - Costs: A print style for every page that has it; You never learn whether it was printed
 - Seen in: Google Docs: print opens a window with settings first, Shop and accounting tools: invoice or packing slip
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/print-button.html (add `?state=packing-slip`, `?state=list`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/print-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/print-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/single-job-buttons/print-button.html (add `?state=packing-slip`, `?state=list`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/single-job-buttons/previews/print-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/single-job-buttons/previews/print-button-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ Put it in the More menu as Print or save as PDF: few people print from a phone. 
 
 ## Also consider
 
-- [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
-- [Batch print](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/batch-print.md) in Printed documents and PDFs: Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
-- [Invoice PDF](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
-- [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
+- [Batch print](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/batch-print.md) in Printed documents and PDFs: Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
+- [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.

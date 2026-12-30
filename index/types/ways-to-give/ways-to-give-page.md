@@ -3,7 +3,7 @@
 
 Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Organisations that live from helpers and goods as much as from money.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People without money find something too; Each way says what it costs in time or money before you choose; The first step of each way is right here, not behind a link
 - Costs: Money is one of five, and may get less attention; Dates and wanted goods change every week
 - Seen in: Oxfam: a page of ways to get involved, The Salvation Army: give now, regularly, or in a will
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/ways-to-give-page.html (add `?state=urgent`, `?state=goods`, `?state=signed-up`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/previews/ways-to-give-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/previews/ways-to-give-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/ways-to-give-page.html (add `?state=urgent`, `?state=goods`, `?state=signed-up`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/ways-to-give-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/ways-to-give-page-phone.jpg)
 
 ## Anatomy
 
@@ -75,8 +75,8 @@ The five ways become a list with lines between them. Each part is one column. Da
 
 ## Also consider
 
-- [Donation form with amounts](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give/donation-form.md): Pick an amount and see what it does, then your details and card, all on one page.
-- [Services sections and pages](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages.md): See whether a firm does what you need, what it involves and how to start.
-- [Section landing pages](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages.md): Open an area and find the right page in it, or do the usual thing at once.
-- Alternative to [Sponsors by level](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/sponsors-by-level.md) in Partner, sponsor and referral pages: Sponsor logos in rows by level: the more a firm gave, the larger its logo.
-- Alternative to [Sponsor a slot](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/sponsor-a-slot.md) in Partner, sponsor and referral pages: Choose one thing, such as the coffee or a newsletter date, and see your name on it.
+- [Donation form with amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/donation-form.md): Pick an amount and see what it does, then your details and card, all on one page.
+- [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md): See whether a firm does what you need, what it involves and how to start.
+- [Section landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages.md): Open an area and find the right page in it, or do the usual thing at once.
+- Alternative to [Sponsors by level](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsors-by-level.md) in Partner, sponsor and referral pages: Sponsor logos in rows by level: the more a firm gave, the larger its logo.
+- Alternative to [Sponsor a slot](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsor-a-slot.md) in Partner, sponsor and referral pages: Choose one thing, such as the coffee or a newsletter date, and see your name on it.

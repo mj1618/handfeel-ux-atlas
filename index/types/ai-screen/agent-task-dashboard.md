@@ -3,7 +3,7 @@
 
 All tasks you handed over in one list, the ones that wait for you on top, with proof beside each question.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agents that work for minutes or hours on several things while you do something else
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: What waits for you is found in a second; Questions come with what the agent found, so they can be answered at once; You can steer a running task without starting again
 - Costs: An empty habit: people must come back, so it needs notifications; Each kind of question needs its own form; Results must be checkable, which is work for every task type
 - Seen in: GitHub Copilot, Claude Code
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/agent-task-dashboard.html (add `?state=waiting-for-reply`, `?state=result`, `?state=approve`, `?state=at-work`, `?state=failed`, `?state=unsure`, `?state=nothing-waiting`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/previews/agent-task-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/previews/agent-task-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/agent-task-dashboard.html (add `?state=waiting-for-reply`, `?state=result`, `?state=approve`, `?state=at-work`, `?state=failed`, `?state=unsure`, `?state=nothing-waiting`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/previews/agent-task-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/previews/agent-task-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -80,16 +80,16 @@ The list is a page of its own, with Needs you on top. A task opens in full with 
 
 ## The same job elsewhere
 
-- phone: The list, then one task. A notification opens the question. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
-- watch: Only questions with two answers. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
-- tablet: List and task side by side. See [Week plan on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/task-lists-on-tablet/component.json): Drag tasks from a list onto the days of the week. Each block is as wide as the time it takes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/task-lists-on-tablet/)
-- tv: How many work, how many wait, for a team. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
-- terminal: One question at a time, answered by a key. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- phone: The list, then one task. A notification opens the question. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/)
+- watch: Only questions with two answers. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
+- tablet: List and task side by side. See [Week plan on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/task-lists-on-tablet/component.json): Drag tasks from a list onto the days of the week. Each block is as wide as the time it takes. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/task-lists-on-tablet/)
+- tv: How many work, how many wait, for a team. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
+- terminal: One question at a time, answered by a key. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 
 ## Also consider
 
-- [Agent task list](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/all-that-is-running.md) in Agents at work: All jobs on one page: those that need you on top, then those at work, then the finished ones.
-- [Agent step log](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
-- [Agent result with evidence](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
-- [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Agent task list](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/all-that-is-running.md) in Agents at work: All jobs on one page: those that need you on top, then those at work, then the finished ones.
+- [Agent step log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
+- [Agent result with evidence](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
+- [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.

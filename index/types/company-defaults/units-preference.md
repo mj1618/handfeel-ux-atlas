@@ -3,7 +3,7 @@
 
 Same as my region, metric or imperial, and each measure can still differ.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Delivery, stock, building, health and travel products used in more than one country.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Right for most people without a visit; Miles and kilograms together is possible; Samples show the effect at once
 - Costs: Every number in the product must know its unit; Two people see two numbers for one thing: say the unit always; Converted values look uneven, such as 27.6 lb
 - Seen in: Shipwell: one switch, person over company, Autodesk InfraWorks: default system and single measures, macOS: measurement system and temperature
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/units-preference.html (add `?state=imperial`, `?state=own-mix`, `?state=region-uk`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/units-preference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/units-preference-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/units-preference.html (add `?state=imperial`, `?state=own-mix`, `?state=region-uk`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/units-preference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/units-preference-phone.jpg)
 
 ## Anatomy
 
@@ -74,5 +74,5 @@ Cards under each other. In a row the sample goes under the name, the switch stay
 
 ## Also consider
 
-- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches.md): Let someone read the product in light or dark, whichever suits them.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md): Let someone read the product in light or dark, whichever suits them.

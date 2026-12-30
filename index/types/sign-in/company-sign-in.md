@@ -3,7 +3,7 @@
 
 Type your work email and sign in on your company’s own page.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Business products sold to companies that manage access themselves.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One password for all of work, looked after by the company; Leavers lose access without anybody thinking of it; After the first time the address is filled in and nothing is typed
 - Costs: Every company has to be set up; Two parties can say no, and people blame you; When their page is down people are stuck, unless the company allows a password as well
 - Seen in: Slack, IBM
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/company-sign-in.html (add `?state=redirect`, `?state=refused`, `?state=wrong-account`, `?state=no-account`, `?state=down`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/company-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/company-sign-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/company-sign-in.html (add `?state=redirect`, `?state=refused`, `?state=wrong-account`, `?state=no-account`, `?state=down`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/company-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/company-sign-in-phone.jpg)
 
 ## Anatomy
 
@@ -81,16 +81,16 @@ The same steps. If the company has an app for signing in, its page opens that ap
 - phone: The company's app does the check and hands back.
 - kiosk: A staff card on the reader instead of an address.
 - desktop: On a work computer the system account answers, so the page can be skipped.
-- Equivalent to [Single sign-on setup](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/single-sign-on-setup.md) in Connecting and verifying domains, banks and email: Swap values with your sign-in provider, test with your own account, then switch it on.
+- Equivalent to [Single sign-on setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/single-sign-on-setup.md) in Connecting and verifying domains, banks and email: Swap values with your sign-in provider, test with your own account, then switch it on.
 
 ## Also consider
 
-- [Email-first sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-first.md): Type your email first, then get the right next step: password, SSO or sign-up.
-- [Account chooser](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
-- [Sign-up with team discovery](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
-- [Invitation sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
-- Alternative to [Sign-in failed](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/could-not-sign-you-in.md) in Sign-in messages: link sent, expired, locked, failed: Says why the sign-in did not work and whose turn it is, with one button that helps.
-- Alternative to [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/directory-groups.md) in Team members and invitations: Give each company directory group a role. People come, change and go with the group.
+- [Email-first sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/email-first.md): Type your email first, then get the right next step: password, SSO or sign-up.
+- [Account chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
+- [Sign-up with team discovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
+- [Invitation sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
+- Alternative to [Sign-in failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/could-not-sign-you-in.md) in Sign-in messages: link sent, expired, locked, failed: Says why the sign-in did not work and whose turn it is, with one button that helps.
+- Alternative to [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/directory-groups.md) in Team members and invitations: Give each company directory group a role. People come, change and go with the group.
 
 ## Tested by agents, not by people
 

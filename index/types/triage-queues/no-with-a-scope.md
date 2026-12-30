@@ -3,7 +3,7 @@
 
 Press No thanks, then choose how far it goes: this time, until October, or always.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 - Best for: Suggestions, tips and automatic warnings that come back again and again.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The same unwanted suggestion stops coming; A plain no still takes one press; Everything that is off can be found and turned on again
 - Costs: One more thing to read after each no; A wide no can hide something useful later; Needs a place that lists what is off
 - Seen in: Azure Advisor, GitHub Dependabot, Sentry
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/no-with-a-scope.html (add `?state=untouched`, `?state=for-a-while`, `?state=always`, `?state=dismissed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/previews/no-with-a-scope.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/previews/no-with-a-scope-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/no-with-a-scope.html (add `?state=untouched`, `?state=for-a-while`, `?state=always`, `?state=dismissed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/no-with-a-scope.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/no-with-a-scope-phone.jpg)
 
 ## Anatomy
 
@@ -81,12 +81,12 @@ The four choices are stacked at full width. No thanks and the action share one l
 
 ## Also consider
 
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md): One list of everything waiting. Each row says why it is here and when it is due.
-- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/later-with-a-date.md): Put a row away until a day you choose. It comes back sooner if the person writes.
-- [Grouped notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
-- Alternative to [Next best action cards](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
-- Alternative to [Mute and block list](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/mute-and-block.md) in Reporting and moderating content: Hide words, people or threads for yourself, and see all of it in one list.
-- Alternative to [Mute until threshold](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md): One list of everything waiting. Each row says why it is here and when it is due.
+- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/later-with-a-date.md): Put a row away until a day you choose. It comes back sooner if the person writes.
+- [Grouped notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- Alternative to [Next best action cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
+- Alternative to [Mute and block list](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/mute-and-block.md) in Reporting and moderating content: Hide words, people or threads for yourself, and see all of it in one list.
+- Alternative to [Mute until threshold](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
 
 ## Tested by agents, not by people
 

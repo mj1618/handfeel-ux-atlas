@@ -3,7 +3,7 @@
 
 The recording is a list of named parts with pictures. Press one to play only that.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/video-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long webinars, trainings and all-hands meetings that people watch in pieces, or send around in pieces
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You know what is in it before you play anything; The one-line summaries answer some questions without the film; A part can be sent to somebody, and it stops when it is over; You see what you have already watched
 - Costs: Somebody has to cut it into parts and write a line for each; The film is small while you choose; A remark that no title or summary mentions means opening parts one by one; Feels broken up when you simply want to watch
 - Seen in: Loom, YouTube, Zoom
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/chaptered-recording-page.html (add `?state=part-playing`, `?state=shared-part`, `?state=hidden-part`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/previews/chaptered-recording-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/previews/chaptered-recording-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/chaptered-recording-page.html (add `?state=part-playing`, `?state=shared-part`, `?state=hidden-part`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/chaptered-recording-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/chaptered-recording-page-phone.jpg)
 
 ## Anatomy
 
@@ -84,19 +84,19 @@ The player comes first and stays at the top. Then title and rows: picture 104 px
 ## The same job elsewhere
 
 - phone: Player on top, parts as rows below.
-- tv: Parts as a row of pictures over the film. Left and right choose, OK plays. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
+- tv: Parts as a row of pictures over the film. Left and right choose, OK plays. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/)
 - car: Next and previous on the wheel go to the next part, not the next recording.
 - voice: "Play the part about returns".
-- Equivalent to [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
+- Equivalent to [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
 
 ## Also consider
 
-- [Player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-transcript.md): Everything that is said stands beside the video. Search it, press a sentence, hear it.
-- [Series page with episodes](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/show-page-with-episodes.md): The series is the page. Press play on any episode and it plays in a bar at the foot.
-- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
-- [Guide split into pages](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/guide-in-pages.md) in Breadcrumbs and page contents: One part per page, with a list of parts on top and the next part named at the end.
-- Alternative to [Video with chapters beside it](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
-- Alternative to [Two-row video controls with chapters](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/two-row-controls.md) in Audio and video players: The time line has its own full-width row, cut into chapters, with the buttons below it.
+- [Player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-transcript.md): Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- [Series page with episodes](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/show-page-with-episodes.md): The series is the page. Press play on any episode and it plays in a bar at the foot.
+- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+- [Guide split into pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/guide-in-pages.md) in Breadcrumbs and page contents: One part per page, with a list of parts on top and the next part named at the end.
+- Alternative to [Video with chapters beside it](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
+- Alternative to [Two-row video controls with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/two-row-controls.md) in Audio and video players: The time line has its own full-width row, cut into chapters, with the buttons below it.
 
 ## Tested by agents, not by people
 

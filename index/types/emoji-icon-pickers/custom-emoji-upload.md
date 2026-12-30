@@ -3,7 +3,7 @@
 
 Upload a picture, name it, and see it at real size on light and dark before you add it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team chat and communities with their own logos, stamps and jokes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A team feels at home; A stamp such as Sent is clearer than a borrowed sign; Bad pictures are noticed before everybody sees them
 - Costs: Somebody has to remove unsuitable ones; Names fill up quickly; Detailed pictures turn to mud at 20 px
 - Seen in: Slack, Notion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/custom-emoji-upload.html (add `?state=choose`, `?state=wide-picture`, `?state=name-taken`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/custom-emoji-upload.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/custom-emoji-upload-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/custom-emoji-upload.html (add `?state=choose`, `?state=wide-picture`, `?state=name-taken`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/custom-emoji-upload.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/custom-emoji-upload-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ One column: picture and name first, the look below. Camera and photo library ope
 
 ## Also consider
 
-- [File upload button](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
-- [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
-- [People and avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md): Show who somebody is, and let people get to them.
+- [File upload button](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
+- [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
+- [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md): Show who somebody is, and let people get to them.

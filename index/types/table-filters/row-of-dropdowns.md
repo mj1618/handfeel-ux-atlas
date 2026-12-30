@@ -3,7 +3,7 @@
 
 The usual filters sit in a row above the list; each button shows what is chosen.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists that everybody narrows by the same few fields: orders, invoices, bookings, contacts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn: the possible filters can be read before anything is pressed; One look at the row says why the list is short, with no second line of chips; Two presses to filter: open, choose
 - Costs: Takes a full row even when nobody filters; Falls apart beyond six buttons, and a field without a button cannot be filtered at all; A button grows when it is set, so the ones after it move sideways
 - Seen in: Shopify Polaris (promoted filters, at most two or three), Shopify storefront themes (horizontal toolbar, for fewer than five filters), 24% of the shops Baymard measured
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/row-of-dropdowns.html (add `?state=some`, `?state=none`, `?state=no-match`, `?state=slow`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/row-of-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/row-of-dropdowns-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/row-of-dropdowns.html (add `?state=some`, `?state=none`, `?state=no-match`, `?state=slow`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/row-of-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/row-of-dropdowns-phone.jpg)
 
 ## Anatomy
 
@@ -83,21 +83,21 @@ The search box takes its own line. The filters stay one row that scrolls sideway
 
 ## The same job elsewhere
 
-- phone: With more than a few filters: one Filters button, and all of them in a sheet. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
+- phone: With more than a few filters: one Filters button, and all of them in a sheet. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
 - tablet: The same row. It wraps to a second line before it scrolls.
 - tv: A row of large buttons above the rows of titles. Up from the list reaches it, and each opens a full-height list at the side.
 
 ## Also consider
 
-- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
-- [Quick filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/one-press-chips.md): Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
-- [Saved views and columns](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
-- [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars.md): Reach the tools for what is on screen, with the most used closest.
-- [Column header filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/in-the-column-heads.md): Press a column heading to sort or filter that column, as in a spreadsheet.
-- [Hidden by filters count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/hidden-by-filters.md): The end of the list says how many rows each filter hides, and one press shows them.
-- Alternative to [Live list filter](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
-- Alternative to [Button with search panel](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/button-with-search-panel.md) in Search and pick fields: A button shows the value; press it for a small panel with a search box and the list.
-- Alternative to [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Quick filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/one-press-chips.md): Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
+- [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
+- [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md): Reach the tools for what is on screen, with the most used closest.
+- [Column header filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/in-the-column-heads.md): Press a column heading to sort or filter that column, as in a spreadsheet.
+- [Hidden by filters count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/hidden-by-filters.md): The end of the list says how many rows each filter hides, and one press shows them.
+- Alternative to [Live list filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
+- Alternative to [Button with search panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/button-with-search-panel.md) in Search and pick fields: A button shows the value; press it for a small panel with a search box and the list.
+- Alternative to [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 
 ## Tested by agents, not by people
 

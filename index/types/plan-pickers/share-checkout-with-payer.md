@@ -3,7 +3,7 @@
 
 Pick the plan, then send a link so the person with the company card can pay.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools that a team chooses and finance or a manager pays for: work software, agencies, schools, larger companies.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The one who chose the plan can finish without the card, and no card number is passed around; The payer gets the reason, the price and the way out on one page, without an account or a seat; The asker can see whether the page was opened, and gets an answer also when it is no
 - Costs: A payment request by email looks like fraud, so asker, address and code must be plain; The plan waits for somebody else, for days sometimes. Decide what works meanwhile; A second set of pages to build: payer, invoice, refusal, ended link; It does not help to choose: no features, and no price for a larger team. Put it behind cards or a table
 - Seen in: Surfer: Share this checkout, daily.dev Recruiter: payment link for finance, Stape: payment link in billing
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/share-checkout-with-payer.html (add `?state=pay-myself`, `?state=waiting`, `?state=payer-page`, `?state=card-refused`, `?state=by-invoice`, `?state=not-now`, `?state=link-ended`, `?state=paid`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/previews/share-checkout-with-payer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/previews/share-checkout-with-payer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/share-checkout-with-payer.html (add `?state=pay-myself`, `?state=waiting`, `?state=payer-page`, `?state=card-refused`, `?state=by-invoice`, `?state=not-now`, `?state=link-ended`, `?state=paid`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/share-checkout-with-payer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/share-checkout-with-payer-phone.jpg)
 
 ## Anatomy
 
@@ -107,13 +107,13 @@ One column: plans, who pays, address, note, then the email folded to its heading
 
 ## Also consider
 
-- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
-- [Plan change with proration](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/change-with-the-sum.md): Pick another plan and see what you pay today, what you pay next and what you lose.
-- [Purchase order checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
-- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
-- [Payment method manager](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/cards-on-file.md) in Billing, payment methods and cancelling: A list of saved cards that says which one is charged next and which one is the backup.
-- Alternative to [Payment link page](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.
-- Alternative to [Forward to the person who pays](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/approve-then-pay.md) in Pay an invoice online: Check the invoice, add a note, and send it to a colleague who pays.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
+- [Plan change with proration](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/change-with-the-sum.md): Pick another plan and see what you pay today, what you pay next and what you lose.
+- [Purchase order checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
+- [Payment method manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/cards-on-file.md) in Billing, payment methods and cancelling: A list of saved cards that says which one is charged next and which one is the backup.
+- Alternative to [Payment link page](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.
+- Alternative to [Forward to the person who pays](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/approve-then-pay.md) in Pay an invoice online: Check the invoice, add a note, and send it to a colleague who pays.
 
 ## Tested by agents, not by people
 

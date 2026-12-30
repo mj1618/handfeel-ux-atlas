@@ -3,7 +3,7 @@
 
 The seating plan is the page. Set your highest price, press seats, then pay in one sheet.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Theatre, cinema and sport, where people care which seat they get.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You see what you get before typing anything; The price limit greys out what is too dear; Only one form
 - Costs: A plan is hard on small screens; Others take a seat while you look
 - Seen in: Seats.io
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/seats-first-then-pay.html (add `?state=up-to-60`, `?state=chosen`, `?state=just-taken`, `?state=nearly-sold-out`, `?state=pay`, `?state=time-is-up`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/seats-first-then-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/seats-first-then-pay-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/seats-first-then-pay.html (add `?state=up-to-60`, `?state=chosen`, `?state=just-taken`, `?state=nearly-sold-out`, `?state=pay`, `?state=time-is-up`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/seats-first-then-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/seats-first-then-pay-phone.jpg)
 
 ## Anatomy
 
@@ -75,13 +75,13 @@ Seats are larger and the plan scrolls sideways with row letters that stay. The b
 
 ## The same job elsewhere
 
-- phone: For large halls: choose a part first, then its seats. See [Area first, then seats](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/area-then-seats.md) in Seat, desk and room finders: Pick a part of the venue by price and view, then seats or a table in it.
+- phone: For large halls: choose a part first, then its seats. See [Area first, then seats](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/area-then-seats.md) in Seat, desk and room finders: Pick a part of the venue by price and view, then seats or a table in it.
 - kiosk: The same plan on a large touch screen at the box office.
 - tablet: Plan and payment side by side.
 - tv: Not used.
 
 ## Also consider
 
-- [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/ticket-checkout-with-timer.md): Date, seats, names, pay. The summary shows how long your seats are kept.
-- [Seat map](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/seat-map.md) in Seat, desk and room finders: All seats on one plan; press the free ones you want.
-- [Best seats together](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/best-seats-together.md) in Seat, desk and room finders: Say how many people and what you pay; get three groups of seats to choose from.
+- [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/ticket-checkout-with-timer.md): Date, seats, names, pay. The summary shows how long your seats are kept.
+- [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md) in Seat, desk and room finders: All seats on one plan; press the free ones you want.
+- [Best seats together](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/best-seats-together.md) in Seat, desk and room finders: Say how many people and what you pay; get three groups of seats to choose from.

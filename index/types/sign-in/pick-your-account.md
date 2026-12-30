@@ -3,7 +3,7 @@
 
 Pick your name from the accounts on this device, then enter your password or PIN.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Front desks, tills, families, and people with a work and a private account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No address to type, so no slips; Everyone keeps their own account on a shared device; Each person can have the proof that suits: PIN, password or none
 - Costs: The names are visible to whoever stands there; Only helps from the second visit; a forgotten PIN means a trip to the mailbox; Needs tidying up when people leave
 - Seen in: Google accounts
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/pick-your-account.html (add `?state=one`, `?state=proof`, `?state=signed-out`, `?state=removed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/pick-your-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/pick-your-account-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/pick-your-account.html (add `?state=one`, `?state=proof`, `?state=signed-out`, `?state=removed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/pick-your-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/pick-your-account-phone.jpg)
 
 ## Anatomy
 
@@ -83,17 +83,17 @@ The same list over the full width. Rows are 68 px, the proof uses the whole row,
 
 - tv: Large pictures side by side, chosen with the arrows, with a PIN for grown-ups.
 - tablet: A shared tablet at a counter: the same list with larger rows and a number pad.
-- phone: Your own accounts in a sheet behind your picture. See [Account menu](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/your-menu.md) in Account and workspace switchers: Press your picture for your profile, theme, notifications and Sign out.
+- phone: Your own accounts in a sheet behind your picture. See [Account menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/your-menu.md) in Account and workspace switchers: Press your picture for your profile, theme, notifications and Sign out.
 - desktop: The names on the lock screen of the computer.
 
 ## Also consider
 
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
-- [Screen lock with PIN](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
-- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
-- Alternative to [Keep me signed in on this device](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/remember-this-device.md): After sign-in it asks: stay signed in here for 30 days, or only this time?
-- Alternative to [No-access page with request](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
-- Alternative to [Alternative verification methods](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/choose-another-way.md) in Second factor and extra checks: A list of every way to sign in, with what you need and how long each takes.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
+- [Screen lock with PIN](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
+- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
+- Alternative to [Keep me signed in on this device](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/remember-this-device.md): After sign-in it asks: stay signed in here for 30 days, or only this time?
+- Alternative to [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- Alternative to [Alternative verification methods](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/choose-another-way.md) in Second factor and extra checks: A list of every way to sign in, with what you need and how long each takes.
 
 ## Tested by agents, not by people
 

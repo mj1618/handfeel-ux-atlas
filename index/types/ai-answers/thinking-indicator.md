@@ -3,7 +3,7 @@
 
 While you wait, one moving line says what it is doing, with Stop beside it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every AI answer that takes longer than a second to begin
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see that it works, and on what; A wrong start is seen early and stopped; The answer takes its place, so nothing is left behind
 - Costs: The line must be true: it needs real steps from the server; It shortens no wait, and moves in the corner of the eye; Says nothing afterwards about how the answer was made
 - Seen in: AI Elements (a sweep of light across the words), Cloudscape (loading text that names what is being made, gone at the first word)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/thinking-indicator.html (add `?state=slow`, `?state=stopped`, `?state=failed`, `?state=answering`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/thinking-indicator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/thinking-indicator-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/thinking-indicator.html (add `?state=slow`, `?state=stopped`, `?state=failed`, `?state=answering`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/thinking-indicator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/thinking-indicator-phone.jpg)
 
 ## Anatomy
 
@@ -78,19 +78,19 @@ The same line at full width. Long words wrap and the light passes over both line
 
 ## The same job elsewhere
 
-- phone: By voice a short “Let me look”, then silence with a moving light; talking stops it. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
+- phone: By voice a short “Let me look”, then silence with a moving light; talking stops it. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/)
 - watch: Only the first two words and a tap on the wrist when the answer is there.
 - terminal: One line that is rewritten in place, with the seconds; Ctrl+C stops it.
-- home: A slow light says that it is working. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/)
+- home: A slow light says that it is working. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/)
 - tv: The line in large letters under the question; Back stops it.
 
 ## Also consider
 
-- [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
-- [Agent step log](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
-- [Spinner](https://mj1618.github.io/handfeel-ux-library/index/types/loading/spinner.md) in Loading states: A small turning circle where the content or the result will appear.
-- [Long-wait loading message](https://mj1618.github.io/handfeel-ux-library/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
-- [Interrupt and redirect](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/steer-while-it-works.md) in Prompt boxes: Type while it works to change what comes next, or stop it and keep what is done.
-- Alternative to [Typing indicator](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/typing-indicator.md) in Message actions, replies and read receipts: Three dots in a bubble, or the name in words, show that somebody is writing.
-- Alternative to [Reasoning trace](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/how-it-got-there.md): “Thought for 14 seconds” above the answer. Press it to read the steps in between.
-- Alternative to [AI error message with retry](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-error-with-retry.md) in AI warnings and limits: Says in the chat why no full answer came, keeps what is there, and offers the step that helps.
+- [AI chat answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
+- [Agent step log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
+- [Spinner](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/spinner.md) in Loading states: A small turning circle where the content or the result will appear.
+- [Long-wait loading message](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
+- [Interrupt and redirect](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/steer-while-it-works.md) in Prompt boxes: Type while it works to change what comes next, or stop it and keep what is done.
+- Alternative to [Typing indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions/typing-indicator.md) in Message actions, replies and read receipts: Three dots in a bubble, or the name in words, show that somebody is writing.
+- Alternative to [Reasoning trace](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/how-it-got-there.md): “Thought for 14 seconds” above the answer. Press it to read the steps in between.
+- Alternative to [AI error message with retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-error-with-retry.md) in AI warnings and limits: Says in the chat why no full answer came, keeps what is there, and offers the step that helps.

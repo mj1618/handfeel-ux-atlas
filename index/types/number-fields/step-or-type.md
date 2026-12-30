@@ -3,7 +3,7 @@
 
 Minus and plus buttons around a number you can also type.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Quantities, copies and seats: one small whole number with a sensible start.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One or two presses for the usual change; Limits and pack sizes are learned by using it; A mistake is undone by the other button
 - Costs: Slow for large numbers unless people type; Wider than a plain box; Holding a button can go too far
 - Seen in: Airbnb (guests), Kayak (travellers), Delta Air Lines (passengers), Expedia (plus greys out at the limit)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/step-or-type.html (add `?state=not-a-pack`, `?state=too-many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/step-or-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/step-or-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/step-or-type.html (add `?state=not-a-pack`, `?state=too-many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/step-or-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/step-or-type-phone.jpg)
 
 ## Anatomy
 
@@ -75,20 +75,20 @@ The same control with larger buttons. The number keypad opens only when the numb
 
 ## The same job elsewhere
 
-- watch: Turn the crown: slowly for one step, fast for a round number. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
+- watch: Turn the crown: slowly for one step, fast for a round number. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/)
 - tv: Left and right on the remote change the focused number.
 - car: Two large buttons with the number between them, and no typing.
 - voice: "Make it twenty four." The answer repeats the number.
 
 ## Also consider
 
-- [Number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
-- [Preset amounts](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
-- [Date and time fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
-- [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/guest-picker.md): One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
-- Alternative to [Add button that becomes a stepper](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/add-button-to-stepper.md) in Add to cart, buy now and pay buttons: After the first press the button turns into minus, number and plus.
-- Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
-- Alternative to [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/rows-with-counters.md) in Ticket type and quantity pickers: One row for each kind: who it is for, the price, and minus and plus. The total follows.
+- [Number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
+- [Preset amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
+- [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/guest-picker.md): One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
+- Alternative to [Add button that becomes a stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/add-button-to-stepper.md) in Add to cart, buy now and pay buttons: After the first press the button turns into minus, number and plus.
+- Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
+- Alternative to [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/rows-with-counters.md) in Ticket type and quantity pickers: One row for each kind: who it is for, the price, and minus and plus. The total follows.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A magazine front: picked sets, new ones and the people who made them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large public galleries and stores with many makers, where people come for ideas or have to trust strangers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Gives ideas to people who came without one; A set covers a whole job, not one document; Names and faces make templates by strangers easier to trust
 - Costs: Needs an editor, for good; A known template needs the search, or the purposes at the very end of the page; One more page between the front and a template
 - Seen in: Notion (featured collections, categories, creators), Shopify Theme Store
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/editorial-template-collections.html (add `?state=collection`, `?state=maker`, `?state=search`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/editorial-template-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/editorial-template-collections-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/editorial-template-collections.html (add `?state=collection`, `?state=maker`, `?state=search`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/previews/editorial-template-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/previews/editorial-template-collections-phone.jpg)
 
 ## Anatomy
 
@@ -87,9 +87,9 @@ One column. The big collection keeps its two pictures under the text, collection
 
 ## Also consider
 
-- [Template grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
-- [Curated collections directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/curated-collections-directory.md) in Directory pages: An editor's themed picks come first, each with a reason. Categories follow.
-- [News front page](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/newspaper-front-page.md) in Blog and news front pages: Stories in different sizes, placed by an editor: the biggest matters most.
+- [Template grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
+- [Curated collections directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/curated-collections-directory.md) in Directory pages: An editor's themed picks come first, each with a reason. Categories follow.
+- [News front page](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/newspaper-front-page.md) in Blog and news front pages: Stories in different sizes, placed by an editor: the biggest matters most.
 
 ## Tested by agents, not by people
 

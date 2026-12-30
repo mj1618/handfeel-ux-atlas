@@ -3,17 +3,17 @@
 
 A list of what it assumed instead of asking. Correct one, and all records based on it change.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/agent-work.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
-A new idea of this library, not seen in a product yet. Agents either stop for each doubt or mention what they assumed in a text, where a correction means asking again. Here each assumption is a row with the records that rest on it, and one correction changes exactly those. Closest: correcting one matched bank line in Xero, and bulk edit, where people must find the records themselves. It fails if the agent does not notice that it assumed something, or nobody opens the list: link to it from the result.
+A new idea of this atlas, not seen in a product yet. Agents either stop for each doubt or mention what they assumed in a text, where a correction means asking again. Here each assumption is a row with the records that rest on it, and one correction changes exactly those. Closest: correcting one matched bank line in Xero, and bulk edit, where people must find the records themselves. It fails if the agent does not notice that it assumed something, or nobody opens the list: link to it from the result.
 
 - Best for: Work on many records with small doubts that repeat: entering bills, cleaning data, sorting tickets, importing customers.
 - Avoid when: A wrong assumption cannot be taken back: payments, emails, deleting. There it has to ask first.
 - Gains: No waiting for answers during the work; One correction changes 14 records; The biggest doubts stand on top, with their amount
 - Costs: Every record must remember what it rests on; People may never open the list; A wrong assumption works on until somebody sees it
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/it-guesses-and-notes.html (add `?state=changing`, `?state=corrected`, `?state=checked`, `?state=running`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/it-guesses-and-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/it-guesses-and-notes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/it-guesses-and-notes.html (add `?state=changing`, `?state=corrected`, `?state=checked`, `?state=running`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/it-guesses-and-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/it-guesses-and-notes-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ Right and Change share the row under the text. The form fills the width. The lis
 
 ## The same job elsewhere
 
-- desktop: During one long run: which guess has the most work resting on it by now. See [Ripening Question Tray](https://mj1618.github.io/handfeel-ux-library/components/desktop/ripening-question-tray/component.json): See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/ripening-question-tray/)
+- desktop: During one long run: which guess has the most work resting on it by now. See [Ripening Question Tray](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ripening-question-tray/component.json): See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ripening-question-tray/)
 - phone: One assumption per card with Right and Change, the largest first.
 - voice: "I took T. Marsh for Marsh Timber on 5 bills. Is that right?" One at a time.
 
 ## Also consider
 
-- [Agent result with evidence](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/done-with-proof.md): The finished work beside its source, with the doubtful ones first and a list of what was left out.
-- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
-- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
-- Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/asks-before-it-starts.md) in Prompt boxes: After you send a job, it asks two or three short questions with answers to press.
+- [Agent result with evidence](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/done-with-proof.md): The finished work beside its source, with the doubtful ones first and a list of what was left out.
+- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
+- Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/asks-before-it-starts.md) in Prompt boxes: After you send a job, it asks two or three short questions with answers to press.

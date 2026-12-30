@@ -3,7 +3,7 @@
 
 Ask in a sentence, check how it was read, then run the query it became.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Analytics and admin products where people know the data but not the query language.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No query language needed to start; Each reading of the question can be corrected by choosing, not by asking again; The query is there for those who can read it
 - Costs: A wrong reading can look right; Costs time and money per question; Needs read-only access and good names for the data
 - Seen in: Metabase, Supabase
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/text-to-sql.html (add `?state=start`, `?state=not-understood`, `?state=changed`, `?state=answer`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/text-to-sql.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/text-to-sql-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/text-to-sql.html (add `?state=start`, `?state=not-understood`, `?state=changed`, `?state=answer`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/text-to-sql.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/text-to-sql-phone.jpg)
 
 ## Anatomy
 
@@ -69,11 +69,11 @@ One column: question, readings, query, answer. The query scrolls sideways in its
 
 ## The same job elsewhere
 
-- phone: The question and the readings, without the query text. See [Natural-language report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
-- terminal: What was understood is shown first and approved before it runs. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- phone: The question and the readings, without the query text. See [Natural-language report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
+- terminal: What was understood is shown first and approved before it runs. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 
 ## Also consider
 
-- [Natural-language report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
-- [SQL editor](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/sql-editor.md): Write a query, see the rows under it, and look at any change before it happens.
-- [AI rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
+- [Natural-language report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
+- [SQL editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/sql-editor.md): Write a query, see the rows under it, and look at any change before it happens.
+- [AI rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.

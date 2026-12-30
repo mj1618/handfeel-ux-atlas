@@ -3,7 +3,7 @@
 
 Click a row to see the record beside the table; arrow keys go to the next one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/index-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Checking many records one after another, on a wide screen
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Eight records checked with seven key presses and no page change; The place in the list is never lost; Small changes are made right there, with the facts beside them
 - Costs: About a third of the table is gone while it is open: four columns are left of seven; A record exists in two forms, pane and page, that have to agree; Under 900 px there is no pane: a press opens the page; No ticks here: records are changed one by one, unless you add them
 - Seen in: Notion databases (side peek), Recommended by Nielsen Norman Group for reading and editing one record of a table
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/table-with-side-preview.html (add `?state=closed`, `?state=item-gone`, `?state=no-prices`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/previews/table-with-side-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/previews/table-with-side-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/index-pages/table-with-side-preview.html (add `?state=closed`, `?state=item-gone`, `?state=no-prices`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/index-pages/previews/table-with-side-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/index-pages/previews/table-with-side-preview-phone.jpg)
 
 ## Anatomy
 
@@ -92,20 +92,20 @@ No pane under 900 px. A press opens the record as a page with the same head: bac
 
 ## The same job elsewhere
 
-- phone: The record as a page, with arrows to the one before and after. See [Previous and next record](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
-- tablet: Landscape: list and record side by side, always both. Portrait: a page. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: The record as a page, with arrows to the one before and after. See [Previous and next record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
+- tablet: Landscape: list and record side by side, always both. Portrait: a page. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - foldable: The hinge is the border: list on one half, record on the other.
-- desktop: The same pattern as an app layout, with a wider pane. See [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- desktop: The same pattern as an app layout, with a wider pane. See [Table with side peek](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 
 ## Also consider
 
-- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- Alternative to [Transaction list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
-- Alternative to [Order table with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/order-table-with-detail-panel.md) in Shop admin order pages: A table of orders by step, with the chosen order open beside it.
-- Alternative to [Report folders with preview pane](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/report-folders-with-preview-pane.md) in Report library pages: Folders at the left, their reports in the middle, the chosen report at the right.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Transaction list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
+- Alternative to [Order table with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/order-table-with-detail-panel.md) in Shop admin order pages: A table of orders by step, with the chosen order open beside it.
+- Alternative to [Report folders with preview pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/report-folders-with-preview-pane.md) in Report library pages: Folders at the left, their reports in the middle, the chosen report at the right.
 
 ## Tested by agents, not by people
 

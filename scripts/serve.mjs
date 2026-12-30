@@ -7,4 +7,4 @@ const server = await startServer(port).catch((err) => {
   console.error(`Port ${port} is in use, picking another.`);
   return startServer(0);
 });
-console.log(`handfeel-ux-library is on ${server.url}/`);
+console.log(`handfeel-ux-atlas is on ${server.url}/`);

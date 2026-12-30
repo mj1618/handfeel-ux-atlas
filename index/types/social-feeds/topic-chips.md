@@ -3,7 +3,7 @@
 
 A row of topics on top; press one and the feed shows only that.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Feeds, news and shops with 5 to 15 subjects where people want one of them for a moment and then everything again.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press to one subject, from any place in the feed; The row shows at once what the feed is about; New posts per topic are counted where you press
 - Costs: Only three to five topics fit; the others need a swipe; Takes 56 px at the top all the time; One topic at a time: no "packing and money"
 - Seen in: YouTube (topics on the Home page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/topic-chips.html (add `?state=topic`, `?state=scrolled`, `?state=nothing-new`, `?state=loading`, `?state=edit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/topic-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-feeds/previews/topic-chips-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/topic-chips.html (add `?state=topic`, `?state=scrolled`, `?state=nothing-new`, `?state=loading`, `?state=edit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/topic-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-feeds/previews/topic-chips-phone.jpg)
 
 ## Anatomy
 
@@ -81,12 +81,12 @@ The same row, edge to edge, moved with the thumb. The chip at the edge is cut th
 
 ## The same job elsewhere
 
-- phone: The same row at the top; a swipe across the feed can also go to the next topic. See [Scrollable tabs at the top](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/scrolling-row.md) in Phone navigation: All places in one row at the top. Scroll the row or swipe the page to the next.
-- tv: Topics are the first row; focus on one changes the posts below after a moment. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- phone: The same row at the top; a swipe across the feed can also go to the next topic. See [Scrollable tabs at the top](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/scrolling-row.md) in Phone navigation: All places in one row at the top. Scroll the row or swipe the page to the next.
+- tv: Topics are the first row; focus on one changes the posts below after a moment. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - voice: "Only packing": one word chooses the topic, "everything" goes back.
 
 ## Also consider
 
-- [Three-column social layout](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/three-column-social-layout.md): Groups at the left, the feed in the middle, events and people at the right.
-- [Single-column feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+- [Three-column social layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/three-column-social-layout.md): Groups at the left, the feed in the middle, events and people at the right.
+- [Single-column feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.

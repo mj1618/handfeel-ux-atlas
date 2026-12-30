@@ -3,7 +3,7 @@
 
 The first press turns it red and asks. The second press does it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
 Rebuild it with the product's own components. 
 
 - Best for: Small deletes, repeated down a list, that cannot be undone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses in one spot, no dialog; A slip or a double-click does nothing; The question stands in the row it is about
 - Costs: Room for one short line only; Not known to everyone, so the first press must change the button visibly; After ten rows the second press becomes a habit
 - Seen in: West Wind (deleting uploaded images)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/press-again-to-confirm.html (add `?state=armed`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/previews/press-again-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/previews/press-again-to-confirm-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/press-again-to-confirm.html (add `?state=armed`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/previews/press-again-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/previews/press-again-to-confirm-phone.jpg)
 
 ## Anatomy
 
@@ -70,16 +70,16 @@ The same. The button gets a 44 px touch area, and both presses land under the sa
 
 ## The same job elsewhere
 
-- phone: A short swipe shows the action and a long one does it, so the distance is the confirmation. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
-- spatial: A playful cousin: one bite asks "Really?", the next one does it. See [Edible Exit Confirm](https://mj1618.github.io/handfeel-ux-library/components/spatial/edible-exit-confirm/component.json): Quit by eating: one bite asks 'Really?' from inside the food, and the next bite takes you out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/edible-exit-confirm/)
+- phone: A short swipe shows the action and a long one does it, so the distance is the confirmation. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
+- spatial: A playful cousin: one bite asks "Really?", the next one does it. See [Edible Exit Confirm](https://mj1618.github.io/handfeel-ux-atlas/components/spatial/edible-exit-confirm/component.json): Quit by eating: one bite asks 'Really?' from inside the food, and the next bite takes you out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/spatial/edible-exit-confirm/)
 - kiosk: Pressing and holding for a second, with a ring that fills, because greasy screens register double taps.
 
 ## Also consider
 
-- [Popover confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/ask-beside-the-button.md) in Confirmations and undo: A small question opens right at the delete button.
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- Alternative to [Reset button](https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons/reset-button.md) in Archive, print, swap, play and other single-job buttons: Puts one setting, a section or a form back to its start, with Undo.
+- [Popover confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/ask-beside-the-button.md) in Confirmations and undo: A small question opens right at the delete button.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- Alternative to [Reset button](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/reset-button.md) in Archive, print, swap, play and other single-job buttons: Puts one setting, a section or a form back to its start, with Undo.
 
 ## Tested by agents, not by people
 

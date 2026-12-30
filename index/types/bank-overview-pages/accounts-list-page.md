@@ -3,7 +3,7 @@
 
 The total, then every account with its balance, in groups. Press one for its payments.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to twenty accounts, and people who come for different ones: online banking, accounting products, treasury
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The total and all balances at once, with nothing to open; Available, waiting and in the account stand in columns, so they are not mixed up; Grows from two accounts to twenty without a new design; Needs little more than balances, so it is quick and rarely wrong
 - Costs: No payment is in sight: "did it arrive?" takes a press; Going from one account to the next means going back first; Adds up the bills to come, but does not take them off the balance
 - Seen in: CommBank NetBank, Copilot Money
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/accounts-list-page.html (add `?state=many-accounts`, `?state=overdrawn`, `?state=card-blocked`, `?state=bank-not-answering`, `?state=new-account`, `?state=hidden`, `?state=loading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/previews/accounts-list-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/previews/accounts-list-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/accounts-list-page.html (add `?state=many-accounts`, `?state=overdrawn`, `?state=card-blocked`, `?state=bank-not-answering`, `?state=new-account`, `?state=hidden`, `?state=loading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/accounts-list-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/accounts-list-page-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ One column, with the total on the first screen. A line keeps the name and one am
 
 ## The same job elsewhere
 
-- phone: The same groups as a list with headings, one amount per line. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- tablet: In landscape the list stays at the left and the account opens beside it. See [Accounts beside transactions](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/accounts-beside-transactions.md): Accounts stay on the left. The chosen one shows its balance and payments on the right.
+- phone: The same groups as a list with headings, one amount per line. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- tablet: In landscape the list stays at the left and the account opens beside it. See [Accounts beside transactions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/accounts-beside-transactions.md): Accounts stay on the left. The chosen one shows its balance and payments on the right.
 - watch: The two accounts used most, one per screen, with the available amount. No sums.
 - voice: "What is in my savings?" answers with the one account. Balances are only said after the voice or phone is known.
 
 ## Also consider
 
-- [Accounts beside transactions](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/accounts-beside-transactions.md): Accounts stay on the left. The chosen one shows its balance and payments on the right.
-- [Single account feed](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- Alternative to [Account balance card](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/balance-card.md) in Sending and asking for money: One large figure: what you can really spend. Balance, pending and overdraft stand under it.
-- Alternative to [Bank accounts and feeds list](https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts/bank-accounts-and-feeds.md) in Chart of accounts: Linked accounts with bank and book balance, last update, and Reconnect where a feed stopped.
-- Alternative to [Net worth overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/net-worth-overview.md): Everything you have less everything you owe, month by month, with each part below.
+- [Accounts beside transactions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/accounts-beside-transactions.md): Accounts stay on the left. The chosen one shows its balance and payments on the right.
+- [Single account feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- Alternative to [Account balance card](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/balance-card.md) in Sending and asking for money: One large figure: what you can really spend. Balance, pending and overdraft stand under it.
+- Alternative to [Bank accounts and feeds list](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/bank-accounts-and-feeds.md) in Chart of accounts: Linked accounts with bank and book balance, last update, and Reconnect where a feed stopped.
+- Alternative to [Net worth overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/net-worth-overview.md): Everything you have less everything you owe, month by month, with each part below.
 
 ## Tested by agents, not by people
 

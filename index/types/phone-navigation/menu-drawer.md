@@ -3,7 +3,7 @@
 
 A Menu button opens a panel from the side with every place in it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md
 Rebuild it with the product's own components. 
 
 - Best for: Websites and apps with many places, or people who mostly read one page at a time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Room for any number of places, groups and sub-pages; The page has the whole screen; Known from nearly every website
 - Costs: Places are out of sight, so people use them less; Two presses for every switch. Pressing Orders again opens the list at its top; only the phone's Back returns to the order you had open; New things need a count on the Menu button to be seen
 - Seen in: GOV.UK service navigation, with a button that says Menu, News and content websites, as described by Nielsen Norman Group
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/menu-drawer.html (add `?state=closed`, `?state=nested`, `?state=deep-page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/previews/menu-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/previews/menu-drawer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-navigation/menu-drawer.html (add `?state=closed`, `?state=nested`, `?state=deep-page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-navigation/previews/menu-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-navigation/previews/menu-drawer-phone.jpg)
 
 ## Anatomy
 
@@ -80,21 +80,21 @@ This is the phone form. From about 860 px show the same groups as a sidebar that
 
 ## The same job elsewhere
 
-- tablet: A narrow strip of icons that opens to the full list. See [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
-- desktop: The same groups, always open at the side. See [Grouped sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
-- phone: How a native app can preview what Back will do before the finger lets go. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/)
+- tablet: A narrow strip of icons that opens to the full list. See [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
+- desktop: The same groups, always open at the side. See [Grouped sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
+- phone: How a native app can preview what Back will do before the finger lets go. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-atlas/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/predictive-back-peek/)
 - watch: One scrolling list as the first screen; there is no room for a panel over a page.
 - tv: A panel at the left that opens when the remote moves left past the first item.
 - voice: "What is in the menu?" reads the group names first, then one group.
-- Equivalent to [Sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
-- Equivalent to [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/dropdown-menus.md) in Navbars: A few links on top. Those with an arrow open a short menu right under them.
+- Equivalent to [Sidebar layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
+- Equivalent to [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/dropdown-menus.md) in Navbars: A few links on top. Those with an arrow open a short menu right under them.
 
 ## Also consider
 
-- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
-- [Menu as the home screen](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/one-list-then-in.md): The first screen is a list of all places. Each one opens full screen, with Back.
-- [Simple navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
-- Alternative to [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bar-with-more.md): Four places in the bar, the rest in a sheet under More. You choose which four.
+- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
+- [Menu as the home screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/one-list-then-in.md): The first screen is a list of all places. Each one opens full screen, with Back.
+- [Simple navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
+- Alternative to [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bar-with-more.md): Four places in the bar, the rest in a sheet under More. You choose which four.
 
 ## Tested by agents, not by people
 

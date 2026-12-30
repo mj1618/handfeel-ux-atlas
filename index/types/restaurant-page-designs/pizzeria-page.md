@@ -3,7 +3,7 @@
 
 Four painted 1970s stripes spell “pizza”, ring the pie and run down the page to the footer.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Slice shops, diners, burger and ice cream counters: places with a short menu, a past to show and pick-up orders.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known at once and remembered: the stripes work on the box, the wall and the sign too; Food is large and flat-coloured, so no photo shoot is needed; Menu and order are one thing: every slice you add lands in the box
 - Costs: The lettering and the food must be drawn; a plain retro font will not do; Dark brown and four hot colours leave no room for a second idea; The stripe takes an eighth of the width on a phone
 - Seen in: Scarr’s Pizza: 1970s lettering in orange and blue, with the order button in the top corner, Upside Pizza: very heavy wide letters, a red star that says Order, and a slice on checked paper, Paulie Gee’s Slice Shop: a drawn chef in a round mark, with address and hours in the first screen
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/pizzeria-page.html (add `?state=ordered`, `?state=empty-box`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/previews/pizzeria-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/previews/pizzeria-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/restaurant-page-designs/pizzeria-page.html (add `?state=ordered`, `?state=empty-box`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/restaurant-page-designs/previews/pizzeria-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/restaurant-page-designs/previews/pizzeria-page-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ One column. The word stays full width, the text and the action come before the p
 
 ## Also consider
 
-- [Loud noodle bar](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/noodle-bar-page.md): Giant words made of five noodle strands, thick black outlines and flat clashing colours.
-- [Neighbourhood cafe](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/neighbourhood-cafe-page.md): The page is a tiled wall: one letter per tile, food painted across tiles, green, white and yolk yellow.
-- [Beach kiosk](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/beach-kiosk-page.md): The beach from straight above: scroll from the sea over towel menus to the kiosk and car park.
+- [Loud noodle bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs/noodle-bar-page.md): Giant words made of five noodle strands, thick black outlines and flat clashing colours.
+- [Neighbourhood cafe](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs/neighbourhood-cafe-page.md): The page is a tiled wall: one letter per tile, food painted across tiles, green, white and yolk yellow.
+- [Beach kiosk](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs/beach-kiosk-page.md): The beach from straight above: scroll from the sea over towel menus to the kiosk and car park.

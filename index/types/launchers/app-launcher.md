@@ -3,7 +3,7 @@
 
 Press the nine-dot button and pick an app from a grid of icons.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Suites of five or more separate apps, where each app needs the full width and has no shared sidebar.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to type or remember; Apps keep their place, so the hand learns it; Takes one small button in every app
 - Costs: Two presses for every change of app; Opens apps only: a record is one more press, in a list that has to be read; Past about 20 tiles it takes too long to scan
 - Seen in: Google Workspace, Microsoft 365, Salesforce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/app-launcher.html (add `?state=edit`, `?state=locked`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/previews/app-launcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/previews/app-launcher-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/app-launcher.html (add `?state=edit`, `?state=locked`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/app-launcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/app-launcher-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ The same button opens the panel as a sheet from the bottom, as wide as the scree
 
 ## The same job elsewhere
 
-- phone: The first screen of the app is the list of all places. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
+- phone: The first screen of the app is the list of all places. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
 - tablet: The same grid as a popover, or the home screen of the tablet when each app is installed.
 - tv: One row of large app tiles, moved through with the remote.
-- desktop: Type the first letters of an app instead of looking for its icon. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
+- desktop: Type the first letters of an app instead of looking for its icon. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/)
 
 ## Also consider
 
-- [App launcher tiles](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/app-launcher-tiles.md) in App home pages: Shows a large tile for every app, with a count of what waits inside.
-- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
-- [Mega menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
-- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
+- [App launcher tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/app-launcher-tiles.md) in App home pages: Shows a large tile for every app, with a count of what waits inside.
+- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
+- [Mega menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+- [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
 
 ## Tested by agents, not by people
 

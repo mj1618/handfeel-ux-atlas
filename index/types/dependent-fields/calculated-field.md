@@ -3,7 +3,7 @@
 
 The answer stands as text, not in a box, and changes as you type in the fields above.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Totals, due dates, tax, what is left of a budget, shipping: anything that follows from other answers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody types it, so it is never wrong; The answer is there before anything is sent; No box, so nobody tries to fill it in
 - Costs: People who disagree with it are stuck; A long formula stays a mystery with only one line of help; Has to be calculated on the server again, with the same rounding
 - Seen in: Invoice and order forms (amount, tax, total), Airtable and Notion (formula fields), HTML itself (the output element)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/calculated-field.html (add `?state=order-lines`, `?state=one-price-missing`, `?state=server-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/calculated-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/calculated-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/calculated-field.html (add `?state=order-lines`, `?state=one-price-missing`, `?state=server-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/previews/calculated-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/dependent-fields/previews/calculated-field-phone.jpg)
 
 ## Anatomy
 
@@ -72,17 +72,17 @@ Sources two in a row when they are short, the result under them in full width. F
 
 ## The same job elsewhere
 
-- phone: The same; the result stays above the number keys while typing. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/)
-- kiosk: The total stands large beside the number pad. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
+- phone: The same; the result stays above the number keys while typing. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/)
+- kiosk: The total stands large beside the number pad. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/)
 - watch: One figure on the face; the crown changes the one source, such as people sharing a bill.
 - voice: "Twelve at 289 dollars is 3,468 dollars. Shall I add it?".
-- Equivalent to [Formula editor](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/formula-editor.md) in Code, query and formula editors: Type a formula with suggestions, read it back in words, and see it work on real rows.
+- Equivalent to [Formula editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-editor.md) in Code, query and formula editors: Type a formula with suggestions, read it back in words, and see it work on real rows.
 
 ## Also consider
 
-- [Calculation breakdown with override](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/breakdown-with-override.md): Open a figure to see how it was worked out, and change it by hand with a reason.
-- [Two-way linked fields](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/two-way-linked-fields.md): Type in either field and the other one follows: price or margin, end date or length.
-- [Form with live summary](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
-- [Slider with number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
-- Alternative to [Copies another field until you edit it](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/copies-until-changed.md): Writes itself from another field as you type there, and stops as soon as you edit it.
-- Alternative to [Formula builder](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/formula-builder.md) in Code, query and formula editors: Pick a ready-made formula, or build one from steps that each show the value so far.
+- [Calculation breakdown with override](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/breakdown-with-override.md): Open a figure to see how it was worked out, and change it by hand with a reason.
+- [Two-way linked fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/two-way-linked-fields.md): Type in either field and the other one follows: price or margin, end date or length.
+- [Form with live summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
+- [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
+- Alternative to [Copies another field until you edit it](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/copies-until-changed.md): Writes itself from another field as you type there, and stops as soon as you edit it.
+- Alternative to [Formula builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-builder.md) in Code, query and formula editors: Pick a ready-made formula, or build one from steps that each show the value so far.

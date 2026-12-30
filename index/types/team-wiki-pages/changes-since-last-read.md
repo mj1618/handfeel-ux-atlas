@@ -3,17 +3,17 @@
 
 Only the lines that changed in pages you know, old crossed out and new marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. People read a rule once, then work from memory. When it changes they hear "Priya edited a page", or nothing. Here the changed lines are the front page, across every page you have read, measured from your own last visit. Closest: MediaWiki watchlists list changed pages, Smartsheet marks changes in one sheet since your last view, Confluence compares two versions you pick. It could fail when pages are rewritten whole, when small edits drown the real one, or when people press Got it unread.
+A new idea of this atlas, not seen in a product yet. People read a rule once, then work from memory. When it changes they hear "Priya edited a page", or nothing. Here the changed lines are the front page, across every page you have read, measured from your own last visit. Closest: MediaWiki watchlists list changed pages, Smartsheet marks changes in one sheet since your last view, Confluence compares two versions you pick. It could fail when pages are rewritten whole, when small edits drown the real one, or when people press Got it unread.
 
 - Best for: Staff who follow the same rules every day: support, shops, warehouses, clinics, branches
 - Avoid when: People read a page once and never again, or pages are rewritten every week and everything is marked
 - Gains: Catching up takes a minute, not twelve pages; You see what used to be right, so the old habit is corrected; The reason stands beside the change; Nothing to keep up: it builds itself from versions and visits
 - Costs: Useless for a newcomer, who has read nothing yet; Not a way to find a page: search and topics are still needed; A page that is rewritten shows as one block of colour; It keeps a record of who read what. Say so, and show it only to that person
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/changes-since-last-read.html (add `?state=in-the-page`, `?state=all-read`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/previews/changes-since-last-read.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/previews/changes-since-last-read-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/changes-since-last-read.html (add `?state=in-the-page`, `?state=all-read`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/changes-since-last-read.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/changes-since-last-read-phone.jpg)
 
 ## Anatomy
 
@@ -89,17 +89,17 @@ The same column over the full width: it is the best of all the layouts on a phon
 - phone: The best place for it: read on the way to work, one page after the other.
 - watch: One line as a message: "Refunds: $100 is now $200", with Got it.
 - car: Read out before a shift: "Two things changed since Friday".
-- tablet: Two versions of one page side by side, when the lines alone are not enough. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/)
-- desktop: For people who write the pages: accept or refuse a change line by line. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/)
+- tablet: Two versions of one page side by side, when the lines alone are not enough. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/)
+- desktop: For people who write the pages: accept or refuse a change line by line. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/)
 
 ## Also consider
 
-- [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
-- [Verified pages with owners](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/verified-knowledge-pages.md): A bar on each page says who checked it and when. Old pages go back to their owner.
-- Alternative to [Changelog stream by date](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
-- Alternative to [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/changes-since-last-visit.md) in Record pages and their headers: A line says what others changed since you last opened it, and marks each change.
-- Alternative to [What changed since you last read](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/changed-since-you-read.md) in Last updated and content freshness: A short list of what is new for you, with each change marked in the text.
+- [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
+- [Verified pages with owners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/verified-knowledge-pages.md): A bar on each page says who checked it and when. Old pages go back to their owner.
+- Alternative to [Changelog stream by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
+- Alternative to [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/changes-since-last-visit.md) in Record pages and their headers: A line says what others changed since you last opened it, and marks each change.
+- Alternative to [What changed since you last read](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/changed-since-you-read.md) in Last updated and content freshness: A short list of what is new for you, with each change marked in the text.
 
 ## Tested by agents, not by people
 

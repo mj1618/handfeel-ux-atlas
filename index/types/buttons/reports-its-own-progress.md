@@ -3,7 +3,7 @@
 
 Shows a spinner while it works, then says it is done or failed.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
 Rebuild it with the product's own components. 
 
 - Best for: Saves, sends and payments that take half a second to ten seconds
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No doubt whether the press worked; A second press does nothing; A failure is shown beside the way to try again
 - Costs: Three or four labels for each button; Useless once the person has left the page; No way to stop or undo from the button
 - Seen in: GitHub Primer
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/reports-its-own-progress.html (add `?state=working`, `?state=done`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/previews/reports-its-own-progress.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/previews/reports-its-own-progress-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/reports-its-own-progress.html (add `?state=working`, `?state=done`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/previews/reports-its-own-progress.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/previews/reports-its-own-progress-phone.jpg)
 
 ## Anatomy
 
@@ -70,17 +70,17 @@ The button takes the full width of its form and the line sits under it.
 
 ## The same job elsewhere
 
-- phone: When the job goes on after leaving the app, a small live pill at the top of the screen reports instead of the button. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- phone: When the job goes on after leaving the app, a small live pill at the top of the screen reports instead of the button. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cutout-activity-pill/)
 - watch: The button fills the screen while it works, then a tick with one tap on the wrist for done and two for failed.
 - voice: Says "Sending the invoice" at once and the result in one sentence. Over 8 seconds it says it will tell you later.
 
 ## Also consider
 
-- [Progress toast](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
-- [Saving changes](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
-- Alternative to [Add to cart button](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/add-to-cart-button.md) in Add to cart, buy now and pay buttons: Says Adding, then Added, and the number on the cart goes up.
-- Alternative to [Pay button with the amount](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/pay-button-with-amount.md) in Add to cart, buy now and pay buttons: Says exactly what you pay, then Paying, then Paid. A second press does nothing.
-- Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ux-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
+- [Progress toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
+- [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- Alternative to [Add to cart button](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/add-to-cart-button.md) in Add to cart, buy now and pay buttons: Says Adding, then Added, and the number on the cart goes up.
+- Alternative to [Pay button with the amount](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/pay-button-with-amount.md) in Add to cart, buy now and pay buttons: Says exactly what you pay, then Paying, then Paid. A second press does nothing.
+- Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
 
 ## Tested by agents, not by people
 

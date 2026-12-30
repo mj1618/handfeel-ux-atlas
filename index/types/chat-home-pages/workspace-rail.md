@@ -3,7 +3,7 @@
 
 A thin column of companies or teams at the far left, each with its own channels.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies, freelancers, suppliers and communities: people who belong to several groups.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each company keeps its own channels and people; News in the others stays in sight; One press between them
 - Costs: Two levels to search in; A message can go to the wrong company; Little squares need names
 - Seen in: Slack, Mattermost
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/workspace-rail.html (add `?state=for-you`, `?state=all-read`, `?state=empty`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/previews/workspace-rail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/previews/workspace-rail-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/chat-home-pages/workspace-rail.html (add `?state=for-you`, `?state=all-read`, `?state=empty`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/chat-home-pages/previews/workspace-rail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/chat-home-pages/previews/workspace-rail-phone.jpg)
 
 ## Anatomy
 
@@ -77,10 +77,10 @@ The rail stays at the left, 64 px wide, beside the list of channels. An open con
 
 - phone: The rail beside the list, or a switcher under the name at the top.
 - desktop: One window per company, for people who work in two at once.
-- tablet: Rail and list slide in over the conversation. See [App layout on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/app-shells-on-tablet/component.json): A short bar of places on top turns into a full sidebar when you need all ten, and back when you want the room. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/app-shells-on-tablet/)
+- tablet: Rail and list slide in over the conversation. See [App layout on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/app-shells-on-tablet/component.json): A short bar of places on top turns into a full sidebar when you need all ten, and back when you want the room. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/app-shells-on-tablet/)
 
 ## Also consider
 
-- [Channel sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/rooms-at-the-side.md): Channels and people in groups at the left, the open conversation beside them.
-- [App shells](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md): Move around the product and still have room for the work.
-- [One chat list, latest first](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/one-chat-list.md): Channels and people mixed in one list, newest on top, with the last line of each.
+- [Channel sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages/rooms-at-the-side.md): Channels and people in groups at the left, the open conversation beside them.
+- [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md): Move around the product and still have room for the work.
+- [One chat list, latest first](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages/one-chat-list.md): Channels and people mixed in one list, newest on top, with the last line of each.

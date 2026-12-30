@@ -3,7 +3,7 @@
 
 The first time somebody writes, you say yes or no. After that they get in, or never again.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with a public address who drown in first contacts and lists.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One decision per person instead of rules; The inbox holds only people you chose; Strangers make no sound
 - Costs: A first mail that matters waits until you look; Codes and confirmations from new services get stuck: let those through; The first week is work, with many senders to decide on
 - Seen in: HEY, Messages on iPhone, as a separate folder, Phone on iPhone, for calls
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/new-sender-screener.html (add `?state=folder`, `?state=nobody`, `?state=off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/new-sender-screener.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/new-sender-screener-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/new-sender-screener.html (add `?state=folder`, `?state=nobody`, `?state=off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/new-sender-screener.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-rules/previews/new-sender-screener-phone.jpg)
 
 ## Anatomy
 
@@ -72,13 +72,13 @@ No and Yes are two wide buttons under each card. The setting fills the width abo
 
 ## The same job elsewhere
 
-- phone: For calls: an assistant asks who is calling and why, and you read the answer before you pick up. See [Caller ID, spam warning and call screening](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/caller-id-and-call-screening.md) in Voice and video calls: Shows what is known about a number, and can ask the caller first.
+- phone: For calls: an assistant asks who is calling and why, and you read the answer before you pick up. See [Caller ID, spam warning and call screening](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/caller-id-and-call-screening.md) in Voice and video calls: Shows what is known about a number, and can ask the caller first.
 - watch: One sender with two buttons, Yes and No, when you raise your arm.
 - voice: Lena Forsythe writes for the first time, about desks for a clinic. Let her in?.
 - home: A doorbell does the same: see who it is, then answer or not.
 
 ## Also consider
 
-- [Spam folder with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/spam-folder-with-reasons.md): Messages that may be real stand on top, each with why it is here and a Not spam button.
-- [Rule from a message](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/rule-from-a-message.md): Open a mail, press Make a rule, and pick which others like it should go the same way.
-- [Caller ID, spam warning and call screening](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/caller-id-and-call-screening.md) in Voice and video calls: Shows what is known about a number, and can ask the caller first.
+- [Spam folder with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/spam-folder-with-reasons.md): Messages that may be real stand on top, each with why it is here and a Not spam button.
+- [Rule from a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/rule-from-a-message.md): Open a mail, press Make a rule, and pick which others like it should go the same way.
+- [Caller ID, spam warning and call screening](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/caller-id-and-call-screening.md) in Voice and video calls: Shows what is known about a number, and can ask the caller first.

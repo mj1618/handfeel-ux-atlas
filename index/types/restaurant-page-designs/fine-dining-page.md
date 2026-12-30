@@ -3,7 +3,7 @@
 
 Large plates seen from above on a tablecloth; the page darkens from sunset to candlelight.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A restaurant with one set menu, few seats and a high price, where people book weeks ahead and want to feel the evening before they pay for it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says expensive and calm before a word is read, without gold or black marble; Each course gets one picture and three sentences, so people remember the food; The booking answers the question guests really ask: when does it start
 - Costs: A long page: prices come after four full-screen courses; Needs a strong picture for every course, redone when the menu changes; The darkening ground needs care, or text in the change-over loses contrast
 - Seen in: Brae (one serif, full-width picture of the place, few words), noma (small serif text on a dark ground, one outlined booking button), Attica (small serif links, a single small food picture on an empty dark screen)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/fine-dining-page.html (add `?state=error`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/previews/fine-dining-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/previews/fine-dining-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/restaurant-page-designs/fine-dining-page.html (add `?state=error`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/restaurant-page-designs/previews/fine-dining-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/restaurant-page-designs/previews/fine-dining-page-phone.jpg)
 
 ## Anatomy
 
@@ -84,7 +84,7 @@ The plate moves to the top right, cropped by the edge, with the headline over it
 
 ## Also consider
 
-- [Neighbourhood cafe](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/neighbourhood-cafe-page.md): The page is a tiled wall: one letter per tile, food painted across tiles, green, white and yolk yellow.
-- [Loud noodle bar](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/noodle-bar-page.md): Giant words made of five noodle strands, thick black outlines and flat clashing colours.
-- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
-- [Editorial landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/editorial-landing-page.md) in Landing page designs: Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.
+- [Neighbourhood cafe](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs/neighbourhood-cafe-page.md): The page is a tiled wall: one letter per tile, food painted across tiles, green, white and yolk yellow.
+- [Loud noodle bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs/noodle-bar-page.md): Giant words made of five noodle strands, thick black outlines and flat clashing colours.
+- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
+- [Editorial landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/editorial-landing-page.md) in Landing page designs: Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.

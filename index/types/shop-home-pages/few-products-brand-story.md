@@ -3,7 +3,7 @@
 
 One product you can buy at the top, then the reasons to buy it below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Makers with one to five products, a price that needs a reason, and visitors who have never heard of them
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The value is clear before the price is doubted; No choosing between products: colour, size, buy; The buy button is always in sight
 - Costs: Slow for people who came for something else; Good pictures of the real thing are a must; Every other product is far down or in the menu
 - Seen in: Rocco: one product with a large picture, colours, details and reviews, Fat Gold: one large picture, two ways to buy, then recipes, Brick: picture, short explanation, a film, and a buy button that comes back several times
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/few-products-brand-story.html (add `?state=one-product`, `?state=sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/previews/few-products-brand-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/previews/few-products-brand-story-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/few-products-brand-story.html (add `?state=one-product`, `?state=sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/few-products-brand-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/few-products-brand-story-phone.jpg)
 
 ## Anatomy
 
@@ -84,11 +84,11 @@ Picture on top at 290 px, then name, price, colours, three sizes side by side an
 
 ## Also consider
 
-- [Hero banner with product rows](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
-- [All products grid](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
-- [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
-- Alternative to [Scrolling story product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
-- Alternative to [Maker story page](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/maker-story-page.md) in Seller pages in a marketplace: The workshop and how things are made come first, with products in the story.
+- [Hero banner with product rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
+- [All products grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
+- [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- Alternative to [Scrolling story product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
+- Alternative to [Maker story page](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/maker-story-page.md) in Seller pages in a marketplace: The workshop and how things are made come first, with products in the story.
 
 ## Tested by agents, not by people
 

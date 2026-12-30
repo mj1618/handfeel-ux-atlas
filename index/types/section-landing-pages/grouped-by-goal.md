@@ -3,7 +3,7 @@
 
 Headings are goals such as "Get paid"; the links under them are the tasks.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who do not know your product's words: new staff, customers, the public
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No need to know that a refund is called a credit note; Each link lands in the task, not on a page to start looking again; Shows newcomers what the area can do
 - Costs: A page that serves two goals is listed twice, on purpose; Somebody who knows the name has to open the A to Z list; Goals have to be tested with real people, or they are only departments with verbs
 - Seen in: GOV.UK topics for businesses
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/grouped-by-goal.html (add `?state=limited`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/previews/grouped-by-goal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/previews/grouped-by-goal-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/section-landing-pages/grouped-by-goal.html (add `?state=limited`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/section-landing-pages/previews/grouped-by-goal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/section-landing-pages/previews/grouped-by-goal-phone.jpg)
 
 ## Anatomy
 
@@ -68,11 +68,11 @@ The goals become a list of closed rows, so all five fit on the first screen. A p
 
 - phone: Goals as rows that open in place, one screen.
 - kiosk: The goals as four to six large buttons, the tasks on the next screen.
-- voice: People say the goal: "I want to pay a bill." The same words as here must be understood. See [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- voice: People say the goal: "I want to pay a bill." The same words as here must be understood. See [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - tablet: Goal at the left, tasks at the right, as on a desktop.
 
 ## Also consider
 
-- [Links with one line each](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/links-with-one-line-each.md): Every page of the area as a link, with one line that says what is inside.
-- [Reports by question](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/reports-by-question.md) in Report library pages: Reports are listed as questions. Press one and the answer opens under it.
-- [Help topics grid](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
+- [Links with one line each](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages/links-with-one-line-each.md): Every page of the area as a link, with one line that says what is inside.
+- [Reports by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/reports-by-question.md) in Report library pages: Reports are listed as questions. Press one and the answer opens under it.
+- [Help topics grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.

@@ -3,7 +3,7 @@
 
 A code to show at the door: press it and it fills the screen in white.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/small-marks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tickets, boarding passes, collection, gym and member cards
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read at the first try, also in the dark; Works without a connection; Says whether it was used
 - Costs: A picture of it can be passed on; Every door needs a scanner
 - Seen in: Apple Wallet: passes with a code, expired ones put away, Airline and event apps
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/ticket-qr-code.html (add `?state=large`, `?state=one-ticket`, `?state=used`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/ticket-qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/ticket-qr-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/small-marks/ticket-qr-code.html (add `?state=large`, `?state=one-ticket`, `?state=used`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/small-marks/previews/ticket-qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/small-marks/previews/ticket-qr-code-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ The home of this one. The card has the full width; large is the whole screen in 
 
 ## The same job elsewhere
 
-- phone: The pass in the phone's wallet, also from the lock screen. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
+- phone: The pass in the phone's wallet, also from the lock screen. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/)
 - watch: Code full screen when the wrist is raised, near the time of the event.
 - panel: The other side: a gate that shows a large tick or a cross with the reason.
 
 ## Also consider
 
-- [Ticket wallet](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
-- [QR code with link](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/qr-code.md): A square code a phone camera opens, with the same link written below.
-- [Expiring QR code](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/expiring-qr-code.md): A code that works for 30 seconds, renews itself, then asks for a new one.
-- [Barcode](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/barcode.md): Bars for a hand scanner, with the number below to type.
+- [Ticket wallet](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
+- [QR code with link](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/qr-code.md): A square code a phone camera opens, with the same link written below.
+- [Expiring QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/expiring-qr-code.md): A code that works for 30 seconds, renews itself, then asks for a new one.
+- [Barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/barcode.md): Bars for a hand scanner, with the number below to type.

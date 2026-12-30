@@ -3,7 +3,7 @@
 
 Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: Bulk work on records that people have in a list: sending invoices, getting prices, filling a column, printing labels.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You can see whether the one record you need is done; Finished rows can be used while the others run; A failure stands on its own record, with its fix
 - Costs: Failures sit on other pages of a long list. The count in the heading has to find them; A state and a lock per record on the server; Restless when many rows on screen change together; Fixing many is slower than in one list: open, save, next
 - Seen in: ERPGo bulk emailing of invoices, AirOps grids, TexAu tables, Clay tables, PromptLayer tables
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/state-on-each-row.html (add `?state=start`, `?state=failed-only`, `?state=stuck`, `?state=stopped`, `?state=done`, `?state=started-by-a-colleague`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/state-on-each-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/state-on-each-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/state-on-each-row.html (add `?state=start`, `?state=failed-only`, `?state=stuck`, `?state=stopped`, `?state=done`, `?state=started-by-a-colleague`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/state-on-each-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/state-on-each-row-phone.jpg)
 
 ## Anatomy
 
@@ -90,19 +90,19 @@ Each row is a card: name and amount, below it the state with its button. The hea
 
 ## The same job elsewhere
 
-- phone: Cards with the state as the last line, and the count stuck to the top. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
+- phone: Cards with the state as the last line, and the count stuck to the top. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
 - tablet: The same table, with the record in a second column, so the list stays in sight while one is fixed.
 - tv: A wall screen in the packing room: rows of today, the failed ones first, no buttons.
 - terminal: One line per item that rewrites its own state, with finished ones scrolling away and failed ones listed at the end.
 
 ## Also consider
 
-- [Fix problems while it runs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/fix-while-it-runs.md): Failed ones show under the bar at once. Fix one and it goes back into the queue.
-- [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
-- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md): The result counts what worked, then lists what failed, by cause, to fix and resend.
-- [Order list with progress bars](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/progress-in-a-list.md) in Progress and status trackers: Many orders in one list, a small progress bar in each row, late ones first.
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- Alternative to [Many files at once (batch converter)](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/batch-converter.md) in Free tool pages: Drop a pile of files; each has its own row, its own state and its own download.
+- [Fix problems while it runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/fix-while-it-runs.md): Failed ones show under the bar at once. Fix one and it goes back into the queue.
+- [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md): The result counts what worked, then lists what failed, by cause, to fix and resend.
+- [Order list with progress bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/progress-in-a-list.md) in Progress and status trackers: Many orders in one list, a small progress bar in each row, late ones first.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- Alternative to [Many files at once (batch converter)](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/batch-converter.md) in Free tool pages: Drop a pile of files; each has its own row, its own state and its own download.
 
 ## Tested by agents, not by people
 

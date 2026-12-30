@@ -3,7 +3,7 @@
 
 The AI has written the answers; you check each one beside its message and sources, then send.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams with many similar questions who want AI answers but not without a person
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Reading and pressing Send is quicker than writing; Every claim leads to its source; A correction can teach the next drafts
 - Costs: The person who waits longest may be the one without a draft, at the end of the list; People stop reading after fifty good ones; Needs help articles and order data that are right; Sounds alike to customers who write often
 - Seen in: Zendesk, CommsLayer
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/ai-draft-approval-queue.html (add `?state=fact-not-found`, `?state=money-goes-back`, `?state=changing`, `?state=left-for-you`, `?state=all-looked-at`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/previews/ai-draft-approval-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/previews/ai-draft-approval-queue-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/ai-draft-approval-queue.html (add `?state=fact-not-found`, `?state=money-goes-back`, `?state=changing`, `?state=left-for-you`, `?state=all-looked-at`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/ai-draft-approval-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/ai-draft-approval-queue-phone.jpg)
 
 ## Anatomy
 
@@ -84,20 +84,20 @@ The list is a page of its own. A draft opens in full: message, draft, what it do
 
 ## The same job elsewhere
 
-- phone: One draft per screen. Buttons, no swipe to send: it goes out too easily. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
-- desktop: Check a sample of the ready ones instead of each, once enough of them were right. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
-- watch: Only short ones without money: read, Send or Later. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- phone: One draft per screen. Buttons, no swipe to send: it goes out too easily. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
+- desktop: Check a sample of the ready ones instead of each, once enough of them were right. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/spot-check-until-sure/)
+- watch: Only short ones without money: read, Send or Later. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 
 ## Also consider
 
-- [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/three-pane-agent-workspace.md): Queue, conversation and order side by side; an exchange or refund goes out with the reply.
-- [AI-drafted reply](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
-- [Batch approval list](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/batch-approval.md) in AI approvals and permissions: All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Agent result with evidence](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
-- Alternative to [Chat with document canvas](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/chat-with-document-canvas.md) in AI product pages: Talk at the left, the document grows at the right, and every change is marked until you keep it.
-- Alternative to [AI answer review](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/ai-answer-review.md) in AI product pages: What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
-- Alternative to [AI visit note review](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
+- [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/three-pane-agent-workspace.md): Queue, conversation and order side by side; an exchange or refund goes out with the reply.
+- [AI-drafted reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
+- [Batch approval list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/batch-approval.md) in AI approvals and permissions: All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Agent result with evidence](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
+- Alternative to [Chat with document canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/chat-with-document-canvas.md) in AI product pages: Talk at the left, the document grows at the right, and every change is marked until you keep it.
+- Alternative to [AI answer review](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/ai-answer-review.md) in AI product pages: What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
+- Alternative to [AI visit note review](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
 
 ## Tested by agents, not by people
 

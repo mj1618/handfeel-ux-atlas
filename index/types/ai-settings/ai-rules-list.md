@@ -3,7 +3,7 @@
 
 Standing wishes as single rules, each with a switch and the task it is for.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and heavy users with more than about five wishes, or different wishes per task.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Switch one off to find out what causes an answer; Company rules and own rules stand apart; Warns when two rules contradict
 - Costs: More work than writing a few lines; Finding contradictions needs a check by the AI itself, which can be wrong; Too many rules are followed worse than few
 - Seen in: Cursor
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/ai-rules-list.html (add `?state=one-task`, `?state=adding`, `?state=editing`, `?state=two-disagree`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-rules-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-rules-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/ai-rules-list.html (add `?state=one-task`, `?state=adding`, `?state=editing`, `?state=two-disagree`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-rules-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-rules-list-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ Same list; the menu comes up from the bottom, the form fills the width.
 
 ## Also consider
 
-- [Custom instructions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/custom-instructions.md): Two text fields, about you and how to answer, with an example that shows the difference.
-- [AI access by team](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-access-by-team.md): A table of functions and teams: a company rule for all, or a switch for each team.
-- [Fix from a wrong answer](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/fix-from-wrong-answer.md) in AI assistant setup: Open a bad answer, see which text or rule caused it, and repair that.
-- [Permission mode switch](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
+- [Custom instructions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/custom-instructions.md): Two text fields, about you and how to answer, with an example that shows the difference.
+- [AI access by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-access-by-team.md): A table of functions and teams: a company rule for all, or a switch for each team.
+- [Fix from a wrong answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/fix-from-wrong-answer.md) in AI assistant setup: Open a bad answer, see which text or rule caused it, and repair that.
+- [Permission mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.

@@ -3,7 +3,7 @@
 
 A cross in the top right corner that takes something away. Escape does the same.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dialogs, side panels, previews, pictures and messages that people open and leave without a decision.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known by everybody and found without reading; Small enough for every surface, always in the same corner; One rule for the whole product: cross, Escape, and focus back
 - Costs: A cross does not say whether work is kept; In the top right corner it is far from the thumb on a phone; A small cross is easy to miss
 - Seen in: Bootstrap (one close button for dialogs and messages), IBM Carbon (cross in the header of a modal, closes without sending), Mantine (close button with a required name)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/close-button.html (add `?state=not-saved`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/previews/close-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/previews/close-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/close-button.html (add `?state=not-saved`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/previews/close-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/previews/close-button-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Also consider
 
-- [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/ranked-actions.md): One filled button for the main action, outlined and plain ones for the rest.
-- [Dialogs](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
-- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/ranked-actions.md): One filled button for the main action, outlined and plain ones for the rest.
+- [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md): Let someone finish one short job without leaving the page.
+- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.

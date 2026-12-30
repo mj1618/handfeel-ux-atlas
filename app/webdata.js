@@ -60,7 +60,7 @@ export async function loadDetails(t) {
   return t;
 }
 
-/** The other library, one line per piece. Fetched when it is first needed. */
+/** The other atlas, one line per piece. Fetched when it is first needed. */
 let other;
 export const loadSpecialist = () => (other ??= fetch('index/catalog.jsonl').then(ok).then((r) => r.text()).then((text) => text.trim().split('\n').filter(Boolean).map((line) => JSON.parse(line)).filter((c) => c.kind !== 'web').map((c) => ({
   ...c, hay: weigh([[12, c.name], [9, (c.aka ?? []).join(' | ')], [6, (c.tags ?? []).join(' ')], [4, `${c.category} ${(c.form ?? []).join(' ')} ${(c.domains ?? []).join(' ')}`], [3, c.summary]]),

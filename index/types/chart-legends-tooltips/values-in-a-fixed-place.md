@@ -3,7 +3,7 @@
 
 The legend above the chart holds the numbers, and they change as you point.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, prices and balances, and people who read many values one after another
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A finger or a box never hides the line; The latest values are there without pointing; The eye rests in one place
 - Costs: Takes 70 px above the chart; The eye travels between point and number; Newcomers may not see at once that the numbers change
 - Seen in: Highcharts (fixed tooltip), Grafana (legend with values)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/values-in-a-fixed-place.html (add `?state=latest`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/values-in-a-fixed-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/values-in-a-fixed-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/values-in-a-fixed-place.html (add `?state=latest`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/values-in-a-fixed-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/values-in-a-fixed-place-phone.jpg)
 
 ## Anatomy
 
@@ -63,12 +63,12 @@ Month in one row, figures two by two below it. Slide along the chart with a thum
 
 ## The same job elsewhere
 
-- phone: The same place shows the change between two fingers. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/)
+- phone: The same place shows the change between two fingers. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/)
 - watch: One value at the top, the crown moves along the line.
 - car: Only the latest value, no pointing while driving.
 
 ## Also consider
 
-- [Shared tooltip with crosshair](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/one-box-all-series.md): A vertical line follows the pointer and one box lists every value of that month.
-- [Big number with chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/figure-over-the-chart.md) in Chart cards: The total and its change stand large on top, with buttons for the period.
-- Alternative to [Chart tooltip](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/tooltip-at-the-point.md): Point at a line and a small box over the point gives the month, name and value.
+- [Shared tooltip with crosshair](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/one-box-all-series.md): A vertical line follows the pointer and one box lists every value of that month.
+- [Big number with chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/figure-over-the-chart.md) in Chart cards: The total and its change stand large on top, with buttons for the period.
+- Alternative to [Chart tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/tooltip-at-the-point.md): Point at a line and a small box over the point gives the month, name and value.

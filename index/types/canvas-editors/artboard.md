@@ -3,7 +3,7 @@
 
 A page with real edges on a larger surface: place, size, and export what is on it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Flyers, social posts, labels, certificates and slides made in the browser.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The edge shows exactly what will be exported; A thing that hangs over is named before export; The numbers are there for those who want them exact
 - Costs: Large to build: text, sizes, guides, export; Free placing also lets people make a mess; Hard work on a phone
 - Seen in: Figma, Penpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/artboard.html (add `?state=over-the-edge`, `?state=new-page`, `?state=nothing-chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/artboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/artboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/artboard.html (add `?state=over-the-edge`, `?state=new-page`, `?state=nothing-chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/artboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/artboard-phone.jpg)
 
 ## Anatomy
 
@@ -70,11 +70,11 @@ The page fills the width. The row for the chosen thing scrolls sideways. Meant f
 
 ## The same job elsewhere
 
-- phone: A finished layout with only the words to fill in. See [Print template editor](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
+- phone: A finished layout with only the words to fill in. See [Print template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 
 ## Also consider
 
-- [Print template editor](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
-- [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/drag-and-drop-grid.md) in Page builders and publishing: Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
-- [Image annotation](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
-- Alternative to [Smart guides](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/smart-guides.md): Lines appear while you drag, when edges, centres or gaps agree, and it snaps there.
+- [Print template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
+- [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/drag-and-drop-grid.md) in Page builders and publishing: Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
+- [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
+- Alternative to [Smart guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/smart-guides.md): Lines appear while you drag, when edges, centres or gaps agree, and it snaps there.

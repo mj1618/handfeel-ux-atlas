@@ -3,7 +3,7 @@
 
 You get five votes to spread. Put more than one on what you want most.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/polls.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Workshops and planning: turning 8 to 30 ideas into the three to work on.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows how strongly people want something; Quick for long lists
 - Costs: One person can lift an idea alone; Says what is wanted, not whether it is wise
 - Seen in: Miro, Mural
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/dot-voting.html (add `?state=empty`, `?state=none-left`, `?state=result`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/dot-voting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/dot-voting-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/dot-voting.html (add `?state=empty`, `?state=none-left`, `?state=result`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/dot-voting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/dot-voting-phone.jpg)
 
 ## Anatomy
 
@@ -72,10 +72,10 @@ The same rows. The bar with the votes left sticks to the top while the list scro
 - phone: The same list with the votes left at the top.
 - tablet: Dots dragged onto cards on a shared board.
 - panel: A wall board where everybody places dots at the same time.
-- Equivalent to [Whiteboard](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/whiteboard.md) in Canvas, whiteboard and drawing editors: An open surface for sticky notes, boxes and arrows that several people move at once.
-- Equivalent to [Whiteboard with steps](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/workshop-board.md) in Canvas, whiteboard and drawing editors: A board that leads a group: write alone, sort together, vote, then decide who does what.
+- Equivalent to [Whiteboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/whiteboard.md) in Canvas, whiteboard and drawing editors: An open surface for sticky notes, boxes and arrows that several people move at once.
+- Equivalent to [Whiteboard with steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/workshop-board.md) in Canvas, whiteboard and drawing editors: A board that leads a group: write alone, sort together, vote, then decide who does what.
 
 ## Also consider
 
-- [Ranked choice poll](https://mj1618.github.io/handfeel-ux-library/index/types/polls/put-in-order.md): Press the choices in your order. If your first cannot win, your vote goes to your second.
-- [Open poll with names](https://mj1618.github.io/handfeel-ux-library/index/types/polls/names-beside-answers.md): Tick your answers and see everybody’s names beside theirs. Anyone can add an answer.
+- [Ranked choice poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/put-in-order.md): Press the choices in your order. If your first cannot win, your vote goes to your second.
+- [Open poll with names](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/names-beside-answers.md): Tick your answers and see everybody’s names beside theirs. Anyone can add an answer.

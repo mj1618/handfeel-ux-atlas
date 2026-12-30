@@ -3,7 +3,7 @@
 
 A normal field with a microphone in it. Press, say it, and the words are filled in.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Search, names, amounts, dates and short notes, above all on a phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows it; Typing still works exactly as before; Fits into any form
 - Costs: One press per field; Names and codes are often misheard; Not every browser can do it
 - Seen in: Kendo UI SpeechToTextButton, Phone keyboards with a microphone key, Search boxes with voice search
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/microphone-in-field.html (add `?state=one-field`, `?state=listening`, `?state=check-the-name`, `?state=blocked`, `?state=nothing-heard`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/microphone-in-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/microphone-in-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/microphone-in-field.html (add `?state=one-field`, `?state=listening`, `?state=check-the-name`, `?state=blocked`, `?state=nothing-heard`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/microphone-in-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/microphone-in-field-phone.jpg)
 
 ## Anatomy
 
@@ -85,8 +85,8 @@ Leave it to the microphone on the phone's own keyboard for plain text, and show 
 
 ## Also consider
 
-- [Live dictation](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/live-dictation.md): Talk and watch the text appear. Grey words are still a guess, black ones have settled.
-- [Voice input](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/talk-to-it.md) in Prompt boxes: Press Speak, see your words appear, fix the doubtful one, then send.
-- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
-- [Voice to form](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/speak-then-check.md): Tell it once in your own words. The fields fill in, and you check them before saving.
-- Alternative to [Hands-free form, one question at a time](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/hands-free-form.md): It reads each question aloud, hears your answer, says it back and moves on.
+- [Live dictation](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/live-dictation.md): Talk and watch the text appear. Grey words are still a guess, black ones have settled.
+- [Voice input](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/talk-to-it.md) in Prompt boxes: Press Speak, see your words appear, fix the doubtful one, then send.
+- [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- [Voice to form](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/speak-then-check.md): Tell it once in your own words. The fields fill in, and you check them before saving.
+- Alternative to [Hands-free form, one question at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/hands-free-form.md): It reads each question aloud, hears your answer, says it back and moves on.

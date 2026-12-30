@@ -3,7 +3,7 @@
 
 One row of products for each subcategory, each with See all, and a bar that jumps to a row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home, fashion, gifts and food, where people want to look before they decide.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Real products and prices from every kind; People find things they had not thought of; The bar serves those who know the name
 - Costs: A long page; What is outside the row is easily missed; Many pictures to load
 - Seen in: Netflix (the same rows, for films)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/shelves-per-subcategory.html (add `?state=few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/shelves-per-subcategory.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/shelves-per-subcategory-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/shelves-per-subcategory.html (add `?state=few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/shelves-per-subcategory.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/shelves-per-subcategory-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ Two cards and a quarter of the third. Swipe, no arrows. The bar scrolls sideways
 
 ## Also consider
 
-- [Category page with subcategory tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/subcategory-tiles.md): A picture tile for each subcategory, View all beside the title, and a few products below.
-- [Product grid with subcategory chips](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/subcategory-chips.md): All products show at once; a strip of subcategories above them narrows the grid in place.
-- [Hero banner with product rows](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md) in Shop home pages: One big offer on top, then rows of products you can add straight away.
+- [Category page with subcategory tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/subcategory-tiles.md): A picture tile for each subcategory, View all beside the title, and a few products below.
+- [Product grid with subcategory chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/subcategory-chips.md): All products show at once; a strip of subcategories above them narrows the grid in place.
+- [Hero banner with product rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/campaign-hero-with-product-shelves.md) in Shop home pages: One big offer on top, then rows of products you can add straight away.

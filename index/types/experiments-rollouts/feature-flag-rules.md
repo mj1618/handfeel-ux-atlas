@@ -3,7 +3,7 @@
 
 Switch a feature on for chosen people with rules in order, and try one person beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software with plans, countries, staff or test customers who should get a feature earlier or not at all.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Exact control over who gets a feature; Any person can be tried before saving, with the reason; Shows people a week for each rule
 - Costs: The order of rules has to be understood; A wrong rule can switch a feature on for thousands; Needs facts about people while the page loads
 - Seen in: PostHog, LaunchDarkly, Unleash
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/feature-flag-rules.html (add `?state=off`, `?state=not-live-yet`, `?state=unreachable-rule`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/previews/feature-flag-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/previews/feature-flag-rules-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/feature-flag-rules.html (add `?state=off`, `?state=not-live-yet`, `?state=unreachable-rule`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/feature-flag-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/feature-flag-rules-phone.jpg)
 
 ## Anatomy
 
@@ -83,7 +83,7 @@ Each rule is a card: number and tools on top, conditions under each other, then 
 
 ## Also consider
 
-- [Decision table](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/decision-table.md) in Rule and condition builders: Every rule is a table row; the first row that fits decides what happens.
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
-- [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
-- [Staged rollout](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/staged-rollout.md): Give a change to 5, 20, 50, then 100% of people, and take it back with one button.
+- [Decision table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/decision-table.md) in Rule and condition builders: Every rule is a table row; the first row that fits decides what happens.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
+- [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
+- [Staged rollout](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/staged-rollout.md): Give a change to 5, 20, 50, then 100% of people, and take it back with one button.

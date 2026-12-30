@@ -3,7 +3,7 @@
 
 One figure: what is free until payday, after the bills that are sure to come.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People and small firms who live from one payday to the next and ask "can I buy this?"
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers the real question. Of $25,544.85 available, only $3,146.20 was free; The sum stands under the figure, so it can be checked; An amount can be tried before it is spent; People set what they keep back, so the figure is theirs
 - Costs: A forgotten bill makes the figure wrong, and people trust it; One end day: a large bill right after it is named next to a tried amount, but not taken off; Needs a payday or another clear end; The newest payments come second
 - Seen in: Monzo left to spend, Quicken Simplifi spending plan
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/safe-to-spend-overview.html (add `?state=tight`, `?state=short`, `?state=hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/previews/safe-to-spend-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/previews/safe-to-spend-overview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/safe-to-spend-overview.html (add `?state=tight`, `?state=short`, `?state=hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/safe-to-spend-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/safe-to-spend-overview-phone.jpg)
 
 ## Anatomy
 
@@ -80,17 +80,17 @@ Figure, bar and list, then Can we afford it?, then payments and accounts. The fi
 
 ## The same job elsewhere
 
-- phone: When a part of the money is used up: a sheet that takes the rest from another part. See [Cover Overspending Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/cover-overspending-sheet/component.json): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cover-overspending-sheet/)
-- watch: The one figure and its end day, for a look in the shop. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- phone: When a part of the money is used up: a sheet that takes the rest from another part. See [Cover Overspending Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cover-overspending-sheet/component.json): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cover-overspending-sheet/)
+- watch: The one figure and its end day, for a look in the shop. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
 - voice: "Can I spend 200 today?" answers yes or no, and what stays free.
 - phone: As a widget: the figure and the day, nothing else.
 
 ## Also consider
 
-- [Cash flow overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/business-cash-overview.md): Shows the lowest day in the next six weeks, and what comes in and goes out each week.
-- [Single account feed](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
-- [Stat with breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
-- Alternative to [Account balance card](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/balance-card.md) in Sending and asking for money: One large figure: what you can really spend. Balance, pending and overdraft stand under it.
+- [Cash flow overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/business-cash-overview.md): Shows the lowest day in the next six weeks, and what comes in and goes out each week.
+- [Single account feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
+- [Stat with breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+- Alternative to [Account balance card](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/balance-card.md) in Sending and asking for money: One large figure: what you can really spend. Balance, pending and overdraft stand under it.
 
 ## Tested by agents, not by people
 

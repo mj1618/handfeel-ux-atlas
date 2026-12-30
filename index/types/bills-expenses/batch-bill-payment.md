@@ -3,7 +3,7 @@
 
 Tick the bills to pay and see what is left in the account before you send.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: The weekly or monthly payment run of a business, with a second person who releases it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows whether the money is enough, wages included; Several bills to one supplier become one payment; Two people, so one mistake does not empty the account
 - Costs: Needs a link to the bank, or a file to upload there; The second person can hold everything up; One wrong tick is easy to miss among forty, and hard to call back after release
 - Seen in: QuickBooks Bill Pay, Xero
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/batch-bill-payment.html (add `?state=short`, `?state=check`, `?state=needs-second`, `?state=sent`, `?state=one-failed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/batch-bill-payment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/batch-bill-payment-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/batch-bill-payment.html (add `?state=short`, `?state=check`, `?state=needs-second`, `?state=sent`, `?state=one-failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/batch-bill-payment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/batch-bill-payment-phone.jpg)
 
 ## Anatomy
 
@@ -80,18 +80,18 @@ Account and what is left on top, then the bills as cards, then the settings. The
 
 ## The same job elsewhere
 
-- phone: The second person releases from a notice: total, number of payments, then face or code. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
-- watch: Total and who asks. Release only small runs here, larger ones open on the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- phone: The second person releases from a notice: total, number of payments, then face or code. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/)
+- watch: Total and who asks. Release only small runs here, larger ones open on the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 - voice: Ask what is due this week and what is left. It never pays by voice.
-- Equivalent to [Statement with several invoices](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
+- Equivalent to [Statement with several invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
 
 ## Also consider
 
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Account statement](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/several-to-pay.md) in Billing, payment methods and cancelling: All open invoices to tick and pay together, and a running balance of everything below.
-- Alternative to [Aged payables](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/owed-by-age.md): The weeks ahead with what falls due in each, and a table of what you owe per supplier by age.
-- Alternative to [Send a payment, step by step](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/send-a-payment.md) in Banking: accounts, payments and cards: Who, how much, then a last look that names what is unusual before you pay.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Account statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/several-to-pay.md) in Billing, payment methods and cancelling: All open invoices to tick and pay together, and a running balance of everything below.
+- Alternative to [Aged payables](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/owed-by-age.md): The weeks ahead with what falls due in each, and a table of what you owe per supplier by age.
+- Alternative to [Send a payment, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/send-a-payment.md) in Banking: accounts, payments and cards: Who, how much, then a last look that names what is unusual before you pay.
 
 ## Tested by agents, not by people
 

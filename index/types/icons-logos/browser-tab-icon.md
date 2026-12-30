@@ -3,7 +3,7 @@
 
 The small icon in the browser tab, with a dot or sign when something is new.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every website; signs for mail, chat, support, exports and builds
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Found among many tabs; News is seen without opening the tab; Also used in bookmarks and search results
 - Costs: Only 16 px, so one shape and one sign; Script has to change it, and pinned tabs hide the title
 - Seen in: web.dev shows a number drawn on the tab icon, Google shows the icon beside search results
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/browser-tab-icon.html (add `?state=unread`, `?state=working`, `?state=done`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/previews/browser-tab-icon.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/previews/browser-tab-icon-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/browser-tab-icon.html (add `?state=unread`, `?state=working`, `?state=done`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/browser-tab-icon.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/browser-tab-icon-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ Tabs are hidden there, so signs do not help. Supply the 180 px icon for the home
 
 ## Also consider
 
-- [Logo: full and short version](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/logo-long-and-short.md): Mark and name where there is room, the mark alone where there is not.
-- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
-- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- [Logo: full and short version](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/logo-long-and-short.md): Mark and name where there is room, the mark alone where there is not.
+- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.

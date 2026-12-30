@@ -3,7 +3,7 @@
 
 The official form on screen, filled from the books; press a figure to see what it is made of.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants and owners who know the form, compare it with paper or have to sign it
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to learn for people who know the form; What is signed is exactly what is seen and printed; Changes by hand are possible and stay visible
 - Costs: Every form of every country has to be built and kept up to date; Official wording is hard to read; Does not lead anybody to what is wrong
 - Seen in: IRS Free File Fillable Forms
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/tax-form-look-alike.html (add `?state=nothing-pressed`, `?state=box-open`, `?state=by-hand`, `?state=not-answered`, `?state=lodged`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/tax-form-look-alike.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/tax-form-look-alike-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/tax-form-look-alike.html (add `?state=nothing-pressed`, `?state=box-open`, `?state=by-hand`, `?state=not-answered`, `?state=lodged`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/tax-form-look-alike.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/tax-form-look-alike-phone.jpg)
 
 ## Anatomy
 
@@ -78,5 +78,5 @@ The sheet uses the whole width and scrolls; what a figure is made of comes up fr
 
 ## Also consider
 
-- [Invoice editors](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
-- [Return boxes with their entries](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/boxes-with-entries.md): The boxes of the return at the left; press one to see and fix the entries behind it.
+- [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
+- [Return boxes with their entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/boxes-with-entries.md): The boxes of the return at the left; press one to see and fix the entries behind it.

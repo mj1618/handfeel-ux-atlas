@@ -3,7 +3,7 @@
 
 One plain question per page, with your figures under it, and the amount to pay always shown.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners who do their own return a few times a year
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No tax words needed; Works very well on a phone; Can be stopped and picked up again
 - Costs: Slow for experts; Boxes cannot be seen together until the end; Questions have to be written well for every tax rule
 - Seen in: GOV.UK services (one question per page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/step-by-step-return.html (add `?state=purchases`, `?state=wages`, `?state=thing-to-check`, `?state=look-over`, `?state=lodged`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/step-by-step-return.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/step-by-step-return-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/step-by-step-return.html (add `?state=purchases`, `?state=wages`, `?state=thing-to-check`, `?state=look-over`, `?state=lodged`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/step-by-step-return.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/step-by-step-return-phone.jpg)
 
 ## Anatomy
 
@@ -79,5 +79,5 @@ The steps become five bars on top with the amount beside the title. Answers are 
 
 ## Also consider
 
-- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- [Checks before lodging](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/checks-before-lodging.md): Only the entries that look wrong, each with proof, a fix and what it does to the tax.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Checks before lodging](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/checks-before-lodging.md): Only the entries that look wrong, each with proof, a fix and what it does to the tax.

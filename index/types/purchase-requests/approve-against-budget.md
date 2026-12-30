@@ -3,7 +3,7 @@
 
 Waiting requests under one budget bar; each yes takes its share, so you see what fits.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A team lead or finance person who answers several requests at a time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Requests are compared with each other; Going over is seen before, not after; "In April" gives a third answer
 - Costs: The bar needs current figures; Answers wait until they are sent together
 - Seen in: Procurify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/approve-against-budget.html (add `?state=unanswered`, `?state=over-budget`, `?state=sent`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/approve-against-budget.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/approve-against-budget-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/approve-against-budget.html (add `?state=unanswered`, `?state=over-budget`, `?state=sent`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/approve-against-budget.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/approve-against-budget-phone.jpg)
 
 ## Anatomy
 
@@ -70,12 +70,12 @@ The bar stays on top. Each request is a block with the three answers in one row 
 
 ## The same job elsewhere
 
-- phone: One request per card, with the amount left after a yes. See [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- phone: One request per card, with the amount left after a yes. See [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - tablet: In a meeting: move requests in and out of the budget together.
 - watch: Only single small requests, with the amount left.
 
 ## Also consider
 
-- [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
-- [Approval thresholds](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
-- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- [Approval thresholds](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
+- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.

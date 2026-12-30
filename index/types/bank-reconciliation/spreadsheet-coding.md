@@ -3,7 +3,7 @@
 
 Bank lines as a spreadsheet: type an account once and fill it down.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md
 Rebuild it with the product's own components. 
 
 - Best for: Bookkeepers with many small payments that have no bill
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: By far the fastest for lines that repeat; Eighteen lines on a screen, and hands stay on the keys; Rules are made from work already done
 - Costs: No matching of documents, and no balance: coded is not yet proved; A wrong fill spreads quickly; A good grid is a lot of work, and a phone needs another form
 - Seen in: Xero cash coding
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/spreadsheet-coding.html (add `?state=filled-down`, `?state=rule-offered`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/previews/spreadsheet-coding.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/previews/spreadsheet-coding-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/spreadsheet-coding.html (add `?state=filled-down`, `?state=rule-offered`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/previews/spreadsheet-coding.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-reconciliation/previews/spreadsheet-coding-phone.jpg)
 
 ## Anatomy
 
@@ -85,14 +85,14 @@ No grid. One entry per payee with the number of lines, the sum and one account f
 ## The same job elsewhere
 
 - phone: One question per payee instead of a grid: name, number of lines, sum and an account field.
-- desktop: One or two examples fill the rest of the column in grey, and Enter accepts them. See [Fill by Example Column](https://mj1618.github.io/handfeel-ux-library/components/desktop/fill-by-example-column/component.json): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/fill-by-example-column/)
+- desktop: One or two examples fill the rest of the column in grey, and Enter accepts them. See [Fill by Example Column](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/fill-by-example-column/component.json): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/fill-by-example-column/)
 
 ## Also consider
 
-- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/suggested-matches.md): Each bank line sits beside its likely match, and one press on OK accepts it.
-- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
-- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
-- Alternative to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/bank-reconciliation-workspace.md) in Accounting screens: Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
+- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/suggested-matches.md): Each bank line sits beside its likely match, and one press on OK accepts it.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
+- Alternative to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/bank-reconciliation-workspace.md) in Accounting screens: Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
 
 ## Tested by agents, not by people
 

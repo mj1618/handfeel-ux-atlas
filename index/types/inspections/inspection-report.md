@@ -3,7 +3,7 @@
 
 A page to send or print: the result and each problem with its photo first, then every check.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/inspections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners, tenants, customers and authorities who were not there.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The answer is in the title; Each problem shows what is being done about it; The full list, times and signature hold up later
 - Costs: A copy: what is repaired later is not in it; Versions and signatures need rules
 - Seen in: Mitti: summary, findings, next steps, zInspector: PDF before you leave, sent to owner and tenant
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/inspection-report.html (add `?state=needs-signature`, `?state=nothing-found`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/inspection-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/inspection-report-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/inspection-report.html (add `?state=needs-signature`, `?state=nothing-found`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/inspection-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/inspection-report-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Send stands on top with one line that says to whom and with what; it opens to ch
 
 ## Also consider
 
-- [Certificate with a check code](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/certificate-with-code.md) in Printed documents and PDFs: One page with a name, a date and a code. Anybody can scan it and see if it is real.
-- [Read-only and disabled forms](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms.md): Show a form to someone who may see it but not change it, and say why.
-- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-type-or-upload.md) in Signature fields: Three tabs above one field: draw it, type your name, or add a picture.
+- [Certificate with a check code](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/certificate-with-code.md) in Printed documents and PDFs: One page with a name, a date and a code. Anybody can scan it and see if it is real.
+- [Read-only and disabled forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md): Show a form to someone who may see it but not change it, and say why.
+- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-type-or-upload.md) in Signature fields: Three tabs above one field: draw it, type your name, or add a picture.

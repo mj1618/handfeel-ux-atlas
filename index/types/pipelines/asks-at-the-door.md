@@ -3,7 +3,7 @@
 
 Pick the next stage and fill in only what it needs. Losing a deal asks why.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pipelines.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of more than about five who rely on their figures, or sales with contracts and approvals.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Details are complete when a report needs them; Shows what is missing before anybody tries to move; Asks for little at a time
 - Costs: Slows down every move; Somebody has to keep the rules short; Strict rules invite made-up answers
 - Seen in: Pipedrive, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/asks-at-the-door.html (add `?state=skipping-ahead`, `?state=ready`, `?state=won`, `?state=lost`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/previews/asks-at-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/previews/asks-at-the-door-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/asks-at-the-door.html (add `?state=skipping-ahead`, `?state=ready`, `?state=won`, `?state=lost`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/asks-at-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/asks-at-the-door-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ The list and the deal are two pages with a way back. The path becomes a line in 
 
 ## The same job elsewhere
 
-- phone: A sheet over the deal with the two or three missing fields. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- phone: A sheet over the deal with the two or three missing fields. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - tablet: List and deal side by side; signatures can be taken on the spot.
 - voice: Asks for the missing details one by one after a visit: Who signs? How do they pay?.
 
 ## Also consider
 
-- [Record page with stage path](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
-- [Save as draft, required to send](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/save-now-send-later.md) in Validation and errors: Save works with gaps. Fields tagged Needed to send only hold back Send.
-- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
-- [Pipeline board](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.
-- Alternative to [Deal page with closing plan](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/deal-page-with-closing-plan.md) in CRM screens: Dated steps to the start, in two columns: what we do and what the customer does.
-- Alternative to [Lead details](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/lead-details.md) in Customer profiles and duplicates: One new enquiry: what they asked for, how far you are, and a button to make them a customer.
+- [Record page with stage path](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
+- [Save as draft, required to send](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/save-now-send-later.md) in Validation and errors: Save works with gaps. Fields tagged Needed to send only hold back Send.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
+- [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.
+- Alternative to [Deal page with closing plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/deal-page-with-closing-plan.md) in CRM screens: Dated steps to the start, in two columns: what we do and what the customer does.
+- Alternative to [Lead details](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/lead-details.md) in Customer profiles and duplicates: One new enquiry: what they asked for, how far you are, and a button to make them a customer.
 
 ## Tested by agents, not by people
 

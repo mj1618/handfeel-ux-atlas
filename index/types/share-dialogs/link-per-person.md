@@ -3,7 +3,7 @@
 
 Everybody gets their own link. See whose was opened and switch off just one.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Quotes, proposals, reports and applications that go to several people without an account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows who has not opened it yet; Shuts out one person, the others notice nothing; Nobody needs an account
 - Costs: Each link has to be sent to the right person; A passed-on link counts as the first person, unless they confirm their email; Too much work for one receiver; Tracking has to be told to visitors, by law in many places
 - Seen in: Dropbox DocSend, Papermark
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/link-per-person.html (add `?state=nobody-yet`, `?state=adding`, `?state=wrong-address`, `?state=details`, `?state=for-every-link`, `?state=somebody-else`, `?state=ended`, `?state=many`, `?state=confirm-email`, `?state=switched-off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/link-per-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/link-per-person-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/link-per-person.html (add `?state=nobody-yet`, `?state=adding`, `?state=wrong-address`, `?state=details`, `?state=for-every-link`, `?state=somebody-else`, `?state=ended`, `?state=many`, `?state=confirm-email`, `?state=switched-off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/link-per-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/link-per-person-phone.jpg)
 
 ## Anatomy
 
@@ -97,10 +97,10 @@ A sheet from the bottom. Each row has two lines: name, switch and arrow, then op
 
 ## Also consider
 
-- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
-- [Invite people with roles](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
-- [Share menu](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
-- Alternative to [Email and code before opening](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/email-code-page.md) in Shared link and password pages: Type the address that got the link, then six digits from your inbox. No account.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
+- [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- Alternative to [Email and code before opening](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/email-code-page.md) in Shared link and password pages: Type the address that got the link, then six digits from your inbox. No account.
 
 ## Tested by agents, not by people
 

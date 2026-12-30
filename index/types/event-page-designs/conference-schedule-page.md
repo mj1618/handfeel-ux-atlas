@@ -3,7 +3,7 @@
 
 The timetable is the hero: rooms are coloured lines and your own day is drawn through them.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Conferences, trade days, congresses and school open days with several rooms at the same time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what people pay for, the talks, on the first screen; Clashes and room changes are seen, not worked out; The chosen route comes along into the booking and the ticket
 - Costs: Needs a finished programme with times and rooms; More than five rooms no longer fit side by side; Little room for mood; the picture part comes after the timetable
 - Seen in: PyCon US: talks as a grid of rooms and times, with shared sessions across all rooms, FOSDEM: all rooms of a day in one table drawn to time, beyond tellerrand: date block on the front page and the schedule as the thread through the event
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/conference-schedule-page.html (add `?state=empty-route`, `?state=wrong-day`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/conference-schedule-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/conference-schedule-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/event-page-designs/conference-schedule-page.html (add `?state=empty-route`, `?state=wrong-day`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/event-page-designs/previews/conference-schedule-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/event-page-designs/previews/conference-schedule-page-phone.jpg)
 
 ## Anatomy
 
@@ -94,5 +94,5 @@ At 390 px the grid becomes one list in order of time. The four lines run as a na
 
 ## Also consider
 
-- [Festival page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/festival-page.md): One long drawn creature runs through flat, loud colours from the title to the footer.
-- [Small workshop page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/small-workshop-page.md): The page is the worktable from above: paper sheets, tools and the finished thing on a cutting mat.
+- [Festival page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs/festival-page.md): One long drawn creature runs through flat, loud colours from the title to the footer.
+- [Small workshop page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs/small-workshop-page.md): The page is the worktable from above: paper sheets, tools and the finished thing on a cutting mat.

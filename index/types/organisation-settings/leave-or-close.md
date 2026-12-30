@@ -3,7 +3,7 @@
 
 Choose to leave alone or close it for all, settle what is still open, then go.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product where people share a workspace, company account or team.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Leaving and closing stand side by side, so nobody closes it for 23 people by mistake; What blocks you is a short list with the remedy in each row; The last owner names a new one on the spot
 - Costs: You have to know everything that hangs on a person or a company; Longer than one button for somebody with nothing open
 - Seen in: Slack, Notion, GitHub
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/leave-or-close.html (add `?state=member`, `?state=close`, `?state=ready`, `?state=closing`, `?state=left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/leave-or-close.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/leave-or-close-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/organisation-settings/leave-or-close.html (add `?state=member`, `?state=close`, `?state=ready`, `?state=closing`, `?state=left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/organisation-settings/previews/leave-or-close.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/organisation-settings/previews/leave-or-close-phone.jpg)
 
 ## Anatomy
 
@@ -81,8 +81,8 @@ The two choices stand below each other. Each remedy goes under its text, lists a
 
 ## Also consider
 
-- [Delete all data of a workspace](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.
-- [Offboard a member](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
-- [Danger zone panel](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/danger-zone-panel.md) in Action panels (single settings): A red-edged box at the end with transfer, archive and delete.
-- [Cancel subscription flow](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- [Delete all data of a workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.
+- [Offboard a member](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
+- [Danger zone panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels/danger-zone-panel.md) in Action panels (single settings): A red-edged box at the end with transfer, archive and delete.
+- [Cancel subscription flow](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.

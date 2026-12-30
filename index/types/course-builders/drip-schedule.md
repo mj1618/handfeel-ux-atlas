@@ -3,7 +3,7 @@
 
 Each section opens at once, on a date, after some days, or after the one before it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/course-builders.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cohorts, memberships and staff training over several weeks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Rules and their result are seen together; Shows what a learner sees on any day; Warns about rules that contradict each other
 - Costs: Locks annoy people who are quick; Every rule is one more thing to explain to learners
 - Seen in: MasterStudy LMS, LifterLMS, Academy LMS
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/drip-schedule.html (add `?state=one-start-date`, `?state=dates-that-clash`, `?state=everything-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/drip-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/drip-schedule-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/drip-schedule.html (add `?state=one-start-date`, `?state=dates-that-clash`, `?state=everything-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/drip-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/drip-schedule-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ Each section is a block: name, rule and field side by side, its line below. The 
 
 ## Also consider
 
-- [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/course-outline.md): Sections and lessons in one list. Type to add, drag to move, publish what is ready.
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
-- [Week-by-week course plan](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/week-by-week-course-plan.md) in Course home pages: Pick a week and see what to do before class, in class and after. It opens on this week.
+- [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-outline.md): Sections and lessons in one list. Type to add, drag to move, publish what is ready.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
+- [Week-by-week course plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/week-by-week-course-plan.md) in Course home pages: Pick a week and see what to do before class, in class and after. It opens on this week.

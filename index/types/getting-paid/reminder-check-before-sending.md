@@ -3,17 +3,17 @@
 
 Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Schedules look only at the invoice, so a customer whose payment is in the bank but not matched yet is still reminded. A Xero user has asked for a fix. Closest are drafts somebody reviews (Business Central) and a list of invoices that cannot go out (Chaser). We found none that checks unmatched bank lines and shows the line beside the decision. It could fail when bank data is old, when two customers owe the same sum, or when people press Send without reading the held ones.
+A new idea of this atlas, not seen in a product yet. Schedules look only at the invoice, so a customer whose payment is in the bank but not matched yet is still reminded. A Xero user has asked for a fix. Closest are drafts somebody reviews (Business Central) and a list of invoices that cannot go out (Chaser). We found none that checks unmatched bank lines and shows the line beside the decision. It could fail when bank data is old, when two customers owe the same sum, or when people press Send without reading the held ones.
 
 - Best for: Small teams who match payments every few days and care about not annoying good customers.
 - Avoid when: There is no bank feed, or payments come by card and are recorded at once.
 - Gains: Catches payments that are in the bank but not recorded yet; Settles payments on the way: one press marks the invoice paid; One email per customer, read before it goes
 - Costs: Needs unmatched bank lines in the same product; One more thing to open each day, unless ready ones go by themselves; A promise cannot be noted here: a tick leaves somebody out for one day only
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/reminder-check-before-sending.html (add `?state=email-open`, `?state=bank-not-read`, `?state=sent`, `?state=none-due`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/reminder-check-before-sending.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/reminder-check-before-sending-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/reminder-check-before-sending.html (add `?state=email-open`, `?state=bank-not-read`, `?state=sent`, `?state=none-due`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/reminder-check-before-sending.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/reminder-check-before-sending-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ Held ones as blocks: customer, reason, bank line, two buttons side by side. Read
 
 ## The same job elsewhere
 
-- phone: A notice at 9 am: "6 reminders ready, 2 seem paid". Send, or open the two. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
-- watch: The number ready and held. Send the ready ones, leave the held ones for later. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- phone: A notice at 9 am: "6 reminders ready, 2 seem paid". Send, or open the two. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/confirmations-on-phone/)
+- watch: The number ready and held. Send the ready ones, leave the held ones for later. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 - tablet: The same list; the email opens at the side.
 
 ## Also consider
 
-- [Payment reminder schedule](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/payment-reminder-schedule.md): Reminders stand on a line around the due date. Press one to change its day and words.
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
-- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- Alternative to [Send invoice panel](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/send-invoice-panel.md) in Invoice editors: The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
+- [Payment reminder schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payment-reminder-schedule.md): Reminders stand on a line around the due date. Press one to change its day and words.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Exceptions-only review](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
+- [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Send invoice panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/send-invoice-panel.md) in Invoice editors: The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
 
 ## Tested by agents, not by people
 

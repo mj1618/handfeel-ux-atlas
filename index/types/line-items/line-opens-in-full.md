@@ -3,7 +3,7 @@
 
 Each line is one short row; press it to open all its fields.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Lines with many optional details, and products used on a phone as much as at a desk
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The list reads like the finished document; Room for notes, suppliers and rare fields; One design for desk and phone
 - Costs: One extra press for each line, and no pasting of a list; Two lines cannot be compared field by field; The page moves as lines open and close
 - Seen in: Jobber, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/line-opens-in-full.html (add `?state=closed`, `?state=error-inside`, `?state=many`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/line-opens-in-full.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/line-opens-in-full-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/line-opens-in-full.html (add `?state=closed`, `?state=error-inside`, `?state=many`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/previews/line-opens-in-full.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/previews/line-opens-in-full-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ The same. Fields stand two by two, the row runs from edge to edge, and “Done, 
 
 ## The same job elsewhere
 
-- phone: The same line in a sheet from the bottom, with Next line, when lines are entered in a row. See [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
+- phone: The same line in a sheet from the bottom, with Next line, when lines are entered in a row. See [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
 - tablet: List at the left, fields of the chosen line at the right, so nothing opens or moves.
 - watch: Read only: item, quantity and a check mark for “delivered”.
-- Equivalent to [Full-page invoice form](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/full-page-form.md) in Invoice editors: Fill in customer, dates and a wide table of lines on one page, then review and send.
-- Equivalent to [Quick add row](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/quick-add-row.md) in Editable tables: An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
+- Equivalent to [Full-page invoice form](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/full-page-form.md) in Invoice editors: Fill in customer, dates and a wide table of lines on one page, then review and send.
+- Equivalent to [Quick add row](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/quick-add-row.md) in Editable tables: An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
 
 ## Also consider
 
-- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
-- [Repeating field group](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/add-another-block.md): The same small form repeats for each item; “Add another” adds the next.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- Alternative to [Table inside a row](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/table-inside-a-row.md) in Data tables: Open a row and a small table appears under it, with its own headings, total and buttons.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
+- [Repeating field group](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/add-another-block.md): The same small form repeats for each item; “Add another” adds the next.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- Alternative to [Table inside a row](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/table-inside-a-row.md) in Data tables: Open a row and a small table appears under it, with its own headings, total and buttons.
 
 ## Tested by agents, not by people
 

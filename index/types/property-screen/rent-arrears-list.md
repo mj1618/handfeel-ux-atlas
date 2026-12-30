@@ -3,7 +3,7 @@
 
 Who is late, by how many days, and the one step to take today: text, call, letter or notice.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/property-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Whoever looks after late rent, a few minutes every morning
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each person has one next step, so nobody has to think about what is allowed today; Promises and waiting people are out of the way but not forgotten; All steps are recorded with their day, which counts if it goes to court
 - Costs: The steps have to follow the tenancy law of each place; Wrong or old bank data makes people chase rent that is already here; Says nothing about homes that are paid
 - Seen in: August arrears page (days late, what the schedule sends next, last chased), Reapit PM arrears workflow (text, email, then notice, by days late), Landlord Studio (filter for overdue rent)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/rent-arrears-list.html (add `?state=logging-a-call`, `?state=sending-a-notice`, `?state=bank-not-loaded`, `?state=nobody-late`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/previews/rent-arrears-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/previews/rent-arrears-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/rent-arrears-list.html (add `?state=logging-a-call`, `?state=sending-a-notice`, `?state=bank-not-loaded`, `?state=nobody-late`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/previews/rent-arrears-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/previews/rent-arrears-list-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ Each row is a card: name and address on the left, amount and days on the right, 
 
 ## The same job elsewhere
 
-- phone: The best place for the calls: ring from the row, then choose the answer. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
+- phone: The best place for the calls: ring from the row, then choose the answer. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/)
 - email: Each morning at 9: who is new on the list and whose promise has passed.
 - watch: “Aaliyah has paid.” Only good news and broken promises.
 - voice: No equivalent: debts are not read out loud.
@@ -89,11 +89,11 @@ Each row is a card: name and address on the left, amount and days on the right, 
 
 ## Also consider
 
-- [Collections call list](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/collections-call-list.md) in Payments in and reminders: Whom to call today and why. Note what they said, and they come back on the promised day.
-- [Aged receivables table](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
-- [Payment reminder schedule](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
-- [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
-- [Property list with detail](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/property-list-with-detail.md): Every home in one list, the ones that need something on top, and one home open beside it.
+- [Collections call list](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/collections-call-list.md) in Payments in and reminders: Whom to call today and why. Note what they said, and they come back on the promised day.
+- [Aged receivables table](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
+- [Payment reminder schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
+- [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
+- [Property list with detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/property-list-with-detail.md): Every home in one list, the ones that need something on top, and one home open beside it.
 
 ## Tested by agents, not by people
 

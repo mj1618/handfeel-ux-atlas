@@ -3,7 +3,7 @@
 
 A small card in the menu shows the days left; press it to compare your use with the plans.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trial-status.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a sidebar that people have open all day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Always in view and never in the way; Shows which plan fits, with the account's own figures; The same place later holds the plan or the usage
 - Costs: Easy to miss on a phone, where the menu is closed; Not strong enough for the last day alone; Counting real use has to be right
 - Seen in: Trial cards at the foot of the sidebar in several products collected by SaaSFrame
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/sidebar-trial-status.html (add `?state=open`, `?state=last-day`, `?state=plan-chosen`, `?state=member`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/sidebar-trial-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/sidebar-trial-status-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/trial-status/sidebar-trial-status.html (add `?state=open`, `?state=last-day`, `?state=plan-chosen`, `?state=member`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/trial-status/previews/sidebar-trial-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/trial-status/previews/sidebar-trial-status-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ The card moves out of the sidebar into the top bar as a small button. The panel 
 
 ## Also consider
 
-- [Trial bar](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-bar.md): A line across the top says how many days are left, with a button to choose a plan.
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
-- Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/card-in-the-menu.md) in Sidebars: One small card above your name shows plan use, trial days, set-up steps or news.
+- [Trial bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-bar.md): A line across the top says how many days are left, with a button to choose a plan.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+- Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/card-in-the-menu.md) in Sidebars: One small card above your name shows plan use, trial days, set-up steps or news.

@@ -3,7 +3,7 @@
 
 A band at the end of the page with one sentence, one line and one button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md
 Rebuild it with the product's own components. 
 
 - Best for: The end of any page that explains something: features, prices, a case study, a help article for visitors
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The next step is there at the moment people have read enough; Nothing to fill in before they decide; Three shapes for three kinds of page, all quick to build
 - Costs: Easily skipped when the words repeat the headline; Only seen by those who reach the end; One band cannot serve two very different groups
 - Seen in: Stripe (pricing page, two buttons), Shopify (pricing page, with an email field), HyperUI (eight base designs)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/closing-band.html (add `?state=end-of-page`, `?state=customer`, `?state=long-text`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/closing-band.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/closing-band-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/calls-to-action/closing-band.html (add `?state=end-of-page`, `?state=customer`, `?state=long-text`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/calls-to-action/previews/closing-band.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/calls-to-action/previews/closing-band-phone.jpg)
 
 ## Anatomy
 
@@ -79,12 +79,12 @@ One column. The button fills the width of the band and the quiet link stands cen
 
 ## Also consider
 
-- [Sticky CTA bar](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/sticky-cta-bar.md): A slim bar with the button stays at the bottom while you scroll, until the real button is in sight.
-- [Remind me later](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/remind-me-later.md): Beside the main button, "Not today?" sends one reminder on the day you pick, then forgets you.
-- [Text-only hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/words-first.md) in Hero sections: One very large sentence, a line under it and one button. No picture at all.
-- [Hero with common questions](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/answers-beside-the-button.md) in Hero sections: Beside the offer and its button, five common questions that open their answer in place.
-- [Multi-column footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/named-columns.md) in Footers: Contact details first, then three to five groups of links under plain headings.
-- Alternative to [Large statement](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/large-statement.md) in Text and content sections on marketing pages: One strong sentence in very large type fills the whole band.
+- [Sticky CTA bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/sticky-cta-bar.md): A slim bar with the button stays at the bottom while you scroll, until the real button is in sight.
+- [Remind me later](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/remind-me-later.md): Beside the main button, "Not today?" sends one reminder on the day you pick, then forgets you.
+- [Text-only hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/words-first.md) in Hero sections: One very large sentence, a line under it and one button. No picture at all.
+- [Hero with common questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/answers-beside-the-button.md) in Hero sections: Beside the offer and its button, five common questions that open their answer in place.
+- [Multi-column footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/named-columns.md) in Footers: Contact details first, then three to five groups of links under plain headings.
+- Alternative to [Large statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/large-statement.md) in Text and content sections on marketing pages: One strong sentence in very large type fills the whole band.
 
 ## Tested by agents, not by people
 

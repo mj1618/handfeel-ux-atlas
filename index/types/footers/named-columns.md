@@ -3,7 +3,7 @@
 
 Contact details first, then three to five groups of links under plain headings.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/footers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md
 Rebuild it with the product's own components. 
 
 - Best for: Public websites and shops with 10 to 40 pages worth linking from everywhere.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Holds many links and stays easy to scan; Catches people who missed something in the menu; Everybody knows how it works
 - Costs: Takes a third of a screen on every page; Fills up with links nobody owns; On a phone the links are behind a press
 - Seen in: GitHub, U.S. Web Design System, Docusaurus
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/named-columns.html (add `?state=full-width`, `?state=many-links`, `?state=short-page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/previews/named-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/previews/named-columns-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/footers/named-columns.html (add `?state=full-width`, `?state=many-links`, `?state=short-page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/footers/previews/named-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/footers/previews/named-columns-phone.jpg)
 
 ## Anatomy
 
@@ -82,13 +82,13 @@ Under 640 px of its own width: one column. Contact comes first and is always ope
 
 ## Also consider
 
-- [Contact and opening hours footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/contact-and-hours.md): Open now or closed, a number to call, this week's hours and a map on every page.
-- [Footer with quick answers](https://mj1618.github.io/handfeel-ux-library/index/types/footers/quick-answers.md): Shows delivery cost, return time and phone as answers. Press one for the details.
-- [Slim footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/slim-line.md): One quiet line with five or six small links, and whether everything is working.
-- [Mega menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
-- Alternative to [CTA banner](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
-- Alternative to [Social links](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/social-links.md) in Links: A row of network icons, each with a name, that opens your account there.
-- Alternative to [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ux-library/index/types/footers/end-that-helps.md): Asks whether the page helped, offers the next page, then a person to ask.
+- [Contact and opening hours footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/contact-and-hours.md): Open now or closed, a number to call, this week's hours and a map on every page.
+- [Footer with quick answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/quick-answers.md): Shows delivery cost, return time and phone as answers. Press one for the details.
+- [Slim footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/slim-line.md): One quiet line with five or six small links, and whether everything is working.
+- [Mega menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+- Alternative to [CTA banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
+- Alternative to [Social links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/social-links.md) in Links: A row of network icons, each with a name, that opens your account there.
+- Alternative to [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/end-that-helps.md): Asks whether the page helped, offers the next page, then a person to ask.
 
 ## Tested by agents, not by people
 

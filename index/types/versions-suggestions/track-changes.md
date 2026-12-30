@@ -3,7 +3,7 @@
 
 Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md
 Rebuild it with the product's own components. 
 
 - Best for: Contracts, policies, articles and reports where people agree on exact words.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each change is judged in its own sentence; The buttons never move, so ten changes take ten presses; People can go on writing while changes are open
 - Costs: Many changes make the text hard to read; A small comma asks for as much attention as a new price; Typing, undo and marks together are hard to build well
 - Seen in: Microsoft Word track changes, Google Docs suggesting mode
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/track-changes.html (add `?state=two-suggestions`, `?state=moved-paragraph`, `?state=final`, `?state=original`, `?state=one-person`, `?state=suggest-only`, `?state=all-decided`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/previews/track-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/previews/track-changes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/track-changes.html (add `?state=two-suggestions`, `?state=moved-paragraph`, `?state=final`, `?state=original`, `?state=one-person`, `?state=suggest-only`, `?state=all-decided`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/track-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/track-changes-phone.jpg)
 
 ## Anatomy
 
@@ -89,19 +89,19 @@ The decision bar moves to the bottom, with the two buttons side by side at the f
 
 - phone: One change at a time at the bottom, with its sentence above it.
 - tablet: Cross out and write with a pencil, and the strokes turn into tracked changes.
-- terminal: Walk through the changes with keys and take or leave each one. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/)
+- terminal: Walk through the changes with keys and take or leave each one. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/line-staging-diff/)
 - watch: Only the count and who waits. Words are too long to judge there.
 
 ## Also consider
 
-- [Suggested edits](https://mj1618.github.io/handfeel-ux-library/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.
-- [Summary of changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/summary-of-changes.md): Changes as a short list by topic, old and new value side by side, money first.
-- [Side-by-side diff](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/side-by-side-diff.md): Old version left, new version right, line by line, with unchanged lines folded away.
-- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
-- [Quote with change requests](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
-- Alternative to [Rewrite selected text](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
-- Alternative to [Action preview and approval](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
-- Alternative to [Article editor with comments](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/article-editor-with-comments.md) in Content management pages: The text in the middle, comments and checks beside it, and Schedule at the top.
+- [Suggested edits](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.
+- [Summary of changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/summary-of-changes.md): Changes as a short list by topic, old and new value side by side, money first.
+- [Side-by-side diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/side-by-side-diff.md): Old version left, new version right, line by line, with unchanged lines folded away.
+- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
+- [Quote with change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
+- Alternative to [Rewrite selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
+- Alternative to [Action preview and approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
+- Alternative to [Article editor with comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/article-editor-with-comments.md) in Content management pages: The text in the middle, comments and checks beside it, and Schedule at the top.
 
 ## Tested by agents, not by people
 

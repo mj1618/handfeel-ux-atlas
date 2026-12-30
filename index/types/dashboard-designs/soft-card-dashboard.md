@@ -3,7 +3,7 @@
 
 Pale rounded cards in soft light, with drawn objects such as towels and bags as the data.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Friendly tools for small teams who are not number people: hospitality, care, wellness, home services, family money.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Calm and easy to enter; one thing per card; Drawn objects explain the figures without a legend to study; The one dark button is impossible to miss
 - Costs: Shows about half as much per screen as a dense layout; Needs drawings in one light; mixed icons or stock pictures ruin it; Pale edges are weak: controls need shape, words and focus rings to stay clear
 - Seen in: Copilot Money: pale blue ground, round white cards, one large figure for what is left, Oura: soft, warm surfaces and one object lit from the side
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/soft-card-dashboard.html (add `?state=booked`, `?state=van-full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/previews/soft-card-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/previews/soft-card-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/soft-card-dashboard.html (add `?state=booked`, `?state=van-full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/previews/soft-card-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboard-designs/previews/soft-card-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -86,7 +86,7 @@ At 390 px one column: today, booking, machines, bags, three figures, list, weath
 
 ## Also consider
 
-- [Colour tiles](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/colour-tile-dashboard.md): Flat colour blocks edge to edge, one figure in each, with a picture you can count.
-- [Editorial report look](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/editorial-dashboard.md): The day as a printed report: a headline with the finding, one huge figure, a drawn chart.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
-- Alternative to [Black and white lines](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/mono-line-dashboard.md): Only black lines of one width on white: figures, buildings, chart and form are all drawn.
+- [Colour tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/colour-tile-dashboard.md): Flat colour blocks edge to edge, one figure in each, with a picture you can count.
+- [Editorial report look](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/editorial-dashboard.md): The day as a printed report: a headline with the finding, one huge figure, a drawn chart.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- Alternative to [Black and white lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/mono-line-dashboard.md): Only black lines of one width on white: figures, buildings, chart and form are all drawn.

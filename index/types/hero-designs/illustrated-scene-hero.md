@@ -3,7 +3,7 @@
 
 A drawn world fills the screen; headline and form stand inside it, and scrolling goes further into it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things that are hard to photograph or look dull in photos: soil, energy, insurance, savings, farming, learning, services for families.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Explains and charms at the same time: people look twice; Belongs to nobody else; no stock photo can copy it; The scene can answer the form and show what a choice means
 - Costs: A good illustrator, and the same one again for every new page; Text needs calm areas planned into the drawing; Can look like it is for children when faces and colours get too sweet
 - Seen in: Firewatch: layered flat landscape in one colour family fills the whole first screen, Headspace: headline beside drawn round shapes and small characters on a coloured sky, Alto's Odyssey: a sky with a few drawn details and one quiet line of text
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/illustrated-scene-hero.html (add `?state=error`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/illustrated-scene-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/illustrated-scene-hero-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/illustrated-scene-hero.html (add `?state=error`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/previews/illustrated-scene-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hero-designs/previews/illustrated-scene-hero-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ Sky with headline and a button that jumps to the form, then a crop of the garden
 
 ## Also consider
 
-- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
-- [Warm local business page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
-- [Cut-out collage hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/collage-hero.md): Printed objects cut out with scissors and pasted into one odd figure on torn paper.
+- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
+- [Warm local business page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
+- [Cut-out collage hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/collage-hero.md): Printed objects cut out with scissors and pasted into one odd figure on torn paper.

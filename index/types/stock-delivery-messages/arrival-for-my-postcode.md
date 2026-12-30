@@ -3,7 +3,7 @@
 
 Type a postcode once and see the day and price of each way of delivery.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large countries, heavy goods and any shop whose days or prices differ by area.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Exact day and full delivery price before checkout; Shows at once where you do not deliver; People can choose to pay for a faster day
 - Costs: One more field on the page; Needs days and prices per area; Many people will not type anything, so a general answer is needed too
 - Seen in: Baymard Institute shows dates per delivery option as the clearer form
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/arrival-for-my-postcode.html (add `?state=first-visit`, `?state=not-delivered`, `?state=no-connection`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/previews/arrival-for-my-postcode.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/stock-delivery-messages/previews/arrival-for-my-postcode-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/arrival-for-my-postcode.html (add `?state=first-visit`, `?state=not-delivered`, `?state=no-connection`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/previews/arrival-for-my-postcode.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/stock-delivery-messages/previews/arrival-for-my-postcode-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ Number keys open for the field. Field and button share one row, the list takes t
 
 ## Also consider
 
-- [In stock with delivery date](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/in-stock-with-arrival-day.md): One line says it is in stock, which day it arrives, and until when to order.
-- [Store stock and pickup](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/in-shops-near-you.md): Lists nearby shops with stock and hours, and keeps one for you to collect.
-- [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
+- [In stock with delivery date](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/in-stock-with-arrival-day.md): One line says it is in stock, which day it arrives, and until when to order.
+- [Store stock and pickup](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/in-shops-near-you.md): Lists nearby shops with stock and hours, and keeps one for you to collect.
+- [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.

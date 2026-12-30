@@ -3,7 +3,7 @@
 
 What a landlord gets this month, home by home, and one question that needs a yes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/property-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Agencies that look after homes for owners who want money, reasons and few emails
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The first number is the one owners look for: what arrives in the account and when; Each cost opens to its invoice, so fewer questions; A repair is approved with price, reason and effect in view
 - Costs: The figures have to be right during the month, not only at its end; Showing late rent early leads to calls; Owners visit once a month, so everything has to be clear without learning; The owner can read and agree, but not chase rent, let a home or move a visit
 - Seen in: TurboTenant owner statement (income, expenses, reserves, distribution), Hostaway owner statements (figures on top, lines with attachments, payout), Green Residential owner portal (all past statements)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/owner-portal.html (add `?state=answered`, `?state=earlier-month`, `?state=nothing-to-decide`, `?state=costs-above-rent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/previews/owner-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/previews/owner-portal-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/owner-portal.html (add `?state=answered`, `?state=earlier-month`, `?state=nothing-to-decide`, `?state=costs-above-rent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/previews/owner-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/previews/owner-portal-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ One column. The table becomes a block per home: name and “to you” on the fir
 
 ## The same job elsewhere
 
-- phone: The same page. A new question is a notification with price, Agree and Talk. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/)
+- phone: The same page. A new question is a notification with price, Agree and Talk. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/)
 - email: On payment day: amount, day and one line per home, with the statement attached. A question can be answered from the email.
 - watch: “New oven, $780?” Agree or Later. Nothing over a limit the owner sets.
-- print: The statement on one sheet per month, and the year for the tax return. See [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
+- print: The statement on one sheet per month, and the year for the tax return. See [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
 
 ## Also consider
 
-- [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports.md): Read how the business did, check any figure, and close the month.
-- [Accounting screens](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen.md): Know what is owed both ways, settle the bank, and get the invoices paid.
-- [Tenant portal](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/tenant-portal.md): The tenant’s own page: pay the rent, report a repair, and see who comes when.
+- [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md): Read how the business did, check any figure, and close the month.
+- [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md): Know what is owed both ways, settle the bank, and get the invoices paid.
+- [Tenant portal](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/tenant-portal.md): The tenant’s own page: pay the rent, report a repair, and see who comes when.
 
 ## Tested by agents, not by people
 

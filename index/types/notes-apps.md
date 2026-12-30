@@ -5,7 +5,7 @@ Write a thought down fast and find it again.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: notes app, note taking, notebook, notes list, notes list and folders, sticky notes, note editor, note cards, tags sidebar, tag browser, checklist in a note, daily notes, journal, backlinks, quick note, scratchpad, memo.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Notes list and editor (`list-and-note`)
 
 All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit. Best for: A notes page in any product, and any collection of texts that people open again and again. Avoid when: Notes are a few words each: then half the screen shows one short line. Cards show more.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/list-and-note.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/list-and-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/list-and-note-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/list-and-note.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/list-and-note.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/list-and-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/list-and-note-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/list-and-note.html)
 
 ### 2. Checklist in a note (`checklist-in-a-note`)
 
 Lines in a note get tick boxes. Ticked ones are crossed out and move down. Best for: Shopping, packing, opening and closing the shop, preparing an event: short lists used by one person or a few. Avoid when: Items need a person, a date or a comment each. Then it is a task list.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/checklist-in-a-note.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/checklist-in-a-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/checklist-in-a-note-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/checklist-in-a-note.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/checklist-in-a-note.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/checklist-in-a-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/checklist-in-a-note-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/checklist-in-a-note.html)
 
 ### 3. Note cards (`note-cards`)
 
 Every note is a card on one wall, as high as its text. Write in the box on top. Best for: Reminders, ideas, small lists and facts of up to ten lines. Notes a team looks at together. Avoid when: Notes are long, or there are several hundred: walls are slow to read through.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/note-cards.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/note-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/note-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/note-cards.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/note-cards.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/note-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/note-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/note-cards.html)
 
 ### 4. Tags sidebar (`tags-sidebar`)
 
 All tags with their number of notes on the left. Press one to see its notes, then narrow down. Best for: Notes that belong to a customer, a subject and a kind at once. Also for articles, contacts and files with tags. Avoid when: People do not tag. If fewer than half the notes have a tag, use folders or search.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/tags-sidebar.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/tags-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/tags-sidebar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/tags-sidebar.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/tags-sidebar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/tags-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/tags-sidebar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/tags-sidebar.html)
 
 ### 5. Quick note over any page (`quick-note`)
 
 A small note opens in the corner of any page and remembers what you were looking at. Best for: CRM, orders, projects, support: during a call, somebody writes down what they hear while they look something up. Avoid when: Notes are long or not about anything on the screen. Then open the notes page.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/quick-note.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/quick-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/quick-note-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/quick-note.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/quick-note.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/quick-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/quick-note-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/quick-note.html)
 
 ### 6. Daily notes with linked pages (`daily-notes-with-links`)
 
 One page per day, today on top. Type [[ to link a name, and its page collects every mention. Best for: People who keep a log: managers, consultants, researchers, support leads. Everything that starts with “today”. Avoid when: Occasional users, or notes that are looked up by title. The [[ has to be learned.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/daily-notes-with-links.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/daily-notes-with-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/daily-notes-with-links-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/daily-notes-with-links.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/daily-notes-with-links.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/daily-notes-with-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/daily-notes-with-links-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/daily-notes-with-links.html)
 
 ### 7. One field to search and create (`search-or-create`)
 
 Type: notes with those words show up. If yours is not there, Enter makes it. Best for: Many small facts, kept by people who work from the keyboard: support, administration, development. Avoid when: People browse, or mostly use a phone. Nothing here can be found without typing.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/search-or-create.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/search-or-create.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/search-or-create-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/search-or-create.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/search-or-create.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/search-or-create.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/search-or-create-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/search-or-create.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ Type: notes with those words show up. If yours is not there, Enter makes it. Bes
 
 ## Often used with it
 
-[Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md), [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md), [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md), [App shells](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md)
+[Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=notes-apps. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=notes-apps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.json

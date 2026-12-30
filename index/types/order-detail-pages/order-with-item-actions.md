@@ -3,7 +3,7 @@
 
 Every item has its own buttons: buy again, return, review, get help, track or cancel.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops people buy from often, clothes and marketplaces, where one item is the reason to come back.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press from the item to what you want to do; Says until when it can go back, and why something cannot; Items of one order can be in different states without confusion
 - Costs: Many buttons on the page; Returning several items works better from one dialog; Every rule about returns must be known per item
 - Seen in: Etsy, Clothing shops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/order-with-item-actions.html (add `?state=just-placed`, `?state=late`, `?state=all-delivered`, `?state=returned`, `?state=cancelled`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-with-item-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-with-item-actions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/order-with-item-actions.html (add `?state=just-placed`, `?state=late`, `?state=all-delivered`, `?state=returned`, `?state=cancelled`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/previews/order-with-item-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/previews/order-with-item-actions-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ Picture and name on top, the buttons in two columns under them at full width. No
 
 ## The same job elsewhere
 
-- phone: The arrival time stands on the lock screen; a tap opens this page at the parcel. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/)
+- phone: The arrival time stands on the lock screen; a tap opens this page at the parcel. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/status-trackers-on-phone/)
 - tablet: The same rows, with the buttons at the right.
 - voice: "Order the coffee from last week again" buys one item and says the price before it does.
 
 ## Also consider
 
-- [Purchased items list](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
-- [Self-service return request](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
-- [Order grouped by parcel](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-by-parcel.md): Each parcel is a block with its own arrival day, steps, items and tracking number.
+- [Purchased items list](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
+- [Self-service return request](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
+- [Order grouped by parcel](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/order-by-parcel.md): Each parcel is a block with its own arrival day, steps, items and tracking number.

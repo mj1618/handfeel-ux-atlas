@@ -3,7 +3,7 @@
 
 Rows sit under day or letter headings that stay in view, with a list to jump by.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Agendas, contacts and histories that people enter by date or by name
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press to any day or letter; The heading carries the shared fact and the count, so rows are shorter; You always know where you are in a long list
 - Costs: No quick action on a row in this form: you open it; No search here: half a name means scanning; Headings take room, so few rows per group looks broken; On a phone the days and the heading take 88 px, or the letters a 44 px column
 - Seen in: Android contacts example, Adobe React Aria sections
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/under-headings.html (add `?state=by-letter`, `?state=sticky`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/under-headings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/under-headings-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/under-headings.html (add `?state=by-letter`, `?state=sticky`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/under-headings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/under-headings-phone.jpg)
 
 ## Anatomy
 
@@ -77,21 +77,21 @@ The card runs edge to edge. By day, the jump list becomes one row of days, 52 px
 ## The same job elsewhere
 
 - phone: The same list: a pinned row of days over pinned headings, or a letter strip at the thumb's edge.
-- tablet: Grouped list at the left, the record at the right. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- watch: One day at a time, forward and back with buttons. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
+- tablet: Grouped list at the left, the record at the right. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- watch: One day at a time, forward and back with buttons. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/)
 - tv: Letters or days in a column at the left; Right moves into the rows of the one in focus.
-- car: No strip to aim at: say the name, or turn the knob letter by letter. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- car: No strip to aim at: say the name, or turn the knob letter by letter. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
 - voice: 'Tomorrow has fourteen, the first at nine. Shall I read them?'.
-- Equivalent to [Transactions grouped by day](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
-- Equivalent to [Accounts list page](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/accounts-list-page.md) in Bank account overview pages: The total, then every account with its balance, in groups. Press one for its payments.
+- Equivalent to [Transactions grouped by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
+- Equivalent to [Accounts list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/accounts-list-page.md) in Bank account overview pages: The total, then every account with its balance, in groups. Press one for its payments.
 
 ## Also consider
 
-- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md): A name, a quiet second line and a fact at the end. Press the row to open it.
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
-- [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
-- Alternative to [Scroll box (scroll area)](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/scroll-box.md) in Scroll areas, sticky parts and back to top: A box scrolls by itself; a shadow at its edge says there is more.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md): A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+- [Agenda list](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
+- Alternative to [Scroll box (scroll area)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/scroll-box.md) in Scroll areas, sticky parts and back to top: A box scrolls by itself; a shadow at its edge says there is more.
 
 ## Tested by agents, not by people
 

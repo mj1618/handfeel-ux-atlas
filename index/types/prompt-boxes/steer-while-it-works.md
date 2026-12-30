@@ -3,7 +3,7 @@
 
 Type while it works to change what comes next, or stop it and keep what is done.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Work of one minute or more, in steps whose results are useful one by one
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A forgotten detail costs nothing; Stopping is safe, because finished parts are kept; You see when a message is read, and what it changed
 - Costs: The work must be split into small steps; Two ways to send (now, after this job) need a moment of thought; Earlier results no longer match later ones until they are redone
 - Seen in: Replit (steer by default, a queue above the box), GitHub Copilot SDK (steering read at the next step), FlutterFlow (stop keeps the queue)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/steer-while-it-works.html (add `?state=message-waiting`, `?state=redirected`, `?state=stopped`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/steer-while-it-works.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/steer-while-it-works-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/steer-while-it-works.html (add `?state=message-waiting`, `?state=redirected`, `?state=stopped`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/steer-while-it-works.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/steer-while-it-works-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ The box stays at the bottom while the list scrolls. Stop keeps its place at the 
 
 ## The same job elsewhere
 
-- phone: Talking: it falls silent the moment you cut in. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
-- desktop: Go back along the steps and take over from any of them. See [Agent Filmstrip Scrubber](https://mj1618.github.io/handfeel-ux-library/components/desktop/agent-filmstrip-scrubber/component.json): Scrub a filmstrip of what an AI agent did on its computer, then restore it to the moment before it went wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/agent-filmstrip-scrubber/)
-- terminal: Approve and comment on the plan before it runs. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- phone: Talking: it falls silent the moment you cut in. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/)
+- desktop: Go back along the steps and take over from any of them. See [Agent Filmstrip Scrubber](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/agent-filmstrip-scrubber/component.json): Scrub a filmstrip of what an AI agent did on its computer, then restore it to the moment before it went wrong. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/agent-filmstrip-scrubber/)
+- terminal: Approve and comment on the plan before it runs. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 - watch: A notification with the progress, Stop, and one press to speak a correction.
 
 ## Also consider
 
-- [Agent step log](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
-- [Prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
-- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
-- Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
-- Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/asks-before-it-starts.md): After you send a job, it asks two or three short questions with answers to press.
-- Alternative to [Model picker](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/model-picker.md): A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
+- [Agent step log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
+- [Prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
+- Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
+- Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/asks-before-it-starts.md): After you send a job, it asks two or three short questions with answers to press.
+- Alternative to [Model picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/model-picker.md): A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
 
 ## Tested by agents, not by people
 

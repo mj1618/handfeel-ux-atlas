@@ -3,7 +3,7 @@
 
 Each row shows its main action as a button, with the rest behind three dots.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/menus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md
 Rebuild it with the product's own components. 
 
 - Best for: Tables and lists where people do the same thing to row after row.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The usual action is one press; The button shows what each row needs next; Works the same with mouse, keys and finger
 - Costs: Takes about 180 px of every row; Somebody has to decide the main action for each status; With keys, two stops per row
 - Seen in: IBM Carbon data tables, with an overflow menu on every row
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/actions-on-the-row.html (add `?state=menu-open`, `?state=disabled-rows`, `?state=done`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/actions-on-the-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/actions-on-the-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/actions-on-the-row.html (add `?state=menu-open`, `?state=disabled-rows`, `?state=done`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/actions-on-the-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/actions-on-the-row-phone.jpg)
 
 ## Anatomy
 
@@ -73,19 +73,19 @@ Each row shows customer, status and amount on the left, a short button such as R
 
 ## The same job elsewhere
 
-- phone: A swipe does the main action. Keep the dots too, because a swipe cannot be seen. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
-- phone: The dots open the remaining actions as a sheet. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md): On a phone the actions slide up from the bottom, as large rows near the thumb.
-- watch: Only the main action is left, as one large button under the details. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
-- desktop: In a keyboard tool Enter is the main action, and one shortcut opens the others. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
+- phone: A swipe does the main action. Keep the dots too, because a swipe cannot be seen. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
+- phone: The dots open the remaining actions as a sheet. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/sheet-from-below.md): On a phone the actions slide up from the bottom, as large rows near the thumb.
+- watch: Only the main action is left, as one large button under the details. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/)
+- desktop: In a keyboard tool Enter is the main action, and one shortcut opens the others. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/)
 
 ## Also consider
 
-- [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- [Swipe actions list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
-- Alternative to [Command palette with action panel](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
-- Alternative to [Cards with actions](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
-- Alternative to [Right-click context menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/right-click-where-you-are.md): Right-click a row, or several selected rows, and the menu opens at the pointer.
+- [Dropdown menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [Swipe actions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
+- Alternative to [Command palette with action panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
+- Alternative to [Cards with actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
+- Alternative to [Right-click context menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/right-click-where-you-are.md): Right-click a row, or several selected rows, and the menu opens at the pointer.
 
 ## Tested by agents, not by people
 

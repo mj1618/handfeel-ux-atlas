@@ -3,7 +3,7 @@
 
 Write what your business does in a sentence, then correct the draft set-up.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses that fit no template, and set-ups with many small settings nobody wants to go through
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No list to look through and no terms to know; Covers mixed businesses in one go; Guesses are quicker to correct than to enter
 - Costs: The draft has to be read before it can be trusted; A detail that is misread looks as sure as one that was read well; A blank field stops some people; Needs an AI service, waiting time and money per draft
 - Seen in: Airtable
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/describe-it.html (add `?state=asked`, `?state=drafting`, `?state=adjusted`, `?state=unclear`, `?state=kept`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/describe-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/describe-it-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/describe-it.html (add `?state=asked`, `?state=drafting`, `?state=adjusted`, `?state=unclear`, `?state=kept`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/describe-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/describe-it-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ The text on top, the draft below; the page moves to the draft when it starts. Th
 
 ## The same job elsewhere
 
-- phone: The same field with a microphone, and the draft as a list to go through. See [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- phone: The same field with a microphone, and the draft as a list to go through. See [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
 - voice: Say it, hear the draft part by part, and say “leave out” or a new value.
 - desktop: The same page in a window; a file with notes can be dropped on the field.
 
 ## Also consider
 
-- [Set up from your first entries](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/set-up-from-first-entries.md): Type your next few jobs, one per line; clients, services and team come from them.
-- [Set up from your website](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/from-your-website.md): Enter your web address; name, logo, hours and services are found for you to check.
-- [Describe it to start](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
-- [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
-- Alternative to [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
-- Alternative to [Conversational builder](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/conversational-builder.md) in AI assistant setup: Say what it should do. It drafts every part, and you accept or correct each one.
+- [Set up from your first entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/set-up-from-first-entries.md): Type your next few jobs, one per line; clients, services and team come from them.
+- [Set up from your website](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/from-your-website.md): Enter your web address; name, logo, hours and services are found for you to check.
+- [Describe it to start](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
+- [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- Alternative to [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
+- Alternative to [Conversational builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/conversational-builder.md) in AI assistant setup: Say what it should do. It drafts every part, and you accept or correct each one.
 
 ## Tested by agents, not by people
 

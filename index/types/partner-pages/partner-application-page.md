@@ -3,7 +3,7 @@
 
 Two questions say at once whether it fits and at which level. Only then come the details.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Programmes with conditions, where many ask and some must be turned down
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The answer comes before the effort; A no comes with something to do today; Shows where the application stands
 - Costs: Rules must be clear enough to decide by machine; A page that must be kept true for weeks
 - Seen in: HiHello (qualifying questions in its lead forms)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/partner-application-page.html (add `?state=not-yet`, `?state=firm`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/partner-application-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/partner-application-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/partner-application-page.html (add `?state=not-yet`, `?state=firm`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partner-application-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partner-application-page-phone.jpg)
 
 ## Anatomy
 
@@ -72,6 +72,6 @@ Questions fill the screen, the answer comes right under them, the steps follow.
 
 ## Also consider
 
-- [Partner programme page](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/partner-programme-page.md): Pick your kind of partner, see what each side gives, and which level your clients would bring.
-- [Matching questionnaire directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
-- [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
+- [Partner programme page](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/partner-programme-page.md): Pick your kind of partner, see what each side gives, and which level your clients would bring.
+- [Matching questionnaire directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
+- [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.

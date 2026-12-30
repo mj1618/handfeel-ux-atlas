@@ -3,7 +3,7 @@
 
 The picture gets smaller until all of it fits in the box. Nothing is cut off.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/images.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products on a plain background, logos, receipts, documents, drawings and screenshots
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see the whole product, page or logo; Works with every shape without a focus point; Boxes stay equal, so the grid is still tidy
 - Costs: Empty space beside tall and wide pictures; Thin things look small next to square ones
 - Seen in: Next.js and CSS call it contain, the opposite of cover, GOV.UK names the preview of an uploaded document as a good use of a photo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/whole-image.html (add `?state=own-shape`, `?state=very-tall`, `?state=cropped`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/previews/whole-image.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/previews/whole-image-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/whole-image.html (add `?state=own-shape`, `?state=very-tall`, `?state=cropped`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/whole-image.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/whole-image-phone.jpg)
 
 ## Anatomy
 
@@ -72,9 +72,9 @@ Two boxes in a row, less space inside. In their own shape the pictures go below 
 
 ## Also consider
 
-- [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ux-library/index/types/images/image-in-a-fixed-shape.md): The picture is cut to a set shape and keeps its place while it loads or fails.
-- [Image lightbox](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
-- [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
-- [Full-screen zoom](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/full-screen-zoom.md) in Product image zoom and size views: Press the picture and it fills the screen; pinch, scroll or press to go closer.
-- [Masonry grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
-- Alternative to [Different crop per screen](https://mj1618.github.io/handfeel-ux-library/index/types/images/crop-per-screen.md): Wide on a computer, close-up on a phone, so the main thing stays large.
+- [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/image-in-a-fixed-shape.md): The picture is cut to a set shape and keeps its place while it loads or fails.
+- [Image lightbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+- [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
+- [Full-screen zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/full-screen-zoom.md) in Product image zoom and size views: Press the picture and it fills the screen; pinch, scroll or press to go closer.
+- [Masonry grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+- Alternative to [Different crop per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/crop-per-screen.md): Wide on a computer, close-up on a phone, so the main thing stays large.

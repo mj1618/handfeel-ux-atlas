@@ -3,7 +3,7 @@
 
 Send a message or invoice; it only comes back to you if no reply or payment arrives.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/reminders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales, support, quotes, unpaid invoices, job applicants: work where the other side has to move.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No reminder for things that solved themselves; A list of everything that waits for somebody else; The next step is ready when it comes back
 - Costs: Has to notice answers in every channel; Must tell a real reply from an automatic one
 - Seen in: Spark, Square Appointments, which asks again when no confirmation came
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/only-if-nobody-answered.html (add `?state=waiting`, `?state=answered`, `?state=no-reply`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/previews/only-if-nobody-answered.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/reminders/previews/only-if-nobody-answered-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/only-if-nobody-answered.html (add `?state=waiting`, `?state=answered`, `?state=no-reply`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/only-if-nobody-answered.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/only-if-nobody-answered-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ The time button goes under the tick box. The list of waiting things is its own s
 
 ## Also consider
 
-- [Remind me menu](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/remind-me.md): Press the bell on a task or message and pick later today, tomorrow or next week.
-- [Payment reminder schedule](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
-- [Chat with open questions on top](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/open-questions.md) in Conversations and threads: Questions to you stay on top of the chat until you answer them.
+- [Remind me menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/remind-me.md): Press the bell on a task or message and pick later today, tomorrow or next week.
+- [Payment reminder schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
+- [Chat with open questions on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/open-questions.md) in Conversations and threads: Questions to you stay on top of the chat until you answer them.

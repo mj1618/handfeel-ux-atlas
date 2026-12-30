@@ -3,7 +3,7 @@
 
 Click a row to unfold its details underneath, without leaving the table.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Records with five to twenty extra facts that matter for some of the rows
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The place in the list is never lost; Several can be open, which a side panel cannot do; The table needs few columns
 - Costs: Every open row pushes the rest away, and people rarely close them; Records far apart cannot be seen together; The details have no address to share
 - Seen in: IBM Carbon data table, AG Grid
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/opens-in-the-row.html (add `?state=closed`, `?state=several-open`, `?state=detail-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/opens-in-the-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/opens-in-the-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/opens-in-the-row.html (add `?state=closed`, `?state=several-open`, `?state=detail-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/opens-in-the-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/opens-in-the-row-phone.jpg)
 
 ## Anatomy
 
@@ -74,19 +74,19 @@ Rows are list items with the arrow at the right edge. The three parts stand unde
 
 ## The same job elsewhere
 
-- phone: The row opens downward across the full width; one at a time is enough. See [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.
-- tablet: With room beside the list, show the details there. See [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- phone: The row opens downward across the full width; one at a time is enough. See [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md): Let people skim what there is and open only what they need.
+- tablet: With room beside the list, show the details there. See [Table with side peek](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - tv: The row in focus grows and shows two more lines, the others stay.
 
 ## Also consider
 
-- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
-- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
-- [Tree table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
-- Alternative to [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- Alternative to [Modal drawer](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
-- Alternative to [Table with side preview](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Tree table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
+- Alternative to [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Alternative to [Modal drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
+- Alternative to [Table with side preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 
 ## Tested by agents, not by people
 

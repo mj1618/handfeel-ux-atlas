@@ -3,7 +3,7 @@
 
 Type a city, airport, station or code. Cities with several airports come as one group.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every flight, train, bus or transfer search.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works with names, codes and typing errors; One choice takes all airports of a city; Recent and near places need no typing
 - Costs: Needs a good list of places with other names; A long list on small phones
 - Seen in: Skyscanner, Google Flights
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/airport-or-city-field.html (add `?state=recent-and-near`, `?state=place-refused`, `?state=code`, `?state=typing-error`, `?state=not-found`, `?state=chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/airport-or-city-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/airport-or-city-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/airport-or-city-field.html (add `?state=recent-and-near`, `?state=place-refused`, `?state=code`, `?state=typing-error`, `?state=not-found`, `?state=chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/airport-or-city-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/airport-or-city-field-phone.jpg)
 
 ## Anatomy
 
@@ -84,7 +84,7 @@ The field opens on a full screen with the list below, so the keyboard covers not
 
 ## Also consider
 
-- [Several airports in one field](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/several-airports-field.md): Tick all airports within a distance. Each shows how far it is and what it usually saves.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Address and place fields](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md): Let someone give a correct address with little typing.
-- [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/where-when-who-bar.md) in Travel search forms: Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
+- [Several airports in one field](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/several-airports-field.md): Tick all airports within a distance. Each shows how far it is and what it usually saves.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.
+- [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/where-when-who-bar.md) in Travel search forms: Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.

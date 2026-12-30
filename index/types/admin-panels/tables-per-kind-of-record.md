@@ -3,7 +3,7 @@
 
 Pick Accounts, Users or Payments in the menu; each has a table, a form and a history.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first admin of any product, and data that staff correct field by field
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One screen serves every kind of record; Any field can be found and corrected; Links lead from an account to its users and payments
 - Costs: Staff must know which table holds what; Shows the database, not the task; Every open field is a possible mistake
 - Seen in: Django admin, Rails admin panels, Retool
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/tables-per-kind-of-record.html (add `?state=record-open`, `?state=history`, `?state=no-results`, `?state=read-only`, `?state=error`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/previews/tables-per-kind-of-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/previews/tables-per-kind-of-record-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/tables-per-kind-of-record.html (add `?state=record-open`, `?state=history`, `?state=no-results`, `?state=read-only`, `?state=error`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/tables-per-kind-of-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/tables-per-kind-of-record-phone.jpg)
 
 ## Anatomy
 
@@ -86,14 +86,14 @@ The menu becomes a row of buttons over the title that scrolls sideways, and also
 
 ## The same job elsewhere
 
-- phone: One record at a time, reached by search, with its next step at the thumb. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/)
-- tablet: Table and record side by side, with the record as a pane that stays. See [Record page on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/record-pages-on-tablet/component.json): Mark the fault on the photo with the pencil, then hand the tablet over: the customer sees the price and signs. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/record-pages-on-tablet/)
-- desktop: The table on its own, for lists that people compare more than they edit. See [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- phone: One record at a time, reached by search, with its next step at the thumb. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/record-pages-on-phone/)
+- tablet: Table and record side by side, with the record as a pane that stays. See [Record page on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/record-pages-on-tablet/component.json): Mark the fault on the photo with the pencil, then hand the tablet over: the customer sees the price and signs. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/record-pages-on-tablet/)
+- desktop: The table on its own, for lists that people compare more than they edit. See [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
 
 ## Also consider
 
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- [Search by any ID, email or number](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/search-any-id.md): Paste an email, payment ID or card digits and land on it, with all that belongs to it.
-- [Record history panel](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
-- Alternative to [Account page with admin actions](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/account-with-actions.md): Everything about one firm, with Give credit, Change plan and Suspend at the side.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Search by any ID, email or number](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/search-any-id.md): Paste an email, payment ID or card digits and land on it, with all that belongs to it.
+- [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
+- Alternative to [Account page with admin actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/account-with-actions.md): Everything about one firm, with Give credit, Change plan and Suspend at the side.

@@ -3,7 +3,7 @@
 
 Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospitals, large practices, public offices, gyms and events with many arrivals an hour.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works without a phone, app or code; Takes less than 30 seconds; Clears itself for the next person
 - Costs: Hardware that must be cleaned and repaired; Others can look over a shoulder
 - Seen in: Phreesia, Qminder
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/check-in-kiosk.html (add `?state=birthday`, `?state=letter`, `?state=found`, `?state=done`, `?state=not-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/check-in-kiosk.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/check-in-kiosk-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/check-in-kiosk.html (add `?state=birthday`, `?state=letter`, `?state=found`, `?state=done`, `?state=not-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/check-in-kiosk.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/check-in-kiosk-phone.jpg)
 
 ## Anatomy
 
@@ -74,16 +74,16 @@ The same screens work on a phone behind a code at the door. Buttons go under eac
 
 ## The same job elsewhere
 
-- kiosk: The keypad for this device in detail. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
-- phone: One press on the own phone, no stand needed. See [I am here button](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/i-am-here-button.md): One press from the car park says you have arrived. The answer tells you where to wait.
+- kiosk: The keypad for this device in detail. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/)
+- phone: One press on the own phone, no stand needed. See [I am here button](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/i-am-here-button.md): One press from the car park says you have arrived. The answer tells you where to wait.
 - tablet: A tablet on the counter, turned to the visitor.
 - voice: The stand asks aloud and hears the birth date.
-- Equivalent to [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/registration-by-link.md) in Patient registration and requests: One topic per page on your own phone, saved as you go, checked at the end.
-- Equivalent to [Patient search box](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/find-patient.md) in Patient records and visit notes: One box takes a name, birth date, phone or number and warns about namesakes.
-- Equivalent to [Questionnaire, one question per screen](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/questionnaire-one-by-one.md) in Patient records and visit notes: One question, four large answers, then the score and what it means.
+- Equivalent to [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/registration-by-link.md) in Patient registration and requests: One topic per page on your own phone, saved as you go, checked at the end.
+- Equivalent to [Patient search box](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/find-patient.md) in Patient records and visit notes: One box takes a name, birth date, phone or number and warns about namesakes.
+- Equivalent to [Questionnaire, one question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/questionnaire-one-by-one.md) in Patient records and visit notes: One question, four large answers, then the score and what it means.
 
 ## Also consider
 
-- [I am here button](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/i-am-here-button.md): One press from the car park says you have arrived. The answer tells you where to wait.
-- [Queue number and now serving screen](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/queue-number-and-screen.md): Take a number. A large screen shows which number goes to which desk, and your phone follows.
-- [Online check-in in steps](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/online-check-in-steps.md): Some days before, confirm your details, answer a few questions and sign. You get a code for the door.
+- [I am here button](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/i-am-here-button.md): One press from the car park says you have arrived. The answer tells you where to wait.
+- [Queue number and now serving screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-number-and-screen.md): Take a number. A large screen shows which number goes to which desk, and your phone follows.
+- [Online check-in in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/online-check-in-steps.md): Some days before, confirm your details, answer a few questions and sign. You get a code for the door.

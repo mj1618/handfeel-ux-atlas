@@ -3,7 +3,7 @@
 
 A card on the overview with the number you reached. Share it, or hide it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/result-messages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Round numbers of a business or a team: 1,000 invoices, 100 customers, five years
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Does not interrupt; Can wait until somebody has time; A picture that people like to pass on
 - Costs: Easy to overlook; Takes the best place on the overview while it is there
 - Seen in: Shop and creator platforms (order and follower milestones), Fitness apps (badges to share)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/milestone-card.html (add `?state=share`, `?state=hidden`, `?state=all-milestones`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/milestone-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/milestone-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/result-messages/milestone-card.html (add `?state=share`, `?state=hidden`, `?state=all-milestones`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/result-messages/previews/milestone-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/result-messages/previews/milestone-card-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The dots stand above the number and the two buttons share a row. The share windo
 
 ## Also consider
 
-- [Full-screen celebration](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/celebration-screen.md): The whole screen celebrates a first time or a goal, then offers one next step.
-- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
-- [Progress and status trackers](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
-- Alternative to [Confetti burst](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/confetti-burst.md): A short burst of confetti from the box you just ticked. Then it is gone.
+- [Full-screen celebration](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/celebration-screen.md): The whole screen celebrates a first time or a goal, then offers one next step.
+- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- Alternative to [Confetti burst](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/confetti-burst.md): A short burst of confetti from the box you just ticked. Then it is gone.

@@ -3,7 +3,7 @@
 
 Press a bar in one chart and all the other charts show only that.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: Finding out why: where a number comes from, and what the bad cases share
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The question can change with every press, without a filter form; Shows causes that hide in averages; Always clear how the part differs from the whole
 - Costs: Has no earlier period, so it cannot say if things got better or worse; Shows no work to do; Needs all rows at hand, and a limit for small groups
 - Seen in: Power BI, Metabase
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/press-to-narrow.html (add `?state=narrowed`, `?state=too-few`, `?state=nothing-matches`, `?state=load-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/press-to-narrow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/press-to-narrow-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/press-to-narrow.html (add `?state=narrowed`, `?state=too-few`, `?state=nothing-matches`, `?state=load-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/previews/press-to-narrow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/previews/press-to-narrow-phone.jpg)
 
 ## Anatomy
 
@@ -72,18 +72,18 @@ Charts under each other, rows 44 px high. The line with the figure and chips sta
 ## The same job elsewhere
 
 - tablet: Two charts beside each other. A finger held on a bar shows only that until it is lifted.
-- terminal: Bars over time in the terminal. Choosing one shows only the lines of that moment. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
-- phone: When there are more than four ways to split, a filter sheet with a live count is easier. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- terminal: Bars over time in the terminal. Choosing one shows only the lines of that moment. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/)
+- phone: When there are more than four ways to split, a filter sheet with a live count is easier. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
 - voice: Ask in steps: "How many did not come?" then "Only before eight." The answer always repeats what is chosen.
 
 ## Also consider
 
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
-- [Stat tiles as filters](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
-- Alternative to [One-page overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
-- Alternative to [Filterable analytics overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/filterable-analytics-overview.md) in Analytics screens: Four figures, one chart and four lists; press any row to narrow the whole page.
-- Alternative to [Usage dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/usage-dashboard.md): How much of a service is used each day, split by service, key or person, with a table below.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- [Stat tiles as filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+- Alternative to [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- Alternative to [Filterable analytics overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/filterable-analytics-overview.md) in Analytics screens: Four figures, one chart and four lists; press any row to narrow the whole page.
+- Alternative to [Usage dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/usage-dashboard.md): How much of a service is used each day, split by service, key or person, with a table below.
 
 ## Tested by agents, not by people
 

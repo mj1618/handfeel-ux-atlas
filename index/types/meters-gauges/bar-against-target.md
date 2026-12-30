@@ -3,7 +3,7 @@
 
 One line holds the value as a bar, the target as a mark and last year in grey behind it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports and dashboards with several values that each have a target: channels, people, shops.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Value, target and earlier value on one line; Ten of them fit where two dials would; With the targets lined up, who is behind is seen in one look
 - Costs: Needs a key, at least the first time; Lined up, the lengths of two rows cannot be compared; Useless without a serious target
 - Seen in: Stephen Few’s bullet graph, made to replace dials on dashboards, Reporting tools that offer it as a chart type
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/bar-against-target.html (add `?state=same-scale`, `?state=all-reached`, `?state=no-target`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/previews/bar-against-target.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/previews/bar-against-target-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/meters-gauges/bar-against-target.html (add `?state=same-scale`, `?state=all-reached`, `?state=no-target`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/meters-gauges/previews/bar-against-target.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/meters-gauges/previews/bar-against-target-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ Name at the left and figures at the right, with the bar below them at full width
 
 ## Also consider
 
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- [Goals scorecard](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
-- [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
-- [Gauge with zones](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
+- [Gauge with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.

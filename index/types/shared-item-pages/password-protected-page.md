@@ -3,7 +3,7 @@
 
 Says what it is and who sent it, then asks for the one password they gave you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Quotes, plans, photos and drafts for clients who have no account
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A forwarded link alone opens nothing; No account and no inbox needed; Quick on every later visit
 - Costs: Passwords get lost, and the sender has to answer; Passed on, it opens for anybody
 - Seen in: Dropbox, Figma
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/password-protected-page.html (add `?state=wrong`, `?state=locked`, `?state=asked`, `?state=opened`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/password-protected-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/password-protected-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/password-protected-page.html (add `?state=wrong`, `?state=locked`, `?state=asked`, `?state=opened`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/previews/password-protected-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shared-item-pages/previews/password-protected-page-phone.jpg)
 
 ## Anatomy
 
@@ -72,13 +72,13 @@ One column from the top of the screen, no card border. The field is 44 px high w
 
 ## The same job elsewhere
 
-- phone: The same single field, with paste offered above the keyboard. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
-- TV: Show a code and enter the password on the phone. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/)
+- phone: The same single field, with paste offered above the keyboard. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/sign-in-on-phone/)
+- TV: Show a code and enter the password on the phone. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/)
 
 ## Also consider
 
-- [Email and code before opening](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/email-code-page.md): Type the address that got the link, then six digits from your inbox. No account.
-- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
-- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- Alternative to [Shared file page with top bar](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/shared-file-page.md): The document is on the page at once. A slim bar says who shared it and has Download.
-- Alternative to [Password-protected download](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/password-download.md) in Download pages: The link shows who sent the files; a password opens the list and the Download buttons.
+- [Email and code before opening](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/email-code-page.md): Type the address that got the link, then six digits from your inbox. No account.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- Alternative to [Shared file page with top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/shared-file-page.md): The document is on the page at once. A slim bar says who shared it and has Download.
+- Alternative to [Password-protected download](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/password-download.md) in Download pages: The link shows who sent the files; a password opens the list and the Download buttons.

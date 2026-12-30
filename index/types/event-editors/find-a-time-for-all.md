@@ -3,7 +3,7 @@
 
 Add people and a length. It offers the best times and shows everybody’s day side by side.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Meetings of three or more people whose calendars you may see: teams, interviews, reviews.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to compare calendars; Says why a time does not work, and for whom; When nothing fits, it says what would help
 - Costs: Only as good as the calendars people keep; Needs permission to see when others are busy; Wide: a grid of people and hours; No repeats, and it cannot move an event that exists
 - Seen in: Google Calendar, Outlook
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/find-a-time-for-all.html (add `?state=clash`, `?state=nobody-free`, `?state=hidden-calendar`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/previews/find-a-time-for-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/previews/find-a-time-for-all-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/find-a-time-for-all.html (add `?state=clash`, `?state=nobody-free`, `?state=hidden-calendar`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/find-a-time-for-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/find-a-time-for-all-phone.jpg)
 
 ## Anatomy
 
@@ -91,13 +91,13 @@ The people fold into one line. Best times in two columns come first, then the gr
 
 ## Also consider
 
-- [Full event form](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/full-event-form.md): One page with every field: title, time, repeat, place and notes, with the people beside it.
-- [Week availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
-- [Time with time zone](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
-- [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
-- Alternative to [Date poll](https://mj1618.github.io/handfeel-ux-library/index/types/polls/date-poll.md) in Polls and date polls: Each time is a row: say yes, if needed or no. The time that suits most is marked.
-- Alternative to [Calendar sync and feed address](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/subscribe-to-a-calendar.md) in Calendar toolbar, mini calendar and events: Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
-- Alternative to [Suggested staff and times](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
+- [Full event form](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/full-event-form.md): One page with every field: title, time, repeat, place and notes, with the people beside it.
+- [Week availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
+- [Time with time zone](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
+- [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
+- Alternative to [Date poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/date-poll.md) in Polls and date polls: Each time is a row: say yes, if needed or no. The time that suits most is marked.
+- Alternative to [Calendar sync and feed address](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/subscribe-to-a-calendar.md) in Calendar toolbar, mini calendar and events: Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
+- Alternative to [Suggested staff and times](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Type a city and see the time there now, so you know it is the right one.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Calendars, bookings, reports, shift plans and any account used from more than one place
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The clock beside each city proves the choice before it is made; Finds a zone by city, country, name, short name, offset or by the time it is there; Warns about the next clock change
 - Costs: You need a list of cities: the standard zone list lacks Munich, Seattle and Beijing; Small towns are missing, so people have to know a larger one nearby; Clocks must keep running while the list is open
 - Seen in: Google Calendar, Calendly, Nielsen Norman Group events page
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/language-region-pickers/time-zone-picker.html (add `?state=search`, `?state=short-name`, `?state=by-the-clock`, `?state=no-match`, `?state=travelling`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/language-region-pickers/previews/time-zone-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/language-region-pickers/previews/time-zone-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/time-zone-picker.html (add `?state=search`, `?state=short-name`, `?state=by-the-clock`, `?state=no-match`, `?state=travelling`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/previews/time-zone-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/previews/time-zone-picker-phone.jpg)
 
 ## Anatomy
 
@@ -84,19 +84,19 @@ The panel fills the screen: a back arrow and the text box on top, the explanatio
 
 ## The same job elsewhere
 
-- phone: A full screen with the text box on top; or the phone’s own zone with one line, Change. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/)
+- phone: A full screen with the text box on top; or the phone’s own zone with one line, Change. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/)
 - tablet: The same panel under the field, about 460 px wide.
 - watch: Follows the phone. A world clock face shows the other cities.
 - terminal: A flag such as --tz berlin that matches cities and prints the time there before it goes on.
 - voice: “What time is it in Berlin?” first, then “Use Berlin time”, read back with the city.
-- spatial: Both people’s hours side by side, moved together. See [Date and time in a headset](https://mj1618.github.io/handfeel-ux-library/components/spatial/date-time-fields-on-spatial/component.json): Look at a day and pinch, then pinch and drag along the hours; both people's local times move together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/date-time-fields-on-spatial/)
+- spatial: Both people’s hours side by side, moved together. See [Date and time in a headset](https://mj1618.github.io/handfeel-ux-atlas/components/spatial/date-time-fields-on-spatial/component.json): Look at a day and pinch, then pinch and drag along the hours; both people's local times move together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/spatial/date-time-fields-on-spatial/)
 
 ## Also consider
 
-- [Time with time zone](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Native select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
-- Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/time-with-zone.md) in Dates and times as text: Your time with the city beside it, and the same moment for everybody else in theirs.
+- [Time with time zone](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Native select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
+- Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/time-with-zone.md) in Dates and times as text: Your time with the city beside it, and the same moment for everybody else in theirs.
 
 ## Tested by agents, not by people
 

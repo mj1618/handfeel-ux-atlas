@@ -3,7 +3,7 @@
 
 A day-by-day list where each free gap is its own row, with a button to fill it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Small teams and people who book as they go: “when can I fit in an hour?”, on a phone, in a side panel, or with a screen reader.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Free time is written out with its length, nothing to work out; Filling a gap needs no date and no start time, and cannot cause an overlap; Choose a length, and shorter gaps go away and the first match is named; Works the same on a phone and in a screen reader
 - Costs: Up to twice as many rows as a plain agenda: two days ahead is three to four swipes on a phone; All rows are the same height, so a long gap does not look long; Needs working hours, or the night counts as free; No moving by dragging; A day with a whole-day job or leave still says “10 h free”
 - Seen in: Structured
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/agenda-with-free-gaps.html (add `?state=two-hours`, `?state=filling`, `?state=crowded-day`, `?state=empty`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/agenda-with-free-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/agenda-with-free-gaps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/agenda-with-free-gaps.html (add `?state=two-hours`, `?state=filling`, `?state=crowded-day`, `?state=empty`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/agenda-with-free-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/agenda-with-free-gaps-phone.jpg)
 
 ## Anatomy
 
@@ -91,19 +91,19 @@ The same list. In each row the time stands above the name, and Add is 44 px high
 
 ## The same job elsewhere
 
-- phone: The same list works as it is; the phone calendar shows one day by the hour, with a week strip. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
-- watch: The free time between two events is written out as you turn from one to the next. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
-- kiosk: One room, one gap: free until when, and buttons for how long you need it. See [Calendar on a room door](https://mj1618.github.io/handfeel-ux-library/components/kiosk/calendars-on-kiosk/component.json): One word in colour says if the room is free, and until when. Tap how long you need and it is yours. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/calendars-on-kiosk/)
+- phone: The same list works as it is; the phone calendar shows one day by the hour, with a week strip. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/)
+- watch: The free time between two events is written out as you turn from one to the next. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/calendars-on-watch/)
+- kiosk: One room, one gap: free until when, and buttons for how long you need it. See [Calendar on a room door](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/calendars-on-kiosk/component.json): One word in colour says if the room is free, and until when. Tap how long you need and it is yours. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/calendars-on-kiosk/)
 - voice: “When do I have two hours?” answers with the first gap, then asks what to put there.
-- Equivalent to [Staff columns day view](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
+- Equivalent to [Staff columns day view](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
 
 ## Also consider
 
-- [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.
-- [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
-- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md): Tasks without a time wait in a list; drag one onto a free hour of the day.
-- [Event forms and repeats](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
-- Alternative to [Day list with free gaps](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/day-list-with-gaps.md) in Bookings list for staff: One day in order, with each free gap as its own row to book, and who has arrived.
+- [Agenda list](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.
+- [Week time grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md): Tasks without a time wait in a list; drag one onto a free hour of the day.
+- [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
+- Alternative to [Day list with free gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists/day-list-with-gaps.md) in Bookings list for staff: One day in order, with each free gap as its own row to book, and who has arrived.
 
 ## Tested by agents, not by people
 

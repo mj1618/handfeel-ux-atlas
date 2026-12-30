@@ -3,7 +3,7 @@
 
 Highlight, draw, type, stamp and measure on the page, and fill in its form fields.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Papers that come back with remarks or answers: reports, contracts, plans, application forms
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No printing, no scanning, and the first file stays as it was; Every mark is also a line in a list, so none is missed; The form can be filled in on the paper or as an ordinary form, whichever is easier
 - Costs: Nine tools take room, and most people need two of them; Drawing with a mouse is clumsy, and pages are small on a phone; A drawn or typed signature is not enough for every contract. Then use quotes/guided-contract-signing
 - Seen in: Preview, Apryse
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/mark-up-a-pdf.html (add `?state=fill-in`, `?state=web-form`, `?state=measure`, `?state=selected`, `?state=stamping`, `?state=saving`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/mark-up-a-pdf.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/mark-up-a-pdf-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/mark-up-a-pdf.html (add `?state=fill-in`, `?state=web-form`, `?state=measure`, `?state=selected`, `?state=stamping`, `?state=saving`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/mark-up-a-pdf.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/mark-up-a-pdf-phone.jpg)
 
 ## Anatomy
 
@@ -93,7 +93,7 @@ Pages fit the width, two fingers zoom. The tools are a row of icons at the botto
 
 ## Also consider
 
-- [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/paper-with-pages.md): Pages scroll one under another; small pages, contents and search results sit at the side.
-- [Document redaction](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/black-out-names.md): Personal details are marked for you; untick, add, check the preview, save a copy without them.
-- [Guided contract signing](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
-- [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
+- [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md): Pages scroll one under another; small pages, contents and search results sit at the side.
+- [Document redaction](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/black-out-names.md): Personal details are marked for you; untick, add, check the preview, save a copy without them.
+- [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
+- [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md): Say something about one thing, get an answer, and close the matter.

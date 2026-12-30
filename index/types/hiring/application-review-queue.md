@@ -3,7 +3,7 @@
 
 One application at a time beside the same few points. Decide, and the next one opens.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hiring.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Ten to a few hundred new applications for one job, read by one person in one or two sittings.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No list, no opening and closing: about two presses for each person; Everybody is measured on the same points; Every no has a reason and an email before the next one opens; A wrong decision costs nothing for two days
 - Costs: You cannot see two people at once; Whoever is read late meets a tired reader; One person’s view, unless a second one checks
 - Seen in: Ashby, Greenhouse, Homerun
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/application-review-queue.html (add `?state=saying-no`, `?state=applied-twice`, `?state=knows-a-colleague`, `?state=names-hidden`, `?state=all-read`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/previews/application-review-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/previews/application-review-queue-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/application-review-queue.html (add `?state=saying-no`, `?state=applied-twice`, `?state=knows-a-colleague`, `?state=names-hidden`, `?state=all-read`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/application-review-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/application-review-queue-phone.jpg)
 
 ## Anatomy
 
@@ -82,16 +82,16 @@ The application first, the points below it, and the three buttons fixed at the b
 
 ## The same job elsewhere
 
-- phone: Swiping is quick, but too quick for people: keep the three buttons and leave swiping to Next. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
-- tablet: The best device for it: the application left, the points under the right thumb. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
+- phone: Swiping is quick, but too quick for people: keep the three buttons and leave swiping to Next. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
+- tablet: The best device for it: the application left, the points under the right thumb. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/mail-inbox-on-tablet/)
 - tv: Two people decide together: one application on the wall, the points filled in from a laptop.
 - email: Each morning: “4 new applications for Customer support specialist”, with a link into the queue.
 - print: An application on one page, answers first, with the four points to tick.
 
 ## Also consider
 
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Anonymous answer review](https://mj1618.github.io/handfeel-ux-library/index/types/hiring/anonymous-answer-review.md): Everyone’s answers to one question under each other, without names, each scored 1 to 5.
-- [Candidate pipeline board](https://mj1618.github.io/handfeel-ux-library/index/types/hiring/candidate-pipeline-board.md): A column for each stage; moving a card also decides what the candidate is told.
-- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
-- Alternative to [Manual ID review](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/manual-id-review.md) in Identity verification (ID and selfie): For your team: ID, selfie and typed details side by side, with differences marked.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Anonymous answer review](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/anonymous-answer-review.md): Everyone’s answers to one question under each other, without names, each scored 1 to 5.
+- [Candidate pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/candidate-pipeline-board.md): A column for each stage; moving a card also decides what the candidate is told.
+- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
+- Alternative to [Manual ID review](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/manual-id-review.md) in Identity verification (ID and selfie): For your team: ID, selfie and typed details side by side, with differences marked.

@@ -3,7 +3,7 @@
 
 One list of messages that name you, answer you or are written only to you.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leads, specialists and support people who are asked things in many channels.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: What needs you is one short list; Each message can be read in its place; A clear end when the list is empty
 - Costs: Requests without your name are missed; A second list beside the channels to keep in mind; You must decide what counts as concerning somebody
 - Seen in: Slack, Microsoft Teams
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/mentions-inbox.html (add `?state=other-channels`, `?state=all-read`, `?state=empty`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/previews/mentions-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/previews/mentions-inbox-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/chat-home-pages/mentions-inbox.html (add `?state=other-channels`, `?state=all-read`, `?state=empty`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/chat-home-pages/previews/mentions-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/chat-home-pages/previews/mentions-inbox-phone.jpg)
 
 ## Anatomy
 
@@ -75,12 +75,12 @@ The list fills the screen, and an item opens the conversation over it. Back retu
 ## The same job elsewhere
 
 - phone: The first tab of the app.
-- watch: The same items as notifications, with ready answers. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
-- car: Read out one by one. See [Notification centre in a car](https://mj1618.github.io/handfeel-ux-library/components/car/notification-centres-on-car/component.json): While driving: three rows that say what kind, read aloud on request. The rest waits until you park. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/notification-centres-on-car/)
+- watch: The same items as notifications, with ready answers. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/notification-centres-on-watch/)
+- car: Read out one by one. See [Notification centre in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/notification-centres-on-car/component.json): While driving: three rows that say what kind, read aloud on request. The rest waits until you park. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/notification-centres-on-car/)
 - voice: "Three people asked you something", then one after another.
 
 ## Also consider
 
-- [Catch up one by one](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/catch-up-one-by-one.md): Unread conversations come one after another: mark as read, or keep for later.
-- [Notification inbox page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
-- [Chat with open questions on top](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/open-questions.md) in Conversations and threads: Questions to you stay on top of the chat until you answer them.
+- [Catch up one by one](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages/catch-up-one-by-one.md): Unread conversations come one after another: mark as read, or keep for later.
+- [Notification inbox page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
+- [Chat with open questions on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/open-questions.md) in Conversations and threads: Questions to you stay on top of the chat until you answer them.

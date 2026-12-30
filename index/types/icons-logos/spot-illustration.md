@@ -3,7 +3,7 @@
 
 One drawing on an empty page, or a small one for each topic or step.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First visit, empty pages, help topics, steps that are easier to show
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: An empty page looks meant, not broken; Topics are told apart at a glance; A step is understood without much text
 - Costs: Takes the room of 5 to 8 lines; Has to be drawn in one style and kept so; Gets in the way on the tenth visit
 - Seen in: Atlassian uses spot drawings for empty and error states, IBM Carbon has pictograms from 48 px, GitLab uses the same simple drawings in several places
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/spot-illustration.html (add `?state=first-one-added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/previews/spot-illustration.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/previews/spot-illustration-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/spot-illustration.html (add `?state=first-one-added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/spot-illustration.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/spot-illustration-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Illustration at most a third of the screen, so that the button is seen. Topics i
 
 ## Also consider
 
-- [First-use empty state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
-- [Icon with label](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/icon-beside-a-word.md): The word says it, and the icon beside it helps you find it again.
-- [Error and no-access pages](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md): See why a page did not open, and carry on.
+- [First-use empty state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+- [Icon with label](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/icon-beside-a-word.md): The word says it, and the icon beside it helps you find it again.
+- [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md): See why a page did not open, and carry on.

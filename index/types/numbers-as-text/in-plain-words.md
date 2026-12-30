@@ -3,7 +3,7 @@
 
 About 3 in 10, or two weeks of stock, in place of a bare figure.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Alerts, summaries, health and money for the public, and every place where a figure should lead to an action.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood by people who do not work with figures; Says what it means: two weeks of stock is time to order; Works in a message, a notification and read aloud
 - Costs: Rough: 28% and 32% become the same words; Longer than a figure; Every sentence needs its own rule and a translation
 - Seen in: NHS ("1 in 7 people" rather than 14.3%), GOV.UK (million written out in text)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/in-plain-words.html (add `?state=words-only`, `?state=very-small`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/previews/in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/previews/in-plain-words-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/in-plain-words.html (add `?state=words-only`, `?state=very-small`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/in-plain-words-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ The exact figure goes below the reason, left aligned. The sentence may take thre
 
 ## Also consider
 
-- [Estimates and ranges](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/estimates-and-ranges.md): About, between, at least or up to: the words show how far a figure can be trusted.
-- [Short number, exact on demand](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/short-with-exact-on-demand.md): The page says 1.20M. Point, press or focus shows 1,204,330.40, ready to copy.
-- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- [Estimates and ranges](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/estimates-and-ranges.md): About, between, at least or up to: the words show how far a figure can be trusted.
+- [Short number, exact on demand](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/short-with-exact-on-demand.md): The page says 1.20M. Point, press or focus shows 1,204,330.40, ready to copy.
+- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.

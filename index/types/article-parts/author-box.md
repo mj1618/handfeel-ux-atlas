@@ -3,7 +3,7 @@
 
 Picture, name, two sentences on why they know, and more from them, after the text.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Expert articles, guest posts, company blogs, health and money topics
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Readers can judge who is speaking; Those who liked it find the next piece
 - Costs: Has to be kept true when people change jobs or leave
 - Seen in: Google asks publishers for a byline that leads to more about the author, WordPress has blocks for the name, the picture and the biography of an author
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/author-box.html (add `?state=following`, `?state=first-article`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/author-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/author-box-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/author-box.html (add `?state=following`, `?state=first-article`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/author-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/author-box-phone.jpg)
 
 ## Anatomy
 
@@ -76,5 +76,5 @@ Picture 64 px with name and role beside it, the sentences below at full width, p
 
 ## Also consider
 
-- [Contact card](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-card.md) in People and avatars: Picture, name, role and every way to reach one person, always in view.
-- [Byline and details line](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/byline-and-details-line.md) in Text styles and lists: Who, when, how long and how big in one quiet line that drops its last facts first.
+- [Contact card](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-card.md) in People and avatars: Picture, name, role and every way to reach one person, always in view.
+- [Byline and details line](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/byline-and-details-line.md) in Text styles and lists: Who, when, how long and how big in one quiet line that drops its last facts first.

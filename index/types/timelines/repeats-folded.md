@@ -3,7 +3,7 @@
 
 The same event many times in a row becomes one line with a count.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Histories written by machines: tracking, syncs, reminders, email opens.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: 64 events fit in 17 lines; Problems are easy to see again; Nothing is lost: one press shows every entry
 - Costs: The rules for grouping need care and testing; The number of lines no longer matches the number of events; Some people want the plain order, so offer a switch
 - Seen in: Redmine activity view, Microsoft Dynamics 365, for email threads
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/repeats-folded.html (add `?state=open`, `?state=every-event`, `?state=arriving`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/repeats-folded.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/repeats-folded-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/repeats-folded.html (add `?state=open`, `?state=every-event`, `?state=arriving`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/previews/repeats-folded.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/previews/repeats-folded-phone.jpg)
 
 ## Anatomy
 
@@ -73,18 +73,18 @@ The first and last time move under the last value, the arrow stays at the right.
 
 ## The same job elsewhere
 
-- phone: The same idea in notifications: one entry per thing, with a count that opens. See [Grouped notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
-- terminal: Raw lines and a bar per time step for thousands of events, with a jump from error to error. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
+- phone: The same idea in notifications: one entry per thing, with a count that opens. See [Grouped notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- terminal: Raw lines and a bar per time step for thousands of events, with a jump from error to error. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/)
 - watch: Only the last value and the last problem, no groups.
 - voice: "The van reported 35 times and stopped once, for 40 minutes at 8:05.".
 
 ## Also consider
 
-- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
-- [Timeline with type tabs](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/several-kinds-in-tabs.md): Tabs show only messages, orders, money or files, and keep your place in time.
-- [Grouped notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
-- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
-- [Searchable audit log](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
+- [Timeline with type tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/several-kinds-in-tabs.md): Tabs show only messages, orders, money or files, and keep your place in time.
+- [Grouped notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
+- [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
 
 ## Tested by agents, not by people
 

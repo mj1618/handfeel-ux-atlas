@@ -3,7 +3,7 @@
 
 Numbered circles in a row, joined by a line: done, current and still to come.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three to five steps with short names in a fixed order: checkouts, set-ups, imports, new accounts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows the whole task at once: how many steps, their names, where you are; Everybody knows it; The names prepare people for what is asked
 - Costs: Does not fit a phone with its names; there only the current name stays; Long names or many steps break the row; People press the circles, although Back is the only way back
 - Seen in: U.S. Web Design System, with counters, IBM Carbon, horizontal progress indicator, MUI, horizontal stepper
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/numbered-steps.html (add `?state=first`, `?state=problem`, `?state=many-steps`, `?state=last-step`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/previews/numbered-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/previews/numbered-steps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/step-indicators/numbered-steps.html (add `?state=first`, `?state=problem`, `?state=many-steps`, `?state=last-step`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/step-indicators/previews/numbered-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/step-indicators/previews/numbered-steps-phone.jpg)
 
 ## Anatomy
 
@@ -74,14 +74,14 @@ Circles of 28 px with short lines, and one line of text below: current name, and
 
 ## The same job elsewhere
 
-- phone: One line of text instead of the row, for more than eight steps or very narrow screens. See [Step 2 of 4 text](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/step-x-of-y.md): One line of text above the heading: "Step 2 of 4". Nothing else.
-- tablet: In landscape the steps stand in a column beside the form. See [Vertical stepper with descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/vertical-steps-with-text.md): Steps in a column with a line of text each. Done steps show what you answered.
+- phone: One line of text instead of the row, for more than eight steps or very narrow screens. See [Step 2 of 4 text](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators/step-x-of-y.md): One line of text above the heading: "Step 2 of 4". Nothing else.
+- tablet: In landscape the steps stand in a column beside the form. See [Vertical stepper with descriptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators/vertical-steps-with-text.md): Steps in a column with a line of text each. Done steps show what you answered.
 - watch: One line, "2 of 4", above the title. A ring around the edge can carry the same share. No row of steps: there is no room.
 - tv: The row at the top, large, not reachable with the remote; the focus stays in the form.
 - voice: Said at the start of each step: "Second of four: who is your contact?".
 
 ## Also consider
 
-- [Step 2 of 4 text](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/step-x-of-y.md): One line of text above the heading: "Step 2 of 4". Nothing else.
-- [Clickable stepper with status](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/steps-you-can-revisit.md): Each step is a button that says done, email missing, or locked. Press it to go there.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- [Step 2 of 4 text](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators/step-x-of-y.md): One line of text above the heading: "Step 2 of 4". Nothing else.
+- [Clickable stepper with status](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators/steps-you-can-revisit.md): Each step is a button that says done, email missing, or locked. Press it to go there.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.

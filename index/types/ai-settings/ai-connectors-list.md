@@ -3,7 +3,7 @@
 
 All apps the assistant may use, each with a switch, its sign-in and what it may do there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants that read and act in other apps, or take MCP servers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows at once which connection has run out; Rights per action: allowed, ask first, never; Unknown servers can be added, with a clear warning
 - Costs: A set-up page nobody opens before they need it; Rights per action take thought; Each app has its own sign-in to go through
 - Seen in: Claude, ChatGPT, Cursor and other tools with MCP servers
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/ai-connectors-list.html (add `?state=tools-open`, `?state=address-checked`, `?state=address-fails`, `?state=added-by-address`, `?state=none-connected`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-connectors-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-connectors-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/ai-connectors-list.html (add `?state=tools-open`, `?state=address-checked`, `?state=address-fails`, `?state=added-by-address`, `?state=none-connected`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-connectors-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-connectors-list-phone.jpg)
 
 ## Anatomy
 
@@ -82,8 +82,8 @@ The switch and “What it may do” go under the name. Dialogs fill the width.
 
 ## Also consider
 
-- [Connect an app in the chat](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/connect-in-chat.md): When a question needs an app, a card in the chat asks to connect it, then answers.
-- [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
-- [Integration directory](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
-- [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/choose-the-rights.md) in Allow an app to use your account (OAuth consent): Needed rights are fixed; each extra is a switch that says what stops without it.
-- [Allow once or always](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
+- [Connect an app in the chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/connect-in-chat.md): When a question needs an app, a card in the chat asks to connect it, then answers.
+- [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- [Integration directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
+- [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/choose-the-rights.md) in Allow an app to use your account (OAuth consent): Needed rights are fixed; each extra is a switch that says what stops without it.
+- [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.

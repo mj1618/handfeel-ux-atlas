@@ -3,7 +3,7 @@
 
 Free viewing times stand beside the picture: pick one, and it is booked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Selling homes, long lets, used cars: whatever nobody takes without having seen it
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One small, easy step in place of a big one; No writing back and forth about a time; Weak points become things to check on the spot, so fewer people are surprised
 - Costs: A deal takes two steps; Somebody has to keep the times true and turn up; People who already decided have to look for the smaller link
 - Seen in: Zillow, REIWA
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/viewing-request-listing.html (add `?state=none`, `?state=asked`, `?state=confirmed`, `?state=let`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/viewing-request-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/viewing-request-listing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/viewing-request-listing.html (add `?state=none`, `?state=asked`, `?state=confirmed`, `?state=let`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/viewing-request-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/viewing-request-listing-phone.jpg)
 
 ## Anatomy
 
@@ -74,17 +74,17 @@ Picture, title, rent, then the times: days in two columns, buttons 44 px high. T
 
 ## The same job elsewhere
 
-- phone: Days in two columns under the picture, the ticket fills the screen at the door. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/)
-- tablet: Picture and times side by side as on a desktop. See [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- phone: Days in two columns under the picture, the ticket fills the screen at the door. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/date-time-fields-on-phone/)
+- tablet: Picture and times side by side as on a desktop. See [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - tv: Not a place to arrange visits. Show a code that opens the times on the phone.
 - watch: On the day: time, address and a button for directions.
 - voice: "When can I see it?" reads the next three times, and one word books.
 
 ## Also consider
 
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
-- [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
+- [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
 
 ## Tested by agents, not by people
 

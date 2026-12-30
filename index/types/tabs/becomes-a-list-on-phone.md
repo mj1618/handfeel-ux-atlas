@@ -3,7 +3,7 @@
 
 Tabs on a wide screen, an accordion of the same sections on a narrow one.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md
 Rebuild it with the product's own components. 
 
 - Best for: Records and product pages that are read on phones as often as on desks, or shown in a side panel
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: On a phone every name can be seen, and each says in a line what is inside; Several parts can be open at once when narrow; Names may be as long as they need to be
 - Costs: Two behaviours to build, test and explain; Long parts push the next headings far down; One person sees two different pages on two devices
 - Seen in: Salesforce Lightning Design System
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/becomes-a-list-on-phone.html (add `?state=several-open`, `?state=all-closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/becomes-a-list-on-phone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/tabs/becomes-a-list-on-phone.html (add `?state=several-open`, `?state=all-closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/tabs/previews/becomes-a-list-on-phone-phone.jpg)
 
 ## Anatomy
 
@@ -70,22 +70,22 @@ This is the phone form: 60 px headings over the full width, open parts between t
 
 ## The same job elsewhere
 
-- phone: The narrow form by itself, when tabs are never needed. See [Accordion with value summary](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
+- phone: The narrow form by itself, when tabs are never needed. See [Accordion with value summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
 - tablet: Lying down it shows tabs, upright beside a list it shows headings, by the same width rule.
 - foldable: Closed it is the list, opened it is the tabs, and the open part is the same.
 - tv: Always tabs. There is width enough and folding is slow with a remote.
 - watch: A list of the names with their one-line answers, each opening its own screen.
 - email: No folding: headings with their one-line answers and a link to each part.
-- Equivalent to [Page header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
-- Equivalent to [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- Equivalent to [Page header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
+- Equivalent to [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 
 ## Also consider
 
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md): Section names in one row; press one to show its content below.
-- [Accordion with value summary](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
-- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
-- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- Alternative to [Accordion](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md): Section names in one row; press one to show its content below.
+- [Accordion with value summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
+- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- Alternative to [Accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A page with your place, the minutes left and when to be back. A text comes when you are next.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Walk-in clinics, restaurants, repair desks, public offices and salons with one queue.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People can leave and come back in time; Fewer questions at the desk; Giving way to others keeps the queue moving
 - Costs: A wrong estimate annoys more than none; Staff have to mark each visit as done
 - Seen in: Waitwhile, Qmatic
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/queue-status-page.html (add `?state=long`, `?state=next`, `?state=your-turn`, `?state=missed`, `?state=offline`, `?state=left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/queue-status-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/queue-status-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/queue-status-page.html (add `?state=long`, `?state=next`, `?state=your-turn`, `?state=missed`, `?state=offline`, `?state=left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/queue-status-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/queue-status-page-phone.jpg)
 
 ## Anatomy
 
@@ -83,8 +83,8 @@ This is the phone form. Buttons are full width under the switch, and dialogs com
 
 ## Also consider
 
-- [Queue number and now serving screen](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/queue-number-and-screen.md): Take a number. A large screen shows which number goes to which desk, and your phone follows.
-- [I am here button](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/i-am-here-button.md): One press from the car park says you have arrived. The answer tells you where to wait.
-- [Deadline as text](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/deadline-as-text.md) in Countdowns and time left: A sentence with the day and the time left: Due Friday 8 January, in 11 days.
-- Alternative to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.
-- Alternative to [Online waiting room before a sale](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/waiting-room-before-a-sale.md): Wait on one page until the sale opens. Then you get a place and it counts down to your turn.
+- [Queue number and now serving screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-number-and-screen.md): Take a number. A large screen shows which number goes to which desk, and your phone follows.
+- [I am here button](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/i-am-here-button.md): One press from the car park says you have arrived. The answer tells you where to wait.
+- [Deadline as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/deadline-as-text.md) in Countdowns and time left: A sentence with the day and the time left: Due Friday 8 January, in 11 days.
+- Alternative to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.
+- Alternative to [Online waiting room before a sale](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/waiting-room-before-a-sale.md): Wait on one page until the sale opens. Then you get a place and it counts down to your turn.

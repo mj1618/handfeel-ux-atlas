@@ -3,7 +3,7 @@
 
 Data as a tree: open what you need, press a value, copy it or its path.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: API answers, webhook messages, log details and settings files, read by developers and support staff.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Hundreds of lines fit on one screen; The path is ready to paste into code; Search opens the right place by itself
 - Costs: Folded parts hide what you did not think to look for; More presses than reading plain text; Very large answers need care to stay fast
 - Seen in: Firefox
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/json-viewer.html (add `?state=value-chosen`, `?state=searching`, `?state=nothing-found`, `?state=text`, `?state=broken`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/json-viewer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/json-viewer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/json-viewer.html (add `?state=value-chosen`, `?state=searching`, `?state=nothing-found`, `?state=text`, `?state=broken`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/json-viewer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/json-viewer-phone.jpg)
 
 ## Anatomy
 
@@ -74,13 +74,13 @@ Rows are 44 px high and less indented, the search field has a line of its own, a
 
 ## The same job elsewhere
 
-- terminal: Type a few letters of a name to narrow the lines, with the value in the preview. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- terminal: Type a few letters of a name to narrow the lines, with the value in the preview. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 - phone: One level per screen: press a row to go into it, and back to its parent.
 
 ## Also consider
 
-- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
-- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
-- [Webhook delivery log](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/what-was-sent.md) in Integrations, API keys and webhooks: Every message sent to another system: open it, read the answer, send it again.
-- Alternative to [Two-pane converter, input left, result right](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/two-pane-converter.md) in Free tool pages: Paste on the left and the converted result stands on the right as you type.
-- Alternative to [Code field](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/code-field.md) in Code, query and formula editors: A form field for JSON, YAML or a one-line rule, with the error on its line.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
+- [Webhook delivery log](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/what-was-sent.md) in Integrations, API keys and webhooks: Every message sent to another system: open it, read the answer, send it again.
+- Alternative to [Two-pane converter, input left, result right](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/two-pane-converter.md) in Free tool pages: Paste on the left and the converted result stands on the right as you type.
+- Alternative to [Code field](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/code-field.md) in Code, query and formula editors: A form field for JSON, YAML or a one-line rule, with the error on its line.

@@ -3,7 +3,7 @@
 
 Draw arrows, boxes and text on the photo, and cover what is private.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/image-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support, repairs, returns, reviews, handovers, screenshots
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows the spot instead of describing it; Marks stay movable until you send; Private details never leave
 - Costs: More to build than it looks; On a phone the finger covers the spot; The other person cannot answer on the picture
 - Seen in: Apple Preview, Google Photos, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/annotate.html (add `?state=empty`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/previews/annotate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/previews/annotate-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/annotate.html (add `?state=empty`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/annotate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/annotate-phone.jpg)
 
 ## Anatomy
 
@@ -73,14 +73,14 @@ Tools wrap to two rows above the photo, the list of marks stands below it. Ends 
 ## The same job elsewhere
 
 - phone: One finger draws, two zoom in first, and a lens shows the spot under the finger.
-- tablet: The pen draws at once, no tool needed. See [Chat on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/)
+- tablet: The pen draws at once, no tool needed. See [Chat on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/message-threads-on-tablet/)
 - watch: Not here: answer with a word or a photo.
 - spatial: Marks pinned to the real thing.
 
 ## Also consider
 
-- [Pinned annotations](https://mj1618.github.io/handfeel-ux-library/index/types/comments/on-the-exact-spot.md) in Comments and mentions: Click a spot on a picture or page to leave a numbered pin with a comment.
-- [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
-- Alternative to [Photo list with captions](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/photos-with-captions.md) in Profile picture and photo fields: One photo after another, each with a line of text beside it, in the order you choose.
-- Alternative to [Feedback with a marked screenshot](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/marked-screenshot.md) in Feedback widgets and forms: Press or draw on a picture of the page to show what is wrong, and cover what is private.
-- Alternative to [Artboard with pages](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.
+- [Pinned annotations](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/on-the-exact-spot.md) in Comments and mentions: Click a spot on a picture or page to leave a numbered pin with a comment.
+- [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
+- Alternative to [Photo list with captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/photos-with-captions.md) in Profile picture and photo fields: One photo after another, each with a line of text beside it, in the order you choose.
+- Alternative to [Feedback with a marked screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/marked-screenshot.md) in Feedback widgets and forms: Press or draw on a picture of the page to show what is wrong, and cover what is private.
+- Alternative to [Artboard with pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.

@@ -3,7 +3,7 @@
 
 A slim bar with the button stays at the bottom while you scroll, until the real button is in sight.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md
 Rebuild it with the product's own components. 
 
 - Best for: Long product, price and event pages, above all on phones, where the main button is soon out of sight
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The next step is one press away anywhere on the page; Repeats the price where it is easily forgotten; Never two main buttons in sight at once
 - Costs: Takes 68 px of a small screen all the time; Feels pushy on pages people came to read; Collides with cookie notes, chat buttons and the keyboard unless each case is handled
 - Seen in: Red Hat (sticky banner), HubSpot (banner fixed to the bottom)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/sticky-cta-bar.html (add `?state=top`, `?state=end`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/sticky-cta-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/sticky-cta-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/calls-to-action/sticky-cta-bar.html (add `?state=top`, `?state=end`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/calls-to-action/previews/sticky-cta-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/calls-to-action/previews/sticky-cta-bar-phone.jpg)
 
 ## Anatomy
 
@@ -71,18 +71,18 @@ The main place for it. Offer in two short lines left, button and cross right, wi
 ## The same job elsewhere
 
 - phone: Same bar. In an app: a fixed button above the tab bar of a detail screen.
-- phone: The shop version, with size and quantity. See [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- phone: The shop version, with size and quantity. See [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
 - tablet: Keep it only when the page is longer than three screens. Limit the content of the bar to the text width.
 - car: Never while driving: nothing may stay over the content.
 - tv: A line at the bottom for ten seconds with a code to scan, then gone.
 
 ## Also consider
 
-- [CTA banner](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/closing-band.md): A band at the end of the page with one sentence, one line and one button.
-- [Slide-in newsletter sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/slide-in-sign-up.md): A small card slides into the corner once you have read most of the page. Reading goes on.
-- [Navbars](https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md): See where you are and get to the main pages, search and your account.
-- [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
-- Alternative to [Call and message bar on a phone](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/sticky-call-bar.md) in Call bars, app badges and open-now marks: Call, message and directions stay at the bottom of the phone while you scroll.
+- [CTA banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/closing-band.md): A band at the end of the page with one sentence, one line and one button.
+- [Slide-in newsletter sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/slide-in-sign-up.md): A small card slides into the corner once you have read most of the page. Reading goes on.
+- [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md): See where you are and get to the main pages, search and your account.
+- [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- Alternative to [Call and message bar on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/sticky-call-bar.md) in Call bars, app badges and open-now marks: Call, message and directions stay at the bottom of the phone while you scroll.
 
 ## Tested by agents, not by people
 

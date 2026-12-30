@@ -3,7 +3,7 @@
 
 Every entry in one table, with filters at the side to make it short.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who compare on price, place and date, and entries that all have those facts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The only layout that combines limits: from 1,800 to 4 with five choices; Words from the search work together with the filters; Facts line up in columns, so differences show; Counts beside each filter say what it will do; A filtered list has an address and can be sent to somebody
 - Costs: People have to know which trade they need: a stain on the ceiling is not in the filters; Every entry needs complete, current facts; Dry: it gives no ideas and no opinion; On a phone everything takes two more presses: the filters hide in a sheet and the columns are gone
 - Seen in: Clutch
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/filterable-directory-list.html (add `?state=filtered`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/previews/filterable-directory-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/previews/filterable-directory-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/directory-pages/filterable-directory-list.html (add `?state=filtered`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/directory-pages/previews/filterable-directory-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/directory-pages/previews/filterable-directory-list-phone.jpg)
 
 ## Anatomy
 
@@ -86,21 +86,21 @@ A bar with "Filters 4" and the order stays on top while scrolling. Filters open 
 
 ## The same job elsewhere
 
-- phone: Filters in a sheet with a live count on its button, entries as blocks. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- phone: Filters in a sheet with a live count on its button, entries as blocks. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
 - tablet: Filters stay at the side in landscape and move into a sheet in portrait.
-- car: Only the nearest few that are open now, with one press to call or drive there. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- car: Only the nearest few that are open now, with one press to call or drive there. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
 - voice: "Electricians near me, free this week." Three are read out, then "Shall I call the first?".
 
 ## Also consider
 
-- [Category directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/category-directory.md): Shows every category with its count. Pick one to see the entries.
-- [Map and list search pages](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
-- [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
-- [Product list with specs](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
-- Alternative to [Template grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-grid-with-filters.md) in Template gallery pages: A grid of filled-in previews, with search, filters and sorting on top.
-- Alternative to [Integration directory](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
-- Alternative to [Customer story index with filters](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
+- [Category directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/category-directory.md): Shows every category with its count. Pick one to see the entries.
+- [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
+- [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
+- [Product list with specs](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- Alternative to [Template grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-grid-with-filters.md) in Template gallery pages: A grid of filled-in previews, with search, filters and sorting on top.
+- Alternative to [Integration directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
+- Alternative to [Customer story index with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
 
 ## Tested by agents, not by people
 

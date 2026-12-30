@@ -3,7 +3,7 @@
 
 Before anything else, pick your language from a list written in its own words.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First start of an app or device, and kiosks used by travellers and patients.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody is stuck in a foreign language; No reading needed: people find the shape of their own word; A kiosk starts right for each visitor
 - Costs: One more screen for the many who would have been guessed right; Every text behind it must really be translated
 - Seen in: Phones at first start, Ticket, bank and check-in machines, U.S. Web Design System (names in their own language)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/language-first-screen.html (add `?state=all-languages`, `?state=device-in-spanish`, `?state=chosen`, `?state=kiosk`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/language-first-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/language-first-screen-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/language-first-screen.html (add `?state=all-languages`, `?state=device-in-spanish`, `?state=chosen`, `?state=kiosk`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/language-first-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/language-first-screen-phone.jpg)
 
 ## Anatomy
 
@@ -74,14 +74,14 @@ Two columns of 48 px rows. The rest opens in place.
 
 ## The same job elsewhere
 
-- kiosk: Large tiles, one touch, and back to the start when nobody is there. See [Settings on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/settings-pages-on-kiosk/component.json): Language, text size, contrast and sound for this visit only, low on the screen, gone for the next person. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/settings-pages-on-kiosk/)
-- phone: Guessed from the phone. The choice moves to settings. See [Language menu](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/language-menu.md) in Language and region pickers: A button with the current language opens a short list, each written in its own words.
+- kiosk: Large tiles, one touch, and back to the start when nobody is there. See [Settings on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/settings-pages-on-kiosk/component.json): Language, text size, contrast and sound for this visit only, low on the screen, gone for the next person. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/settings-pages-on-kiosk/)
+- phone: Guessed from the phone. The choice moves to settings. See [Language menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/language-menu.md) in Language and region pickers: A button with the current language opens a short list, each written in its own words.
 - tv: One column, moved with the arrows. The first screen of a new TV.
 - car: Follows the phone that is connected.
 - voice: “English, or español?” asked in both.
 
 ## Also consider
 
-- [Language menu](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/language-menu.md) in Language and region pickers: A button with the current language opens a short list, each written in its own words.
-- [Region suggestion banner](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/region-suggestion-banner.md) in Language and region pickers: A strip on top offers the site for your country and waits for your answer.
-- [First-run questions and templates](https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.
+- [Language menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/language-menu.md) in Language and region pickers: A button with the current language opens a short list, each written in its own words.
+- [Region suggestion banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/region-suggestion-banner.md) in Language and region pickers: A strip on top offers the site for your country and waits for your answer.
+- [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.

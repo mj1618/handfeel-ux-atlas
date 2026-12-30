@@ -3,7 +3,7 @@
 
 Type a word above the list and only the matching settings stay.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/side-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools with 40 settings or more for one thing, and people who come rarely.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds a setting without knowing its group; Answers to other words: "rounded" finds Corner radius; "Changed" shows what differs from the standard
 - Costs: Only as good as the list of other words; Slower than a known place for people who come daily; A filter that is left on hides the rest
 - Seen in: Visual Studio Code, Visual Studio
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/search-the-settings.html (add `?state=all`, `?state=changed`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/previews/search-the-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/previews/search-the-settings-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/search-the-settings.html (add `?state=all`, `?state=changed`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/search-the-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/search-the-settings-phone.jpg)
 
 ## Anatomy
 
@@ -72,10 +72,10 @@ The page stays on top and the panel is docked under it at half the height, with 
 
 - phone: The same field in the lower half; the page shrinks while the keyboard is up.
 - tablet: The same.
-- desktop: The same, or a command menu that jumps to a setting. See [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- desktop: The same, or a command menu that jumps to a setting. See [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 
 ## Also consider
 
-- [Collapsible groups](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/folding-groups.md): All settings in one list of groups; a closed group shows its value in one line.
-- [Searchable settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/find-the-setting.md) in Settings pages: Type a word, see matching settings with their values, and jump to the right row.
-- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- [Collapsible groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/folding-groups.md): All settings in one list of groups; a closed group shows its value in one line.
+- [Searchable settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/find-the-setting.md) in Settings pages: Type a word, see matching settings with their values, and jump to the right row.
+- [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.

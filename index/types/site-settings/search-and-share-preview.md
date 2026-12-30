@@ -3,7 +3,7 @@
 
 Title, description and picture at the left. The search result and share cards at the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/site-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The settings of one page, product or article, before it is published
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows where a title is cut, and which words are lost; Three kinds of card in one look; Empty fields show what is used instead
 - Costs: Only like the real thing: every app draws its own; One page at a time; Needs upkeep when networks change
 - Seen in: Yoast SEO, Shopify search engine listing
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/search-and-share-preview.html (add `?state=too-long`, `?state=empty`, `?state=other-words`, `?state=kept-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/search-and-share-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/search-and-share-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/search-and-share-preview.html (add `?state=too-long`, `?state=empty`, `?state=other-words`, `?state=kept-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/search-and-share-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/search-and-share-preview-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ Fields first, then the result, then the cards one below the other.
 
 ## Also consider
 
-- [SEO table of all pages](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/seo-table-all-pages.md): Every page with its title and description in one table. Filter what is missing, type, press Enter.
-- [Publish checklist](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
-- [Live preview beside the editor](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/side-by-side-preview.md) in Draft previews and checks: Fields at the left, the page at the right. It changes with every key.
-- [Content score with a checklist](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/content-score.md) in Draft previews and checks: A score from 0 to 100 beside your text, and the one thing to do next.
+- [SEO table of all pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/seo-table-all-pages.md): Every page with its title and description in one table. Filter what is missing, type, press Enter.
+- [Publish checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
+- [Live preview beside the editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/side-by-side-preview.md) in Draft previews and checks: Fields at the left, the page at the right. It changes with every key.
+- [Content score with a checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/content-score.md) in Draft previews and checks: A score from 0 to 100 beside your text, and the one thing to do next.

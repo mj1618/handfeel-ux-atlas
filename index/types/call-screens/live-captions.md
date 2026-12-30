@@ -3,7 +3,7 @@
 
 What people say appears as text under the faces, with the name in front.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-screens.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everybody who cannot hear well: deaf people, noisy rooms, second languages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read and see the face at the same time; Own text size, place and language; Works with the sound off
 - Costs: Mistakes with names and numbers; Runs away when two people talk at once
 - Seen in: Google Meet, Slack huddles
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/live-captions.html (add `?state=large-text`, `?state=floating-box`, `?state=translated`, `?state=interrupted`, `?state=off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/live-captions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/live-captions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/live-captions.html (add `?state=large-text`, `?state=floating-box`, `?state=translated`, `?state=interrupted`, `?state=off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/live-captions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/live-captions-phone.jpg)
 
 ## Anatomy
 
@@ -73,14 +73,14 @@ Strip of four lines at 18 px between the faces and the buttons. Settings come up
 
 ## The same job elsewhere
 
-- tv: Captions over the picture, size and language chosen with the remote. See [Subtitles and audio on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/selects-on-tv/component.json): Pick subtitles or sound from a list that rises above the button, without stopping the film. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/selects-on-tv/)
+- tv: Captions over the picture, size and language chosen with the remote. See [Subtitles and audio on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/selects-on-tv/component.json): Pick subtitles or sound from a list that rises above the button, without stopping the film. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/selects-on-tv/)
 - desktop: The operating system captions any sound in a bar above all windows.
 - spatial: The words float beside the person who speaks.
 - watch: The last sentence on the wrist, as a glance.
 
 ## Also consider
 
-- [Live transcript beside the call](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/live-transcript-beside-the-call.md): A scrolling record of everything said, with names, times, search and marks.
-- [Player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
-- [Live dictation](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/live-dictation.md) in Speaking instead of typing: Talk and watch the text appear. Grey words are still a guess, black ones have settled.
-- Alternative to [Video call with control bar](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/video-call-with-control-bar.md): Faces above, and one row of labelled buttons at the foot that never moves.
+- [Live transcript beside the call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/live-transcript-beside-the-call.md): A scrolling record of everything said, with names, times, search and marks.
+- [Player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- [Live dictation](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/live-dictation.md) in Speaking instead of typing: Talk and watch the text appear. Grey words are still a guess, black ones have settled.
+- Alternative to [Video call with control bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/video-call-with-control-bar.md): Faces above, and one row of labelled buttons at the foot that never moves.

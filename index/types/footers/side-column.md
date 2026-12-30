@@ -3,7 +3,7 @@
 
 The footer links stand in the sidebar, in sight while the list keeps loading.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/footers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md
 Rebuild it with the product's own components. 
 
 - Best for: Feeds, search results and shop lists that load more as people scroll.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Links can be reached although the page never ends; Always in sight, no scrolling; Uses space that is empty anyway
 - Costs: Needs a side column; People who scroll down to look for it do not find it there; On a phone it is behind the menu
 - Seen in: Mastodon
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/side-column.html (add `?state=far-down`, `?state=loading-failed`, `?state=end-of-list`, `?state=phone-menu`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/previews/side-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/previews/side-column-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/footers/side-column.html (add `?state=far-down`, `?state=loading-failed`, `?state=end-of-list`, `?state=phone-menu`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/footers/previews/side-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/footers/previews/side-column-phone.jpg)
 
 ## Anatomy
 
@@ -64,16 +64,16 @@ No side column. The top bar stays in sight with a Menu button. The links are the
 
 ## The same job elsewhere
 
-- phone: The end of the menu drawer. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+- phone: The end of the menu drawer. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
 - tablet: Held upright: as on a phone. Held sideways: the side column.
 - desktop: The Help menu of the application, with About, Terms and Privacy at its end.
 - tv: The last entry of the side menu: Help and about.
 
 ## Also consider
 
-- [Slim footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/slim-line.md): One quiet line with five or six small links, and whether everything is working.
-- [Pagination and loading more](https://mj1618.github.io/handfeel-ux-library/index/types/pagination.md): Let someone move through a long list and find their place again.
-- [Multi-column footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
+- [Slim footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/slim-line.md): One quiet line with five or six small links, and whether everything is working.
+- [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md): Let someone move through a long list and find their place again.
+- [Multi-column footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
 
 ## Tested by agents, not by people
 

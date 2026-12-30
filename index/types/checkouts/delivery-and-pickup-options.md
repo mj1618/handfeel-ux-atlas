@@ -3,7 +3,7 @@
 
 One list of all ways to get it, each with its day and price, collecting included.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with three or more ways: own shop, pickup points, couriers, time slots. It is one part of any checkout.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People compare days with prices, not carrier names; Collecting is found by people who came for delivery; Places and time slots are chosen right where they belong
 - Costs: Needs true days, with cut-off times and holidays, from every carrier; Two questions become one longer list; Slots fill up while people think, so they need a hold or a kind message
 - Seen in: WooCommerce Checkout block (ship or pick up), Shopify (pickup and local delivery)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/delivery-and-pickup-options.html (add `?state=places`, `?state=times`, `?state=interstate`, `?state=none`, `?state=slot-gone`, `?state=payment`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/delivery-and-pickup-options.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/delivery-and-pickup-options-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/delivery-and-pickup-options.html (add `?state=places`, `?state=times`, `?state=interstate`, `?state=none`, `?state=slot-gone`, `?state=payment`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/previews/delivery-and-pickup-options.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/previews/delivery-and-pickup-options-phone.jpg)
 
 ## Anatomy
 
@@ -88,12 +88,12 @@ Each row stacks: day, hour, name, fact, with the price at the right. Slots stay 
 
 ## Also consider
 
-- [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- [Postcode lookup](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/postcode-lookup.md) in Address and place fields: Type your postcode, press Find address, and choose your house from the list.
-- Alternative to [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promises-beside-buy-button.md) in Shop promises: delivery, returns, warranty: Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
-- Alternative to [In stock with delivery date](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/in-stock-with-arrival-day.md) in Stock and delivery date messages: One line says it is in stock, which day it arrives, and until when to order.
-- Alternative to [Delivery date by postcode](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/arrival-for-my-postcode.md) in Stock and delivery date messages: Type a postcode once and see the day and price of each way of delivery.
+- [Radio cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- [Postcode lookup](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/postcode-lookup.md) in Address and place fields: Type your postcode, press Find address, and choose your house from the list.
+- Alternative to [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promises-beside-buy-button.md) in Shop promises: delivery, returns, warranty: Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
+- Alternative to [In stock with delivery date](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/in-stock-with-arrival-day.md) in Stock and delivery date messages: One line says it is in stock, which day it arrives, and until when to order.
+- Alternative to [Delivery date by postcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/arrival-for-my-postcode.md) in Stock and delivery date messages: Type a postcode once and see the day and price of each way of delivery.
 
 ## Tested by agents, not by people
 

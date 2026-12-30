@@ -3,7 +3,7 @@
 
 A list of steps gets one yes. Untick what you do not want; final steps are marked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Work of many linked steps that a person or an assistant prepares: moves, onboarding, campaigns, clean-ups, AI agents.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One decision instead of seven; The approver sees the total and the order; Nothing is done before the yes; Final steps can still ask again
 - Costs: Long plans are skimmed; Needs steps that can run, stop and be undone; Leaving out one step can take others with it; No question about a single step in the demo: only leave it out or reject the plan
 - Seen in: HCP Terraform (confirm or discard a plan), Claude Code (plan mode)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/yes-to-the-whole-plan.html (add `?state=some-left-out`, `?state=running`, `?state=asks-again`, `?state=failed`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/yes-to-the-whole-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/yes-to-the-whole-plan-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/yes-to-the-whole-plan.html (add `?state=some-left-out`, `?state=running`, `?state=asks-again`, `?state=failed`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/yes-to-the-whole-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/yes-to-the-whole-plan-phone.jpg)
 
 ## Anatomy
 
@@ -84,22 +84,22 @@ The list at full width with cost at the right of each title. The switch goes bel
 
 ## The same job elsewhere
 
-- terminal: A numbered plan with comments on single lines, then yes with or without asking on the way. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
-- phone: Set once what an assistant may do alone and what it must ask; the plan then marks only the second kind. See [Ask-or-Guess Line](https://mj1618.github.io/handfeel-ux-library/components/phone/ask-or-guess-line/component.json): Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/ask-or-guess-line/)
+- terminal: A numbered plan with comments on single lines, then yes with or without asking on the way. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
+- phone: Set once what an assistant may do alone and what it must ask; the plan then marks only the second kind. See [Ask-or-Guess Line](https://mj1618.github.io/handfeel-ux-atlas/components/phone/ask-or-guess-line/component.json): Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/ask-or-guess-line/)
 - watch: Only the stops: “End the contract?” Yes or Skip.
 - voice: Says the number of steps, the total and the final ones. Lists all on request.
 - tv: In a meeting: the plan on the screen, one person approves from the phone.
 
 ## Also consider
 
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Shared onboarding plan](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- Alternative to [Agent plan you can edit](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/plan-first.md) in Agents at work: It shows its steps before it starts. You change, add or remove steps, then press Start.
-- Alternative to [Batch approval list](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/batch-approval.md) in AI approvals and permissions: All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
-- Alternative to [Permission mode switch](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Shared onboarding plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- Alternative to [Agent plan you can edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/plan-first.md) in Agents at work: It shows its steps before it starts. You change, add or remove steps, then press Start.
+- Alternative to [Batch approval list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/batch-approval.md) in AI approvals and permissions: All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
+- Alternative to [Permission mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
 
 ## Tested by agents, not by people
 

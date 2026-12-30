@@ -3,7 +3,7 @@
 
 Edit turns one section into a form, with Save and Cancel for that section.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Values that belong together: an address, bank details, a plan with its seats.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Values that depend on each other never get half changed; A clear moment to check, and a clear way out; One button per section
 - Costs: One small change takes three clicks; The section grows and pushes the rest down; Two sections can be open, and one forgotten
 - Seen in: PatternFly (an edit link for the whole description list), GOV.UK (summary card with actions in its header)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/edit-the-group.html (add `?state=reading`, `?state=error`, `?state=not-saved`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/edit-the-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/edit-the-group-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/description-lists/edit-the-group.html (add `?state=reading`, `?state=error`, `?state=not-saved`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/description-lists/previews/edit-the-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/description-lists/previews/edit-the-group-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ Labels stand above the fields. Save and Cancel share a bar that stays at the bot
 
 ## Also consider
 
-- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md): Click a value to edit it in place. It saves by itself, with Undo in the row.
-- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md): Labels and values in titled groups. One Edit button opens a form.
-- [Form with section descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
-- [Cross-field validation](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/rules-between-fields.md) in Validation and errors: When two fields clash, one message joins both and offers ways to settle it.
-- Alternative to [Card with header and footer](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card-with-header-and-footer.md) in Cards and containers: A title bar with an action on top, and a foot for Save, a total or the main button.
-- Alternative to [Accordion with value summary](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
-- Alternative to [Unlock to edit](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/unlock-to-edit.md) in Read-only and disabled forms: The form is locked until you press "Unlock to edit". Saving locks it again.
+- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/press-a-value.md): Click a value to edit it in place. It saves by itself, with Undo in the row.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/facts-in-groups.md): Labels and values in titled groups. One Edit button opens a form.
+- [Form with section descriptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
+- [Cross-field validation](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/rules-between-fields.md) in Validation and errors: When two fields clash, one message joins both and offers ways to settle it.
+- Alternative to [Card with header and footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/card-with-header-and-footer.md) in Cards and containers: A title bar with an action on top, and a foot for Save, a total or the main button.
+- Alternative to [Accordion with value summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
+- Alternative to [Unlock to edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/unlock-to-edit.md) in Read-only and disabled forms: The form is locked until you press "Unlock to edit". Saving locks it again.
 
 ## Tested by agents, not by people
 

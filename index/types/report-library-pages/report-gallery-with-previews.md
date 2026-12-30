@@ -3,7 +3,7 @@
 
 Each report is a card with a small picture of its result, from your own data.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Choosing from reports you do not know yet: analytics, templates, a new team
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You see what you will get before you open anything; The preview steps through reports with the arrow keys, so comparing six takes seconds; A picture is remembered when the name is not
 - Costs: Eight whole cards on a screen of 800 px, where the list by category shows nineteen; The heaviest page: every picture is a query. It needs stored pictures and a waiting state; One press more to reach the full report; Pictures leak figures. They need the same permissions as the report
 - Seen in: Google Data Studio (a thumbnail is made from the first page of each report), Oracle Site Analyze (tiles or list, description on hover), HubSpot report templates (filter by data source and by kind of chart)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/report-gallery-with-previews.html (add `?state=filtered`, `?state=preview`, `?state=no-figures`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/previews/report-gallery-with-previews.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/previews/report-gallery-with-previews-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-library-pages/report-gallery-with-previews.html (add `?state=filtered`, `?state=preview`, `?state=no-figures`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-library-pages/previews/report-gallery-with-previews.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-library-pages/previews/report-gallery-with-previews-phone.jpg)
 
 ## Anatomy
 
@@ -80,13 +80,13 @@ One card in a row, so about two pictures on a screen. The chips scroll sideways 
 
 - phone: One picture per row, preview as a full page. Swipe sideways for the next report.
 - tablet: Two or three in a row. The best device for it: look and tap.
-- tv: Pick a handful for the wall. The library itself stays at the desk. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
+- tv: Pick a handful for the wall. The library itself stays at the desk. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
 
 ## Also consider
 
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- [Report folders with preview pane](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/report-folders-with-preview-pane.md): Folders at the left, their reports in the middle, the chosen report at the right.
-- [Report templates by question](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/start-from-a-question.md) in Report builders: A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [Report folders with preview pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/report-folders-with-preview-pane.md): Folders at the left, their reports in the middle, the chosen report at the right.
+- [Report templates by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/start-from-a-question.md) in Report builders: A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
 
 ## Tested by agents, not by people
 

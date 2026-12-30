@@ -5,7 +5,7 @@ Find the right emoji or icon among hundreds, by look or by word.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: emoji picker, emoji selector, emoji keyboard, emoji autocomplete, emoji shortcodes, emoji reactions, reaction picker, reaction bar, icon picker, icon chooser, icon selector, icon and color picker, page icon, custom emoji, emoji upload, skin tone picker, smiley picker.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Emoji picker with search (`emoji-picker-grid`)
 
 A panel with search on top, often used first, and all emoji in groups below. Best for: Chat, comments, notes, posts, status lines. Avoid when: Only a handful of answers make sense, or icons must look alike.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/emoji-picker-grid.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/emoji-picker-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/emoji-picker-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/emoji-picker-grid.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/emoji-picker-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/emoji-picker-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/emoji-picker-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/emoji-picker-grid.html)
 
 ### 2. Quick reaction bar (`quick-reactions`)
 
 Five common emoji appear on the message. One press reacts, the plus opens all. Best for: Team chat, posts, comments, announcements. Avoid when: An answer is needed that counts: approve, decline, book.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/quick-reactions.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/quick-reactions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/quick-reactions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/quick-reactions.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/quick-reactions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/quick-reactions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/quick-reactions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/quick-reactions.html)
 
 ### 3. Emoji autocomplete (:colon:) (`emoji-autocomplete`)
 
 Type a colon and a few letters. Pick from the list at the text cursor with Enter. Best for: Chat, issues and notes on a computer. Avoid when: People write seldom, or mostly on a phone.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/emoji-autocomplete.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/emoji-autocomplete.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/emoji-autocomplete-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/emoji-autocomplete.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/emoji-autocomplete.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/emoji-autocomplete.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/emoji-autocomplete-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/emoji-autocomplete.html)
 
 ### 4. Icon picker with colour (`icon-and-colour-picker`)
 
 A small set of matching icons with a colour, shown at once in the real list. Best for: Projects, categories, folders, teams, habits, accounts. Avoid when: The thing has a picture or logo of its own.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/icon-and-colour-picker.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/icon-and-colour-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/icon-and-colour-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/icon-and-colour-picker.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/icon-and-colour-picker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/icon-and-colour-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/icon-and-colour-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/icon-and-colour-picker.html)
 
 ### 5. Icon suggested from the name (`icon-suggested-from-name`)
 
 New idea, not seen in a product yet. Type a name and a fitting icon is already chosen, with two others one press away. Best for: Setting up many categories, projects or lists in a row. Avoid when: Names are codes or people, which say nothing about a picture.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/icon-suggested-from-name.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/icon-suggested-from-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/icon-suggested-from-name-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/icon-suggested-from-name.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/icon-suggested-from-name.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/icon-suggested-from-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/icon-suggested-from-name-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/icon-suggested-from-name.html)
 
 ### 6. Custom emoji upload (`custom-emoji-upload`)
 
 Upload a picture, name it, and see it at real size on light and dark before you add it. Best for: Team chat and communities with their own logos, stamps and jokes. Avoid when: Public places without somebody who looks at what is added.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/custom-emoji-upload.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/custom-emoji-upload.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/custom-emoji-upload-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/custom-emoji-upload.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/custom-emoji-upload.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/custom-emoji-upload.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/custom-emoji-upload-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/custom-emoji-upload.html)
 
 ## Pitfalls
 
@@ -75,6 +75,6 @@ Upload a picture, name it, and see it at real size on light and dark before you 
 
 ## Often used with it
 
-[Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md), [Message composers](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md), [Feed pages](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md), [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers.md), [Text fields](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md), [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md)
+[Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=emoji-icon-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=emoji-icon-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.json

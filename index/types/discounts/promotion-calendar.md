@@ -3,7 +3,7 @@
 
 All promotions as bars on a time line; days where two add up are marked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that plan weeks ahead and run several offers at the same time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Gaps, crowded weeks and overlaps show at a glance; Dates change by dragging; Tells harmful overlaps from harmless ones
 - Costs: Holds a name, a percentage, products and days. Codes and limits are set on the page of the discount; Needs a wide screen. A phone gets a list; Dragging needs a way to do it with keys and with a date field; Warns of a loss only where offers add up, not for one offer alone
 - Seen in: Pricefx, PromoOS
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/promotion-calendar.html (add `?state=no-overlap`, `?state=many`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/promotion-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/promotion-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/promotion-calendar.html (add `?state=no-overlap`, `?state=many`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/previews/promotion-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/previews/promotion-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ A list instead of bars: On now, Coming up, Always on, Ended, each with dates and
 
 ## The same job elsewhere
 
-- phone: A list by status. For one day by the hour see the linked calendar. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
+- phone: A list by status. For one day by the hour see the linked calendar. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/)
 - tablet: The same time line. Drag with a finger after a short hold.
-- tv: On the wall of the team: this week and what starts next. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/)
+- tv: On the wall of the team: this week and what starts next. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/calendars-on-tv/)
 - watch: Only "Knitwear clearance starts tomorrow" as a message.
 
 ## Also consider
 
-- [Discount form with summary](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
-- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
-- [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
-- [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
-- Alternative to [Promotion with an end date](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/promotion-with-an-end.md) in Newsletters and promotion emails: A large headline with the offer, the last day right below it, one button and the terms.
+- [Discount form with summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
+- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
+- [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
+- Alternative to [Promotion with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/promotion-with-an-end.md) in Newsletters and promotion emails: A large headline with the offer, the last day right below it, one button and the terms.
 
 ## Tested by agents, not by people
 

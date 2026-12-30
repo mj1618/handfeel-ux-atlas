@@ -3,7 +3,7 @@
 
 One topic per page on your own phone, saved as you go, checked at the end.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New patients before their first visit, from a text message
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Clear for everybody, also with one hand; Patients spell their own name; The insurance card is read from a photo
 - Costs: More pages than a paper form; Some people never finish, so the desk needs the list of gaps
 - Seen in: NHS, OpenEMR
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/registration-by-link.html (add `?state=check`, `?state=sent`, `?state=error`, `?state=kiosk`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/registration-by-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/registration-by-link-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/registration-by-link.html (add `?state=check`, `?state=sent`, `?state=error`, `?state=kiosk`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/registration-by-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/registration-by-link-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ Made for it. Full-width button right under the fields, the right keyboard for ea
 
 ## The same job elsewhere
 
-- kiosk: The same pages, larger, with a time-out. See [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/check-in-kiosk.md) in Check-in and waiting: Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
+- kiosk: The same pages, larger, with a time-out. See [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/check-in-kiosk.md) in Check-in and waiting: Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
 - tablet: Handed over in the waiting room, cleared after sending.
 - phone: This is the phone form.
 
 ## Also consider
 
-- [New patient form at the front desk](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/front-desk-registration.md): One page with everything, and a list of what is needed now and what can follow.
-- [Pre-visit check-in form](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/pre-visit-check-in.md) in Health app screens: Before the visit, patients confirm or correct what the clinic knows, one part at a time.
-- [Save and come back later](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/save-and-come-back.md) in Multi-step forms: Leave with a link by email or a code, and return on any device to a page of what is left.
+- [New patient form at the front desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/front-desk-registration.md): One page with everything, and a list of what is needed now and what can follow.
+- [Pre-visit check-in form](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/pre-visit-check-in.md) in Health app screens: Before the visit, patients confirm or correct what the clinic knows, one part at a time.
+- [Save and come back later](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/save-and-come-back.md) in Multi-step forms: Leave with a link by email or a code, and return on any device to a page of what is left.

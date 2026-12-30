@@ -3,7 +3,7 @@
 
 Labels under a question, one line each. Click a line to select it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to seven options with labels that need no explaining
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every option is visible at once; The browser handles radios, keyboard and forms; Fits next to other fields on any form
 - Costs: Takes one line per option, where a select takes one in all; Labels alone do not say what an option leads to; A radio cannot be cleared, only changed
 - Seen in: GOV.UK forms, shadcn/ui, Radix
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/plain-list.html (add `?state=chosen`, `?state=error`, `?state=other-empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/plain-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/plain-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/plain-list.html (add `?state=chosen`, `?state=error`, `?state=other-empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/previews/plain-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/choice-lists/previews/plain-list-phone.jpg)
 
 ## Anatomy
 
@@ -80,21 +80,21 @@ The same list in one column. Rows grow from 34 to 44 px and marks from 16 to 20 
 
 ## The same job elsewhere
 
-- phone: When it is the only question on the screen: full-width rows, and pressing one goes on. See [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
+- phone: When it is the only question on the screen: full-width rows, and pressing one goes on. See [Auto-advance choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
 - watch: A scrolling list of full-width buttons, at most five answers. A press answers and closes the screen with a short tap on the wrist.
 - voice: Ask the open question first (How should we deliver it?). Read out three options at most, and only when the reply was not understood.
 - tv: One vertical list with the focus on the first answer. Up and down only move, OK chooses.
 
 ## Also consider
 
-- [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md): Each option is a card with its price and details, side by side.
-- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/opens-its-own-questions.md): Selecting an option opens the extra fields it needs, right under it.
-- [Native select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
-- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
-- [Checkbox group with None of these](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/none-of-these.md) in Checkboxes and switches: A separate last box says no to all of them, and unticks the rest.
-- Alternative to [Checkbox](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/plain-checkbox.md) in Checkboxes and switches: Tick as many as you like; nothing changes until you press Save.
-- Alternative to [Split button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/split-with-default.md) in Buttons: Press the button for the usual action, or the arrow for other versions of it.
-- Alternative to [Yes or no question](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/yes-or-no.md): Yes and No as two equal boxes side by side, with neither selected at the start.
+- [Radio cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/cards-with-facts.md): Each option is a card with its price and details, side by side.
+- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/opens-its-own-questions.md): Selecting an option opens the extra fields it needs, right under it.
+- [Native select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
+- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
+- [Checkbox group with None of these](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/none-of-these.md) in Checkboxes and switches: A separate last box says no to all of them, and unticks the rest.
+- Alternative to [Checkbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/plain-checkbox.md) in Checkboxes and switches: Tick as many as you like; nothing changes until you press Save.
+- Alternative to [Split button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/split-with-default.md) in Buttons: Press the button for the usual action, or the arrow for other versions of it.
+- Alternative to [Yes or no question](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/yes-or-no.md): Yes and No as two equal boxes side by side, with neither selected at the start.
 
 ## Tested by agents, not by people
 

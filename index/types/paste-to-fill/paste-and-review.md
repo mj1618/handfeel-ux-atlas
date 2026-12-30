@@ -3,7 +3,7 @@
 
 The pasted text stays on the left; every word that was used is marked with its field.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill.md
+One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long or messy emails, several people in one text, and records where a mistake is costly.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every value can be checked at a glance; Shows what was not used; A wrong field is put right by selecting words
 - Costs: Takes half the screen; More to look at when all is right; On a phone text and field are not in view together
 - Seen in: Dynamics 365 Invoice capture: field and source are linked, Data extraction tools that keep the source beside the result
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/paste-and-review.html (add `?state=empty`, `?state=two-people`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/paste-and-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/paste-and-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/paste-to-fill/paste-and-review.html (add `?state=empty`, `?state=two-people`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/paste-to-fill/previews/paste-and-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/paste-to-fill/previews/paste-and-review-phone.jpg)
 
 ## Anatomy
 
@@ -83,7 +83,7 @@ One column. The text stands on top, at most 240 px high, and scrolls by itself t
 
 ## Also consider
 
-- [Paste an address](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/paste-and-split.md) in Address and place fields: Paste a whole address from an email. It is split into the fields for you.
-- [Smart paste button](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/smart-paste-button.md): Copy an email, press one button, and the empty fields fill in. Undo takes it back.
-- [Upload a document and check it beside the form](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/upload-and-check.md): Drop a PDF or photo. It fills the form, and shows you only the places it could not read well.
-- [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
+- [Paste an address](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/paste-and-split.md) in Address and place fields: Paste a whole address from an email. It is split into the fields for you.
+- [Smart paste button](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/smart-paste-button.md): Copy an email, press one button, and the empty fields fill in. Undo takes it back.
+- [Upload a document and check it beside the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/upload-and-check.md): Drop a PDF or photo. It fills the form, and shows you only the places it could not read well.
+- [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.

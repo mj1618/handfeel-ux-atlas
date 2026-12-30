@@ -3,7 +3,7 @@
 
 Drag a frame over the photo, turn it straight, and save it at the size you need.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/image-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any app where people upload photos: products, listings, articles, profiles
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows how it works; Exact shape and size for the place; The original is always one press away
 - Costs: Every shape needs its own crop; Small handles are hard on a phone; Does nothing for a dark photo
 - Seen in: Shopify, WordPress, Google Photos, Apple Preview
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/crop-rotate-resize.html (add `?state=small`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/previews/crop-rotate-resize.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/previews/crop-rotate-resize-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/crop-rotate-resize.html (add `?state=small`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/crop-rotate-resize.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/crop-rotate-resize-phone.jpg)
 
 ## Anatomy
 
@@ -77,14 +77,14 @@ Photo on top at full width, tools below, Save in a bar at the bottom. Handles ha
 
 ## The same job elsewhere
 
-- phone: Frame stands still and the photo moves behind it with one finger, two to zoom. See [Image slots with crop](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
+- phone: Frame stands still and the photo moves behind it with one finger, two to zoom. See [Image slots with crop](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
 - tablet: Two fingers turn and zoom together, the frame follows.
 - desktop: Same tools in a window, and numbers for the frame.
 
 ## Also consider
 
-- [Image slots with crop](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
-- [Focal point with previews](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/focal-point.md): Put one point on what matters. Every shape of the photo is shown beside it.
-- Alternative to [Profile picture upload](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/profile-picture-upload.md) in Profile picture and photo fields: The round picture with Change and Remove; a chosen photo is positioned in a circle.
-- Alternative to [Export with preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/export-with-preview.md) in Imports and exports: The finished picture or page on the left; file type, size and quality beside it.
-- Alternative to [Drop a file, get a file](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/file-converter.md) in Free tool pages: Drop in one file, compare before and after, press Download.
+- [Image slots with crop](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
+- [Focal point with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/focal-point.md): Put one point on what matters. Every shape of the photo is shown beside it.
+- Alternative to [Profile picture upload](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/profile-picture-upload.md) in Profile picture and photo fields: The round picture with Change and Remove; a chosen photo is positioned in a circle.
+- Alternative to [Export with preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/export-with-preview.md) in Imports and exports: The finished picture or page on the left; file type, size and quality beside it.
+- Alternative to [Drop a file, get a file](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/file-converter.md) in Free tool pages: Drop in one file, compare before and after, press Download.

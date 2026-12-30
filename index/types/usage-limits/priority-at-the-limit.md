@@ -3,17 +3,17 @@
 
 Put your automations in order. A line shows which ones the remaining runs are enough for.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. In the products we looked at, a limit stops everything at once, or people hunt for something to pause. Here the order decides, and the line shows what fits until the reset. The closest thing is a home battery that switches off non-essential circuits first. In the test the important automations were safe without a single press, against three presses on the usage meters. It fails if use is so uneven that the line jumps every day, or if everything is called important.
+A new idea of this atlas, not seen in a product yet. In the products we looked at, a limit stops everything at once, or people hunt for something to pause. Here the order decides, and the line shows what fits until the reset. The closest thing is a home battery that switches off non-essential circuits first. In the test the important automations were safe without a single press, against three presses on the usage meters. It fails if use is so uneven that the line jumps every day, or if everything is called important.
 
 - Best for: Many automations, agents or sends that share one allowance, when some matter far more than others.
 - Avoid when: There are only one or two things that use the allowance, or adding more is cheap and nobody minds.
 - Gains: Invoice reminders go on when the calendar sync has used up the month; Costs nothing: the same allowance, spent on what matters; Shows the effect of each move before the limit is reached
 - Costs: Somebody has to think about the order; The system must keep runs aside for each automation, not only count them; The dates are a forecast, and a busy day moves the line. Nothing on the page warns when it does
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/priority-at-the-limit.html (add `?state=enough`, `?state=first-too-big`, `?state=none-left`, `?state=member`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/priority-at-the-limit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/priority-at-the-limit-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/usage-limits/priority-at-the-limit.html (add `?state=enough`, `?state=first-too-big`, `?state=none-left`, `?state=member`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/usage-limits/previews/priority-at-the-limit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/usage-limits/previews/priority-at-the-limit-phone.jpg)
 
 ## Anatomy
 
@@ -84,9 +84,9 @@ No handle: the arrows are 44 px and do the same. What happens to it stands under
 
 ## Also consider
 
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md): One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- [Spending limit](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/your-own-ceiling.md): You type the most you want to spend a month, when to be told, and what stops at the limit.
-- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md): One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- [Spending limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/your-own-ceiling.md): You type the most you want to spend a month, when to be told, and what stops at the limit.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
 
 ## Tested by agents, not by people
 

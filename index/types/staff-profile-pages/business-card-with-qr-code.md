@@ -3,7 +3,7 @@
 
 Turn the card over and hold out the code; their camera opens your contact.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fairs, meetings and front desks, where the other person stands in front of you
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seconds, without an app on their side; Works offline when the contact is in the code; One code for paper, badge, slide and screen
 - Costs: Needs a camera and light; A code with the whole contact is dense and holds little; A printed contact code is wrong once a number changes
 - Seen in: Blinq, HiHello
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/business-card-with-qr-code.html (add `?state=front`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/business-card-with-qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/business-card-with-qr-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/staff-profile-pages/business-card-with-qr-code.html (add `?state=front`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/staff-profile-pages/previews/business-card-with-qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/staff-profile-pages/previews/business-card-with-qr-code-phone.jpg)
 
 ## Anatomy
 
@@ -68,11 +68,11 @@ The card fills the width; full screen shows only code, name and “Point your ca
 
 - watch: The code alone, over the whole face.
 - phone: A widget on the lock screen with the code.
-- print: The back of the paper card, code at least 20 mm wide. See [QR code with link](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A square code a phone camera opens, with the same link written below.
+- print: The back of the paper card, code at least 20 mm wide. See [QR code with link](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A square code a phone camera opens, with the same link written below.
 - kiosk: On the desk screen after a visit: “Take Helen’s card with you”.
 
 ## Also consider
 
-- [QR code with link](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A square code a phone camera opens, with the same link written below.
-- [Digital business card with save button](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/digital-business-card.md): Name, role and ways to reach; one press downloads the contact for your phone.
-- [Swap contact details both ways](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/swap-contact-details.md): Their card on the left, yours on the right; one press sends both.
+- [QR code with link](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A square code a phone camera opens, with the same link written below.
+- [Digital business card with save button](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/digital-business-card.md): Name, role and ways to reach; one press downloads the contact for your phone.
+- [Swap contact details both ways](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/swap-contact-details.md): Their card on the left, yours on the right; one press sends both.

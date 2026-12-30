@@ -3,7 +3,7 @@
 
 Every size and colour is a row. Type how many of each, then add all at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Wholesale, uniforms, office fit-outs and restaurants: buyers who order several versions and know the product.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A mixed order in one go, with one total; Stock and price of all versions side by side; Prices per quantity count across versions, and the next step is written out
 - Costs: Pictures and advice are almost gone: it does not help anybody decide; Looks like work to somebody who wants one; On a phone only one size fits the screen at a time
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/variant-order-table.html (add `?state=more-than-in-stock`, `?state=one-frame`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/variant-order-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/variant-order-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/variant-order-table.html (add `?state=more-than-in-stock`, `?state=one-frame`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/variant-order-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-pages/previews/variant-order-table-phone.jpg)
 
 ## Anatomy
 
@@ -81,21 +81,21 @@ Sizes are folded groups that show how many were chosen. Each version is two line
 
 - phone: Folded groups by size, steppers and a fixed total.
 - tablet: The full table with a number pad. Good for a sales rep beside the customer.
-- desktop: Paste two columns, item number and amount, from a spreadsheet. See [Quick order form](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
+- desktop: Paste two columns, item number and amount, from a spreadsheet. See [Quick order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
 - print: An order form with the same rows and an empty box for each quantity.
 - kiosk: At a trade counter: scan the item number, then type the amount.
 - voice: Repeats the last order: "The same twelve desks as in May?".
 
 ## Also consider
 
-- [Specification-first product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/specification-first-product-page.md): Measurements, a fit check and documents come first. The picture is small.
-- [Quick order form](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
-- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
-- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- Alternative to [Add button that becomes a stepper](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/add-button-to-stepper.md) in Add to cart, buy now and pay buttons: After the first press the button turns into minus, number and plus.
-- Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/room-and-rate-table.md) in Travel and availability results pages: Flights or rooms down, rates across: press the price with the conditions you want.
-- Alternative to [Variant matrix editor](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/options-make-a-grid.md) in Product and variant editors: Sizes across, colours down. Type one number in every version you selected.
+- [Specification-first product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/specification-first-product-page.md): Measurements, a fit check and documents come first. The picture is small.
+- [Quick order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Add button that becomes a stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/add-button-to-stepper.md) in Add to cart, buy now and pay buttons: After the first press the button turns into minus, number and plus.
+- Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/room-and-rate-table.md) in Travel and availability results pages: Flights or rooms down, rates across: press the price with the conditions you want.
+- Alternative to [Variant matrix editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/options-make-a-grid.md) in Product and variant editors: Sizes across, colours down. Type one number in every version you selected.
 
 ## Tested by agents, not by people
 

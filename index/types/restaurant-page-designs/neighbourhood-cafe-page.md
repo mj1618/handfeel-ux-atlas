@@ -3,7 +3,7 @@
 
 The page is a tiled wall: one letter per tile, food painted across tiles, green, white and yolk yellow.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A daytime cafe, milk bar or canteen with regulars, a fixed menu and a few tables to save.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One rule, whole tiles only, keeps every section tidy whatever is added; Feels like a real place, and the regulars’ tiles are proof without quotes or stars; Menu, prices, hours and map are all plain to read
 - Costs: Panels grow by a whole tile, so some hold spare space; Brush-style pictures have to be drawn in the same hand; The grid needs a script to round panel heights to whole tiles
 - Seen in: Granger & Co. (cream header, geometric capitals, places first), The Breakfast Club (yolk yellow and brown, holiday hours at the very top), Pophams (plain geometric letters on cream, pastry pictures)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/neighbourhood-cafe-page.html (add `?state=error`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/previews/neighbourhood-cafe-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/previews/neighbourhood-cafe-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/restaurant-page-designs/neighbourhood-cafe-page.html (add `?state=error`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/restaurant-page-designs/previews/neighbourhood-cafe-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/restaurant-page-designs/previews/neighbourhood-cafe-page-phone.jpg)
 
 ## Anatomy
 
@@ -87,8 +87,8 @@ Five tiles across. The name still takes three rows because its longest word has 
 
 ## Also consider
 
-- [Beach kiosk](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/beach-kiosk-page.md): The beach from straight above: scroll from the sea over towel menus to the kiosk and car park.
-- [Retro pizzeria](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/pizzeria-page.md): Four painted 1970s stripes spell “pizza”, ring the pie and run down the page to the footer.
-- [Warm local business page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
-- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
-- Alternative to [Fine dining](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/fine-dining-page.md): Large plates seen from above on a tablecloth; the page darkens from sunset to candlelight.
+- [Beach kiosk](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs/beach-kiosk-page.md): The beach from straight above: scroll from the sea over towel menus to the kiosk and car park.
+- [Retro pizzeria](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs/pizzeria-page.md): Four painted 1970s stripes spell “pizza”, ring the pie and run down the page to the footer.
+- [Warm local business page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
+- Alternative to [Fine dining](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs/fine-dining-page.md): Large plates seen from above on a tablecloth; the page darkens from sunset to candlelight.

@@ -3,7 +3,7 @@
 
 The average, a bar for each star, and the reviews. Press a bar to read only those.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ratings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, bookings and marketplaces, where people read the bad reviews before they decide
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press leads to the 1-star reviews; The bars show whether opinions are split, which an average hides; Topics and photos answer a question faster than reading
 - Costs: Needs enough reviews to look honest; Somebody must check, answer and remove reviews; Long on a phone: the list starts below the summary
 - Seen in: Large shops studied by Baymard Institute, WooCommerce, Airbnb, with scores by quality
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/reviews-with-spread.html (add `?state=filtered`, `?state=with-pictures`, `?state=few`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/reviews-with-spread.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/reviews-with-spread-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/reviews-with-spread.html (add `?state=filtered`, `?state=with-pictures`, `?state=few`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/reviews-with-spread.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/reviews-with-spread-phone.jpg)
 
 ## Anatomy
 
@@ -90,13 +90,13 @@ One column: average, bars with rows of 44 px, qualities, photo strip that scroll
 
 ## Also consider
 
-- [Reviews-first seller page](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/reviews-first-seller-page.md) in Seller pages in a marketplace: Score, star bars and newest reviews come first; products stand beside them.
-- [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
-- [Search across documents with AI](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.
-- [Star rating](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
-- Alternative to [Trust profile](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
-- Alternative to [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
-- Alternative to [Histogram](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots and histograms: Columns count how many values fall in each range, with the middle one marked.
+- [Reviews-first seller page](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/reviews-first-seller-page.md) in Seller pages in a marketplace: Score, star bars and newest reviews come first; products stand beside them.
+- [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
+- [Search across documents with AI](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.
+- [Star rating](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
+- Alternative to [Trust profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
+- Alternative to [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
+- Alternative to [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots and histograms: Columns count how many values fall in each range, with the middle one marked.
 
 ## Tested by agents, not by people
 

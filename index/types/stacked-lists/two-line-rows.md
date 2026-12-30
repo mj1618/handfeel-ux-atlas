@@ -3,7 +3,7 @@
 
 A name, a quiet second line and a fact at the end. Press the row to open it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, people, files and other records that are recognised by name, on any screen
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Understood at once, nothing to learn; The whole row is the target, for a thumb and for a mouse; The same row from 320 px to a wide page
 - Costs: Only three or four facts fit; the rest belongs on the record; The day repeats in every row, and nothing says how many share it; Long lists need search or paging beside them
 - Seen in: Shopify Polaris resource list, Adobe React Aria
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/two-line-rows.html (add `?state=long`, `?state=no-picture`, `?state=one`, `?state=many`, `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/two-line-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/two-line-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/two-line-rows.html (add `?state=long`, `?state=no-picture`, `?state=one`, `?state=many`, `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/two-line-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/two-line-rows-phone.jpg)
 
 ## Anatomy
 
@@ -90,22 +90,22 @@ The card runs from edge to edge and loses its corners. The count goes under the 
 
 ## The same job elsewhere
 
-- phone: The same row is what a table turns into on a phone. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
-- tablet: The list stays on the left and the record opens beside it. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- watch: Name and one fact, one row per flick of the crown, the action at the end of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
-- car: Fewer rows and shorter text while the car moves. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- phone: The same row is what a table turns into on a phone. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
+- tablet: The list stays on the left and the record opens beside it. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- watch: Name and one fact, one row per flick of the crown, the action at the end of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/edge-hugging-list-action/)
+- car: Fewer rows and shorter text while the car moves. See [Driving-State List](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/driving-state-list/)
 - tv: One column, 80 px rows, the row in focus is lifted and shows the support line; Left goes back to the menu.
 - voice: Say how many there are, read three names with their one fact, then ask 'more, or open one?'.
-- Equivalent to [Status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/quiet-dot-and-word.md) in Status badges and tags: A small coloured label, or a dot and a word, that says what state something is in.
-- Equivalent to [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
-- Equivalent to [Simple list with search and filters](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
+- Equivalent to [Status badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/quiet-dot-and-word.md) in Status badges and tags: A small coloured label, or a dot and a word, that says what state something is in.
+- Equivalent to [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
+- Equivalent to [Simple list with search and filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
 
 ## Also consider
 
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md): Rows sit under day or letter headings that stay in view, with a list to jump by.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md): Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 
 ## Tested by agents, not by people
 

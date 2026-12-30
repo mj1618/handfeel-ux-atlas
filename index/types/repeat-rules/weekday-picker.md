@@ -3,7 +3,7 @@
 
 Seven buttons, one per day. Press the days you want.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Alarms, opening days, delivery days, reports, shifts: anything that follows the week.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seen and changed at a glance; Nothing to learn
 - Costs: Knows only the week; Single letters are easy to mix up
 - Seen in: ServiceTitan Anvil, Enact
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/weekday-picker.html (add `?state=with-sets`, `?state=full-names`, `?state=error`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/weekday-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/weekday-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/weekday-picker.html (add `?state=with-sets`, `?state=full-names`, `?state=error`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/weekday-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/weekday-picker-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ Seven buttons share the width, at least 44 px high. With long names use a list o
 
 ## Also consider
 
-- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
-- [Weekly hours form](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/rows-per-day.md) in Opening hours and booking rules: Seven rows with opening and closing times, breaks, and copy to other days.
-- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
-- Alternative to [Multiple date picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/several-separate-days.md) in Date and time fields: Press as many days as you want in one calendar; they are listed beside it.
+- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
+- [Weekly hours form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/rows-per-day.md) in Opening hours and booking rules: Seven rows with opening and closing times, breaks, and copy to other days.
+- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+- Alternative to [Multiple date picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/several-separate-days.md) in Date and time fields: Press as many days as you want in one calendar; they are listed beside it.

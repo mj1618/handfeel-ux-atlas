@@ -3,7 +3,7 @@
 
 Set up a chatbot at the left and talk to it at the right; a wrong answer is corrected on the spot.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products whose customers set up their own chatbot or assistant, without writing prompts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every setting shows its effect at once; A correction becomes a rule that can be read and removed; Test questions show side effects before visitors see them
 - Costs: Every change asks the model again, which costs time and money; Rules pile up and start to contradict each other; Needs a draft and a live setup kept apart
 - Seen in: ChatGPT, Intercom Fin
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/ai-assistant-builder.html (add `?state=new`, `?state=first-setup`, `?state=correcting`, `?state=rule-saved`, `?state=tests-changed`, `?state=before-publishing`, `?state=published`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/previews/ai-assistant-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/previews/ai-assistant-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/ai-assistant-builder.html (add `?state=new`, `?state=first-setup`, `?state=correcting`, `?state=rule-saved`, `?state=tests-changed`, `?state=before-publishing`, `?state=published`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/previews/ai-assistant-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/previews/ai-assistant-builder-phone.jpg)
 
 ## Anatomy
 
@@ -79,12 +79,12 @@ Setup, Try it and Tests are three tabs, with Try it first. Publish stays in the 
 ## The same job elsewhere
 
 - phone: Setup, Try it and Tests as three tabs.
-- tablet: Test chat beside the setup in landscape. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
+- tablet: Test chat beside the setup in landscape. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/)
 
 ## Also consider
 
-- [AI answer review](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/ai-answer-review.md): What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
-- [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
-- [Automation test run](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
-- [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
-- [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- [AI answer review](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/ai-answer-review.md): What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
+- [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
+- [Automation test run](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
+- [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
+- [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.

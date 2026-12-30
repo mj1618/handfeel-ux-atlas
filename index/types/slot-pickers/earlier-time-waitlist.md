@@ -3,7 +3,7 @@
 
 Book a time now; when an earlier one opens, see both and choose to move or keep.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Booked-out diaries where people cancel: clinics, specialists, inspections, driving tests, popular salons.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A certain booking and the chance of a better one, without calling each day; Cancelled times are filled without phone calls; Nothing is lost by not answering
 - Costs: Needs matching, messages with a deadline, and care for people who are too late; Two more questions in the booking form; Offers at short notice annoy people unless the notice question is asked
 - Seen in: MyCare UCLH, MyChart, Acuity Scheduling
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/earlier-time-waitlist.html (add `?state=details`, `?state=booked`, `?state=offer`, `?state=offer-gone`, `?state=offer-ended`, `?state=moved`, `?state=stopped`, `?state=fully-booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/earlier-time-waitlist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/earlier-time-waitlist-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/earlier-time-waitlist.html (add `?state=details`, `?state=booked`, `?state=offer`, `?state=offer-gone`, `?state=offer-ended`, `?state=moved`, `?state=stopped`, `?state=fully-booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/earlier-time-waitlist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/earlier-time-waitlist-phone.jpg)
 
 ## Anatomy
 
@@ -94,10 +94,10 @@ The offer is made for the phone, because it opens from a text. Both times stay s
 
 ## Also consider
 
-- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
-- [Preferred days and times first](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
-- [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
-- Alternative to [Waiting list that moves up](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/waiting-list-place.md) in Classes and guest lists: Shows your place in line, and lets you choose: book me in, or ask me first.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
+- [Preferred days and times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
+- [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- Alternative to [Waiting list that moves up](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/waiting-list-place.md) in Classes and guest lists: Shows your place in line, and lets you choose: book me in, or ask me first.
 
 ## Tested by agents, not by people
 

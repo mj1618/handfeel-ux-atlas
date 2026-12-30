@@ -3,7 +3,7 @@
 
 The text in the middle, comments and checks beside it, and Schedule at the top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blogs, news and help centres where one person writes and another reads it before it goes live
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Write, answer remarks, fix and publish without leaving the page; A suggested wording goes into the text with one press; Corrections to a live article wait until you press Update
 - Costs: A good text editor and anchored comments are a lot of work; Shows the text, not the finished page; One article at a time
 - Seen in: Ghost, Intercom, Google Docs
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/article-editor-with-comments.html (add `?state=checks`, `?state=scheduling`, `?state=scheduled`, `?state=live`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/previews/article-editor-with-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/previews/article-editor-with-comments-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/content-screen/article-editor-with-comments.html (add `?state=checks`, `?state=scheduling`, `?state=scheduled`, `?state=live`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/content-screen/previews/article-editor-with-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/content-screen/previews/article-editor-with-comments-phone.jpg)
 
 ## Anatomy
 
@@ -89,8 +89,8 @@ Only the text, with the tools at the bottom above the keyboard. Two buttons, "Co
 
 ## Also consider
 
-- [Content fields with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/fields-beside-live-preview.md): Fill in fields at the left and see the real page change at the right; click the page to find a field.
-- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
-- [Comments beside the text](https://mj1618.github.io/handfeel-ux-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
-- [Track changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
-- [Publish checklist](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
+- [Content fields with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/fields-beside-live-preview.md): Fill in fields at the left and see the real page change at the right; click the page to find a field.
+- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
+- [Comments beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
+- [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- [Publish checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.

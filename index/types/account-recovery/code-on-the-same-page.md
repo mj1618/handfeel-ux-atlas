@@ -3,7 +3,7 @@
 
 Type a six-digit code and a new password without leaving the page.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
 Rebuild it with the product's own components. 
 
 - Best for: Forgetting in the middle of a checkout, and in mobile and desktop apps.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The basket and the total stay in view; One tab, one page, no way to get lost; Phones offer the code above the keyboard; Nothing for a mail filter to press
 - Costs: Six digits to carry over by eye on a computer; Codes run out fast and can be guessed, so tries must be counted; A code can be talked out of somebody on the phone; Two fields and two kinds of error on one card
 - Seen in: Appwrite Auth, Evolve, University of Nicosia
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/code-on-the-same-page.html (add `?state=wrong-code`, `?state=switched-off`, `?state=new-password`, `?state=sign-in`, `?state=signed-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/previews/code-on-the-same-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/previews/code-on-the-same-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/code-on-the-same-page.html (add `?state=wrong-code`, `?state=switched-off`, `?state=new-password`, `?state=sign-in`, `?state=signed-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/code-on-the-same-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/code-on-the-same-page-phone.jpg)
 
 ## Anatomy
 
@@ -83,10 +83,10 @@ The basket becomes one line on top: the total and how long it is held. The code 
 
 ## Also consider
 
-- [Password reset by email link](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/link-in-the-mail.md): Give your email, open the link, choose a new password, and you are signed in.
-- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
-- Alternative to [Email with a one-time code](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/one-time-code-email.md) in Transactional emails: Shows a six-digit code to type in the window you came from. There is no link.
+- [Password reset by email link](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/link-in-the-mail.md): Give your email, open the link, choose a new password, and you are signed in.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
+- Alternative to [Email with a one-time code](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/one-time-code-email.md) in Transactional emails: Shows a six-digit code to type in the window you came from. There is no link.
 
 ## Tested by agents, not by people
 

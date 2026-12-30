@@ -3,7 +3,7 @@
 
 A clock button on every page lists the last ten records you opened.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: CRM, accounting, help desk and shop admin, where people jump between the same few records of different kinds all day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Back to the record before this one in two presses, from any page; Finds "the one before lunch" by time, when the number is forgotten; Shows which records you changed
 - Costs: Adds nothing in a small product; Shows others what was opened when a screen is shared; Opens a record at the top, not at the line you were reading; Does not say where a record belongs, and is empty on the first day
 - Seen in: Quickbase, Oracle NetSuite, Oracle Sales, Infor CRM
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/recently-viewed-menu.html (add `?state=changed`, `?state=all`, `?state=empty`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/recently-viewed-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/recently-viewed-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/recently-viewed-menu.html (add `?state=changed`, `?state=all`, `?state=empty`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/recently-viewed-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/recently-viewed-menu-phone.jpg)
 
 ## Anatomy
 
@@ -82,19 +82,19 @@ The button keeps its word and stays in the top bar. The menu comes up as a sheet
 ## The same job elsewhere
 
 - phone: A long press on the app icon lists the last three records.
-- desktop: The search field shows the same list before anything is typed. See [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- desktop: The search field shows the same list before anything is typed. See [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - tablet: The same menu, or a narrow list that stays open beside the record.
-- tv: A first row "Continue" with the last thing already focused. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
-- terminal: The filter list opens with the last used entries on top. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- tv: A first row "Continue" with the last thing already focused. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
+- terminal: The filter list opens with the last used entries on top. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 
 ## Also consider
 
-- [Back link](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/back-link.md): One link that returns to the list you came from, with its filter and scroll place.
-- [Recent and starred](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
-- Alternative to [Recent list with pins](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/recent-with-pins.md) in Favourites and pins: A list of what you opened last. Press the pin and it stays on top.
-- Alternative to [Recently viewed](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/recently-viewed.md) in Related products and add-ons: A row of the products you opened before, newest first, with the full list in a drawer.
+- [Back link](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/back-link.md): One link that returns to the list you came from, with its filter and scroll place.
+- [Recent and starred](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- Alternative to [Recent list with pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites/recent-with-pins.md) in Favourites and pins: A list of what you opened last. Press the pin and it stays on top.
+- Alternative to [Recently viewed](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/recently-viewed.md) in Related products and add-ons: A row of the products you opened before, newest first, with the full list in a drawer.
 
 ## Tested by agents, not by people
 

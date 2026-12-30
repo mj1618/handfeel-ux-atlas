@@ -3,7 +3,7 @@
 
 A few rows of facts under headings, with lines, stripes or borders. Nothing to press.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Up to about 20 rows that are only read: prices, sizes, opening hours, delivery times, a short list in a report, email or help page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to learn, and it prints and copies well; Works without any script, also in emails and documents; Reads well with a screen reader when headings are marked
 - Costs: No way from a row to more about it; Long lists have to be read from the top; More than about six columns get tight
 - Seen in: GOV.UK Design System, GitLab documentation
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/plain-table.html (add `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/plain-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/plain-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/plain-table.html (add `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/plain-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/plain-table-phone.jpg)
 
 ## Anatomy
 
@@ -69,12 +69,12 @@ With more than three columns each row becomes a short block: name and price on t
 
 ## The same job elsewhere
 
-- phone: Each row as two or three lines, the figure at the right. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
+- phone: Each row as two or three lines, the figure at the right. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
 - watch: The two or three rows that matter now, one line each: name and figure.
 - voice: Say how many rows there are, read the first three with their figure, and offer the rest.
 
 ## Also consider
 
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
-- [Details and inline editing](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
-- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
+- [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.

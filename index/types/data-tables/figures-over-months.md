@@ -3,7 +3,7 @@
 
 Measures down the side, months across, then the total, the change and a small line for the trend.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Monthly reports: sales, costs, orders, customers, hours, visits. Up to about 25 measures over 4 to 12 periods
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Exact figures and their course on one page, ready to print or paste; Totals and shares are worked out properly, so nobody adds up percentages; Every figure can be opened to see what it is made of
 - Costs: Twelve months fill a laptop; two years need quarters; A wall of numbers: without the trend and the marks, changes hide; The running month needs care, or it looks like a fall
 - Seen in: Frappe Books profit and loss, Metabase tables with small charts
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/figures-over-months.html (add `?state=twelve`, `?state=quarters`, `?state=change`, `?state=cell-open`, `?state=new-shop`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/figures-over-months.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/figures-over-months-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/figures-over-months.html (add `?state=twelve`, `?state=quarters`, `?state=change`, `?state=cell-open`, `?state=new-shop`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/figures-over-months.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/figures-over-months-phone.jpg)
 
 ## Anatomy
 
@@ -78,15 +78,15 @@ Still a table. The measure stays at the left with its small line under the name,
 
 ## The same job elsewhere
 
-- phone: The measure stays, months scroll beside it from the newest back. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
-- tv: Four measures with their line and the change, no table. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- phone: The measure stays, months scroll beside it from the newest back. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
+- tv: Four measures with their line and the change, no table. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - watch: One measure: this month so far, and the change from the same days last month.
 - voice: “How were sales in November?” gives the figure and the change from October.
 
 ## Also consider
 
-- [Small multiples](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
-- [Pivot table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
-- [Pivot table builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/pivot-table-builder.md) in Report builders: Drag fields into rows, columns, values and filters; the table turns as you move them.
-- [Drill-down table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
-- [Stat with sparkline](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
+- [Small multiples](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
+- [Pivot table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
+- [Pivot table builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/pivot-table-builder.md) in Report builders: Drag fields into rows, columns, values and filters; the table turns as you move them.
+- [Drill-down table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
+- [Stat with sparkline](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.

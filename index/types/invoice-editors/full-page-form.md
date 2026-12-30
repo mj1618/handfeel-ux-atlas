@@ -3,7 +3,7 @@
 
 Fill in customer, dates and a wide table of lines on one page, then review and send.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Accounting products where each line needs an account, a tax rate and a discount, and people make invoices every day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Room for every accounting column; Whole invoice can be typed without the mouse; All faults listed in one place, each with a link
 - Costs: Looks like bookkeeping, not like an invoice; What the customer gets is one press away; The wide table needs another form on a phone
 - Seen in: QuickBooks, Stripe, Xero
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/full-page-form.html (add `?state=empty`, `?state=errors`, `?state=foreign-currency`, `?state=sent`, `?state=credit-note`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/full-page-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/full-page-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/full-page-form.html (add `?state=empty`, `?state=errors`, `?state=foreign-currency`, `?state=sent`, `?state=credit-note`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/full-page-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/full-page-form-phone.jpg)
 
 ## Anatomy
 
@@ -82,19 +82,19 @@ Facts stack, two per row where they are short. The table becomes a list with one
 
 ## The same job elsewhere
 
-- phone: Lines as a list, each opening in a sheet, with the amount due in a bar at the bottom. See [Expandable line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
-- tablet: Fewer columns and the page beside the fields suit a held screen better than a wide table. See [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/form-beside-the-paper.md): Fill in a short form on the left and watch the finished invoice on the right.
+- phone: Lines as a list, each opening in a sheet, with the amount due in a bar at the bottom. See [Expandable line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
+- tablet: Fewer columns and the page beside the fields suit a held screen better than a wide table. See [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/form-beside-the-paper.md): Fill in a short form on the left and watch the finished invoice on the right.
 - voice: Say customer, item and quantity. It reads back the total and keeps a draft, it never sends.
 
 ## Also consider
 
-- [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/form-beside-the-paper.md): Fill in a short form on the left and watch the finished invoice on the right.
-- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
-- [Form with live summary](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
-- Alternative to [WYSIWYG invoice editor](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/write-on-the-invoice.md): Click any part of the finished invoice and type there. There is no separate form.
-- Alternative to [Quote builder with margin](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/lines-and-margin.md) in Quotes and approvals by customers: Type the lines of a quote and see beside them what you earn. The customer never does.
-- Alternative to [Invoice from unbilled work](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/from-work-done.md): Tick the hours, products and costs not billed yet, and the invoice writes itself.
+- [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/form-beside-the-paper.md): Fill in a short form on the left and watch the finished invoice on the right.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
+- [Form with live summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
+- Alternative to [WYSIWYG invoice editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/write-on-the-invoice.md): Click any part of the finished invoice and type there. There is no separate form.
+- Alternative to [Quote builder with margin](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/lines-and-margin.md) in Quotes and approvals by customers: Type the lines of a quote and see beside them what you earn. The customer never does.
+- Alternative to [Invoice from unbilled work](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/from-work-done.md): Tick the hours, products and costs not billed yet, and the invoice writes itself.
 
 ## Tested by agents, not by people
 

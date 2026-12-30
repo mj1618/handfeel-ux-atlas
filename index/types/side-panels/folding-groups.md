@@ -3,7 +3,7 @@
 
 All settings in one list of groups; a closed group shows its value in one line.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/side-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Builders and design tools with 15 to 40 settings per thing.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Long lists stay short without losing anything; Closed groups still tell their value and whether it was changed; Your set of open groups stays as you go from thing to thing
 - Costs: A setting in a closed group is one press further; People must guess the group; Several open groups are a long scroll again
 - Seen in: WordPress, Visual Studio
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/folding-groups.html (add `?state=all-open`, `?state=all-closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/previews/folding-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/previews/folding-groups-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/folding-groups.html (add `?state=all-open`, `?state=all-closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/folding-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/folding-groups-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The page stays on top and the panel is docked under it at half the height, with 
 
 ## Also consider
 
-- [Properties panel](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/properties-panel.md): A panel at the side shows the settings of whatever you select.
-- [Tabs in the panel](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/tabs-in-the-panel.md): Settings are split over three tabs: Content, Design and Advanced.
-- [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.
-- Alternative to [Search the settings](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/search-the-settings.md): Type a word above the list and only the matching settings stay.
+- [Properties panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/properties-panel.md): A panel at the side shows the settings of whatever you select.
+- [Tabs in the panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/tabs-in-the-panel.md): Settings are split over three tabs: Content, Design and Advanced.
+- [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md): Let people skim what there is and open only what they need.
+- Alternative to [Search the settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/search-the-settings.md): Type a word above the list and only the matching settings stay.

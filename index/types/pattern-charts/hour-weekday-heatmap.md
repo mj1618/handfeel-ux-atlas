@@ -3,7 +3,7 @@
 
 Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Staffing, opening hours, support shifts and the time to send a message
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows the busy times in one look; Every cell opens its records; Everybody can read it
 - Costs: Exact values need pointing or the figures switch; Says nothing about change over time
 - Seen in: Shopify, weekly sales patterns report
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/hour-weekday-heatmap.html (add `?state=figures`, `?state=cell-open`, `?state=loading`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/hour-weekday-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/hour-weekday-heatmap-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/hour-weekday-heatmap.html (add `?state=figures`, `?state=cell-open`, `?state=loading`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/hour-weekday-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/hour-weekday-heatmap-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The grid is turned: weekdays across, 24 hours down, cells about 44 by 26 px. A t
 
 ## Also consider
 
-- [Workload heatmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
-- [Calendar heat map](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/calendar-heatmap.md): Every day of the year is a small square, in columns of weeks, darker for more.
-- [Line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- [Workload heatmap](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
+- [Calendar heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/calendar-heatmap.md): Every day of the year is a small square, in columns of weeks, darker for more.
+- [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.

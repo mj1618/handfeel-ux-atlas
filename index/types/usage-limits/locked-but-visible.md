@@ -3,7 +3,7 @@
 
 A paid feature stays in its place and shows part of your own data, with a trial or a request.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 - Best for: Features of a higher plan that work on data the customer already has: reports, workload, history.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the value with a real case instead of a list of benefits; Says who can switch it on, so members are not stuck; Can be hidden, so it does not nag
 - Costs: The preview must be computed for people who do not pay; Every locked place takes room from what they did buy; Too many of them make the product feel like an advert
 - Seen in: Dub: locked page that keeps its layout, Mattermost and Whimsical: request to an admin
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/locked-but-visible.html (add `?state=member`, `?state=asked`, `?state=declined`, `?state=trial`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/locked-but-visible.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/locked-but-visible-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/usage-limits/locked-but-visible.html (add `?state=member`, `?state=asked`, `?state=declined`, `?state=trial`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/usage-limits/previews/locked-but-visible.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/usage-limits/previews/locked-but-visible-phone.jpg)
 
 ## Anatomy
 
@@ -79,13 +79,13 @@ The box comes first with a full-width button, then the table with four weeks ins
 
 ## Also consider
 
-- [Feature comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
-- [Trial timeline](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
-- [Sample data state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/example-filled-in.md) in Empty states: Fills the page with marked sample data until the first real data arrives.
-- [Limit warning in context](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/told-in-time.md): When an upload will not fit, it says so before it starts and offers ways to finish.
-- Alternative to [Plan change with proration](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
-- Alternative to [Trial ended page](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-ended-page.md) in Trial status and trial end: Everything stays readable; choose a plan, move to the free one or download your data.
-- Alternative to [Seat request and approval](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-requests.md) in Seats and licences: Someone without a seat asks where they are stuck; the owner says yes with the price in view.
+- [Feature comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
+- [Trial timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
+- [Sample data state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/example-filled-in.md) in Empty states: Fills the page with marked sample data until the first real data arrives.
+- [Limit warning in context](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/told-in-time.md): When an upload will not fit, it says so before it starts and offers ways to finish.
+- Alternative to [Plan change with proration](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
+- Alternative to [Trial ended page](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-ended-page.md) in Trial status and trial end: Everything stays readable; choose a plan, move to the free one or download your data.
+- Alternative to [Seat request and approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/seat-requests.md) in Seats and licences: Someone without a seat asks where they are stuck; the owner says yes with the price in view.
 
 ## Tested by agents, not by people
 

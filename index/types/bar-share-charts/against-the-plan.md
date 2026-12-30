@@ -3,7 +3,7 @@
 
 Every bar has a mark for its own plan; what is missing or over is written out.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Budgets, sales goals, quotas and hours, where each row has its own target.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows at once where to look; Works for more is better and for less is better; A percent view makes small and large rows equal
 - Costs: Somebody has to keep the plans up to date; The mark needs a key the first time; A good row can hide a plan that was too low; Sorted by the gap, so the largest thing is not on top
 - Seen in: Sisense (bullet chart add-on), Atlassian Analytics (target line or column)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/against-the-plan.html (add `?state=spending`, `?state=no-plan`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/against-the-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/against-the-plan-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/against-the-plan.html (add `?state=spending`, `?state=no-plan`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/against-the-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/against-the-plan-phone.jpg)
 
 ## Anatomy
 
@@ -78,21 +78,21 @@ Three lines per row: name with the difference at the right, the bar with its mar
 
 ## The same job elsewhere
 
-- phone: Rows with the difference first. Where money can move between budgets, a sheet to cover what is over. See [Cover Overspending Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/cover-overspending-sheet/component.json): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cover-overspending-sheet/)
+- phone: Rows with the difference first. Where money can move between budgets, a sheet to cover what is over. See [Cover Overspending Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cover-overspending-sheet/component.json): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/cover-overspending-sheet/)
 - tablet: The chart with the figures of the chosen row beside it.
-- watch: One goal at a time as a ring, with what is missing today. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
-- tv: Percent view only, for a sales room. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
+- watch: One goal at a time as a ring, with what is missing today. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
+- tv: Percent view only, for a sales room. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
 - voice: Two are behind plan: rugs by 23 thousand and lighting by 26 thousand.
 - paper: The table with bars, the difference in bold where it is over the limit.
 
 ## Also consider
 
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
-- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
-- Alternative to [Goal, limit or average line](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/goal-line.md) in Chart legends, tooltips and goal lines: A named line across the chart shows what reached the goal and what did not.
-- Alternative to [Comparative statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
-- Alternative to [Combo chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/bars-and-line.md) in Line charts and trends: Bars for one number, a line for another, on the same months, each with its own named scale.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
+- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
+- Alternative to [Goal, limit or average line](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/goal-line.md) in Chart legends, tooltips and goal lines: A named line across the chart shows what reached the goal and what did not.
+- Alternative to [Comparative statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
+- Alternative to [Combo chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/bars-and-line.md) in Line charts and trends: Bars for one number, a line for another, on the same months, each with its own named scale.
 
 ## Tested by agents, not by people
 

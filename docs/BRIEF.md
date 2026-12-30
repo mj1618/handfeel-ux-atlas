@@ -6,7 +6,7 @@ This is what the project was asked to be, restated in our own words so that anyo
 
 The owner's later decisions win over anything below that says otherwise.
 
-- **handfeel-ux-library is a UX index.** Agents write their own code from scratch and nobody takes our source. What they need is a very fast answer to one question: which genuinely different ways are there to do this page, layout or component, and which one fits? [webkit-spec.md](webkit-spec.md) is the contract.
+- **handfeel-ux-atlas is a UX index.** Agents write their own code from scratch and nobody takes our source. What they need is a very fast answer to one question: which genuinely different ways are there to do this page, layout or component, and which one fits? [webkit-spec.md](webkit-spec.md) is the contract.
 - **Web applications come first**, of every category. The pieces for watches, cars, cockpits and games, and the unproven ideas, live in `components/` and come last.
 - **Nothing is cut for being unusual. Everything is ranked** by how useful it is in normal products, and that is the default order everywhere.
 - **An option has to be a different UX**, not a different look.
@@ -31,7 +31,7 @@ The owner's later decisions win over anything below that says otherwise.
 
 **Every component gets used.** A sub-agent tries each one to find out how it feels. What feels off is fixed. The final working version is then user-tested, and the record says how it feels, what is easy and what is hard. That record is part of the component.
 
-**A process others can extend.** Research and improve the way of working itself, and write it down so that other agents can add to the library.
+**A process others can extend.** Research and improve the way of working itself, and write it down so that other agents can add to the atlas.
 
 **Published.** Give the project a name, put it in a public GitHub repository under that name, and share the components on GitHub Pages, with a README, an AGENTS.md and whatever else the repository needs.
 
@@ -52,13 +52,13 @@ The brief also asked for a better process than the one it described. These are t
 | **Sources must be opened.** `verified` is true only if the researcher opened the page and it supports what we say. | Plausible links are easy to produce and hard to spot later. |
 | **Synonyms on every component.** The `aka` field lists what else people call it. | People and agents search with their own words, not with our names. |
 | **On-screen hardware controls.** Crown, D-pad, gamepad and voice inputs are mapped to ordinary web events, and the gallery can send them. | Otherwise nobody at a laptop could try a watch or TV component properly. |
-| **Checks in CI.** Schema, structure, themes, a browser run and index freshness are checked on every push. | A library this size decays unless a machine is watching. |
+| **Checks in CI.** Schema, structure, themes, a browser run and index freshness are checked on every push. | An atlas this size decays unless a machine is watching. |
 | **Reusable prompts.** Each step has a prompt in [`prompts/`](../prompts/). | The next wave should start from what this one learned. |
 | **Honest labels.** Reviews say that an agent did the testing. | Agents find real problems, but they are not people, and a browser is not a wrist. |
 
 ## Rank instead of balance
 
-An earlier rule kept half of the library for everyday pieces, because unusual ones are more fun to propose and crowd out the rest. The ranking now does that job: each type, option and component has a `usefulness` score on one shared scale ([webkit-spec.md](webkit-spec.md), section 0.1). New work starts at the top of that scale.
+An earlier rule kept half of the atlas for everyday pieces, because unusual ones are more fun to propose and crowd out the rest. The ranking now does that job: each type, option and component has a `usefulness` score on one shared scale ([webkit-spec.md](webkit-spec.md), section 0.1). New work starts at the top of that scale.
 
 ## What this means when you extend it
 

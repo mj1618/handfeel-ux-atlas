@@ -3,7 +3,7 @@
 
 A rule, such as the last 14 days, that moves forward by itself every day.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md
 Rebuild it with the product's own components. 
 
 - Best for: Saved views, scheduled reports, automatic lists and rules that must be right every day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Set once, always current; Any number of days, weeks or months; The dates it means today are written below
 - Costs: People have to think in rules, not in days; Whether today counts has to be asked; Two people who open it on different days see different figures
 - Seen in: Power BI, Google Data Studio, Kibana
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/moving-window.html (add `?state=full-months`, `?state=next`, `?state=older-than`, `?state=fixed`, `?state=not-a-number`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/previews/moving-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/previews/moving-window-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-ranges/moving-window.html (add `?state=full-months`, `?state=next`, `?state=older-than`, `?state=fixed`, `?state=not-a-number`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-ranges/previews/moving-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-ranges/previews/moving-window-phone.jpg)
 
 ## Anatomy
 
@@ -83,12 +83,12 @@ The sentence breaks into rows: the direction, then number and unit, then where i
 
 ## Also consider
 
-- [Date range picker with presets](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
-- [Sentence filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
-- [Saved views dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-a-menu.md) in Saved views and columns: The page title is a button that opens all views, with search and who made each.
-- [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email every week or month, or only when a figure crosses a limit.
-- Alternative to [Relative date](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/relative-date.md) in Date and time fields: Set 3 days before Launch, and the date moves when Launch moves.
-- Alternative to [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
+- [Date range picker with presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
+- [Sentence filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
+- [Saved views dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-in-a-menu.md) in Saved views and columns: The page title is a button that opens all views, with search and who made each.
+- [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email every week or month, or only when a figure crosses a limit.
+- Alternative to [Relative date](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/relative-date.md) in Date and time fields: Set 3 days before Launch, and the date moves when Launch moves.
+- Alternative to [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 
 ## Tested by agents, not by people
 

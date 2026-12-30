@@ -3,7 +3,7 @@
 
 Each step is a button that says done, email missing, or locked. Press it to go there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Longer set-ups and applications where people check, correct and leave gaps: insurance, supplier forms, product set-up, tax.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Any finished step is one press away; Gaps show where they are, in words; People can go on without a missing detail
 - Costs: Louder than the form if you are not careful; You need rules for what is locked, and to explain them; Every step must keep what was typed
 - Seen in: MUI, non-linear stepper with clickable steps, IBM Carbon, interactive mode with error and disabled steps
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/steps-you-can-revisit.html (add `?state=first`, `?state=problem`, `?state=locked`, `?state=many-steps`, `?state=last-step`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/previews/steps-you-can-revisit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/previews/steps-you-can-revisit-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/step-indicators/steps-you-can-revisit.html (add `?state=first`, `?state=problem`, `?state=locked`, `?state=many-steps`, `?state=last-step`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/step-indicators/previews/steps-you-can-revisit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/step-indicators/previews/steps-you-can-revisit-phone.jpg)
 
 ## Anatomy
 
@@ -74,14 +74,14 @@ One button of 60 px: "3 of 4: Billing", below it "See all steps" or the first pr
 ## The same job elsewhere
 
 - phone: One line that opens the list.
-- desktop: A whole page of tasks, when the order does not matter. See [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- desktop: A whole page of tasks, when the order does not matter. See [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
 - watch: One line, "2 of 4", above the title. A ring around the edge can carry the same share. No row of steps: there is no room.
 - tv: A column on the left that the remote can move through, status in words.
 - voice: Said at the start of each step: "Second of four: who is your contact?".
 
 ## Also consider
 
-- [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
-- [Vertical stepper with descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/vertical-steps-with-text.md): Steps in a column with a line of text each. Done steps show what you answered.
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- Alternative to [Numbered stepper](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/numbered-steps.md): Numbered circles in a row, joined by a line: done, current and still to come.
+- [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- [Vertical stepper with descriptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators/vertical-steps-with-text.md): Steps in a column with a line of text each. Done steps show what you answered.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- Alternative to [Numbered stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators/numbered-steps.md): Numbered circles in a row, joined by a line: done, current and still to come.

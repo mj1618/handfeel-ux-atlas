@@ -3,7 +3,7 @@
 
 Coming work in a month calendar, with what stops, how long, and Add to calendar.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers who plan around it: shops with sales, banks, clinics, teams in several time zones.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No surprise: dates are known weeks ahead; Shows at once whether work falls on your busy day; Goes into people’s own calendar, where they will see it; Times in the visitor’s time zone
 - Costs: Hardly anybody comes to look: send it by email too; Mostly empty squares; Work that moves leaves wrong entries in calendars; Another page to keep up
 - Seen in: AWS Health Dashboard, OneUptime, Status.io (calendar feed)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/planned-maintenance-calendar.html (add `?state=under-way`, `?state=moved`, `?state=nothing-planned`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/planned-maintenance-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/planned-maintenance-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/planned-maintenance-calendar.html (add `?state=under-way`, `?state=moved`, `?state=nothing-planned`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/planned-maintenance-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/planned-maintenance-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ No month grid. A list by month: date and time first, what is affected below. The
 
 ## The same job elsewhere
 
-- phone: A list by date; Add to calendar opens the phone’s own calendar. See [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
+- phone: A list by date; Add to calendar opens the phone’s own calendar. See [Agenda list](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
 - tablet: From 860 px the month with the chosen work below it, narrower the list. Side by side from 1100 px.
 - watch: The entry in the watch’s own calendar, and a message two hours before.
 - home: "Is there any work planned this weekend?" reads the next date and what stops.
@@ -83,10 +83,10 @@ No month grid. A list by month: date and time first, what is affected below. The
 
 ## Also consider
 
-- [Overall status with component list](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
-- [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
-- [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
-- [Month with day agenda](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
+- [Overall status with component list](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
+- [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+- [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
+- [Month with day agenda](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
 
 ## Tested by agents, not by people
 

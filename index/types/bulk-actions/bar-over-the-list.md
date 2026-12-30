@@ -3,7 +3,7 @@
 
 Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Almost every table where people act on rows: orders, contacts, tickets, files.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn: tick, press; No room taken until something is ticked; Rows never move, so ticking fast is safe; Small changes happen at once and can be undone
 - Costs: One change per press; Room for three or four actions, the rest go into More; Ticking 40 single rows is work: it leans on good filters; Records that could not be changed are only counted, or named afterwards; Undo for a small change is gone after 12 seconds
 - Seen in: Shopify, HubSpot, Ramp, Zendesk
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/bar-over-the-list.html (add `?state=page`, `?state=all-matching`, `?state=filter-changed`, `?state=running`, `?state=partly-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/previews/bar-over-the-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/bar-over-the-list.html (add `?state=page`, `?state=all-matching`, `?state=filter-changed`, `?state=running`, `?state=partly-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/bar-over-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/bar-over-the-list-phone.jpg)
 
 ## Anatomy
 
@@ -87,23 +87,23 @@ The bar moves to the bottom edge in two lines: count and Clear, then two actions
 
 ## The same job elsewhere
 
-- phone: For a handful of rows a swipe on each is faster than selecting. Keep select mode for ten and more. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- phone: For a handful of rows a swipe on each is faster than selecting. Keep select mode for ten and more. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - phone: Native lists: Select in the top bar or a long press starts select mode, a finger drawn down the circles ticks a run, actions sit in a bottom toolbar.
 - tablet: Two fingers drawn down the rows select them, and the toolbar takes the actions. The list stays beside the open record.
-- terminal: Tab marks lines in a filtered list, Enter passes all marked ones to one command. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- terminal: Tab marks lines in a filtered list, Enter passes all marked ones to one command. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 - voice: Name the group, not the rows: "mark all of today's Sydney orders as packed". It answers with the number and waits for yes.
 
 ## Also consider
 
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md): Before it runs, it shows which records will go, which will not, and why.
-- [Bulk edit form](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/change-many-at-once.md): One form for many records. Only the fields you touch are changed.
-- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
-- [Contextual toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/changes-with-selection.md) in Toolbars and menu bars: The row shows only the tools for the thing you selected: text, table or picture.
-- [Paste a list to select rows](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/paste-a-list.md): Paste order numbers from an email: matching rows are ticked, missing ones are named.
-- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
-- Alternative to [Row action with overflow menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/actions-on-the-row.md) in Menus: Each row shows its main action as a button, with the rest behind three dots.
-- Alternative to [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
-- Alternative to [Grouped issue list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/issue-list.md) in Task lists and task pages: One line per task, grouped by status, with every field changed in the row.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md): Before it runs, it shows which records will go, which will not, and why.
+- [Bulk edit form](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/change-many-at-once.md): One form for many records. Only the fields you touch are changed.
+- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- [Contextual toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/changes-with-selection.md) in Toolbars and menu bars: The row shows only the tools for the thing you selected: text, table or picture.
+- [Paste a list to select rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/paste-a-list.md): Paste order numbers from an email: matching rows are ticked, missing ones are named.
+- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
+- Alternative to [Row action with overflow menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/actions-on-the-row.md) in Menus: Each row shows its main action as a button, with the rest behind three dots.
+- Alternative to [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
+- Alternative to [Grouped issue list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/issue-list.md) in Task lists and task pages: One line per task, grouped by status, with every field changed in the row.
 
 ## Tested by agents, not by people
 

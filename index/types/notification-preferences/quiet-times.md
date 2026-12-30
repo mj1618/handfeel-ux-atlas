@@ -3,7 +3,7 @@
 
 Set the days and hours notifications may arrive; the rest waits.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Products on people’s phones, teams in several time zones, shift work
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Keeps evenings free without turning anything off; Chosen people and requests still get through; A pause for an hour uses the same mechanism
 - Costs: It says when, not what: it needs one of the other options beside it; Something urgent can wait all night if the exceptions are wrong; Other hours for one day take a dialog and about five presses; Time zones, night shifts and holidays all need an answer
 - Seen in: Slack (schedule, pause, people who get through), Basecamp (Work Can Wait), GitHub (working hours for push)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/quiet-times.html (add `?state=active-now`, `?state=let-through`, `?state=paused`, `?state=night-shift`, `?state=travelling`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/quiet-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/quiet-times-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/quiet-times.html (add `?state=active-now`, `?state=let-through`, `?state=paused`, `?state=night-shift`, `?state=travelling`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/quiet-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/quiet-times-phone.jpg)
 
 ## Anatomy
 
@@ -84,18 +84,18 @@ Day buttons share the width, From and To stand side by side, each bar has its ti
 ## The same job elsewhere
 
 - phone: The phone has its own focus modes. Respect them, and keep only what your app knows better: people and kinds.
-- watch: A moon button: an hour, until tomorrow, off. See [Settings on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/)
-- home: Speakers stay silent and lamps only glow during the hours set. See [Settings on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/settings-pages-on-home/component.json): Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/settings-pages-on-home/)
-- car: Starts by itself while driving; only chosen people are read out. See [Settings in a car](https://mj1618.github.io/handfeel-ux-library/components/car/settings-pages-on-car/component.json): Five large rows on one screen. A press moves to the next value; some wait until you park. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/settings-pages-on-car/)
+- watch: A moon button: an hour, until tomorrow, off. See [Settings on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/settings-pages-on-watch/)
+- home: Speakers stay silent and lamps only glow during the hours set. See [Settings on a smart display](https://mj1618.github.io/handfeel-ux-atlas/components/home/settings-pages-on-home/component.json): Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/settings-pages-on-home/)
+- car: Starts by itself while driving; only chosen people are read out. See [Settings in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/settings-pages-on-car/component.json): Five large rows on one screen. A press moves to the next value; some wait until you park. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/settings-pages-on-car/)
 
 ## Also consider
 
-- [Timed switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/on-for-a-while.md) in Checkboxes and switches: Choose for how long when you turn it on; it turns itself off again.
-- [Notification level presets](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
-- [Date and time fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
-- Alternative to [Weekly hours form](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/rows-per-day.md) in Opening hours and booking rules: Seven rows with opening and closing times, breaks, and copy to other days.
-- Alternative to [Notify by email only if not seen](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/email-if-not-seen.md): News shows in the app first, then on the phone, then by email, only while you have not seen it.
-- Alternative to [Mute until threshold](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
+- [Timed switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/on-for-a-while.md) in Checkboxes and switches: Choose for how long when you turn it on; it turns itself off again.
+- [Notification level presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
+- [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- Alternative to [Weekly hours form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/rows-per-day.md) in Opening hours and booking rules: Seven rows with opening and closing times, breaks, and copy to other days.
+- Alternative to [Notify by email only if not seen](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/email-if-not-seen.md): News shows in the app first, then on the phone, then by email, only while you have not seen it.
+- Alternative to [Mute until threshold](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
 
 ## Tested by agents, not by people
 

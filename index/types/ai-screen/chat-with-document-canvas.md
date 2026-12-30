@@ -3,7 +3,7 @@
 
 Talk at the left, the document grows at the right, and every change is marked until you keep it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Writing something to send with an AI: a proposal, a policy, a contract, a long email
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Text is edited in place, not pasted between chat and editor; Each change can be kept or taken back alone; Facts lead to their source, and guesses are marked
 - Costs: Two wide columns: on a phone only one shows; Marked changes, versions and undo must all agree; People keep everything unread if there are many changes
 - Seen in: ChatGPT, Claude, Notion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/chat-with-document-canvas.html (add `?state=new`, `?state=writing`, `?state=stopped`, `?state=asks-you`, `?state=guess-open`, `?state=guess-corrected`, `?state=all-kept`, `?state=older-version`, `?state=before-sending`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/previews/chat-with-document-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/previews/chat-with-document-canvas-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/chat-with-document-canvas.html (add `?state=new`, `?state=writing`, `?state=stopped`, `?state=asks-you`, `?state=guess-open`, `?state=guess-corrected`, `?state=all-kept`, `?state=older-version`, `?state=before-sending`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/previews/chat-with-document-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/previews/chat-with-document-canvas-phone.jpg)
 
 ## Anatomy
 
@@ -81,13 +81,13 @@ Chat and Document are two tabs at the top, and the input stays at the bottom of 
 ## The same job elsewhere
 
 - phone: Two tabs, chat and document, with the input under both.
-- tablet: Side by side in landscape, chat as a drawer in portrait. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
+- tablet: Side by side in landscape, chat as a drawer in portrait. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/list-and-detail-on-tablet/)
 
 ## Also consider
 
-- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
-- [Chat with your documents](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/chat-with-your-documents.md): Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
-- [AI draft approval queue](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
-- [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
-- Alternative to [AI image generator](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/ai-image-generator.md): Your product stays as it is; say where it stands, get four pictures, and change one of them in words.
+- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
+- [Chat with your documents](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/chat-with-your-documents.md): Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
+- [AI draft approval queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- Alternative to [AI image generator](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/ai-image-generator.md): Your product stays as it is; say where it stands, get four pictures, and change one of them in words.

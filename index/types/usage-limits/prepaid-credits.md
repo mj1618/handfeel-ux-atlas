@@ -3,7 +3,7 @@
 
 You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 - Best for: AI, text messages, calls, postage and other things with a real cost for each use.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Never more than what was paid, even when something runs wild; The seller has no unpaid bills; A list of every payment and every day of use
 - Costs: Work stops at zero, so auto top-up has to be good; Money sits in an account, and leftovers feel lost when they expire; One more balance to look after
 - Seen in: OpenAI API billing, Netlify auto recharge
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/prepaid-credits.html (add `?state=low`, `?state=empty`, `?state=declined`, `?state=monthly-max`, `?state=first`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/prepaid-credits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/prepaid-credits-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/usage-limits/prepaid-credits.html (add `?state=low`, `?state=empty`, `?state=declined`, `?state=monthly-max`, `?state=first`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/usage-limits/previews/prepaid-credits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/usage-limits/previews/prepaid-credits-phone.jpg)
 
 ## Anatomy
 
@@ -80,17 +80,17 @@ The amount with a full-width button. The sentence becomes three lines, words lef
 
 - phone: The amount and a pay sheet with the wallet of the device. A notification when a top-up fails.
 - kiosk: Top up a card: choose an amount, tap, see the new balance.
-- watch: The balance on one screen, and a notification below the set amount with "Add $40". See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- watch: The balance on one screen, and a notification below the set amount with "Add $40". See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
 - voice: "How much credit is left?": the amount and the day it runs out. Paying needs a yes.
 
 ## Also consider
 
-- [Spending limit](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/your-own-ceiling.md): You type the most you want to spend a month, when to be told, and what stops at the limit.
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md): One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- [Payment method manager](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/cards-on-file.md) in Billing, payment methods and cancelling: A list of saved cards that says which one is charged next and which one is the backup.
-- [Failed payment recovery](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
-- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/estimate-before-run.md): Beside the button stands what this run will cost, and it changes with every setting.
-- Alternative to [Redeem a code](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/redeem-code.md) in Subscription changes: pause, renew, reactivate, redeem: Enter a code or open its link, see what changes on your bill, then use it.
+- [Spending limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/your-own-ceiling.md): You type the most you want to spend a month, when to be told, and what stops at the limit.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md): One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- [Payment method manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/cards-on-file.md) in Billing, payment methods and cancelling: A list of saved cards that says which one is charged next and which one is the backup.
+- [Failed payment recovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
+- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/estimate-before-run.md): Beside the button stands what this run will cost, and it changes with every setting.
+- Alternative to [Redeem a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/redeem-code.md) in Subscription changes: pause, renew, reactivate, redeem: Enter a code or open its link, see what changes on your bill, then use it.
 
 ## Tested by agents, not by people
 

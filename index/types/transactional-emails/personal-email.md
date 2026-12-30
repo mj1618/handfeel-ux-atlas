@@ -3,7 +3,7 @@
 
 A few sentences from a named person, with no logo or button. A reply reaches them.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: A welcome, a quote, an apology, a question to somebody who stopped using the product.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People answer it, and you learn what they need; Looks the same in every reader, dark or light, with or without pictures; Nothing to design or test
 - Costs: Somebody has to answer, every working day; Hard to scan: no headline, no table, one link at most; Opened later, it cannot say what is true now: there is no page behind it; Feels false if it is sent by a machine at 3 am with a filled-in first name
 - Seen in: Reflect and Podia welcome emails, CloudForecast onboarding, with replies that get help by hand
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/personal-email.html (add `?state=quote`, `?state=apology`, `?state=answering`, `?state=answered`, `?state=person-away`, `?state=inbox`, `?state=dark-mode`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/personal-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/personal-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/personal-email.html (add `?state=quote`, `?state=apology`, `?state=answering`, `?state=answered`, `?state=person-away`, `?state=inbox`, `?state=dark-mode`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/previews/personal-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/transactional-emails/previews/personal-email-phone.jpg)
 
 ## Anatomy
 
@@ -74,16 +74,16 @@ Nothing changes. Lines wrap by themselves, because none was broken by hand.
 
 ## The same job elsewhere
 
-- phone: A text message from the same person, two sentences at most. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
+- phone: A text message from the same person, two sentences at most. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/message-threads-on-phone/)
 - voice: A phone call, for the apology that costs somebody a day.
-- web page: Where the replies are read and shared by the team. See [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- web page: Where the replies are read and shared by the team. See [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
 
 ## Also consider
 
-- [Comment email you can reply to](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
-- [Drip sequence builder](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
-- [Book a call](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
-- Alternative to [Letter-style newsletter](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/letter-newsletter.md) in Newsletters and promotion emails: Plain text from one person, without logo or pictures. One link, and you can reply.
+- [Comment email you can reply to](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+- [Drip sequence builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
+- [Book a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
+- Alternative to [Letter-style newsletter](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/letter-newsletter.md) in Newsletters and promotion emails: Plain text from one person, without logo or pictures. One link, and you can reply.
 
 ## Tested by agents, not by people
 

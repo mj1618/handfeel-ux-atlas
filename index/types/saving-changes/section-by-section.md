@@ -3,7 +3,7 @@
 
 The page shows plain text. Edit opens one section as a form, with its own Save.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Records that are read often and changed rarely: customers, staff, suppliers, account pages, a check before sending.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Calm to read, with no boxes; A slip touches one section only; Small saves clash less with other people; Easy to give rights by section
 - Costs: One more press before you can type; Slow when many sections need changes; The page grows and shrinks when a section opens
 - Seen in: GOV.UK services: answers with a Change link each, GitHub: a title or description is edited in place, one at a time
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/section-by-section.html (add `?state=reading`, `?state=saved`, `?state=another-first`, `?state=refused`, `?state=failed`, `?state=someone-in-it`, `?state=reading-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/section-by-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/section-by-section-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/section-by-section.html (add `?state=reading`, `?state=saved`, `?state=another-first`, `?state=refused`, `?state=failed`, `?state=someone-in-it`, `?state=reading-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/section-by-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/section-by-section-phone.jpg)
 
 ## Anatomy
 
@@ -89,13 +89,13 @@ Labels stand above their values. The open section runs from edge to edge with a 
 
 ## Also consider
 
-- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/bar-when-changed.md): A bar comes up with the first change: 3 unsaved changes, Discard, Save.
-- [Inline edit](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
-- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
-- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
-- Alternative to [Save and Cancel buttons](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/save-button.md): Save and Cancel stand under the form. The result appears right beside them.
-- Alternative to [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- Alternative to [Form with section descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/bar-when-changed.md): A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- [Inline edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
+- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md): View or edit one record without leaving the page.
+- Alternative to [Save and Cancel buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/save-button.md): Save and Cancel stand under the form. The result appears right beside them.
+- Alternative to [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- Alternative to [Form with section descriptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
 
 ## Tested by agents, not by people
 

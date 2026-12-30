@@ -3,7 +3,7 @@
 
 The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/download-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web apps people use every week: accounting, booking, chat, dashboards
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No store, no file, always the newest version; Pictures show what changes: a window of its own; Costs two fields in the manifest
 - Costs: Not every browser has it; The box is drawn by the browser, you only supply words and pictures
 - Seen in: Chrome and other Chromium browsers
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/install-box-with-pictures.html (add `?state=page`, `?state=no-pictures`, `?state=by-hand`, `?state=installed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/install-box-with-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/install-box-with-pictures-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/install-box-with-pictures.html (add `?state=page`, `?state=no-pictures`, `?state=by-hand`, `?state=installed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-box-with-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-box-with-pictures-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The box comes from the bottom, with narrow pictures. Two wide buttons under the 
 
 ## Also consider
 
-- [Smart app banner](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/smart-app-banner.md) in Call bars, app badges and open-now marks: A strip at the top of the phone page that gets the app, or opens it if you have it.
-- [App store listing](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/app-store-listing.md): The page in the store: icon, name, rating, and a row of pictures or a film that sells the app.
-- [Download button for this device](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/this-device-button.md): One big button already names your system; other devices stand below.
+- [Smart app banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/smart-app-banner.md) in Call bars, app badges and open-now marks: A strip at the top of the phone page that gets the app, or opens it if you have it.
+- [App store listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/app-store-listing.md): The page in the store: icon, name, rating, and a row of pictures or a film that sells the app.
+- [Download button for this device](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/this-device-button.md): One big button already names your system; other devices stand below.

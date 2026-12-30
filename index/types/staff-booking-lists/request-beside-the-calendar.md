@@ -3,7 +3,7 @@
 
 The wanted time is drawn into that day, with what is in the way and who else is free.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Decisions that depend on the day: travel, breaks, rooms, or another person who could take it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Clashes and gaps are seen, not calculated; Another time or person is one press away
 - Costs: Slower for simple requests; Needs a wide screen to compare people
 - Seen in: Wix Bookings, MyTime
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/request-beside-the-calendar.html (add `?state=clash`, `?state=other-time`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/previews/request-beside-the-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/previews/request-beside-the-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/staff-booking-lists/request-beside-the-calendar.html (add `?state=clash`, `?state=other-time`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/staff-booking-lists/previews/request-beside-the-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/staff-booking-lists/previews/request-beside-the-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -66,12 +66,12 @@ First the list, then a page with the day of one person. A switch with the names 
 
 ## The same job elsewhere
 
-- tablet: List and day side by side when held sideways. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
-- phone: The day of one person with the request in it. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
+- tablet: List and day side by side when held sideways. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/)
+- phone: The day of one person with the request in it. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/calendars-on-phone/)
 
 ## Also consider
 
-- [Booking requests on top](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/requests-first.md): Requests as cards on top, with the facts that decide, Accept, Decline and the time left.
-- [Staff columns day view](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
-- [Leave approval with team calendar](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-approval-with-team-calendar.md) in Leave and absence: The request drawn on the team's calendar, with how many people are in each day.
-- Alternative to [Propose new times](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/suggest-another-time.md): Answer a request with up to three free times; the customer confirms one with a press.
+- [Booking requests on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists/requests-first.md): Requests as cards on top, with the facts that decide, Accept, Decline and the time left.
+- [Staff columns day view](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
+- [Leave approval with team calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-approval-with-team-calendar.md) in Leave and absence: The request drawn on the team's calendar, with how many people are in each day.
+- Alternative to [Propose new times](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists/suggest-another-time.md): Answer a request with up to three free times; the customer confirms one with a press.

@@ -3,7 +3,7 @@
 
 Each time is a row: say yes, if needed or no. The time that suits most is marked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/polls.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding a time for 3 to 20 people from different companies, with three to ten times to offer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: If needed gives a way out when no time suits all; People without an account can answer; The best time is named, nobody has to count
 - Costs: Slow: it waits for the last person; Times are blocked in many calendars meanwhile
 - Seen in: Doodle, Framadate
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/date-poll.html (add `?state=answered`, `?state=organiser`, `?state=no-time-suits`, `?state=chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/date-poll.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/date-poll-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/date-poll.html (add `?state=answered`, `?state=organiser`, `?state=no-time-suits`, `?state=chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/date-poll.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/date-poll-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ Under 860 px each time is a block: day and count on top, three wide buttons belo
 
 ## Also consider
 
-- [Availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/polls/paint-free-hours.md): Drag over the hours you are free. The darkest hours suit the most people.
-- [Meeting time finder](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- Alternative to [Open poll with names](https://mj1618.github.io/handfeel-ux-library/index/types/polls/names-beside-answers.md): Tick your answers and see everybody’s names beside theirs. Anyone can add an answer.
+- [Availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/paint-free-hours.md): Drag over the hours you are free. The darkest hours suit the most people.
+- [Meeting time finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- Alternative to [Open poll with names](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/names-beside-answers.md): Tick your answers and see everybody’s names beside theirs. Anyone can add an answer.

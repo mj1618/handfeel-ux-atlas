@@ -3,7 +3,7 @@
 
 Pick a room on the plan; each check shows last time's answer and photo beside today's.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/inspections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rentals, hotels, offices and machines that are looked at again and again.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what got worse, not only what is wrong; Walk in any order. The plan shows what is left; Unchanged rooms take one press
 - Costs: Plans and history have to exist; Copying invites people not to look
 - Seen in: zInspector: last values muted beside the new ones, last photos of the same spot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/room-by-room.html (add `?state=room-on-phone`, `?state=first-visit`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/room-by-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/room-by-room-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/room-by-room.html (add `?state=room-on-phone`, `?state=first-visit`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/room-by-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/room-by-room-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ Plan and list first. A room opens as its own page with All rooms to go back. Old
 
 ## Also consider
 
-- [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/pass-fail-checklist.md): All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
-- [Problems only, confirmed by area](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/problems-only.md): Everything counts as fine until you report a problem; then confirm each area with one press.
-- [Lease and occupancy timeline](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/lease-occupancy-timeline.md) in Property: homes, rents and repairs: A row per home across 15 months: who lives there, when it ends, and where it is empty.
+- [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pass-fail-checklist.md): All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
+- [Problems only, confirmed by area](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/problems-only.md): Everything counts as fine until you report a problem; then confirm each area with one press.
+- [Lease and occupancy timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/lease-occupancy-timeline.md) in Property: homes, rents and repairs: A row per home across 15 months: who lives there, when it ends, and where it is empty.

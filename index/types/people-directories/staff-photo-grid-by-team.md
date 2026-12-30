@@ -3,7 +3,7 @@
 
 Large photos with name and job, grouped by team, your own team first.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/people-directories.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to about two hundred people, newcomers, schools, clinics and offices where people meet in the corridor
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Finds somebody whose name you forgot; Shows a newcomer the whole team in one look; Going from face to face helps to learn names
 - Costs: No phone numbers in the grid: each is one press deeper; Photos are personal: some people do not want one; Half the photos missing makes it useless
 - Seen in: Pingboard
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/staff-photo-grid-by-team.html (add `?state=person`, `?state=narrowed`, `?state=new`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/previews/staff-photo-grid-by-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/previews/staff-photo-grid-by-team-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/staff-photo-grid-by-team.html (add `?state=person`, `?state=narrowed`, `?state=new`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/previews/staff-photo-grid-by-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/previews/staff-photo-grid-by-team-phone.jpg)
 
 ## Anatomy
 
@@ -74,16 +74,16 @@ Three faces side by side with name and job below. The teams at the left become a
 
 ## The same job elsewhere
 
-- phone: Three faces in a row, swipe or press Next in the sheet. See [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- phone: Three faces in a row, swipe or press Next in the sheet. See [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - tv: On a screen in the canteen: the new people of this month, one after the other.
 - print: One page per team for the staff room, with the date on it.
 
 ## Also consider
 
-- [Team page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
-- [Searchable staff directory](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/search-by-what-they-do.md): One search over all staff by name, job or topic, with who is working today in each row.
-- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
+- [Team page](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
+- [Searchable staff directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/search-by-what-they-do.md): One search over all staff by name, job or topic, with who is working today in each row.
+- [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
 
 ## Tested by agents, not by people
 

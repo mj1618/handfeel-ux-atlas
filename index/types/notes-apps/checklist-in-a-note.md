@@ -3,7 +3,7 @@
 
 Lines in a note get tick boxes. Ticked ones are crossed out and move down.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shopping, packing, opening and closing the shop, preparing an event: short lists used by one person or a few.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: As fast as typing lines of text; What is left stands together at the top; Untick all, and the list serves again next month
 - Costs: No dates, no owners, no reminders; The order of the finished part is lost from view, unless ticked items stay in place; Every line is its own field, so undo has to be built for the list
 - Seen in: Google Keep, Apple Notes
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/checklist-in-a-note.html (add `?state=new-list`, `?state=plain-text`, `?state=all-done`, `?state=long`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/checklist-in-a-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/checklist-in-a-note-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/checklist-in-a-note.html (add `?state=new-list`, `?state=plain-text`, `?state=all-done`, `?state=long`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/checklist-in-a-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/checklist-in-a-note-phone.jpg)
 
 ## Anatomy
 
@@ -74,13 +74,13 @@ The note fills the screen. Handles always show and rows are at least 44 px high.
 
 ## The same job elsewhere
 
-- phone: Rows to tick, with a swipe to delete. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
-- watch: Only the open items, tap to tick. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
-- home: The shopping list on the kitchen screen, for everybody. See [Task list on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/task-lists-on-home/component.json): Say several things in one breath and see them split into separate tasks. One touch joins a wrong split. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/task-lists-on-home/)
-- car: Read aloud, ticked by voice. See [Task list in a car](https://mj1618.github.io/handfeel-ux-library/components/car/task-lists-on-car/component.json): Say a task and hear it back. The car reminds you of the ones that belong to a place when you get there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/task-lists-on-car/)
+- phone: Rows to tick, with a swipe to delete. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/)
+- watch: Only the open items, tap to tick. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/)
+- home: The shopping list on the kitchen screen, for everybody. See [Task list on a smart display](https://mj1618.github.io/handfeel-ux-atlas/components/home/task-lists-on-home/component.json): Say several things in one breath and see them split into separate tasks. One touch joins a wrong split. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/task-lists-on-home/)
+- car: Read aloud, ticked by voice. See [Task list in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/task-lists-on-car/component.json): Say a task and hear it back. The car reminds you of the ones that belong to a place when you get there. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/task-lists-on-car/)
 - print: Empty boxes, open items only.
 
 ## Also consider
 
-- [Note cards](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/note-cards.md): Every note is a card on one wall, as high as its text. Write in the box on top.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [Note cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/note-cards.md): Every note is a card on one wall, as high as its text. Write in the box on top.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.

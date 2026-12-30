@@ -3,7 +3,7 @@
 
 Names at the left, a large live preview at the right that takes your name and dates.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to about 60 templates with a lot inside, such as projects, websites, forms, reports and contracts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No surprise after choosing: name, dates and parts are already right; Comparing is one key per template; Parts nobody needs are left out before anything is created
 - Costs: One template in view at a time; Names alone have to be good enough to pick from: on a phone the list has no pictures and no lines; The preview has to be the real thing, which is work
 - Seen in: Shopify (try a theme with your own products), Sprig (preview down to each question), Taskade (preview of structure and tasks)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/template-preview-and-use.html (add `?state=own-data`, `?state=locked`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/template-preview-and-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/template-preview-and-use-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/template-preview-and-use.html (add `?state=own-data`, `?state=locked`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/previews/template-preview-and-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/previews/template-preview-and-use-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ The list is the first page, one row per template with two lines. A press opens t
 ## The same job elsewhere
 
 - phone: A list, then a full page per template with the button fixed at the bottom.
-- tablet: Lying: list and preview side by side. Upright: the list slides over the preview. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- tablet: Lying: list and preview side by side. Upright: the list slides over the preview. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - desktop: The window that opens on New, with the list at the left and Return to create.
 
 ## Also consider
 
-- [Template grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
-- [Describe it to start](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/describe-it-to-start.md): Say what you need in a sentence, get three drafts, with close templates under them.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- [Results with preview pane](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-preview-pane.md) in Search results pages: The list stays at the left; the chosen result is open beside it.
-- Alternative to [Template categories sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-categories-sidebar.md): Purposes at the left; the chosen one lists its templates with a line on when to use each.
-- Alternative to [Template picker](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/choose-a-template.md) in First-run questions and templates: Pick a ready set-up for your trade, look inside first, or start empty.
-- Alternative to [Duplicate with leftover check](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/duplicate-with-leftover-check.md): Copy your last project and get a list of what still belongs to the old customer.
+- [Template grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
+- [Describe it to start](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/describe-it-to-start.md): Say what you need in a sentence, get three drafts, with close templates under them.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Results with preview pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-with-preview-pane.md) in Search results pages: The list stays at the left; the chosen result is open beside it.
+- Alternative to [Template categories sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-categories-sidebar.md): Purposes at the left; the chosen one lists its templates with a line on when to use each.
+- Alternative to [Template picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/choose-a-template.md) in First-run questions and templates: Pick a ready set-up for your trade, look inside first, or start empty.
+- Alternative to [Duplicate with leftover check](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/duplicate-with-leftover-check.md): Copy your last project and get a list of what still belongs to the old customer.
 
 ## Tested by agents, not by people
 

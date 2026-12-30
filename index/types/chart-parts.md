@@ -5,7 +5,7 @@ Make the ruler, limits, gaps and special days of a chart honest and easy to read
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: chart axis, axis labels, grid lines, chart axes, start at zero, zero line, log scale, logarithmic axis, missing data chart, line with gaps, data gap, partial data, incomplete period, plot band, highlighted period, reference region, working hours shading, threshold line colour, above and below zero line, profit and loss line, chart alt text, text summary of a chart, smart narrative, insight sentence, chart description.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Chart axis with round steps (`chart-axis`)
 
 Round numbers up the side and only as many dates as fit, starting at zero or not. Best for: Every line and bar chart that has no value on each point. Avoid when: Up to about 12 bars with a value on each: leave the scale out. A tiny line beside a number needs none either.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/chart-axis.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/chart-axis.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/chart-axis-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/chart-axis.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/chart-axis.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/chart-axis.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/chart-axis-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/chart-axis.html)
 
 ### 2. Chart summary in words (`chart-summary-in-words`)
 
 Two sentences say what the chart shows; press a figure to see its bars light up. Best for: Reports for people who do not study charts, emails, and anybody who uses a screen reader. Avoid when: Live monitoring, or a chart whose readers look for something different each time.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/chart-summary-in-words.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/chart-summary-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/chart-summary-in-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/chart-summary-in-words.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/chart-summary-in-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/chart-summary-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/chart-summary-in-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/chart-summary-in-words.html)
 
 ### 3. Unfinished period marker (`unfinished-period`)
 
 The bar of the week that is still running is hatched, with a dashed outline of its likely end. Best for: Every chart by day, week or month that goes up to today. Avoid when: Charts of closed periods only, such as last year.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/unfinished-period.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/unfinished-period.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/unfinished-period-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/unfinished-period.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/unfinished-period.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/unfinished-period.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/unfinished-period-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/unfinished-period.html)
 
 ### 4. Gap for missing data (`missing-data`)
 
 The line stops where nothing is known; press the hatched gap to see why and fetch the days. Best for: Figures that arrive from tills, sensors, imports or people, where days can fail. Avoid when: Things that happen rarely. No order on a day is a zero, not a gap.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/missing-data.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/missing-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/missing-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/missing-data.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/missing-data.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/missing-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/missing-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/missing-data.html)
 
 ### 5. Shaded periods on a chart (`shaded-periods`)
 
 Named bands behind the line mark sales, outages or weekends; drag to mark one yourself. Best for: Daily or hourly figures that react to campaigns, outages, holidays or opening hours. Avoid when: More than about six periods in view, or things that happened in one moment.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/shaded-periods.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/shaded-periods.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/shaded-periods-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/shaded-periods.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/shaded-periods.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/shaded-periods.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/shaded-periods-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/shaded-periods.html)
 
 ### 6. Threshold coloured line (`threshold-coloured-line`)
 
 The line changes colour exactly where it goes past a limit, or below zero. Best for: Bank balance, stock, temperature, response time, profit and loss: one line with one clear limit. Avoid when: Several lines at once, or a limit nobody has agreed on.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/threshold-coloured-line.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/threshold-coloured-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/threshold-coloured-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/threshold-coloured-line.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/threshold-coloured-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/threshold-coloured-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/threshold-coloured-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/threshold-coloured-line.html)
 
 ### 7. Log scale switch (`log-scale`)
 
 A switch makes each step ten times the last, so small and large lines can be compared. Best for: Values from tens to tens of thousands in one chart, and growth rates. Avoid when: Bars, areas and readers who have never seen one. Small charts or an index from 0% are easier.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/log-scale.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/log-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/log-scale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/log-scale.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/log-scale.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/log-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/log-scale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/log-scale.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ A switch makes each step ten times the last, so small and large lines can be com
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md), [Report builders](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md), [Dashboard designs](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips.md), [Chart controls: type, time step, breakdown and records](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls.md), [Chart cards](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards.md)
+[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Dashboard designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Chart controls: type, time step, breakdown and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=chart-parts. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=chart-parts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.json

@@ -3,7 +3,7 @@
 
 Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Five or more known papers that people keep in one folder: loans, tax returns, new suppliers, new employees.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One drop fills most of the list; Nobody has to know which scan is which; What is still missing shows by itself
 - Costs: Needs a service that reads the first page, and it will sometimes be wrong; People have to check the places before sending; More to explain when a paper is doubtful or not used; Swapping one file takes 3 presses from the row, where the checklist takes 2
 - Seen in: Armanino TMS, FileInvite, TaxCaddy, Canopy
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/bulk-upload-sorted-into-checklist.html (add `?state=start`, `?state=over`, `?state=reading`, `?state=wrong-place`, `?state=problems`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/bulk-upload-sorted-into-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/bulk-upload-sorted-into-checklist-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/bulk-upload-sorted-into-checklist.html (add `?state=start`, `?state=over`, `?state=reading`, `?state=wrong-place`, `?state=problems`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/bulk-upload-sorted-into-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/bulk-upload-sorted-into-checklist-phone.jpg)
 
 ## Anatomy
 
@@ -102,13 +102,13 @@ The area says "Choose all your papers, or take photos". Answers stand under the 
 
 ## Also consider
 
-- [Document checklist](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
-- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
-- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- [Prefilled form to check](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
-- Alternative to [Upload many files with details](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/details-for-each-file.md): One row per file with its name, type and date. Set a value once for all, and see what is missing.
-- Alternative to [Bulk send for signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/bulk-send-for-signature.md) in Send for signature: Upload a list. Each person gets their own copy, and one page shows who has signed.
-- Alternative to [Bulk upload files into lessons](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/bulk-upload-lessons.md) in Course builders: Drop a folder. Each file becomes a draft lesson with a clean name, in the right order.
+- [Document checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
+- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Prefilled form to check](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+- Alternative to [Upload many files with details](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/details-for-each-file.md): One row per file with its name, type and date. Set a value once for all, and see what is missing.
+- Alternative to [Bulk send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/bulk-send-for-signature.md) in Send for signature: Upload a list. Each person gets their own copy, and one page shows who has signed.
+- Alternative to [Bulk upload files into lessons](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/bulk-upload-lessons.md) in Course builders: Drop a folder. Each file becomes a draft lesson with a clean name, in the right order.
 
 ## Tested by agents, not by people
 

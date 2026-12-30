@@ -3,7 +3,7 @@
 
 Choose the rule the review breaks, add proof, and follow the decision.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/review-management.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Review platforms and markets where a business can ask for a removal.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says at once when there is no chance; Proof from the bookings is ticked already; You always know where it stands
 - Costs: Days until a decision; The review stays public meanwhile; Can frighten honest critics
 - Seen in: Google Business Profile, Trustpilot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/dispute-a-review.html (add `?state=unfair`, `?state=sent`, `?state=kept`, `?state=removed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/dispute-a-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/dispute-a-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/dispute-a-review.html (add `?state=unfair`, `?state=sent`, `?state=kept`, `?state=removed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/dispute-a-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/dispute-a-review-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ The review on top, the form below it. In the time line the buttons share the wid
 
 ## Also consider
 
-- [Report dialog](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/report-dialog.md) in Reporting and moderating content: Report in the post’s menu: choose a reason, send, and hide or block at once.
-- [Removal notice with appeal](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/removal-notice-and-appeal.md) in Reporting and moderating content: “Your post was removed”: which words, which rule, who decided, fix it or object.
-- [Public reply preview](https://mj1618.github.io/handfeel-ux-library/index/types/review-management/public-reply-preview.md): You write the answer inside the public page, and a check finds private details.
+- [Report dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/report-dialog.md) in Reporting and moderating content: Report in the post’s menu: choose a reason, send, and hide or block at once.
+- [Removal notice with appeal](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/removal-notice-and-appeal.md) in Reporting and moderating content: “Your post was removed”: which words, which rule, who decided, fix it or object.
+- [Public reply preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/public-reply-preview.md): You write the answer inside the public page, and a check finds private details.

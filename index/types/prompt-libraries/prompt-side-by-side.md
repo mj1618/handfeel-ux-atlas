@@ -3,7 +3,7 @@
 
 The same input goes to two to four prompts or models; the answers stand beside each other.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Choosing between two versions of a prompt, or between a cheap and a careful model.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Differences are marked, so you read less; Words, seconds and cost are compared too; Hiding the names keeps the choice honest
 - Costs: One input at a time; Not more than four columns; A phone shows one answer at a time
 - Seen in: Langfuse
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/prompt-side-by-side.html (add `?state=not-run`, `?state=three-models`, `?state=hidden-names`, `?state=no-date`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-side-by-side-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/prompt-side-by-side.html (add `?state=not-run`, `?state=three-models`, `?state=hidden-names`, `?state=no-date`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-side-by-side-phone.jpg)
 
 ## Anatomy
 
@@ -71,12 +71,12 @@ One column at a time with A and B at the top, which stay there while you scroll.
 
 ## The same job elsewhere
 
-- tablet: Two answers side by side, one squeezed to its differences. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/)
+- tablet: Two answers side by side, one squeezed to its differences. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/squeeze-document-compare/)
 - phone: Switch between A and B at the same place in the text.
 
 ## Also consider
 
-- [Prompt playground](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-playground.md): Write a prompt, fill its blanks, set the model and run it; every run is kept.
-- [Prompt test table](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-test-table.md): Rows are cases, columns are versions; every answer passes or fails, and the total is on top.
-- [Side-by-side diff](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
-- [Regenerate and compare answers](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/try-again-and-compare.md) in AI answers and sources: Try again keeps every answer. See two side by side, with the differences marked, and go on from one.
+- [Prompt playground](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-playground.md): Write a prompt, fill its blanks, set the model and run it; every run is kept.
+- [Prompt test table](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-test-table.md): Rows are cases, columns are versions; every answer passes or fails, and the total is on top.
+- [Side-by-side diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
+- [Regenerate and compare answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/try-again-and-compare.md) in AI answers and sources: Try again keeps every answer. See two side by side, with the differences marked, and go on from one.

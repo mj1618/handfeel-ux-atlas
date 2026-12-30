@@ -3,7 +3,7 @@
 
 How much of a service is used each day, split by service, key or person, with a table below.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software paid by use: messages, AI, requests, storage, minutes. For the person who pays and the one who has to find a leak.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A jump is seen on its day and followed to its cause in one or two presses; Says when the plan runs out and what the bill will be, while something can still be done; The same page answers what, who and which key
 - Costs: Everything has to be counted in one unit, which must be explained; Every use needs a key and a person stored with it; A forecast from seven days is wrong after a one-off; Nothing is stopped here: that is a limit in the settings
 - Seen in: OpenAI (usage in the API dashboard), OpenRouter (Activity), Vercel (Usage), DeepL (usage analytics cookbook)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/usage-dashboard.html (add `?state=by-key`, `?state=by-person`, `?state=one-key`, `?state=one-day`, `?state=running-total`, `?state=late-data`, `?state=nothing-used`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/usage-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/usage-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/usage-dashboard.html (add `?state=by-key`, `?state=by-person`, `?state=one-key`, `?state=one-day`, `?state=running-total`, `?state=late-data`, `?state=nothing-used`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/previews/usage-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/dashboards/previews/usage-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ Used so far over the full width, the others two by two. The columns stay, with a
 ## The same job elsewhere
 
 - phone: Used, runs out and expected bill first; a jump comes as a notification with See it.
-- watch: One ring for the plan and the day it runs out. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- watch: One ring for the plan and the day it runs out. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
 - email: A message at 50, 80 and 100% with the largest three uses.
 - desktop: The same figures as rows, from the command line or an address, for people who build on the service.
 
 ## Also consider
 
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- [Spending limit](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/your-own-ceiling.md) in Usage and limits: You type the most you want to spend a month, when to be told, and what stops at the limit.
-- [Cross-filter dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/press-to-narrow.md): Press a bar in one chart and all the other charts show only that.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- [Spending limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/your-own-ceiling.md) in Usage and limits: You type the most you want to spend a month, when to be told, and what stops at the limit.
+- [Cross-filter dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/press-to-narrow.md): Press a bar in one chart and all the other charts show only that.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.

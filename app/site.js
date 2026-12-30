@@ -38,10 +38,10 @@ function sync() {
 
 if (!type) {
   $('agent-page').hidden = true; // no text page for it either
-  document.title = 'Not here | handfeel-ux-library';
-  main.innerHTML = '<div class="empty"><h3>There is no such page yet.</h3><p>The library is still growing. <a class="btn" href="./">See all components</a></p></div>';
+  document.title = 'Not here | handfeel-ux-atlas';
+  main.innerHTML = '<div class="empty"><h3>There is no such page yet.</h3><p>The atlas is still growing. <a class="btn" href="./">See all components</a></p></div>';
 } else {
-  document.title = `${type.name}: ${type.variants.length} ways to build it | handfeel-ux-library`;
+  document.title = `${type.name}: ${type.variants.length} ways to build it | handfeel-ux-atlas`;
   page = createTypePage({
     main, kit, type, theme: () => themes.key, start: state.option,
     onPick: (option) => history.replaceState(history.state, '', toUrl({ type: type.id, option })),

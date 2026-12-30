@@ -3,7 +3,7 @@
 
 Drag the limit over the last 14 days and see how often it would have alerted you.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Setting up or correcting an alert on any number that is measured regularly
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows too many alerts before anybody gets them; No need to know a good number by heart; Names what a limit would have missed
 - Costs: Needs about two weeks of readings; The past does not show new kinds of trouble; More to build than a number field
 - Seen in: Datadog, Azure Monitor
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/threshold-with-history.html (add `?state=too-many`, `?state=none`, `?state=no-history`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/threshold-with-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/threshold-with-history-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/threshold-with-history.html (add `?state=too-many`, `?state=none`, `?state=no-history`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/threshold-with-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/threshold-with-history-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ The sentence wraps, the chart is lower, and the result stands below it. The hand
 
 ## Also consider
 
-- [Mute until threshold](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/quiet-until-worse.md): Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
-- [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
-- [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
-- [Anomaly insight card](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
+- [Mute until threshold](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/quiet-until-worse.md): Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
+- [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
+- [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- [Anomaly insight card](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.

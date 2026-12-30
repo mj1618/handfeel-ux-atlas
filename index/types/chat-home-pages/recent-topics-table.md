@@ -3,7 +3,7 @@
 
 Topics from all channels in one table: who wrote, how many are unread, when.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Remote teams, open projects and support, where talks last days and many run at once.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Titles let you skip what is not for you; Several talks in one channel do not mix; Old topics are easy to find and go on with
 - Costs: Every message needs a topic; One step more before you can read; Feels slower than a chat
 - Seen in: Zulip
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/recent-topics-table.html (add `?state=topic-open`, `?state=all-read`, `?state=many`, `?state=empty`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/previews/recent-topics-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/previews/recent-topics-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/chat-home-pages/recent-topics-table.html (add `?state=topic-open`, `?state=all-read`, `?state=many`, `?state=empty`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/chat-home-pages/previews/recent-topics-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/chat-home-pages/previews/recent-topics-table-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Each topic is two lines: title with the number, then faces with the time. The he
 
 ## Also consider
 
-- [Channel with topics](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/topics-in-a-channel.md) in Conversations and threads: Every message belongs to a named topic; read one topic at a time.
-- [Latest discussions list](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/latest-discussions-list.md) in Forum and community home pages: All topics in one table, the last answered on top, with a line at your last visit.
-- [Full-width list](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/full-width-list.md) in Inbox pages: One line per message across the page; a message opens as its own page.
+- [Channel with topics](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/topics-in-a-channel.md) in Conversations and threads: Every message belongs to a named topic; read one topic at a time.
+- [Latest discussions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/latest-discussions-list.md) in Forum and community home pages: All topics in one table, the last answered on top, with a line at your last visit.
+- [Full-width list](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/full-width-list.md) in Inbox pages: One line per message across the page; a message opens as its own page.

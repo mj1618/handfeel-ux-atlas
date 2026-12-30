@@ -3,7 +3,7 @@
 
 A table: kinds of notifications down, channels across, a box where they meet.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with two or more channels and people who want exact control
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every combination can be seen and set on one page; A whole channel is changed with one press; It is clear what is always sent and what a channel cannot carry
 - Costs: Twelve kinds are already 36 boxes to look at; It does not fit on a phone: there every kind opens a sheet, and one change takes four presses instead of two; It says nothing about how much each box will send
 - Seen in: Jira (in-app, email or both per kind), GitHub (email or on GitHub per category)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/grid-of-kinds.html (add `?state=many`, `?state=required`, `?state=blocked-by-browser`, `?state=save-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/grid-of-kinds.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/grid-of-kinds-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/grid-of-kinds.html (add `?state=many`, `?state=required`, `?state=blocked-by-browser`, `?state=save-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/grid-of-kinds.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/grid-of-kinds-phone.jpg)
 
 ## Anatomy
 
@@ -77,19 +77,19 @@ No table. Each kind is a row with its channels in words: “Email, desktop”, o
 
 ## The same job elsewhere
 
-- phone: A list of kinds with their channels in words; a sheet with the channels opens from each row. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- phone: A list of kinds with their channels in words; a sheet with the channels opens from each row. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
 - tablet: The same table, with cells of at least 44 px and sticky column heads.
 - tv: One kind per screen row and the channels in a panel at the right; most people set this on a phone instead.
 
 ## Also consider
 
-- [Notification switch list](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
-- [Notification level presets](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
-- [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
-- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- Alternative to [Notify by email only if not seen](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/email-if-not-seen.md): News shows in the app first, then on the phone, then by email, only while you have not seen it.
-- Alternative to [Switch in settings](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/settings-switch.md) in Device permission prompts: The site never asks. A switch on the settings page brings the browser’s question.
-- Alternative to [Team notification recipients](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/team-recipients.md): Each work event with the people who are really told about it, and a warning when it is nobody.
+- [Notification switch list](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
+- [Notification level presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
+- [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- Alternative to [Notify by email only if not seen](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/email-if-not-seen.md): News shows in the app first, then on the phone, then by email, only while you have not seen it.
+- Alternative to [Switch in settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/settings-switch.md) in Device permission prompts: The site never asks. A switch on the settings page brings the browser’s question.
+- Alternative to [Team notification recipients](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/team-recipients.md): Each work event with the people who are really told about it, and a warning when it is nobody.
 
 ## Tested by agents, not by people
 

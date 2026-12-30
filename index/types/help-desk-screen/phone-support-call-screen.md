@@ -3,7 +3,7 @@
 
 Who is calling, why they probably call, what to say, and notes to type while you talk.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, clinics, utilities and trades where customers ring and expect an answer in the call
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You know the likely reason before you say hello; Promises get a day and a time, and come back by themselves; Notes and email are nearly written when the call ends
 - Costs: Needs a phone system that passes on the number; The guess can be wrong, so other orders stay in sight; One caller at a time
 - Seen in: Zendesk Talk
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/phone-support-call-screen.html (add `?state=ringing`, `?state=unknown-caller`, `?state=on-hold`, `?state=after-the-call`, `?state=waiting`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/previews/phone-support-call-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/previews/phone-support-call-screen-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/phone-support-call-screen.html (add `?state=ringing`, `?state=unknown-caller`, `?state=on-hold`, `?state=after-the-call`, `?state=waiting`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/phone-support-call-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/phone-support-call-screen-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ Name and length stay on top, Mute, Hold, Pass on and End at the bottom in reach 
 
 ## The same job elsewhere
 
-- watch: Name and likely reason, answer or pass on. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/)
+- watch: Name and likely reason, answer or pass on. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/)
 - voice: A short whisper before the call connects: "Elena Rossi, parcel five days late".
 - phone: For people on the road: the same column, with the controls at the thumb.
 
 ## Also consider
 
-- [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/three-pane-agent-workspace.md): Queue, conversation and order side by side; an exchange or refund goes out with the reply.
-- [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
-- [Front desk check-in list](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/front-desk.md) in Appointment booking pages: A large list of who comes next, with Here, Form and Paid as buttons in each row.
-- [Customer context panel](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
-- Alternative to [Voice call screen](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/voice-call-screen.md) in Voice and video calls: One name, the time, six round buttons and a red one to hang up.
+- [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/three-pane-agent-workspace.md): Queue, conversation and order side by side; an exchange or refund goes out with the reply.
+- [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
+- [Front desk check-in list](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/front-desk.md) in Appointment booking pages: A large list of who comes next, with Here, Form and Paid as buttons in each row.
+- [Customer context panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
+- Alternative to [Voice call screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/voice-call-screen.md) in Voice and video calls: One name, the time, six round buttons and a red one to hang up.
 
 ## Tested by agents, not by people
 

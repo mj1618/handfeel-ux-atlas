@@ -3,7 +3,7 @@
 
 Before it runs, it shows which records will go, which will not, and why.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Actions with rules that depend on the state of each record: ship, invoice, pay, refund, archive.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No surprise afterwards: the exceptions are named before; No need to untick the wrong ones by hand, and one more can be left out in the same place; Small gaps, such as a missing postcode, are filled on the spot; What is left over stays selected as a to-do list
 - Costs: One more step whenever the selection is mixed; Every action needs a list of rules with wording; Must be recalculated on every tick
 - Seen in: Workday, Zendesk
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/some-cannot.html (add `?state=before`, `?state=none-can`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/previews/some-cannot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/previews/some-cannot-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/some-cannot.html (add `?state=before`, `?state=none-can`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/some-cannot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/some-cannot-phone.jpg)
 
 ## Anatomy
 
@@ -86,13 +86,13 @@ The dialog is a sheet. The left-out list comes first, because it is the news; th
 
 ## Also consider
 
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md): Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- [Batch run (choose the job first)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/pick-the-action-first.md): Choose a job and get only the records that are ready for it, already ticked.
-- [Disabled button with reason](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
-- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- Alternative to [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- Alternative to [Toolbar that turns into bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/turns-into-bulk-actions.md) in Toolbars over tables and lists: Tick a row and the search row becomes a dark bar with the count and the actions.
-- Alternative to [Batch bill payment](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md): Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [Batch run (choose the job first)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/pick-the-action-first.md): Choose a job and get only the records that are ready for it, already ticked.
+- [Disabled button with reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- Alternative to [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- Alternative to [Toolbar that turns into bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/turns-into-bulk-actions.md) in Toolbars over tables and lists: Tick a row and the search row becomes a dark bar with the count and the actions.
+- Alternative to [Batch bill payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Cannot be closed: names the deadline and stays on every page until it is solved.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/banners.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
 Rebuild it with the product's own components. 
 
 - Best for: Failed payments, missing papers, an address to confirm, access that runs out.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody can say they were not told; The solution is one press away from any page; Says what stops and when, so there is no surprise
 - Costs: Always in the way until solved; Annoys people who are not able to solve it
 - Seen in: Shopify, Atlassian
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/must-act.html (add `?state=last-day`, `?state=paused`, `?state=paid`, `?state=not-owner`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/previews/must-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/previews/must-act-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/must-act.html (add `?state=last-day`, `?state=paused`, `?state=paid`, `?state=not-owner`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/previews/must-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/previews/must-act-phone.jpg)
 
 ## Anatomy
 
@@ -76,20 +76,20 @@ Text wraps, the button fills the width below it. Once it has scrolled away, a 56
 ## The same job elsewhere
 
 - phone: The same line inside the app, with a system notification on the day before and on the day itself.
-- desktop: A dialog at sign-in, only once everything is blocked. See [Dialogs](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
+- desktop: A dialog at sign-in, only once everything is blocked. See [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md): Let someone finish one short job without leaving the page.
 - watch: A notification with "Remind me tonight" and "Open on phone", because paying needs a bigger screen.
 - tv: A full-screen card with a code to scan, so that it is solved on a phone.
-- Equivalent to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
+- Equivalent to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
 
 ## Also consider
 
-- [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
-- [Failed payment recovery](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
-- [Limit warning in context](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
-- [Dialogs](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
-- [Actionable notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
-- Alternative to [Trial bar](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-bar.md) in Trial status and trial end: A line across the top says how many days are left, with a button to choose a plan.
-- Alternative to [Updated terms prompt](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
+- [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
+- [Failed payment recovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
+- [Limit warning in context](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
+- [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md): Let someone finish one short job without leaving the page.
+- [Actionable notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
+- Alternative to [Trial bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-bar.md) in Trial status and trial end: A line across the top says how many days are left, with a button to choose a plan.
+- Alternative to [Updated terms prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
 
 ## Tested by agents, not by people
 

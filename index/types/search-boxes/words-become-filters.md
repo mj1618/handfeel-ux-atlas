@@ -3,7 +3,7 @@
 
 Type status:unpaid and it turns into a filter chip inside the search field.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Staff who search the same records all day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Several conditions in one line, without the mouse; The whole search can be copied and sent; Suggestions show what can be asked
 - Costs: Names of filters have to be learned before the exact questions work; Slow to type on a phone; Every mistake needs its own explanation
 - Seen in: GitHub, Slack
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/words-become-filters.html (add `?state=typing`, `?state=empty`, `?state=invalid`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/words-become-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/words-become-filters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/words-become-filters.html (add `?state=typing`, `?state=empty`, `?state=invalid`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/words-become-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/words-become-filters-phone.jpg)
 
 ## Anatomy
 
@@ -81,19 +81,19 @@ The same field, one to three lines high. Suggestions are 44 px rows as wide as t
 
 ## The same job elsewhere
 
-- phone: Pick a filter from a list, then its value; no syntax. See [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
-- terminal: Queries over logs, with time as one more condition. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
-- voice: "Unpaid orders over 200 dollars since the first", read back as conditions. See [Natural-language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
+- phone: Pick a filter from a list, then its value; no syntax. See [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
+- terminal: Queries over logs, with time as one more condition. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/log-histogram-time-hop/)
+- voice: "Unpaid orders over 200 dollars since the first", read back as conditions. See [Natural-language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
 
 ## Also consider
 
-- [Query language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/typed-query.md) in Filters: Type field:value in one line, with suggestions and errors at the exact word.
-- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
-- [Natural-language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
-- [Live list filter](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
-- Alternative to [Multi-select with chips](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
-- Alternative to [Scoped search](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/choose-where-to-look.md): Choose where to look, such as Orders or Items, right in the search field.
-- Alternative to [Advanced search form](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/advanced-search-form.md): A form with one field per fact: words, number, customer, date, amount.
+- [Query language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/typed-query.md) in Filters: Type field:value in one line, with suggestions and errors at the exact word.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Natural-language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
+- [Live list filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
+- Alternative to [Multi-select with chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
+- Alternative to [Scoped search](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/choose-where-to-look.md): Choose where to look, such as Orders or Items, right in the search field.
+- Alternative to [Advanced search form](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/advanced-search-form.md): A form with one field per fact: words, number, customer, date, amount.
 
 ## Tested by agents, not by people
 

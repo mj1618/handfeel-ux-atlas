@@ -3,7 +3,7 @@
 
 One list down, another across, and a number or tick where they cross. Both headings stay in view.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stock per shop, roles and rights, plans and features, people and skills, courses and dates: two lists of up to about 200 by 30
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every pair is one glance away, and gaps show themselves; Can be read both ways: one product in all shops, one shop with all products; Headings stay, so nobody counts columns
 - Costs: One value per cell; a second one makes it hard to read; More than about 30 columns no longer fit any screen; On a phone the headings stand upright and five columns fit
 - Seen in: Business Central items by location, NetSuite grid matrix, GitLab table of roles and permissions
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/matrix-table.html (add `?state=ticks`, `?state=gaps`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/matrix-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/matrix-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/matrix-table.html (add `?state=ticks`, `?state=gaps`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/matrix-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/matrix-table-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ Still a matrix. Shop names stand upright, columns are 46 px wide, the product na
 
 ## The same job elsewhere
 
-- phone: Choose one shop at the top and read a plain list of products. See [Column picker table](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
+- phone: Choose one shop at the top and read a plain list of products. See [Column picker table](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
 - tablet: The same matrix; two fingers scroll both ways while the headings stay.
 - voice: “Which shops have no linen shirts?” answers with names, not with a table.
 
 ## Also consider
 
-- [Permission matrix](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
-- [Pivot table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
-- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
+- [Pivot table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.

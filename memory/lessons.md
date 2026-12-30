@@ -8,7 +8,7 @@
 **Agents**
 - Two testers in one type at the same time happened because new options were started before the first test was over. Look who is still working on a type before you give it to somebody.
 - An added option does not need the whole type tested again: the goals already in `review.json`, on the new option and its two closest neighbours.
-- Ask researchers for "surprising patterns" and you get a library without buttons. Plan the ordinary pieces first.
+- Ask researchers for "surprising patterns" and you get an atlas without buttons. Plan the ordinary pieces first.
 - Agents misread limits as targets: "at most 6 lines" in the spec left 43 options without a reason to choose them.
 - Options that look alike confuse a fresh agent. A search for such pairs found 88. After a wave, look for new ones and add a line on when to take which.
 - Test the way in from time to time: give a fresh agent only the address of the repo or the site and one UI task.

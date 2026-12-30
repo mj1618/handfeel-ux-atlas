@@ -3,7 +3,7 @@
 
 A notification two minutes before: join, or tell the others you are late.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who are in another window or on the way when the meeting starts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Reaches people outside the app; Telling the others takes two presses and no typing
 - Costs: Needs the permission of the browser or system; System notifications allow only two buttons
 - Seen in: Google Calendar
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/notification-with-join.html (add `?state=running-late`, `?state=late-sent`, `?state=started`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/notification-with-join.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/notification-with-join-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/notification-with-join.html (add `?state=running-late`, `?state=late-sent`, `?state=started`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/notification-with-join.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/notification-with-join-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The notification of the system with Join and Running late. In the app the card s
 
 ## Also consider
 
-- [Meeting starting soon bar](https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up/meeting-bar-in-the-app.md): A bar across the app shortly before the start, with one button: Join.
-- [Actionable notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
-- [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-library/index/types/reminders.md): Tell someone about a thing again when they can act on it.
+- [Meeting starting soon bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/meeting-bar-in-the-app.md): A bar across the app shortly before the start, with one button: Join.
+- [Actionable notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
+- [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md): Tell someone about a thing again when they can act on it.

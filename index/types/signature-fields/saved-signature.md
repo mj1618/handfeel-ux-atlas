@@ -3,7 +3,7 @@
 
 Your signature from last time is already there. One press signs.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Managers, doctors, inspectors and buyers who sign every day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press; Every document carries the same signature; A good moment to draw it properly, once
 - Costs: Whoever is signed in can sign: check who it is; Too easy to sign without reading; One more thing to manage and delete
 - Seen in: Apple Preview, DocuSign, Zoho Sign
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/saved-signature.html (add `?state=choose`, `?state=first-time`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/saved-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/saved-signature-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/signature-fields/saved-signature.html (add `?state=choose`, `?state=first-time`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/signature-fields/previews/saved-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/signature-fields/previews/saved-signature-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ The same. In the list the date stands under the signature. The button fills the 
 
 ## Also consider
 
-- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.
-- [Draw your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-signature.md): An empty box with a line. Sign on it with a finger, pen or mouse.
-- Alternative to [Upload a picture of your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/upload-signature.md): Photograph your signature on paper. The paper disappears and only the ink stays.
+- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.
+- [Draw your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-signature.md): An empty box with a line. Sign on it with a finger, pen or mouse.
+- Alternative to [Upload a picture of your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/upload-signature.md): Photograph your signature on paper. The paper disappears and only the ink stays.

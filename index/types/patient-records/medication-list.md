@@ -3,7 +3,7 @@
 
 One row per medicine: dose, how to take it, why, since when and from whom.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-records.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prescribing, reviewing and checking medicines at a visit or in a pharmacy
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows clashes and duplicates in one look; Stopped medicines and reasons are kept; Timeline shows what changed before a problem began
 - Costs: Rows say little about when to take what; Needs drug data for the warnings
 - Seen in: OpenMRS, Open Dental
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/medication-list.html (add `?state=stopped`, `?state=timeline`, `?state=empty`, `?state=allergy`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/medication-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/medication-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/medication-list.html (add `?state=stopped`, `?state=timeline`, `?state=empty`, `?state=allergy`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/medication-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/medication-list-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ Each row becomes a card: name and strength, how and why, since. The menu opens f
 
 ## The same job elsewhere
 
-- phone: The patient’s version, by time of day. See [Medicines by time of day](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/medicines-by-time.md): Today in order: morning, evening, bedtime. Press Taken for each.
+- phone: The patient’s version, by time of day. See [Medicines by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medicines-by-time.md): Today in order: morning, evening, bedtime. Press Taken for each.
 - tablet: Same table at the bedside, with a scan of the pack to find the row.
 - watch: A reminder with the name, the dose and Taken.
 
 ## Also consider
 
-- [Medicines by time of day](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/medicines-by-time.md): Today in order: morning, evening, bedtime. Press Taken for each.
-- [Health summary by topic](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/record-by-topic.md) in Health record and test result pages: Allergies on top, then a block each for medicines, conditions, results and more.
-- [Approve repeat prescriptions in a batch](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/approve-repeats.md) in Patient registration and requests: Requests within your limits go in one press. The others say why they need a look.
+- [Medicines by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medicines-by-time.md): Today in order: morning, evening, bedtime. Press Taken for each.
+- [Health summary by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/record-by-topic.md) in Health record and test result pages: Allergies on top, then a block each for medicines, conditions, results and more.
+- [Approve repeat prescriptions in a batch](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/approve-repeats.md) in Patient registration and requests: Requests within your limits go in one press. The others say why they need a look.

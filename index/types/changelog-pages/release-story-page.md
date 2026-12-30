@@ -3,7 +3,7 @@
 
 One big release gets its own page: why it changed, pictures, and parts you can try.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: One or two large releases a year that change how people work
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People understand why, not only what; Trying a thing on the page beats reading about it; One link for mail, sales and support; Small changes are still listed in full at the end; Fixes to this release are one press from the title
 - Costs: Days of work for each release; Reads like advertising if the reasons are thin; Tasks and deadlines come late on a long page, so they need a button at the top; No help with an older change, or with what happened between two big releases
 - Seen in: Shopify Editions, Notion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/release-story-page.html (add `?state=what-to-do`, `?state=everything-else`, `?state=earlier-release`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/previews/release-story-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/previews/release-story-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/changelog-pages/release-story-page.html (add `?state=what-to-do`, `?state=everything-else`, `?state=earlier-release`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/changelog-pages/previews/release-story-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/changelog-pages/previews/release-story-page-phone.jpg)
 
 ## Anatomy
 
@@ -83,15 +83,15 @@ Text first, picture under it. The part links scroll sideways and follow what you
 
 - phone: Three to five cards to swipe through on the first start after the update, with Skip on each.
 - tablet: Same page. Text beside the picture in landscape, above it in portrait.
-- tv: One part fills the screen, a row underneath moves to the next. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: One part fills the screen, a row underneath moves to the next. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 
 ## Also consider
 
-- [Changelog stream by date](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
-- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
-- [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
-- [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
-- Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
+- [Changelog stream by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
+- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
+- [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
+- Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
 
 ## Tested by agents, not by people
 

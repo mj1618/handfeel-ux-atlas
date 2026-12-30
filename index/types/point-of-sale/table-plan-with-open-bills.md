@@ -3,7 +3,7 @@
 
 Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Restaurants, bars and cafes with table service, where a bill stays open for an hour.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows at a glance who waits and who owes; Many bills open at once without mixing them up; Moving, joining and splitting are part of it
 - Costs: The plan has to match the room; Two more presses before the first item; More stages to learn: seated, ordered, sent, billed, paid
 - Seen in: Toast POS, Square for Restaurants, Odoo Point of Sale
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/table-plan-with-open-bills.html (add `?state=add-items`, `?state=free-table`, `?state=split`, `?state=move`, `?state=list`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/table-plan-with-open-bills.html (add `?state=add-items`, `?state=free-table`, `?state=split`, `?state=move`, `?state=list`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills-phone.jpg)
 
 ## Anatomy
 
@@ -89,9 +89,9 @@ The list replaces the plan, with tables that wait on top. A table opens over the
 
 ## Also consider
 
-- [Product tiles with cart](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
-- [Live order board](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/live-order-board.md) in Orders and dispatch: Orders move across four columns as the team packs them, live on every screen.
-- [Payment screen with change](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
+- [Product tiles with cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
+- [Live order board](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/live-order-board.md) in Orders and dispatch: Orders move across four columns as the team packs them, live on every screen.
+- [Payment screen with change](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
 
 ## Tested by agents, not by people
 

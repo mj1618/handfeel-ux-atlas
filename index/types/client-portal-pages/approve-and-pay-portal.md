@@ -3,7 +3,7 @@
 
 Open quotes and invoices with their lines, total and button on one page.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Trades, cleaners, repair and other service firms: a quote, a yes, an invoice.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Approve and pay without opening a PDF; The whole price is in view: agreed, extras, paid, still to pay; Fewest presses for the firm to get its money
 - Costs: Says little about the work: one line, and the steps are a page away; Other requests are pushed to the side; Three or more open documents make a long page
 - Seen in: Jobber, YourTradebase
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/approve-and-pay-portal.html (add `?state=payment-failed`, `?state=all-paid`, `?state=new-project`, `?state=staff-view`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/previews/approve-and-pay-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/previews/approve-and-pay-portal-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/approve-and-pay-portal.html (add `?state=payment-failed`, `?state=all-paid`, `?state=new-project`, `?state=staff-view`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/previews/approve-and-pay-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/client-portal-pages/previews/approve-and-pay-portal-phone.jpg)
 
 ## Anatomy
 
@@ -81,22 +81,22 @@ The two figures stand side by side, then the boxes, the table as cards, and the 
 
 ## The same job elsewhere
 
-- phone: The wallet of the phone pays, and the face or finger confirms. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/)
+- phone: The wallet of the phone pays, and the face or finger confirms. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-atlas/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/single-line-card-field/)
 - email: Quote or invoice with its total and one button that opens this box. Approving never happens in the email itself.
-- kiosk: At the counter: the open sum on the terminal, the client taps a card. See [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale.md): Ring up a sale for the person at the counter, take the money, and close the cash drawer.
+- kiosk: At the counter: the open sum on the terminal, the client taps a card. See [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md): Ring up a sale for the person at the counter, take the money, and close the cash drawer.
 - watch: "Invoice of $8,400 due Friday", with a reminder. No approval on the wrist.
 
 ## Also consider
 
-- [Pay an invoice online](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages.md): Let a customer see what they owe, trust it, and pay it from a link.
-- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
-- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
-- [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
-- [Next step first](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
-- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
-- Alternative to [Quote with e-signature](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
-- Alternative to [Statement with several invoices](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
-- Alternative to [Forward to the person who pays](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/approve-then-pay.md) in Pay an invoice online: Check the invoice, add a note, and send it to a colleague who pays.
+- [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md): Let a customer see what they owe, trust it, and pay it from a link.
+- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
+- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
+- [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
+- [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
+- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
+- Alternative to [Quote with e-signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
+- Alternative to [Statement with several invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
+- Alternative to [Forward to the person who pays](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/approve-then-pay.md) in Pay an invoice online: Check the invoice, add a note, and send it to a colleague who pays.
 
 ## Tested by agents, not by people
 

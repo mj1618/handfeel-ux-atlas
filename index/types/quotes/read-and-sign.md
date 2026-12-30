@@ -3,7 +3,7 @@
 
 One page with the work and the price, and a box beside it to type or draw a signature.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 - Best for: Any offer with one price: trades, agencies, consultants, B2B orders.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn: read, then sign; Total, end date and button stay in view; The signed page is the record
 - Costs: Only yes, no or a question; "Too expensive" often ends in silence; A change means a new quote
 - Seen in: Jobber, Xero, Qwilr
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/read-and-sign.html (add `?state=signing`, `?state=signed`, `?state=second-signer`, `?state=changed`, `?state=expired`, `?state=forwarded`, `?state=declined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/read-and-sign.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/read-and-sign-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/read-and-sign.html (add `?state=signing`, `?state=signed`, `?state=second-signer`, `?state=changed`, `?state=expired`, `?state=forwarded`, `?state=declined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/read-and-sign.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/read-and-sign-phone.jpg)
 
 ## Anatomy
 
@@ -89,15 +89,15 @@ One column, with the place to sign after the terms. Total and "Accept and sign" 
 - email: Total, end date and one button that opens the page. Never accept from the email itself, because mail scanners press links.
 - watch: For the seller: "Sarah signed, $17,094", with Call.
 - voice: Reads the total and the end date and sends the link. Signing stays on a screen.
-- Equivalent to [Services with prices](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/services-with-prices.md) in Services sections and pages: Each service with what is in it, what is not and its price; add some and see the total.
+- Equivalent to [Services with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/services-with-prices.md) in Services sections and pages: Each service with what is in it, what is not and its price; add some and see the total.
 
 ## Also consider
 
-- [Guided contract signing](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/guided-contract-signing.md): Next takes you through a contract, from one place to initial or sign to the following one.
-- [Quote with change requests](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/ask-for-a-change.md): Say on each line what should differ. The next version shows only what changed.
-- [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
-- Alternative to [Invoice PDF](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
-- Alternative to [Draw your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-signature.md) in Signature fields: An empty box with a line. Sign on it with a finger, pen or mouse.
+- [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md): Next takes you through a contract, from one place to initial or sign to the following one.
+- [Quote with change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/ask-for-a-change.md): Say on each line what should differ. The next version shows only what changed.
+- [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
+- Alternative to [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- Alternative to [Draw your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-signature.md) in Signature fields: An empty box with a line. Sign on it with a finger, pen or mouse.
 
 ## Tested by agents, not by people
 

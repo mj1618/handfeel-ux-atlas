@@ -3,7 +3,7 @@
 
 After Continue, the corrected address stands beside yours, with the changes marked.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Parcels, invoices and official letters, where a wrong address costs money
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Catches mistakes before anything is sent; The person decides, and sees exactly what would change; Works after any way of entering an address
 - Costs: One more step for people whose address was right; The service is wrong about new buildings; Two similar addresses are tiring to compare without marks
 - Seen in: Google Address Validation, Adobe Commerce checkout, Smarty
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/suggested-correction.html (add `?state=form`, `?state=missing-flat`, `?state=not-found`, `?state=checker-down`, `?state=corrected`, `?state=kept`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/suggested-correction.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/suggested-correction-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/address-fields/suggested-correction.html (add `?state=form`, `?state=missing-flat`, `?state=not-found`, `?state=checker-down`, `?state=corrected`, `?state=kept`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/address-fields/previews/suggested-correction.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/address-fields/previews/suggested-correction-phone.jpg)
 
 ## Anatomy
 
@@ -84,11 +84,11 @@ The cards stack, suggestion first, each with its button at full width. Both fit 
 
 ## Also consider
 
-- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
-- [Partial submit with held rows](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
-- [Address autocomplete](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
-- Alternative to [Billing details form](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/billing-details.md) in Billing, payment methods and cancelling: Company, tax number, address and billing emails, with the next invoice beside them.
-- Alternative to [Suggested values to accept](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/suggestions-to-accept.md) in Paste text and fill the form: New values appear under each field. Nothing changes until you press Accept.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
+- [Partial submit with held rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
+- [Address autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
+- Alternative to [Billing details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/billing-details.md) in Billing, payment methods and cancelling: Company, tax number, address and billing emails, with the next invoice beside them.
+- Alternative to [Suggested values to accept](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/suggestions-to-accept.md) in Paste text and fill the form: New values appear under each field. Nothing changes until you press Accept.
 
 ## Tested by agents, not by people
 

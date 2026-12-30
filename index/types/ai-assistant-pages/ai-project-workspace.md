@@ -3,7 +3,7 @@
 
 One page holds the files, instructions and chats of one project.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Weeks of work on the same material, alone or with a few others
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Short questions are enough: the files and wishes are already there; Everybody in the project gets answers from the same sources; You see which files an answer came from while you read it
 - Costs: Somebody has to set it up and keep the files current; Old instructions work on quietly after everybody has forgotten them; A third level: project, chat, message
 - Seen in: Claude (projects), ChatGPT (projects)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/ai-project-workspace.html (add `?state=chat-open`, `?state=answering`, `?state=new`, `?state=shared`, `?state=limit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/previews/ai-project-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/previews/ai-project-workspace-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/ai-project-workspace.html (add `?state=chat-open`, `?state=answering`, `?state=new`, `?state=shared`, `?state=limit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/ai-project-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/ai-project-workspace-phone.jpg)
 
 ## Anatomy
 
@@ -85,18 +85,18 @@ One column. The side column becomes one row under the box, "14 files and instruc
 ## The same job elsewhere
 
 - phone: Best at taking things in: photograph a page or share a file straight into a project, and ask later at the desk.
-- tablet: Notes written by hand in a meeting go into the project, with your words and the added ones kept apart. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/)
+- tablet: Notes written by hand in a meeting go into the project, with your words and the added ones kept apart. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ink-authorship-notes/)
 - terminal: The folder is the project: a text file in it holds the instructions, and every session started there reads it.
 
 ## Also consider
 
-- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
-- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-document-canvas.md): The text it writes opens beside the chat, and you can edit it there yourself.
-- [File managers](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
-- [Team wiki pages](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
-- Alternative to [Prompt home with templates](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/prompt-home-with-templates.md): A start page with one large question box and ready-made examples to fill in.
-- Alternative to [Prompt with attached context](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/choose-what-it-reads.md) in Prompt boxes: Type @ to add customers, reports or files to the question, and see how much still fits.
-- Alternative to [Chat with your documents](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/chat-with-your-documents.md) in AI product pages: Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
+- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
+- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-document-canvas.md): The text it writes opens beside the chat, and you can edit it there yourself.
+- [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
+- [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+- Alternative to [Prompt home with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/prompt-home-with-templates.md): A start page with one large question box and ready-made examples to fill in.
+- Alternative to [Prompt with attached context](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/choose-what-it-reads.md) in Prompt boxes: Type @ to add customers, reports or files to the question, and see how much still fits.
+- Alternative to [Chat with your documents](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/chat-with-your-documents.md) in AI product pages: Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
 
 ## Tested by agents, not by people
 

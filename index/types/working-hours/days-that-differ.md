@@ -3,7 +3,7 @@
 
 A list of single days that differ from the week, with the visits already booked on them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/working-hours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: Public holidays, training, closing early, and one person being away.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The normal week stays as it is and comes back by itself; Public holidays are offered before anybody forgets them; Visits on a closed day are dealt with in the same step
 - Costs: A second place for hours, which people must know about; Needs a list of public holidays for each region; Hours that change every week do not fit
 - Seen in: Google Business Profile, Cal.com, Calendly, Fresha, Zendesk
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/days-that-differ.html (add `?state=add`, `?state=bookings-inside`, `?state=all-decided`, `?state=none-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/days-that-differ.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/days-that-differ-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/days-that-differ.html (add `?state=add`, `?state=bookings-inside`, `?state=all-decided`, `?state=none-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/days-that-differ.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/days-that-differ-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ Each day becomes a block: date, reason, hours, usual hours, with the menu at the
 
 - phone: A notification two weeks before a public holiday with Close and Open as usual as its actions.
 - watch: "Close for the rest of today?" with one button, and the number of visits it leaves.
-- voice: "Close on Australia Day" is answered with the visits booked and the question what to do. See [Settings on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/settings-pages-on-home/component.json): Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/settings-pages-on-home/)
+- voice: "Close on Australia Day" is answered with the visits booked and the question what to do. See [Settings on a smart display](https://mj1618.github.io/handfeel-ux-atlas/components/home/settings-pages-on-home/component.json): Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/settings-pages-on-home/)
 - kiosk: The door screen shows the special hours of today and of the next day that differs.
 
 ## Also consider
 
-- [Weekly hours form](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
-- [Team shifts table](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/shifts-by-person.md): People down, days across: press a cell to change a shift, for one day or every week.
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- Alternative to [All-day row, now line and closed hours](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/all-day-row-and-now-line.md) in Calendar toolbar, mini calendar and events: Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.
+- [Weekly hours form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
+- [Team shifts table](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/shifts-by-person.md): People down, days across: press a cell to change a shift, for one day or every week.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- Alternative to [All-day row, now line and closed hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/all-day-row-and-now-line.md) in Calendar toolbar, mini calendar and events: Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.
 
 ## Tested by agents, not by people
 

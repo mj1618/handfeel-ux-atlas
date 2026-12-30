@@ -3,7 +3,7 @@
 
 Shows how many days each medicine lasts, ticks what runs out, and orders it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patients with long-term medicines, in a clinic or pharmacy app
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Mostly one press; People order in time, not too early; The reason stands beside what cannot be ordered
 - Costs: The count is a guess until somebody corrects it; Needs a link to the pharmacy
 - Seen in: NHS App
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/repeat-prescription.html (add `?state=nothing-due`, `?state=sent`, `?state=one-refused`, `?state=ready`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/repeat-prescription.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/repeat-prescription-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/repeat-prescription.html (add `?state=nothing-due`, `?state=sent`, `?state=one-refused`, `?state=ready`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/repeat-prescription.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/repeat-prescription-phone.jpg)
 
 ## Anatomy
 
@@ -73,10 +73,10 @@ Made for it. The foot stays above the thumb with a full-width button.
 
 - phone: This is the phone form, opened from a reminder.
 - watch: “Perindopril: 6 days left. Order?” with one button.
-- desktop: The doctor’s side. See [Approve repeat prescriptions in a batch](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/approve-repeats.md): Requests within your limits go in one press. The others say why they need a look.
+- desktop: The doctor’s side. See [Approve repeat prescriptions in a batch](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/approve-repeats.md): Requests within your limits go in one press. The others say why they need a look.
 
 ## Also consider
 
-- [Approve repeat prescriptions in a batch](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/approve-repeats.md): Requests within your limits go in one press. The others say why they need a look.
-- [Medicines by time of day](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/medicines-by-time.md) in Patient records and visit notes: Today in order: morning, evening, bedtime. Press Taken for each.
-- [Order history pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
+- [Approve repeat prescriptions in a batch](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/approve-repeats.md): Requests within your limits go in one press. The others say why they need a look.
+- [Medicines by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medicines-by-time.md) in Patient records and visit notes: Today in order: morning, evening, bedtime. Press Taken for each.
+- [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.

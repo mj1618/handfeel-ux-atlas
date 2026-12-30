@@ -3,7 +3,7 @@
 
 Choose the category first. It decides which details the next steps ask for.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Marketplaces and shops with rules per category: sizes for shoes, energy labels for lamps.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Asks only what this category needs; Fees and what you earn are clear before listing; A last page shows everything together
 - Costs: Slow for the tenth product; A wrong category at the start changes what is asked; Needs a list of categories with fields that somebody keeps
 - Seen in: Walmart Marketplace, Cart.com
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/category-first-steps.html (add `?state=required-details`, `?state=missing-details`, `?state=price-and-fees`, `?state=check`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/category-first-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/category-first-steps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/category-first-steps.html (add `?state=required-details`, `?state=missing-details`, `?state=price-and-fees`, `?state=check`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/category-first-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/category-first-steps-phone.jpg)
 
 ## Anatomy
 
@@ -75,17 +75,17 @@ One step per screen, "Step 2 of 5" with a bar on top, and Back and Next fixed at
 ## The same job elsewhere
 
 - phone: One step per screen with a fixed Next.
-- desktop: The general pattern for steps. See [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- desktop: The general pattern for steps. See [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - voice: One question at a time, and "skip" goes to the next.
 - kiosk: Drop-off at a second-hand shop: category, condition, price.
 
 ## Also consider
 
-- [Two-column product editor](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
-- [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
-- Alternative to [Product from photo](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/photo-first.md): Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
+- [Two-column product editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
+- [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
+- Alternative to [Product from photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/photo-first.md): Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
 
 ## Tested by agents, not by people
 

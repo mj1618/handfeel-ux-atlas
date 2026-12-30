@@ -3,17 +3,17 @@
 
 Lists what you started and never finished, and what each thing still needs.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Recent lists show what was opened and task lists show what has a date. A quote written and never sent is in neither, and its writer thinks it went out. Existing pages keep one kind: Asana shows comments that were not sent, Slack keeps unsent messages under Drafts & sent, Moonpig shows card designs, Singpass shows app drafts. We found none that gathers all kinds and names the missing step. It fails if every abandoned try is listed, so old ones fold away.
+A new idea of this atlas, not seen in a product yet. Recent lists show what was opened and task lists show what has a date. A quote written and never sent is in neither, and its writer thinks it went out. Existing pages keep one kind: Asana shows comments that were not sent, Slack keeps unsent messages under Drafts & sent, Moonpig shows card designs, Singpass shows app drafts. We found none that gathers all kinds and names the missing step. It fails if every abandoned try is listed, so old ones fold away.
 
 - Best for: Products where people write quotes, replies, bookings, claims or listings that only count once they are sent or published
 - Avoid when: Everything saves at once and nothing has a finished state, or work comes as tasks with dates
 - Gains: Shows the quote that never went out, which has no due date and which people believe was sent; The button names the missing step and opens at that field: one press, where a recent list took two and a task page three; Fills itself: nobody has to write a task
 - Costs: Every module must say when a thing is finished and which field is missing; What is late or due is one line, as on Recent and starred; On a phone the recent things are below the whole list; Turns into a list of reproaches if old and trivial drafts are not folded away
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/unfinished-work-home.html (add `?state=many`, `?state=part-failed`, `?state=nothing-left`, `?state=first-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/unfinished-work-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/unfinished-work-home-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/unfinished-work-home.html (add `?state=many`, `?state=part-failed`, `?state=nothing-left`, `?state=first-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/unfinished-work-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/unfinished-work-home-phone.jpg)
 
 ## Anatomy
 
@@ -92,15 +92,15 @@ The same list. Each row is a block: name, what is left, who waits, when you stop
 
 - phone: The same list with wide buttons. A thing promised for today may also send one notification with the missing step in it.
 - watch: One line only: "Quote for Harbour Dental Group was not sent", with Remind me at my desk. Nothing is filled in on the wrist.
-- desktop: While you are still on the way: a bar on every page that leads back to the one form you just left. See [Return to draft bar](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/return-to-draft-bar.md) in Breadcrumbs and page contents: Leave a half-filled form to fix something, and a bar takes you back to it.
+- desktop: While you are still on the way: a bar on every page that leads back to the one form you just left. See [Return to draft bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/return-to-draft-bar.md) in Breadcrumbs and page contents: Leave a half-filled form to fix something, and a bar takes you back to it.
 
 ## Also consider
 
-- [Recent and starred](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/recent-and-starred.md): Shows the last thing you had open, then what you starred, then everything recent.
-- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md): Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- [Return to draft bar](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/return-to-draft-bar.md) in Breadcrumbs and page contents: Leave a half-filled form to fix something, and a bar takes you back to it.
-- [Save as draft, required to send](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/save-now-send-later.md) in Validation and errors: Save works with gaps. Fields tagged Needed to send only hold back Send.
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- [Recent and starred](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/recent-and-starred.md): Shows the last thing you had open, then what you starred, then everything recent.
+- [My work today](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/my-work-today.md): Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- [Return to draft bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/return-to-draft-bar.md) in Breadcrumbs and page contents: Leave a half-filled form to fix something, and a bar takes you back to it.
+- [Save as draft, required to send](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/save-now-send-later.md) in Validation and errors: Save works with gaps. Fields tagged Needed to send only hold back Send.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
 
 ## Tested by agents, not by people
 

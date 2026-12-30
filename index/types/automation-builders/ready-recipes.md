@@ -3,7 +3,7 @@
 
 Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: First automations, small teams, and products where most customers need the same ten to thirty.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: On in under a minute, without learning a builder; The gallery shows people what can be automated; Little can go wrong: order and logic are fixed
 - Costs: Somebody has to write and maintain good templates; Special cases do not fit and need another builder; Many templates that look alike are hard to choose from
 - Seen in: Shopify Flow, Klaviyo, Jira, Notion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/ready-recipes.html (add `?state=fill-in`, `?state=turned-on`, `?state=not-connected`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/previews/ready-recipes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/previews/ready-recipes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/ready-recipes.html (add `?state=fill-in`, `?state=turned-on`, `?state=not-connected`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/ready-recipes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/ready-recipes-phone.jpg)
 
 ## Anatomy
 
@@ -87,12 +87,12 @@ One card per row. In a template the email stands below the sentence, and Turn on
 
 ## Also consider
 
-- [Vertical step builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/steps-downwards.md): Steps in one line from top to bottom; press a plus to add one, press a step to change it.
-- [AI automation builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/describe-and-check.md): Write what should happen in your own words, then answer questions about the drafted steps.
-- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
-- [Template preview and use](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
-- Alternative to [Integration directory](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
-- Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
+- [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md): Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- [AI automation builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/describe-and-check.md): Write what should happen in your own words, then answer questions about the drafted steps.
+- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
+- [Template preview and use](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
+- Alternative to [Integration directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
+- Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
 
 ## Tested by agents, not by people
 

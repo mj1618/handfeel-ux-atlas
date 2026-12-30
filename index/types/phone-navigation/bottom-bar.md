@@ -3,7 +3,7 @@
 
 Three to five main places in a fixed bar at the bottom, always in view.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md
 Rebuild it with the product's own components. 
 
 - Best for: Apps people open many times a day and that have three to five main places.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every main place is one press away and near the thumb; You always see where you are and what is new; Each place keeps its page and scroll position
 - Costs: Holds five places at most; the rest need a home inside them; Takes 56 px of every screen, plus the phone's safe area; Less used pages are harder to find: here payouts sit behind the initials
 - Seen in: iOS apps with a system tab bar, Flowbite, the bottom navigation examples
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/bottom-bar.html (add `?state=deep-page`, `?state=typing`, `?state=many-new`, `?state=long-words`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/previews/bottom-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/previews/bottom-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-navigation/bottom-bar.html (add `?state=deep-page`, `?state=typing`, `?state=many-new`, `?state=long-words`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-navigation/previews/bottom-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-navigation/previews/bottom-bar-phone.jpg)
 
 ## Anatomy
 
@@ -79,21 +79,21 @@ This is the phone form. Sideways, the words move beside the icons and the bar is
 
 ## The same job elsewhere
 
-- tablet: A list of all places at the side; the bar goes away. See [Grouped sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
-- desktop: The same places in a sidebar, with room for the less used ones. See [Sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
-- phone: One button that is held and slid to a recent place, for expert one-handed use. See [Hold-and-Slide Thumb Button](https://mj1618.github.io/handfeel-ux-library/components/phone/thumb-hold-tab-dock/component.json): Hold one button at the bottom of the screen, slide out to a recent tab or page action, and let go to jump there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/thumb-hold-tab-dock/)
+- tablet: A list of all places at the side; the bar goes away. See [Grouped sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
+- desktop: The same places in a sidebar, with room for the less used ones. See [Sidebar layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
+- phone: One button that is held and slid to a recent place, for expert one-handed use. See [Hold-and-Slide Thumb Button](https://mj1618.github.io/handfeel-ux-atlas/components/phone/thumb-hold-tab-dock/component.json): Hold one button at the bottom of the screen, slide out to a recent tab or page action, and let go to jump there. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/thumb-hold-tab-dock/)
 - watch: A vertical list, or pages turned with the crown. No bar: there is no room.
 - tv: A row of words at the top, moved through with left and right.
 - car: At most four large places at the side, words always shown.
-- Equivalent to [Simple navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
-- Equivalent to [Top navigation layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/top-bar-only.md) in App shells: Up to five links on top, the page in a centred column below.
-- Equivalent to [Three-column social layout](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/three-column-social-layout.md) in Feed pages: Groups at the left, the feed in the middle, events and people at the right.
+- Equivalent to [Simple navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
+- Equivalent to [Top navigation layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/top-bar-only.md) in App shells: Up to five links on top, the page in a centred column below.
+- Equivalent to [Three-column social layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/three-column-social-layout.md) in Feed pages: Groups at the left, the feed in the middle, events and people at the right.
 
 ## Also consider
 
-- [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bar-with-more.md): Four places in the bar, the rest in a sheet under More. You choose which four.
-- [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md): A Menu button opens a panel from the side with every place in it.
-- [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/tabs-below-on-phone.md) in App shells: A sidebar on a computer, a bar with four places at the bottom of a phone.
+- [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bar-with-more.md): Four places in the bar, the rest in a sheet under More. You choose which four.
+- [Hamburger menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/menu-drawer.md): A Menu button opens a panel from the side with every place in it.
+- [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/tabs-below-on-phone.md) in App shells: A sidebar on a computer, a bar with four places at the bottom of a phone.
 
 ## Tested by agents, not by people
 

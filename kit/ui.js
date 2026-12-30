@@ -1,4 +1,4 @@
-/* handfeel-ux-library behaviours for the ui- classes. Load it in <head> after demo.js, not deferred.
+/* handfeel-ux-atlas behaviours for the ui- classes. Load it in <head> after demo.js, not deferred.
    Declarative: add the attribute, no set-up call, and markup added later works too. Reference with snippets: kit/ui.md.
 
    Contents: helpers, icons, overlays, menus, dialogs, tabs, option lists, comboboxes, dates, small inputs, tables, tree, chart, toast, start. */

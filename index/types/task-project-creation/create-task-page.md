@@ -3,7 +3,7 @@
 
 A whole page; choose bug report, change request or blank, and it asks the right questions.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bug reports, change requests and requests from other teams or customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The facts are there when the work starts; Room for long text and screenshots; Shows similar tasks before a second one is made
 - Costs: Leaves the page people were on; Takes a minute or more; Templates need somebody who keeps them short
 - Seen in: GitHub Issues, Linear
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/create-task-page.html (add `?state=missing`, `?state=created`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/previews/create-task-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/previews/create-task-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/create-task-page.html (add `?state=missing`, `?state=created`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/previews/create-task-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/previews/create-task-page-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ One column: templates, questions, then project, person, due and priority, then t
 
 ## Also consider
 
-- [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
-- [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms.md): Let people tell the makers what is good, wrong or missing, in a few seconds.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Validation and errors](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
+- [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md): Let people tell the makers what is good, wrong or missing, in a few seconds.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.

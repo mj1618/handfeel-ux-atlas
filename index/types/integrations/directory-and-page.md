@@ -3,7 +3,7 @@
 
 Browse or search apps, read what each may read and change, then connect.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with more than about ten partners, where people come with a job and not a name.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Found by job as well as by name; Exact reading and changing rights before the sign-in; Members can ask instead of giving up
 - Costs: A page for every app has to be written and kept true; Many cards look alike without good one-line texts; Shows that an app has stopped, but not which others wait or when they run next
 - Seen in: Shopify, Slack, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/directory-and-page.html (add `?state=app-page`, `?state=connected`, `?state=needs-approval`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/directory-and-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/directory-and-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/directory-and-page.html (add `?state=app-page`, `?state=connected`, `?state=needs-approval`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/directory-and-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/directory-and-page-phone.jpg)
 
 ## Anatomy
 
@@ -81,19 +81,19 @@ Kinds become a strip of buttons that scrolls sideways. Cards become plain rows. 
 ## The same job elsewhere
 
 - phone: The same list and page. Sign-in opens in the system browser and comes back to the last step.
-- tablet: List at the left and the app page at the right. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- tablet: List at the left and the app page at the right. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - terminal: A search command, then a connect command that prints the rights and waits for a yes.
 
 ## Also consider
 
-- [Filterable directory list](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
-- [Category directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- [OAuth connection](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
-- [Automation templates](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
-- Alternative to [Integrations section](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/integrations-section.md) in Feature sections: A grid of the other tools it works with, each with one line, and a search for your own.
-- Alternative to [Payment methods for customers](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/ways-to-be-paid.md): Switch on cards, wallets and bank payments, with fee, days until paid and a test payment.
-- Alternative to [API key manager](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/keys-shown-once.md): Create a named key with limits, copy it once, and replace it without a gap.
+- [Filterable directory list](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
+- [Category directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [OAuth connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
+- [Automation templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
+- Alternative to [Integrations section](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/integrations-section.md) in Feature sections: A grid of the other tools it works with, each with one line, and a search for your own.
+- Alternative to [Payment methods for customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/ways-to-be-paid.md): Switch on cards, wallets and bank payments, with fee, days until paid and a test payment.
+- Alternative to [API key manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/keys-shown-once.md): Create a named key with limits, copy it once, and replace it without a gap.
 
 ## Tested by agents, not by people
 

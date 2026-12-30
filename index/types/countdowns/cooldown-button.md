@@ -3,7 +3,7 @@
 
 The button says when it works again: Send again in 0:24.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/countdowns.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Send the code or email again, try again after an error, limits on how often
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The answer is where the finger is; Stops ten messages in a row, without an error
 - Costs: The words in the button change every second; The wait must also be kept on the server
 - Seen in: Twilio advises at least 30 seconds between codes, and a longer wait each time
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/cooldown-button.html (add `?state=ready`, `?state=too-many-times`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/previews/cooldown-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/previews/cooldown-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/countdowns/cooldown-button.html (add `?state=ready`, `?state=too-many-times`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/countdowns/previews/cooldown-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/countdowns/previews/cooldown-button-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The same button, at the full width if the form’s other buttons are.
 
 ## Also consider
 
-- [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
-- [Password reset by email link](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
-- [Loading button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
+- [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md): Prove it is really you, with something besides a password.
+- [Password reset by email link](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
+- [Loading button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.

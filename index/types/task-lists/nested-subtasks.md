@@ -3,7 +3,7 @@
 
 Tasks inside tasks: Tab moves one level in, Enter starts the next.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Breaking a large piece of work into parts, alone or in a meeting.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Thinking and planning at typing speed; Parts and whole stay together; Folds away what does not matter now
 - Costs: Keys must be learned; People, dates and status have little room; Deep levels hide open work
 - Seen in: Todoist, GitHub, Linear
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/nested-subtasks.html (add `?state=folded`, `?state=one-branch`, `?state=done-hidden`, `?state=finished`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/nested-subtasks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/nested-subtasks-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/nested-subtasks.html (add `?state=folded`, `?state=one-branch`, `?state=done-hidden`, `?state=finished`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/nested-subtasks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/nested-subtasks-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ Rebuild it with the product's own components.
 
 ## The same job elsewhere
 
-- terminal: Fold a tree with the keyboard and act on a branch. See [Process Tree with Signal Menu](https://mj1618.github.io/handfeel-ux-library/components/terminal/process-tree-signal-menu/component.json): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/process-tree-signal-menu/)
-- phone: Drop the new line where it belongs. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/)
+- terminal: Fold a tree with the keyboard and act on a branch. See [Process Tree with Signal Menu](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/process-tree-signal-menu/component.json): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/process-tree-signal-menu/)
+- phone: Drop the new line where it belongs. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-atlas/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/drag-to-place-add-button/)
 
 ## Also consider
 
-- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
-- [Task detail page](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
-- [Trees and reordering](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
-- [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
-- Alternative to [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
+- [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
+- [Task detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
+- [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
+- Alternative to [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 One link with an end date and a password. See how often it was opened, or turn it off.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Sending quotes, reports, files and photos to clients and others who have no account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The receiver needs no account; Ends by itself; Can be switched off at once
 - Costs: Anybody can pass it on, and you cannot shut out just one; You see visits, not names; A password has to travel separately
 - Seen in: Dropbox, Notion (links that end), Figma (password and end date), OneDrive
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/link-with-limits.html (add `?state=off`, `?state=opened`, `?state=expired`, `?state=turned-off`, `?state=visitor`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/link-with-limits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/link-with-limits-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/link-with-limits.html (add `?state=off`, `?state=opened`, `?state=expired`, `?state=turned-off`, `?state=visitor`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/link-with-limits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/link-with-limits-phone.jpg)
 
 ## Anatomy
 
@@ -89,14 +89,14 @@ A sheet from the bottom with the same rows. After Copy link offer the share shee
 
 ## Also consider
 
-- [General access selector](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
-- [Publish to the web](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/publish-to-web.md): Make a public page from a private document, with a preview of what everybody will see.
-- [Invite people with roles](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
-- [Separate link for each person](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-per-person.md): Everybody gets their own link. See whose was opened and switch off just one.
-- [Share menu](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
-- Alternative to [Shared file page with top bar](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/shared-file-page.md) in Shared link and password pages: The document is on the page at once. A slim bar says who shared it and has Download.
-- Alternative to [Albums and collections](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/albums-and-collections.md) in Media library pages: You see named sets with a cover first; open one to see, add and share its pictures.
-- Alternative to [Password-protected page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/password-protected-page.md) in Shared link and password pages: Says what it is and who sent it, then asks for the one password they gave you.
+- [General access selector](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
+- [Publish to the web](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/publish-to-web.md): Make a public page from a private document, with a preview of what everybody will see.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
+- [Separate link for each person](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-per-person.md): Everybody gets their own link. See whose was opened and switch off just one.
+- [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- Alternative to [Shared file page with top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/shared-file-page.md) in Shared link and password pages: The document is on the page at once. A slim bar says who shared it and has Download.
+- Alternative to [Albums and collections](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/albums-and-collections.md) in Media library pages: You see named sets with a cover first; open one to see, add and share its pictures.
+- Alternative to [Password-protected page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/password-protected-page.md) in Shared link and password pages: Says what it is and who sent it, then asks for the one password they gave you.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The finished work beside its source, with the doubtful ones first and a list of what was left out.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/agent-work.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every finished job that somebody signs, sends or builds on. Most useful with 10 to a few hundred records.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Three records need a look, not 79; Left out and not checked are as visible as done; A mistake is corrected with the source in sight
 - Costs: The source of every field must be kept; Needs a real second check, not a made-up confidence; Two panes need room, on a phone it is one at a time
 - Seen in: Xero (method and attachment beside each matched line), Google Antigravity (walkthrough: what changed, what was tested, what the checks showed), ChatGPT for Excel (change log and totals check)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/done-with-proof.html (add `?state=left-out`, `?state=not-checked`, `?state=approved`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/done-with-proof.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/done-with-proof-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/done-with-proof.html (add `?state=left-out`, `?state=not-checked`, `?state=approved`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/done-with-proof.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/done-with-proof-phone.jpg)
 
 ## Anatomy
 
@@ -88,11 +88,11 @@ Figures on top, then the list. A row opens the proof in place of the list, with 
 
 ## Also consider
 
-- [Agent assumptions log](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/it-guesses-and-notes.md): A list of what it assumed instead of asking. Correct one, and all records based on it change.
-- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
-- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Bank reconciliation](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
-- Alternative to [Agent task dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/agent-task-dashboard.md) in AI product pages: All tasks you handed over in one list, the ones that wait for you on top, with proof beside each question.
-- Alternative to [AI confidence label](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-confidence-label.md) in AI warnings and limits: A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
-- Alternative to [AI draft approval queue](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
+- [Agent assumptions log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/it-guesses-and-notes.md): A list of what it assumed instead of asking. Correct one, and all records based on it change.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
+- Alternative to [Agent task dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/agent-task-dashboard.md) in AI product pages: All tasks you handed over in one list, the ones that wait for you on top, with proof beside each question.
+- Alternative to [AI confidence label](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-confidence-label.md) in AI warnings and limits: A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
+- Alternative to [AI draft approval queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.

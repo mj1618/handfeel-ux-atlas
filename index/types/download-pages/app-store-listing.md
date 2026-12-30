@@ -3,7 +3,7 @@
 
 The page in the store: icon, name, rating, and a row of pictures or a film that sells the app.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/download-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every phone app: this is where people decide
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People know how it works; Ratings you did not write; Install starts on the same page
 - Costs: Little room and strict rules; Competitors stand on the same page
 - Seen in: App Store, Google Play
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/app-store-listing.html (add `?state=panorama`, `?state=film`, `?state=installed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/app-store-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/app-store-listing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/app-store-listing.html (add `?state=panorama`, `?state=film`, `?state=installed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/app-store-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/app-store-listing-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ Get over the full width, one and a half pictures in view so that people see ther
 
 ## Also consider
 
-- [Phone on a colour field](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/phone-in-colour-field.md) in App download page designs: One big phone on one flat, loud colour, and the colour changes with what is on the screen.
-- [Gallery with video and 360-degree view](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/pictures-and-video.md) in Product picture galleries: A short film and a turning view stand among the pictures, each clearly marked.
-- [Install box with pictures (PWA)](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/install-box-with-pictures.md): The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe.
+- [Phone on a colour field](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs/phone-in-colour-field.md) in App download page designs: One big phone on one flat, loud colour, and the colour changes with what is on the screen.
+- [Gallery with video and 360-degree view](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries/pictures-and-video.md) in Product picture galleries: A short film and a turning view stand among the pictures, each clearly marked.
+- [Install box with pictures (PWA)](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-box-with-pictures.md): The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe.

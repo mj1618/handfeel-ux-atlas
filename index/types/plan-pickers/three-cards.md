@@ -3,7 +3,7 @@
 
 Two to four plans side by side, each with price, limits and a button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to four plans with a flat or nearly flat price: a public pricing page, the end of a trial, an upgrade page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The whole choice is on one screen; Differences stand out because each plan lists only what it adds; Known use can point at one plan with a reason
 - Costs: Hides details that careful buyers want, so it needs a comparison table behind it; More than four cards become unreadable; The marked plan is right for today only. What a larger team would pay is left to mental arithmetic
 - Seen in: Stripe pricing table, Mailchimp pricing page, Pricing sections in Preline and HyperUI
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/three-cards.html (add `?state=yearly`, `?state=current`, `?state=discount`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/previews/three-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/previews/three-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/three-cards.html (add `?state=yearly`, `?state=current`, `?state=discount`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/three-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/three-cards-phone.jpg)
 
 ## Anatomy
 
@@ -86,16 +86,16 @@ The columns become one stacked frame in the same order. Name and price share the
 
 ## Also consider
 
-- [Feature comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/everything-compared.md): Every feature on its own row, with plan names and buttons that stay on top.
-- [Pricing calculator](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/say-how-much-you-use.md): Enter your team size and see the cheapest plan and its full price.
-- [Base plan plus add-ons](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
-- [Plan change with proration](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/change-with-the-sum.md): Pick another plan and see what you pay today, what you pay next and what you lose.
-- [Trial timeline](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/trial-as-a-line.md): See the dates of the free days, the reminder and the first charge on one line.
-- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
-- [Share checkout with the payer](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/share-checkout-with-payer.md): Pick the plan, then send a link so the person with the company card can pay.
-- Alternative to [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
-- Alternative to [Friendly illustrated pricing](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/friendly-illustrated-pricing.md) in Pricing page designs: Drawn people at a table show what you pay for; press a chair and the price changes.
-- Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/room-and-rate-table.md) in Travel and availability results pages: Flights or rooms down, rates across: press the price with the conditions you want.
+- [Feature comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/everything-compared.md): Every feature on its own row, with plan names and buttons that stay on top.
+- [Pricing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/say-how-much-you-use.md): Enter your team size and see the cheapest plan and its full price.
+- [Base plan plus add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
+- [Plan change with proration](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/change-with-the-sum.md): Pick another plan and see what you pay today, what you pay next and what you lose.
+- [Trial timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/trial-as-a-line.md): See the dates of the free days, the reminder and the first charge on one line.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Share checkout with the payer](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/share-checkout-with-payer.md): Pick the plan, then send a link so the person with the company card can pay.
+- Alternative to [Radio cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- Alternative to [Friendly illustrated pricing](https://mj1618.github.io/handfeel-ux-atlas/index/types/pricing-page-designs/friendly-illustrated-pricing.md) in Pricing page designs: Drawn people at a table show what you pay for; press a chair and the price changes.
+- Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/room-and-rate-table.md) in Travel and availability results pages: Flights or rooms down, rates across: press the price with the conditions you want.
 
 ## Tested by agents, not by people
 

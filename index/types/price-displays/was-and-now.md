@@ -3,7 +3,7 @@
 
 One plain price. In a sale the new price, the old one struck through, and the saving.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/price-displays.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every shop, catalogue and booking page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read in a moment; The saving is worked out for you; Works at every size
 - Costs: Needs a true old price, with a date; Loses its force when everything is on sale; Says nothing about value for the size
 - Seen in: Shopify, Most shops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/was-and-now.html (add `?state=not-on-sale`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/previews/was-and-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/previews/was-and-now-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/was-and-now.html (add `?state=not-on-sale`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/previews/was-and-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/previews/was-and-now-phone.jpg)
 
 ## Anatomy
 
@@ -77,5 +77,5 @@ The same block. The price keeps 32 px, the saving may go under it.
 
 ## Also consider
 
-- [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections.md): Tell shoppers what is on offer, what it applies to and when it ends.
-- [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md): Tell shoppers what is on offer, what it applies to and when it ends.
+- [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.

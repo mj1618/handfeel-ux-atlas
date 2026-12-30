@@ -3,7 +3,7 @@
 
 Search at the left, filters beside it, view settings and New invoice at the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Almost every list of records: invoices, orders, contacts, projects.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything can be seen and named; The usual place for each tool, nothing to learn
 - Costs: Takes the full width; a sixth control does not fit; Filters that are on are easy to overlook among the buttons
 - Seen in: PatternFly and Carbon table toolbars, GitHub lists of issues
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/search-filters-and-action.html (add `?state=filtered`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/previews/search-filters-and-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/previews/search-filters-and-action-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/list-toolbars/search-filters-and-action.html (add `?state=filtered`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/list-toolbars/previews/search-filters-and-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/list-toolbars/previews/search-filters-and-action-phone.jpg)
 
 ## Anatomy
 
@@ -71,13 +71,13 @@ Two rows: search with a plus button, then the filters in a strip that scrolls si
 
 ## The same job elsewhere
 
-- phone: One filter button instead of the strip. See [Toolbar that folds into one filter button](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/folds-on-a-phone.md): Wide: all in one row. Narrow: search stays, the rest is behind one button with a number.
+- phone: One filter button instead of the strip. See [Toolbar that folds into one filter button](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/folds-on-a-phone.md): Wide: all in one row. Narrow: search stays, the rest is behind one button with a number.
 - tablet: The same row; view settings lose their word first.
 - voice: "Show overdue invoices of Priya.".
 
 ## Also consider
 
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
-- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
-- [Result count line with filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/result-count-line.md): "37 of 310 invoices" above the list, with a chip for each filter and Clear filters.
-- Alternative to [Compact toolbar with icon buttons](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/icon-tools.md): Title at the left, tools as small icons at the right; search and filters open when pressed.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Result count line with filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/result-count-line.md): "37 of 310 invoices" above the list, with a chip for each filter and Clear filters.
+- Alternative to [Compact toolbar with icon buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/icon-tools.md): Title at the left, tools as small icons at the right; search and filters open when pressed.

@@ -3,7 +3,7 @@
 
 Each closed row shows its current value; open it to change that value.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md
+One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md
 Rebuild it with the product's own components. 
 
 - Best for: Settings, order details and reviews of given answers: three to eight parts, mostly right already.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything can be checked without opening anything; Only the part being changed shows fields; Each part is saved alone, so one mistake does not block the rest
 - Costs: Changing five things means five times open and save; Two parts cannot be open together; Opening a lower row closes the one above it, so the rows move; Needs rules for work that was started and not saved
 - Seen in: Material Design, Android Settings
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/accordions/heading-with-an-answer.html (add `?state=closed`, `?state=changed`, `?state=not-saved`, `?state=not-set`, `?state=failed`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/accordions/previews/heading-with-an-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/accordions/previews/heading-with-an-answer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/accordions/heading-with-an-answer.html (add `?state=closed`, `?state=changed`, `?state=not-saved`, `?state=not-set`, `?state=failed`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/accordions/previews/heading-with-an-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/accordions/previews/heading-with-an-answer-phone.jpg)
 
 ## Anatomy
 
@@ -86,23 +86,23 @@ Name on top, value below it in the quieter colour, mark and arrow at the right. 
 
 ## The same job elsewhere
 
-- phone: The same rows, or rows that open a page of their own when a part has many fields. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- tablet: Rows at the left with their values, and the fields of the chosen one at the right. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- watch: A list with name and value; pressing one opens its own screen, and a number is set with the crown. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
+- phone: The same rows, or rows that open a page of their own when a part has many fields. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- tablet: Rows at the left with their values, and the fields of the chosen one at the right. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- watch: A list with name and value; pressing one opens its own screen, and a number is set with the crown. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/)
 - tv: A row shows its value, and left and right change it on the spot.
 - car: Values can be read while driving, changing them waits until the car stands.
 - voice: “Delivery is Thursday morning. Do you want to change anything?”.
 
 ## Also consider
 
-- [Accordion](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/questions-that-open.md): A stack of headings. Press one to open its text below it; several can be open.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- [Section edit mode](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
-- [Accordion form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
-- [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
-- Alternative to [Product description and details](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/description-and-details.md) in Product pages: Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
-- Alternative to [Expandable financial statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
-- Alternative to [Collapsible section heading](https://mj1618.github.io/handfeel-ux-library/index/types/section-headings/collapsible-section.md) in Section and card headings: Press the heading to fold the section. Closed, it still shows a count and the main fact.
+- [Accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/questions-that-open.md): A stack of headings. Press one to open its text below it; several can be open.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- [Section edit mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
+- [Accordion form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
+- [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
+- Alternative to [Product description and details](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/description-and-details.md) in Product pages: Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
+- Alternative to [Expandable financial statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
+- Alternative to [Collapsible section heading](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-headings/collapsible-section.md) in Section and card headings: Press the heading to fold the section. Closed, it still shows a count and the main fact.
 
 ## Tested by agents, not by people
 

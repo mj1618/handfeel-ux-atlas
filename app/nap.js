@@ -6,11 +6,11 @@ const ROUND = 'M9.4 5A4.7 5 0 1 1 0 5A4.7 5 0 1 1 9.4 5';
 const GLYPHS = {
   h: ['M0 -8V10M0 4.5A4.5 4.5 0 0 1 9 4.5V10', 9], a: [`M9.4 0V10${ROUND}`, 9.4], n: ['M0 0V10M0 4.5A4.5 4.5 0 0 1 9 4.5V10', 9], d: [`M9.4 -8V10${ROUND}`, 9.4],
   f: ['M7 -7.6A4.2 4.2 0 0 0 2.5 -3.5V10M-.8 0H6.4', 6], e: ['M.3 5H9.4A4.7 5 0 1 0 6.7 9.5', 9.4], l: ['M0 -8V10', 0], b: [`M0 -8V10${ROUND}`, 9.4],
-  u: ['M9 0V10M0 0V5.5A4.5 4.5 0 0 0 9 5.5', 9], i: ['M0 0V10M0 -6.9V-3.9', 0], r: ['M0 0V10M0 5A4.6 4.6 0 0 1 5.4 .7', 5], x: ['M0 0L8.6 10M8.6 0L0 10', 8.6], y: ['M0 0V5.5A4.5 4.5 0 0 0 9 5.5M9 0V9.6A4.4 4.4 0 0 1 1.2 12.6', 9], '-': ['M0 4.6H5.4', 5.4],
+  u: ['M9 0V10M0 0V5.5A4.5 4.5 0 0 0 9 5.5', 9], i: ['M0 0V10M0 -6.9V-3.9', 0], r: ['M0 0V10M0 5A4.6 4.6 0 0 1 5.4 .7', 5], t: ['M2.6 -5.5V6.4A3.4 3.4 0 0 0 6.6 9.7M-.8 0H6.6', 6.2], s: ['M7.4 2A3.6 2.6 0 0 0 .6 2.5C.6 5.6 7.6 4.3 7.6 7.4A3.8 2.7 0 0 1 0 7.9', 7.6], x: ['M0 0L8.6 10M8.6 0L0 10', 8.6], y: ['M0 0V5.5A4.5 4.5 0 0 0 9 5.5M9 0V9.6A4.4 4.4 0 0 1 1.2 12.6', 9], '-': ['M0 4.6H5.4', 5.4],
 };
 const GAP = 4.3, LINE = 25; // from one baseline to the next
 const span = (word) => [...word].reduce((s, c) => s + GLYPHS[c][1] + GAP, -GAP);
-const ONE = ['handfeel-ux-library'], TWO = ['handfeel-', 'ux-library'];
+const ONE = ['handfeel-ux-atlas'], TWO = ['handfeel-', 'ux-atlas'];
 
 const parse = (hex) => { const v = hex.trim().replace('#', ''); const s = v.length === 3 ? [...v].map((c) => c + c).join('') : v; return [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16)); };
 const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(' ')})`;

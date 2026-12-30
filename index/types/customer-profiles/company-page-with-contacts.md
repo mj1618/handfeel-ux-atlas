@@ -3,7 +3,7 @@
 
 One page per company: who to contact for what, filtered by location.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Selling to companies: wholesale, services, software, property and trade accounts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The right person is found by job, not by remembering names; One press narrows people, roles and money to one address; A role nobody holds is visible before it hurts
 - Costs: Somebody has to keep the roles up to date; Two levels, company and location, need explaining in the data; What is open with one person is a page further away
 - Seen in: Shopify, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/company-page-with-contacts.html (add `?state=one-location`, `?state=role-vacant`, `?state=no-contacts`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/company-page-with-contacts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/company-page-with-contacts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/company-page-with-contacts.html (add `?state=one-location`, `?state=role-vacant`, `?state=no-contacts`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/company-page-with-contacts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/company-page-with-contacts-phone.jpg)
 
 ## Anatomy
 
@@ -68,19 +68,19 @@ Locations become a row of buttons that scrolls sideways. Order below: roles, acc
 
 ## The same job elsewhere
 
-- phone: The four roles come first, each with a call and a mail button the size of a thumb. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
-- tablet: Locations stay at the left, one location at the right. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- phone: The four roles come first, each with a call and a mail button the size of a thumb. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- tablet: Locations stay at the left, one location at the right. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - voice: “Who pays at Lindqvist Dental?” is answered with a name and an offer to call.
 
 ## Also consider
 
-- [Relationship map](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/relationship-map.md): A small chart of the customer’s people: who approves, who orders and who pays.
-- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
-- [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
-- [Three-column record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/three-column-record-page.md) in Record pages and their headers: Details at the left, activity in the middle, related records at the right.
-- Alternative to [Account page with admin actions](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/account-with-actions.md) in Admin panels and customer accounts: Everything about one firm, with Give credit, Change plan and Suspend at the side.
-- Alternative to [Account record page](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
-- Alternative to [Companies list by owner](https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists/companies-list.md) in Customer, company and lead lists: Firms grouped by who looks after them, with people, open deals and last contact.
+- [Relationship map](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/relationship-map.md): A small chart of the customer’s people: who approves, who orders and who pays.
+- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
+- [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- [Three-column record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/three-column-record-page.md) in Record pages and their headers: Details at the left, activity in the middle, related records at the right.
+- Alternative to [Account page with admin actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/account-with-actions.md) in Admin panels and customer accounts: Everything about one firm, with Give credit, Change plan and Suspend at the side.
+- Alternative to [Account record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
+- Alternative to [Companies list by owner](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/companies-list.md) in Customer, company and lead lists: Firms grouped by who looks after them, with people, open deals and last contact.
 
 ## Tested by agents, not by people
 

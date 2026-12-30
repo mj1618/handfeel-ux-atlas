@@ -3,7 +3,7 @@
 
 Accounts on the left, payments in the middle, the chosen payment explained on the right.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first page of a bank or money app on a computer: everyday looks, and finding out what a payment was
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No page change between account, list and details; Says in a sentence what a payment was, with place and earlier ones; Going through the payments takes one arrow key each
 - Costs: Needs about 1,100 px; A phone gets three screens instead; Paying somebody new needs another page
 - Seen in: Mercury
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/three-pane-account-view.html (add `?state=hidden`, `?state=search`, `?state=do-not-know-this`, `?state=reported`, `?state=came-back`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/previews/three-pane-account-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/previews/three-pane-account-view-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/banking-screen/three-pane-account-view.html (add `?state=hidden`, `?state=search`, `?state=do-not-know-this`, `?state=reported`, `?state=came-back`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/banking-screen/previews/three-pane-account-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/banking-screen/previews/three-pane-account-view-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ Three screens: accounts, then the account, then the payment, each with a named b
 
 ## The same job elsewhere
 
-- phone: Accounts, list and payment as three screens. A widget shows one balance, hidden until it is pressed. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
-- tablet: All three in landscape. In portrait the accounts slide in from the left. See [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
-- watch: The available amount and the last five payments, nothing to do but look. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- phone: Accounts, list and payment as three screens. A widget shows one balance, hidden until it is pressed. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/list-and-detail-on-phone/)
+- tablet: All three in landscape. In portrait the accounts slide in from the left. See [Three-pane layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+- watch: The available amount and the last five payments, nothing to do but look. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - voice: "What was the 64 dollars yesterday?" answers with name, place and how often you go there.
 
 ## Also consider
 
-- [Payments by person](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/payments-by-person.md): People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
-- [Accounts beside transactions](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/accounts-beside-transactions.md) in Bank account overview pages: Accounts stay on the left. The chosen one shows its balance and payments on the right.
-- [Transaction list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
-- [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
-- Alternative to [Card controls page](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/card-controls-page.md): One card with a Freeze button, and switches for online, abroad, tapping and cash.
+- [Payments by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/payments-by-person.md): People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
+- [Accounts beside transactions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/accounts-beside-transactions.md) in Bank account overview pages: Accounts stay on the left. The chosen one shows its balance and payments on the right.
+- [Transaction list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
+- [Three-pane layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+- Alternative to [Card controls page](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/card-controls-page.md): One card with a Freeze button, and switches for online, abroad, tapping and cash.

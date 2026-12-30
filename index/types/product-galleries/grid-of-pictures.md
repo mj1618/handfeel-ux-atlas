@@ -3,7 +3,7 @@
 
 Large pictures in two columns; scroll to see them while price and button stay beside.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fashion, furniture and art with five or more very good pictures.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two to four large pictures without a press; Sides and details can be compared directly; Scrolling is all people need to know
 - Costs: Needs many good pictures; A long page: what follows is far down; On a phone the price comes late
 - Seen in: Fashion and furniture shops, Shopify themes with a two-column gallery
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/grid-of-pictures.html (add `?state=all-shown`, `?state=three-pictures`, `?state=one-picture`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/grid-of-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/grid-of-pictures-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-galleries/grid-of-pictures.html (add `?state=all-shown`, `?state=three-pictures`, `?state=one-picture`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-galleries/previews/grid-of-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-galleries/previews/grid-of-pictures-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ The first picture over the full width, then pairs, 4 px apart, five in all, then
 
 ## Also consider
 
-- [Large pictures in a column](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/large-picture-column.md) in Product image zoom and size views: All pictures stand large below each other, while price and button stay beside them.
-- [Main picture with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/main-picture-with-thumbnails.md): One large picture with small ones beside or below it; press a small one to change it.
-- Alternative to [Gallery with categories](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/gallery-by-category.md): Tabs such as Outside, Worn, Details and Customers sort a large set of pictures.
+- [Large pictures in a column](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/large-picture-column.md) in Product image zoom and size views: All pictures stand large below each other, while price and button stay beside them.
+- [Main picture with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries/main-picture-with-thumbnails.md): One large picture with small ones beside or below it; press a small one to change it.
+- Alternative to [Gallery with categories](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries/gallery-by-category.md): Tabs such as Outside, Worn, Details and Customers sort a large set of pictures.

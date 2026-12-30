@@ -3,7 +3,7 @@
 
 A box above the content with an icon, a title, one line of text and an action.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md
+One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything that is true for a whole page, form or list: a deadline, missing data, a finished job, a rule to know.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known to everybody; Read before the content it is about; Room for a reason and two choices; Reaches people who did not cause it and arrive later
 - Costs: Pushes the content down for as long as it is there; Ignored when it stays for weeks; Names items without pointing at them, unless it can filter the list
 - Seen in: Atlassian Design System (section message), Carbon (inline notification and callout), GitHub Primer (banner inside a page)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/inline-messages/note-in-the-section.html (add `?state=section`, `?state=several`, `?state=narrow`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/inline-messages/previews/note-in-the-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/inline-messages/previews/note-in-the-section-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/inline-messages/note-in-the-section.html (add `?state=section`, `?state=several`, `?state=narrow`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/inline-messages/previews/note-in-the-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/inline-messages/previews/note-in-the-section-phone.jpg)
 
 ## Anatomy
 
@@ -89,14 +89,14 @@ Full width, 16 px from the screen edges (12 px inside a section). Actions stay b
 
 ## Also consider
 
-- [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
-- [Basic toast](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/basic-toast.md) in Toasts and undo messages: A small card slides in at the bottom, says one thing and leaves by itself.
-- [Section error with retry](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
-- [Message beside the button](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/at-the-control.md): The result appears next to the button you pressed, with Undo or a fix.
-- [Alert on the row](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/on-the-thing-itself.md): Each row with a problem shows its own warning and fix. A line on top counts them.
-- Alternative to [Thank-you message in place of the form](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/thanks-in-place.md) in Form sent and thank-you pages: The form turns into a short thank-you in the same spot, and the page around it stays.
-- Alternative to [Alert dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
-- Alternative to [Personal service status](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/personal-service-status.md) in Service status pages: Signed in, it says whether you are affected, and shows only the services you use.
+- [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- [Basic toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/basic-toast.md) in Toasts and undo messages: A small card slides in at the bottom, says one thing and leaves by itself.
+- [Section error with retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
+- [Message beside the button](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/at-the-control.md): The result appears next to the button you pressed, with Undo or a fix.
+- [Alert on the row](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/on-the-thing-itself.md): Each row with a problem shows its own warning and fix. A line on top counts them.
+- Alternative to [Thank-you message in place of the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/thanks-in-place.md) in Form sent and thank-you pages: The form turns into a short thank-you in the same spot, and the page around it stays.
+- Alternative to [Alert dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
+- Alternative to [Personal service status](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/personal-service-status.md) in Service status pages: Signed in, it says whether you are affected, and shows only the services you use.
 
 ## Tested by agents, not by people
 

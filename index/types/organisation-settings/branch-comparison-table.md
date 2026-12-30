@@ -3,7 +3,7 @@
 
 Settings down the side, branches across. Shaded cells differ from the main setting.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: 2 to 12 branches that share most rules, and somebody who has to know why one behaves differently.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: All differences are seen in one look; Each cell can go back to the main setting; Changing the main value names who does not follow
 - Costs: Wide: scrolls sideways above ten branches; Long values do not fit in a cell; People have to understand two levels
 - Seen in: Toast (overrides per restaurant, and a report of what differs)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/branch-comparison-table.html (add `?state=only-different`, `?state=edit-branch`, `?state=edit-main`, `?state=nothing-differs`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/branch-comparison-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/branch-comparison-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/organisation-settings/branch-comparison-table.html (add `?state=only-different`, `?state=edit-branch`, `?state=edit-main`, `?state=nothing-differs`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/organisation-settings/previews/branch-comparison-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/organisation-settings/previews/branch-comparison-table-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ Choose the branch at the top. The table keeps three columns: setting, main, this
 
 ## The same job elsewhere
 
-- phone: One branch at a time, as a list with the main value under each different one. See [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- phone: One branch at a time, as a list with the main value under each different one. See [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
 - tablet: The same table with three branches in view and the first columns fixed.
 - spreadsheet: Download the table to discuss it: one row per setting, empty where a branch follows.
 - print: A sheet per branch with only what differs.
 
 ## Also consider
 
-- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
-- [Automatic rates with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/automatic-with-overrides.md) in Shipping zones and tax rates: Say where you are registered; the tax rates fill themselves in, and you add only exceptions.
+- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- [Automatic rates with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/automatic-with-overrides.md) in Shipping zones and tax rates: Say where you are registered; the tax rates fill themselves in, and you add only exceptions.

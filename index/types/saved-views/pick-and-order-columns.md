@@ -3,7 +3,7 @@
 
 A panel beside the table lists every column: tick, drag into order, pin to the left.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: Tables with more than about ten possible columns, arranged once and then used for weeks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what exists, also what is hidden; The table changes while you choose; Order, visibility and fixed columns in one place
 - Costs: Takes about 320 px from the table while open; One more thing to find: the button must be in sight; Order in a list from top to bottom means left to right in the table; Holds one layout: it does not bring back an earlier one
 - Seen in: AG Grid, HubSpot, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/pick-and-order-columns.html (add `?state=searching`, `?state=none`, `?state=many`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/pick-and-order-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/pick-and-order-columns-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/pick-and-order-columns.html (add `?state=searching`, `?state=none`, `?state=many`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/pick-and-order-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/pick-and-order-columns-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ A sheet over the lower half, with the list visible and changing above it. Rows a
 
 - phone: The same list in a half sheet; it orders the fields of a card.
 - tablet: The same panel, dragged with a finger or a pencil by the handle.
-- desktop: Squeeze columns to thin bars instead of hiding them, when a whole table must be seen at once. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/)
-- console: A list of fields with on and off; hold a button and move the stick to reorder. See [Settings in a console game](https://mj1618.github.io/handfeel-ux-library/components/console/settings-pages-on-console/component.json): Pages on the shoulder buttons; left and right change a value in place, with a picture of what it does. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/settings-pages-on-console/)
+- desktop: Squeeze columns to thin bars instead of hiding them, when a whole table must be seen at once. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/table-lens-grid/)
+- console: A list of fields with on and off; hold a button and move the stick to reorder. See [Settings in a console game](https://mj1618.github.io/handfeel-ux-atlas/components/console/settings-pages-on-console/component.json): Pages on the shoulder buttons; left and right change a value in place, with a picture of what it does. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/console/settings-pages-on-console/)
 
 ## Also consider
 
-- [Column header menu](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/from-the-column-itself.md): Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
-- [Display options menu](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/display-options.md): One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
-- [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/priority-columns.md) in Tables on small screens: The table keeps the columns that fit. Press a row to unfold the others.
-- Alternative to [Wide table with many columns](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/wide-table.md) in Data tables: Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more.
-- Alternative to [Display menu](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/display-menu.md) in Row density and display settings: One Display button holds density, grouping, order and columns.
-- Alternative to [Table with column groups](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/column-groups.md) in Data tables: One heading spans the columns that belong together. Press it to fold the group to one column.
+- [Column header menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/from-the-column-itself.md): Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
+- [Display options menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/display-options.md): One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
+- [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/priority-columns.md) in Tables on small screens: The table keeps the columns that fit. Press a row to unfold the others.
+- Alternative to [Wide table with many columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/wide-table.md) in Data tables: Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more.
+- Alternative to [Display menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/display-menu.md) in Row density and display settings: One Display button holds density, grouping, order and columns.
+- Alternative to [Table with column groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/column-groups.md) in Data tables: One heading spans the columns that belong together. Press it to fold the group to one column.
 
 ## Tested by agents, not by people
 

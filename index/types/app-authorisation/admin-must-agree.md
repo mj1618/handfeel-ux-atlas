@@ -3,7 +3,7 @@
 
 A member sends a request with a reason; an administrator allows or declines it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Company workspaces where members may not add apps by themselves
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The company decides who gets its data; The reason comes with the request, so the answer is quick; A yes for everybody saves later requests
 - Costs: A wait of hours or days in the middle of a task; Work for administrators; People go round it if the answer is slow
 - Seen in: Microsoft Entra ID (admin consent workflow), Slack (app approval)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/admin-must-agree.html (add `?state=waiting`, `?state=administrator`, `?state=agreed`, `?state=declined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/admin-must-agree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/admin-must-agree-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/admin-must-agree.html (add `?state=waiting`, `?state=administrator`, `?state=agreed`, `?state=declined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/admin-must-agree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/admin-must-agree-phone.jpg)
 
 ## Anatomy
 
@@ -83,7 +83,7 @@ One column. Administrators often answer on the phone, from the mail: the decisio
 
 ## Also consider
 
-- [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/one-yes-with-plain-rights.md): One page says who asks, what it can and cannot do, then Allow or Cancel.
-- [Application with approval](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
-- [Actionable notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
-- Alternative to [App access for the whole company](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/company-app-access.md) in Apps and people with access: All apps people have let in, one row each, with a rule for new ones and requests to approve.
+- [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/one-yes-with-plain-rights.md): One page says who asks, what it can and cannot do, then Allow or Cancel.
+- [Application with approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
+- [Actionable notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
+- Alternative to [App access for the whole company](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/company-app-access.md) in Apps and people with access: All apps people have let in, one row each, with a rule for new ones and requests to approve.

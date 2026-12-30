@@ -3,7 +3,7 @@
 
 One strong sentence in very large type fills the whole band.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The point of a page, a mission, or a pause between dense sections
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read by everybody, even at full scroll; Gives a page rhythm without a picture; Quick to make and to change
 - Costs: Takes a whole window for one thought; Shows at once when the sentence is empty; Works once a page, not three times
 - Seen in: Shopify Horizon theme (jumbo text), How YouTube works (mission)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/large-statement.html (add `?state=lights-up`, `?state=pictures-inside`, `?state=quote`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/large-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/large-statement-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/large-statement.html (add `?state=lights-up`, `?state=pictures-inside`, `?state=quote`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/previews/large-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/content-sections/previews/large-statement-phone.jpg)
 
 ## Anatomy
 
@@ -70,7 +70,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Also consider
 
-- [Hero sections](https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
-- [Text broken up by a quote](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-quote.md): A large quote interrupts long text halfway, with the name of who said it.
-- [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
-- [CTA banner](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
+- [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
+- [Text broken up by a quote](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/text-with-quote.md): A large quote interrupts long text halfway, with the name of who said it.
+- [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
+- [CTA banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.

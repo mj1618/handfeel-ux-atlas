@@ -3,7 +3,7 @@
 
 Text size, contrast, motion and captions, starting from your device, with a live example.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that people use for hours or must use: work tools, public services, banking, learning.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most people find it right already, because it follows the device; Each choice is seen at once, on the page and in the example; Everything for eyes, ears and motion is in one place with a known name
 - Costs: Every page of the product has to work with large text and strong lines; A browser tells little: motion, contrast and text size, but not captions; The page moves a little when the text grows
 - Seen in: GitHub, Slack
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/accessibility-settings.html (add `?state=device-asks-nothing`, `?state=large-device-text`, `?state=large-text`, `?state=more-contrast`, `?state=own-choices`, `?state=not-saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/accessibility-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/accessibility-settings-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/accessibility-settings.html (add `?state=device-asks-nothing`, `?state=large-device-text`, `?state=large-text`, `?state=more-contrast`, `?state=own-choices`, `?state=not-saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/accessibility-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/accessibility-settings-phone.jpg)
 
 ## Anatomy
 
@@ -80,15 +80,15 @@ The example stays at the top and shows only the part that belongs to the last ch
 
 ## The same job elsewhere
 
-- phone: A native app takes text size, contrast and motion from the phone, and offers only what the phone cannot know. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
-- tv: Captions first, with size and background, changed while the film goes on. See [Settings on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/settings-pages-on-tv/component.json): A panel at the right; the picture beside it already shows the choice you are pointing at. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/settings-pages-on-tv/)
-- kiosk: One button on every screen for larger text, more contrast and lower controls, set back after each person. See [Settings on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/settings-pages-on-kiosk/component.json): Language, text size, contrast and sound for this visit only, low on the screen, gone for the next person. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/settings-pages-on-kiosk/)
-- Equivalent to [Accessibility statement](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/accessibility-statement.md) in Legal and policy pages: What works, what does not yet and what to do instead, and how to tell you.
+- phone: A native app takes text size, contrast and motion from the phone, and offers only what the phone cannot know. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
+- tv: Captions first, with size and background, changed while the film goes on. See [Settings on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/settings-pages-on-tv/component.json): A panel at the right; the picture beside it already shows the choice you are pointing at. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/settings-pages-on-tv/)
+- kiosk: One button on every screen for larger text, more contrast and lower controls, set back after each person. See [Settings on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/settings-pages-on-kiosk/component.json): Language, text size, contrast and sound for this visit only, low on the screen, gone for the next person. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/settings-pages-on-kiosk/)
+- Equivalent to [Accessibility statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/accessibility-statement.md) in Legal and policy pages: What works, what does not yet and what to do instead, and how to tell you.
 
 ## Also consider
 
-- [Display settings with a preview](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/display-settings-with-preview.md) in Row density and display settings: A settings page where a sample list shows each change before you save.
-- [Settings dialog](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/in-a-window.md): Settings open in a dialog, and the page behind shows each change at once.
-- [Density for the whole product](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/density-for-the-whole-product.md) in Row density and display settings: Choose it once in the account menu, and every page, form and list follows.
-- Alternative to [Subtitles and captions with a style panel](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/subtitles-and-captions.md) in Audio and video players: Speech and sounds as words on the video. Choose language, size and background beside it.
-- Alternative to [Keyboard shortcut settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/keyboard-shortcuts.md): Every action with its keys. Press Change, then the new keys, and see at once if they are taken.
+- [Display settings with a preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/display-settings-with-preview.md) in Row density and display settings: A settings page where a sample list shows each change before you save.
+- [Settings dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/in-a-window.md): Settings open in a dialog, and the page behind shows each change at once.
+- [Density for the whole product](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/density-for-the-whole-product.md) in Row density and display settings: Choose it once in the account menu, and every page, form and list follows.
+- Alternative to [Subtitles and captions with a style panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/subtitles-and-captions.md) in Audio and video players: Speech and sounds as words on the video. Choose language, size and background beside it.
+- Alternative to [Keyboard shortcut settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/keyboard-shortcuts.md): Every action with its keys. Press Change, then the new keys, and see at once if they are taken.

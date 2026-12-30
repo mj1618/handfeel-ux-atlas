@@ -3,7 +3,7 @@
 
 Read what is done and what can go wrong, tick what is true, and sign beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Treatments, waivers and releases that fit on one page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Text, choices and signature on one page; Saying no is as easy as saying yes; Signed copy for both sides
 - Costs: A signature does not show that somebody understood; Long texts are skimmed
 - Seen in: Open Dental
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/consent-and-sign.html (add `?state=missing`, `?state=signed`, `?state=declined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/consent-and-sign.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/consent-and-sign-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/consent-and-sign.html (add `?state=missing`, `?state=signed`, `?state=declined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/consent-and-sign.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/consent-and-sign-phone.jpg)
 
 ## Anatomy
 
@@ -71,13 +71,13 @@ Text first, then statements, then the signature box in full width. The three but
 
 ## The same job elsewhere
 
-- tablet: Handed over and signed with a finger or pen, then given back. See [Draw your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-signature.md) in Signature fields: An empty box with a line. Sign on it with a finger, pen or mouse.
-- phone: Sent as a link the day before. See [Finish on your phone](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/sign-on-phone.md) in Signature fields: Scan a code, sign with your finger on the phone, and it appears on the computer.
+- tablet: Handed over and signed with a finger or pen, then given back. See [Draw your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-signature.md) in Signature fields: An empty box with a line. Sign on it with a finger, pen or mouse.
+- phone: Sent as a link the day before. See [Finish on your phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/sign-on-phone.md) in Signature fields: Scan a code, sign with your finger on the phone, and it appears on the computer.
 - kiosk: Waiver at an entrance: one adult signs for a family.
 
 ## Also consider
 
-- [Consent with questions to check](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/consent-with-questions.md): One idea per page, then a question. What was not clear goes to the doctor.
-- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-type-or-upload.md) in Signature fields: Three tabs above one field: draw it, type your name, or add a picture.
-- [Read, then accept](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/read-then-accept.md) in Terms and consent checkboxes: The full text is on the page with its main points on top. Accept works once you reach the end.
-- [Quote with e-signature](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
+- [Consent with questions to check](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-with-questions.md): One idea per page, then a question. What was not clear goes to the doctor.
+- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-type-or-upload.md) in Signature fields: Three tabs above one field: draw it, type your name, or add a picture.
+- [Read, then accept](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/read-then-accept.md) in Terms and consent checkboxes: The full text is on the page with its main points on top. Accept works once you reach the end.
+- [Quote with e-signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.

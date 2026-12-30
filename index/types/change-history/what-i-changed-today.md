@@ -3,7 +3,7 @@
 
 A list of your own changes today on every record, with "Put back" in each row.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Office work with many small edits on many records: payroll, stock, prices, bookings, contacts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Finds a slip by its time when the record is forgotten; Still there after the toast has gone and the page was left; Later changes by others are shown before anything is put back
 - Costs: Shows only your own changes, so it explains nothing others did; You have to know the list exists: it sits in your menu; What has left, such as an email, is listed but cannot come back
 - Seen in: Uku audit log, which opens on your own changes from today, monday.com activity log, undo beside an entry of a board, Wikipedia user contributions, without the undo
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/what-i-changed-today.html (add `?state=menu-open`, `?state=changed-by-someone`, `?state=put-back`, `?state=busy-day`, `?state=nothing-today`, `?state=loading-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/what-i-changed-today.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/change-history/previews/what-i-changed-today-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/what-i-changed-today.html (add `?state=menu-open`, `?state=changed-by-someone`, `?state=put-back`, `?state=busy-day`, `?state=nothing-today`, `?state=loading-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/what-i-changed-today.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/what-i-changed-today-phone.jpg)
 
 ## Anatomy
 
@@ -91,12 +91,12 @@ One card for each change: time, name and field, then "Before" and "After" below 
 
 ## Also consider
 
-- [Searchable audit log](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/log-for-everyone.md): One list of everything everybody did, narrowed by name, kind of change and date.
-- [Record history panel](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
-- [Undo an import or bulk change](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/undo-bulk-change.md): Choose a past import, see what each record goes back to, and put hundreds back at once.
-- [Toast with undo](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
-- Alternative to [Undo history](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/undo-list.md): A list of every step since you opened the page. Press one to go back to it.
+- [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md): One list of everything everybody did, narrowed by name, kind of change and date.
+- [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
+- [Undo an import or bulk change](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/undo-bulk-change.md): Choose a past import, see what each record goes back to, and put hundreds back at once.
+- [Toast with undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- Alternative to [Undo history](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/undo-list.md): A list of every step since you opened the page. Press one to go back to it.
 
 ## Tested by agents, not by people
 

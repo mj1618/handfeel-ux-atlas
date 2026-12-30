@@ -3,15 +3,15 @@
 
 The filter is a readable sentence, and its underlined words are menus.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Reports and lists for people who rarely filter, and any filter that will be read by somebody else
 - Avoid when: There are more than about six conditions, or the product is translated into many languages. Take rule-builders/sentence when the sentence is a rule that acts by itself later; this one when it only narrows the list on the page
 - Gains: Always says in plain words what the list is; "any number of employees" shows what could be narrowed without looking like a form; Can be read aloud or pasted into a message as it is
 - Costs: Grammar has to be right for every combination, and again in every language; Words move as the sentence grows, so the hand cannot learn a place; Few people expect to press a word
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/a-sentence.html (add `?state=chosen`, `?state=none`, `?state=long`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/a-sentence-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/a-sentence.html (add `?state=chosen`, `?state=none`, `?state=long`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/a-sentence-phone.jpg)
 
 ## Anatomy
 
@@ -79,14 +79,14 @@ The same sentence at 18 px with 40 px between lines, so that words can be presse
 
 ## Also consider
 
-- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
-- [Natural-language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
-- [Rule and condition builders](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
-- [Report builders](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
-- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
-- Alternative to [Inline select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/quiet-in-the-sentence.md) in Selects: Looks like text; click it, pick another value, and it is saved.
-- Alternative to [Relative date range](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
-- Alternative to [Advanced search form](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/advanced-search-form.md) in Search and results: A form with one field per fact: words, number, customer, date, amount.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Natural-language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
+- [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
+- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
+- Alternative to [Inline select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/quiet-in-the-sentence.md) in Selects: Looks like text; click it, pick another value, and it is saved.
+- Alternative to [Relative date range](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
+- Alternative to [Advanced search form](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/advanced-search-form.md) in Search and results: A form with one field per fact: words, number, customer, date, amount.
 
 ## Tested by agents, not by people
 

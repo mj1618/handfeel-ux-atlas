@@ -3,7 +3,7 @@
 
 A group stays grey, with one line that says which answer switches it on.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to five fields that apply only after one choice on the same screen.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see what a choice will ask for before they make it; The page does not jump; One switch controls the whole group
 - Costs: Grey text is hard to read; Disabled fields are skipped by the keyboard, so the reason must stand before them; Takes room for questions many never answer
 - Seen in: IBM Carbon
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/disabled-until-answered.html (add `?state=on-account`, `?state=saving`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/disabled-until-answered.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/disabled-until-answered-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/disabled-until-answered.html (add `?state=on-account`, `?state=saving`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/previews/disabled-until-answered.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/previews/disabled-until-answered-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ One column, same order. The line with the reason stands above the grey fields, s
 
 ## Also consider
 
-- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
-- [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+- [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.

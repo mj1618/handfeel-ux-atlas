@@ -3,7 +3,7 @@
 
 Updates in three groups: do today, safe, and look first. Each says what will change.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where plugins come from outside and an update can break something.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A security fix cannot be missed; All safe ones go with one press; What changes your work is read before it happens
 - Costs: Somebody has to sort updates honestly; Going back needs a kept copy of each version
 - Seen in: WordPress, Visual Studio Code
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/plugin-updates.html (add `?state=one-fails`, `?state=up-to-date`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/plugin-updates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/plugin-updates-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/plugin-updates.html (add `?state=one-fails`, `?state=up-to-date`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/previews/plugin-updates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/previews/plugin-updates-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ One column. The buttons of a row are under its text, Update fills the width that
 
 ## Also consider
 
-- [Installed plugins list](https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers/installed-plugins-list.md): Every plugin in one table: what it does, its version, when it was last used, and a switch.
-- [Changelog and release pages](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
-- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- [Installed plugins list](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/installed-plugins-list.md): Every plugin in one table: what it does, its version, when it was last used, and a switch.
+- [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
+- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.

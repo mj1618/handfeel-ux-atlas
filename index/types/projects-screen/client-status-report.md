@@ -3,7 +3,7 @@
 
 One page behind a link: how it goes, what the client must do, and what comes next.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Clients, boards and managers who look in every week or two and owe you answers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The first line answers “is it on time?”; The client answers in the page, and sees what a delay costs; Nothing internal can slip out: the page holds only what was chosen
 - Costs: Somebody has to write two sentences every time; It is a moment in time and grows old; No place for a long exchange
 - Seen in: Teamwork.com (client reports with status, done, next and budget), Linear project updates (On track, At risk, Off track with a text), Asana status updates
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/client-status-report.html (add `?state=more-time`, `?state=answered`, `?state=on-track`, `?state=draft`, `?state=link-ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/previews/client-status-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/previews/client-status-report-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/projects-screen/client-status-report.html (add `?state=more-time`, `?state=answered`, `?state=on-track`, `?state=draft`, `?state=link-ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/projects-screen/previews/client-status-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/projects-screen/previews/client-status-report-phone.jpg)
 
 ## Anatomy
 
@@ -88,12 +88,12 @@ The same page in one column, because clients open it from an email. The buttons 
 
 ## Also consider
 
-- [Latest status update first](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
-- [Next step first](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
-- [Project timeline](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
-- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
-- Alternative to [Goals and OKR tracker](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/goals-and-how-they-go.md) in Gantt charts, roadmaps and goals: Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
-- Alternative to [Hill chart](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/hill-chart.md) in Gantt charts, roadmaps and goals: Each part of a project is a dot on a hill: up while you work it out, down when it is only doing.
+- [Latest status update first](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
+- [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
+- [Project timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
+- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
+- Alternative to [Goals and OKR tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/goals-and-how-they-go.md) in Gantt charts, roadmaps and goals: Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
+- Alternative to [Hill chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/hill-chart.md) in Gantt charts, roadmaps and goals: Each part of a project is a dot on a hill: up while you work it out, down when it is only doing.
 
 ## Tested by agents, not by people
 

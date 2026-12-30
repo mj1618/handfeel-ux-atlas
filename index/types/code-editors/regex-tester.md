@@ -3,7 +3,7 @@
 
 Type a regular expression or wildcards and see what it finds in your own examples.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bank rules, mail filters, file names and field checks where a text must fit a pattern.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The matches show at once whether the pattern is right; Each part is explained in words; Common patterns are there to start from
 - Costs: Regular expressions stay hard to read; Right for the examples does not mean right for all
 - Seen in: regex101
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/regex-tester.html (add `?state=wildcards`, `?state=mistake`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/regex-tester.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/regex-tester-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/regex-tester.html (add `?state=wildcards`, `?state=mistake`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/regex-tester.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/regex-tester-phone.jpg)
 
 ## Anatomy
 
@@ -65,10 +65,10 @@ Pattern, examples, explanation in one column. Signs that phone keyboards hide ar
 
 ## The same job elsewhere
 
-- phone: Starts with, contains, ends with. See [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
+- phone: Starts with, contains, ends with. See [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
 
 ## Also consider
 
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
-- [Validation and errors](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
-- [Code field](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/code-field.md): A form field for JSON, YAML or a one-line rule, with the error on its line.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
+- [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
+- [Code field](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/code-field.md): A form field for JSON, YAML or a one-line rule, with the error on its line.

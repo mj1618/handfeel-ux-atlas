@@ -3,7 +3,7 @@
 
 A box on top ticks the whole group, and shows a dash when only some are ticked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists of about 6 to 40 choices where people take most or all, sent with one button
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A whole group in one press; The counts show what is chosen without reading the list; A third press brings back your own picks
 - Costs: From a dash, the first press ticks all, so clearing takes two; Unsaved ticks are lost if the page is left; Takes a lot of height on a phone
 - Seen in: Carbon Design System (parent checkbox)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/ticks-with-select-all.html (add `?state=all`, `?state=none`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/ticks-with-select-all.html (add `?state=all`, `?state=none`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/ticks-with-select-all-phone.jpg)
 
 ## Anatomy
 
@@ -74,19 +74,19 @@ Groups stack, with full-width rows of at least 44 px. The foot with Save sticks 
 
 - phone: The same list on a full screen. Groups longer than eight fold to their parent row, which still shows the count.
 - tablet: Two columns of groups. Drag down over the boxes to tick a run of them.
-- kiosk: Large rows, no parent tick, and a clear message when a limit is reached. See [Ballot Contest Marker](https://mj1618.github.io/handfeel-ux-library/components/kiosk/ballot-contest-marker/component.json): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/ballot-contest-marker/)
+- kiosk: Large rows, no parent tick, and a clear message when a limit is reached. See [Ballot Contest Marker](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/ballot-contest-marker/component.json): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/ballot-contest-marker/)
 - terminal: A list with [x], [ ] and [-]. Space ticks; a takes all, then none, then brings back your picks; Enter sends.
 
 ## Also consider
 
-- [Checkbox](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/plain-checkbox.md): Tick as many as you like; nothing changes until you press Save.
-- [Checkbox group with None of these](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/none-of-these.md): A separate last box says no to all of them, and unticks the rest.
-- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
-- [Transfer list](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- [Permission matrix](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
-- Alternative to [Notification matrix](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/grid-of-kinds.md) in Notification preferences: A table: kinds of notifications down, channels across, a box where they meet.
-- Alternative to [Multi-select toggle group](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
+- [Checkbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/plain-checkbox.md): Tick as many as you like; nothing changes until you press Save.
+- [Checkbox group with None of these](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/none-of-these.md): A separate last box says no to all of them, and unticks the rest.
+- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- [Transfer list](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
+- Alternative to [Notification matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/grid-of-kinds.md) in Notification preferences: A table: kinds of notifications down, channels across, a box where they meet.
+- Alternative to [Multi-select toggle group](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
 
 ## Tested by agents, not by people
 

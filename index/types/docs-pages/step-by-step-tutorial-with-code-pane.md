@@ -3,7 +3,7 @@
 
 Steps on the left, the whole file on the right with the new lines marked.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: The first success with a tool, and results that take four to seven steps
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: There is always a complete file that runs, one press from copied; What changed is marked, so the reason in the text can be matched to the lines; The output can be seen before anything is installed; Looking something up does not lose the step
 - Costs: Looking things up means a search and a drawer over the file; Every step has to be run again after each release, in each language; Only one way through. A wrong turn is not covered; Two or three languages at most, because each one is a separate text; People on an old version get one line of help, not their own steps
 - Seen in: Stripe quickstarts, Svelte tutorial
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/docs-pages/step-by-step-tutorial-with-code-pane.html (add `?state=step-1`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/docs-pages/previews/step-by-step-tutorial-with-code-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/docs-pages/previews/step-by-step-tutorial-with-code-pane-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/step-by-step-tutorial-with-code-pane.html (add `?state=step-1`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/step-by-step-tutorial-with-code-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/step-by-step-tutorial-with-code-pane-phone.jpg)
 
 ## Anatomy
 
@@ -82,20 +82,20 @@ Under 980 px the file goes. Each step shows only its new lines in a box, with Wh
 
 ## The same job elsewhere
 
-- tablet: Both sides in landscape. As a lesson, the right side becomes the place to work. See [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/split-screen-lesson-with-exercise.md) in Lesson pages: Explanation and task on the left, the place to do it on the right, answers at once.
+- tablet: Both sides in landscape. As a lesson, the right side becomes the place to work. See [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/split-screen-lesson-with-exercise.md) in Lesson pages: Explanation and task on the left, the place to do it on the right, answers at once.
 - phone: The steps with their new lines only, and the whole file a press away.
 - terminal: A guided first run: the tool asks, does one step, shows the result and waits for Enter.
-- video: A recording with one chapter a step. Needs the finished file beside it to copy from. See [Recording with chapters](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
+- video: A recording with one chapter a step. Needs the finished file beside it to copy from. See [Recording with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
 
 ## Also consider
 
-- [How-to page (task recipe)](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/task-recipe-page.md): One question per page: the working answer first, the explanation below it.
-- [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/split-screen-lesson-with-exercise.md) in Lesson pages: Explanation and task on the left, the place to do it on the right, answers at once.
-- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
-- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
-- Alternative to [Developer quickstart](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/developer-quickstart.md) in First-run questions and templates: Copy three short steps with your key filled in; the page shows when your first request arrives.
-- Alternative to [Reading lesson page](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/reading-lesson-page.md) in Lesson pages: One text from top to bottom, with a short check between the parts and practice at the end.
-- Alternative to [Developer landing page](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/developers-landing-page.md) in Solution pages: Install command and sample on the first screen, and a request you can send right there.
+- [How-to page (task recipe)](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/task-recipe-page.md): One question per page: the working answer first, the explanation below it.
+- [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/split-screen-lesson-with-exercise.md) in Lesson pages: Explanation and task on the left, the place to do it on the right, answers at once.
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
+- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
+- Alternative to [Developer quickstart](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/developer-quickstart.md) in First-run questions and templates: Copy three short steps with your key filled in; the page shows when your first request arrives.
+- Alternative to [Reading lesson page](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/reading-lesson-page.md) in Lesson pages: One text from top to bottom, with a short check between the parts and practice at the end.
+- Alternative to [Developer landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/developers-landing-page.md) in Solution pages: Install command and sample on the first screen, and a request you can send right there.
 
 ## Tested by agents, not by people
 

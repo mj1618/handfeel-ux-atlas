@@ -3,17 +3,17 @@
 
 Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Suggestion lists make people press yes for things they always approve, and full automation hides them. Here the answer is yes by default, each item can be stopped until a fixed time, and the plan only runs on days when somebody has opened it. The closest is the queue of automatically applied recommendations in Google Ads, which is set per kind and runs whether or not anybody looked. It fails if people open the list out of habit without reading, so large or first-time actions always ask.
+A new idea of this atlas, not seen in a product yet. Suggestion lists make people press yes for things they always approve, and full automation hides them. Here the answer is yes by default, each item can be stopped until a fixed time, and the plan only runs on days when somebody has opened it. The closest is the queue of automatically applied recommendations in Google Ads, which is set per kind and runs whether or not anybody looked. It fails if people open the list out of habit without reading, so large or first-time actions always ask.
 
 - Best for: Small, repeated and harmless actions that people approve nearly every time: reminders, confirmations, follow-ups
 - Avoid when: Money moves, something cannot be taken back, or people do not know the product yet.
 - Gains: No press needed for the normal case; One fixed time a day to look, not many small notices; The exceptions get the attention
 - Costs: Something wrong goes out if people look without reading; Nothing goes out on days when nobody looks; Needs trust, so it comes after weeks of asking first; Shows what will go out, not what matters most
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/runs-unless-stopped.html (add `?state=stopped`, `?state=missed`, `?state=done`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/runs-unless-stopped.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/runs-unless-stopped-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/attention-insights/runs-unless-stopped.html (add `?state=stopped`, `?state=missed`, `?state=done`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/attention-insights/previews/runs-unless-stopped.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/attention-insights/previews/runs-unless-stopped-phone.jpg)
 
 ## Anatomy
 
@@ -83,11 +83,11 @@ The same list, with Stop at the right of each row. Stop all of today takes the f
 
 ## Also consider
 
-- [Next best action cards](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/do-this-next.md): Each card names one thing to do, why, and a button that does it.
-- [Automation suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/work-still-by-hand.md): Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
-- [Autonomy level per task](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
-- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- Alternative to [Automation history on a record](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/record-activity.md) in Automation overviews and runs: On the order itself: what automations will send, what they sent, and why some did not run.
+- [Next best action cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/do-this-next.md): Each card names one thing to do, why, and a button that does it.
+- [Automation suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/work-still-by-hand.md): Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
+- [Autonomy level per task](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
+- [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Automation history on a record](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/record-activity.md) in Automation overviews and runs: On the order itself: what automations will send, what they sent, and why some did not run.
 
 ## Tested by agents, not by people
 

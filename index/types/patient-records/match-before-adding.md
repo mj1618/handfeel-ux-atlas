@@ -3,7 +3,7 @@
 
 As you type a new patient, records of the same person show side by side.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-records.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception that registers people by phone or at the desk, and imports from other clinics
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Catches doubles while the person is still there; Shows why: which details are the same; Answers are deliberate, not clicked away
 - Costs: Slower for people with common names; Match rules need tuning
 - Seen in: Open Dental, NHS services
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/match-before-adding.html (add `?state=empty`, `?state=no-match`, `?state=twins`, `?state=answered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/match-before-adding.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/match-before-adding-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/match-before-adding.html (add `?state=empty`, `?state=no-match`, `?state=twins`, `?state=answered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/match-before-adding.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/match-before-adding-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The form first, then the cards. The line under the button says “below”.
 
 ## Also consider
 
-- [Patient search box](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/find-patient.md): One box takes a name, birth date, phone or number and warns about namesakes.
-- [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/duplicate-check.md) in Validation and errors: Existing records that match appear beside the form as you type. Pick one instead.
-- [New patient form at the front desk](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/front-desk-registration.md) in Patient registration and requests: One page with everything, and a list of what is needed now and what can follow.
+- [Patient search box](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/find-patient.md): One box takes a name, birth date, phone or number and warns about namesakes.
+- [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/duplicate-check.md) in Validation and errors: Existing records that match appear beside the form as you type. Pick one instead.
+- [New patient form at the front desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/front-desk-registration.md) in Patient registration and requests: One page with everything, and a list of what is needed now and what can follow.

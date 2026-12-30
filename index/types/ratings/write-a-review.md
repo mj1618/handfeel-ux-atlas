@@ -3,7 +3,7 @@
 
 Stars, headline, text and photos in one form, with a preview of what others will see.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ratings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: Public reviews of products, places, courses and people, where the words help the next buyer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Words and photos that help others decide; The preview answers “will my name be on it?” before sending; Private details and insults are caught before they are public
 - Costs: The most work of all options: stars alone take three presses; Needs checking by a person and rules that are fair to bad reviews; Nothing counts until it is submitted
 - Seen in: Judge.me, WooCommerce, Airbnb
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/write-a-review.html (add `?state=filled`, `?state=error`, `?state=personal-details`, `?state=waiting`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/write-a-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/write-a-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/write-a-review.html (add `?state=filled`, `?state=error`, `?state=personal-details`, `?state=waiting`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/write-a-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/write-a-review-phone.jpg)
 
 ## Anatomy
 
@@ -83,12 +83,12 @@ One column. The preview follows below the button, since stars and words are alre
 
 ## Also consider
 
-- [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
-- [Text fields](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
-- Alternative to [Public reply preview](https://mj1618.github.io/handfeel-ux-library/index/types/review-management/public-reply-preview.md) in Answering the reviews you receive: You write the answer inside the public page, and a check finds private details.
-- Alternative to [Double-blind reviews](https://mj1618.github.io/handfeel-ux-library/index/types/review-management/double-blind-reviews.md) in Answering the reviews you receive: Both sides review each other; neither sees the other’s until both are in or time is up.
+- [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- Alternative to [Public reply preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/public-reply-preview.md) in Answering the reviews you receive: You write the answer inside the public page, and a check finds private details.
+- Alternative to [Double-blind reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/double-blind-reviews.md) in Answering the reviews you receive: Both sides review each other; neither sees the other’s until both are in or time is up.
 
 ## Tested by agents, not by people
 

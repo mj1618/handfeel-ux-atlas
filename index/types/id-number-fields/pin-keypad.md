@@ -3,7 +3,7 @@
 
 Press four digits on a keypad, or touch the fingerprint sensor.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banking and health apps, shared tablets, tills: places opened many times a day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Four presses and you are in; Works with gloves, one hand and no keyboard; Nothing readable on the screen; Shuffled keys stop people who watch the hand
 - Costs: Only 10,000 PINs: without a limit on tries it protects nothing; One more secret to remember; Shuffled keys are slower and harder with poor sight
 - Seen in: iPhone and Android lock screens, Windows Hello, Banking apps, Shop tills (staff codes)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/pin-keypad.html (add `?state=try-it`, `?state=fingerprint-first`, `?state=choose-a-pin`, `?state=locked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/previews/pin-keypad.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/previews/pin-keypad-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/id-number-fields/pin-keypad.html (add `?state=try-it`, `?state=fingerprint-first`, `?state=choose-a-pin`, `?state=locked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/id-number-fields/previews/pin-keypad.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/id-number-fields/previews/pin-keypad-phone.jpg)
 
 ## Anatomy
 
@@ -80,15 +80,15 @@ The keypad fills the width at the bottom third of the screen. Keys are at least 
 ## The same job elsewhere
 
 - phone: Fingerprint or face from the system first, this keypad as the way out.
-- tablet: Choose your name on the shared tablet, then the PIN. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/)
-- kiosk: Large keys, and a screen that empties when nobody is there. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
+- tablet: Choose your name on the shared tablet, then the PIN. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/)
+- kiosk: Large keys, and a screen that empties when nobody is there. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/)
 - watch: Four digits once in the morning. It stays open until the watch leaves the wrist.
-- panel: Large keys for gloves, and a lock after a shift. See [Sign-in on a machine panel](https://mj1618.github.io/handfeel-ux-library/components/panel/sign-in-on-panel/component.json): Everybody can read and stop the machine. A badge or PIN is asked only when you change something. [Demo](https://mj1618.github.io/handfeel-ux-library/components/panel/sign-in-on-panel/)
-- tv: Move with the arrows over a row of digits, or use the phone. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/)
+- panel: Large keys for gloves, and a lock after a shift. See [Sign-in on a machine panel](https://mj1618.github.io/handfeel-ux-atlas/components/panel/sign-in-on-panel/component.json): Everybody can read and stop the machine. A badge or PIN is asked only when you change something. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/panel/sign-in-on-panel/)
+- tv: Move with the arrows over a row of digits, or use the phone. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/sign-in-on-tv/)
 
 ## Also consider
 
-- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
-- [Profile picker (who is watching?)](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/profile-picker.md) in Choices before you enter: Pick your face at the start. Some ask for a PIN, and a child’s cannot be left.
-- [Step-up authentication](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+- [Profile picker (who is watching?)](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/profile-picker.md) in Choices before you enter: Pick your face at the start. Some ask for a PIN, and a child’s cannot be left.
+- [Step-up authentication](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.

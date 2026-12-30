@@ -3,7 +3,7 @@
 
 List at the left, pins at the right; move the map and the list follows.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Deliveries, homes, shops, venues and field visits, where near or far decides
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows at once what is close together; Moving the map is the filter; Pin and row show each other
 - Costs: More than half of the page goes to the map; Results without an address need a second list: 56 of 178 here; Needs map tiles, addresses turned into points, and grouping
 - Seen in: ResortPass
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/results-on-a-map.html (add `?state=area-moved`, `?state=nothing-here`, `?state=no-place`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/results-on-a-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/results-on-a-map-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/results-on-a-map.html (add `?state=area-moved`, `?state=nothing-here`, `?state=no-place`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/results-on-a-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/results-on-a-map-phone.jpg)
 
 ## Anatomy
 
@@ -70,16 +70,16 @@ One at a time: the list first, with a floating Map button; the map fills the scr
 
 ## The same job elsewhere
 
-- phone: The map fills the screen and the list is a sheet that stops at three heights. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- phone: The map fills the screen and the list is a sheet that stops at three heights. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
 - car: Three nearest results as large rows beside the map, only while parked.
 - watch: The nearest five as a list with distance and direction.
 
 ## Also consider
 
-- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
-- [Simple results list](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
-- Alternative to [Events map with a list](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/events-map-with-list.md) in Event listing pages: A map with the number of events at each place, and beside it a list of what the map shows.
-- Alternative to [Location first listing](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/location-first-listing.md) in Property and rental listings: search and pages: Map and travel times to your own places come first, the rooms after.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+- [Simple results list](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
+- Alternative to [Events map with a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/events-map-with-list.md) in Event listing pages: A map with the number of events at each place, and beside it a list of what the map shows.
+- Alternative to [Location first listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/location-first-listing.md) in Property and rental listings: search and pages: Map and travel times to your own places come first, the rooms after.
 
 ## Tested by agents, not by people
 

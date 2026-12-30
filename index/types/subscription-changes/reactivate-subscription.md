@@ -3,7 +3,7 @@
 
 Shows what is still there from last time, then what it costs to start again.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that keep the work of people who left.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers the first worry before the price; Undoing a cancellation costs one press and nothing today; A smaller plan is offered in the same place
 - Costs: You must keep data for months, and say for how long; The list has to be true for each customer; An offer to return teaches people to leave
 - Seen in: Maxio: resume inside the paid period or start a new one, Square: Reactivate in the subscription list, Chargebee
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/reactivate-subscription.html (add `?state=before-it-ends`, `?state=offer`, `?state=card-expired`, `?state=data-deleted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/reactivate-subscription.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/reactivate-subscription-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/billing/subscription-changes/reactivate-subscription.html (add `?state=before-it-ends`, `?state=offer`, `?state=card-expired`, `?state=data-deleted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/subscription-changes/previews/reactivate-subscription.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/subscription-changes/previews/reactivate-subscription-phone.jpg)
 
 ## Anatomy
 
@@ -73,10 +73,10 @@ The price card comes first, the list of what is here under it.
 - phone: The same page in one column. In an app the store takes the payment.
 - tv: "Start again for $48.00" on the profile screen, with the card already saved.
 - desktop: The page after sign-in, or a link to the web account.
-- Equivalent to [Win-back email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/win-back-email.md) in Newsletters and promotion emails: Shows people who stopped buying their last order, with money off and one button to repeat it.
+- Equivalent to [Win-back email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/win-back-email.md) in Newsletters and promotion emails: Shows people who stopped buying their last order, with money off and one button to repeat it.
 
 ## Also consider
 
-- [Auto-renew switch](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/auto-renew-switch.md): A switch beside each subscription, with a sentence that says when it renews or ends.
-- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
-- [Trial ended page](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-ended-page.md) in Trial status and trial end: Everything stays readable; choose a plan, move to the free one or download your data.
+- [Auto-renew switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/auto-renew-switch.md): A switch beside each subscription, with a sentence that says when it renews or ends.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- [Trial ended page](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-ended-page.md) in Trial status and trial end: Everything stays readable; choose a plan, move to the free one or download your data.

@@ -3,7 +3,7 @@
 
 Grey bars in the shape of the content, until the content takes their place.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/loading.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md
 Rebuild it with the product's own components. 
 
 - Best for: The first opening of a page, table, list or card with a known layout
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing jumps when the content arrives; Title and column names can be read from the start; People see what kind of content is coming
 - Costs: Every layout needs its own outline, kept in step with the design; Does not say how long it takes; On a filter or refresh it hides rows people were reading, and going back means a full new wait
 - Seen in: IBM Carbon (skeleton states), Atlassian Design System (skeleton)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/shape-of-the-page.html (add `?state=loaded`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/previews/shape-of-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/previews/shape-of-the-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/loading/shape-of-the-page.html (add `?state=loaded`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/loading/previews/shape-of-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/loading/previews/shape-of-the-page-phone.jpg)
 
 ## Anatomy
 
@@ -75,12 +75,12 @@ The outline is made of the phone rows: name and total on the first line, number 
 
 ## Also consider
 
-- [Spinner](https://mj1618.github.io/handfeel-ux-library/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
-- [Stale content while refreshing](https://mj1618.github.io/handfeel-ux-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
-- [Progressive loading](https://mj1618.github.io/handfeel-ux-library/index/types/loading/piece-by-piece.md): Each part of the page appears as soon as it is ready, without waiting for the rest.
-- [Empty states](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
-- Alternative to [Empty, loading and failed charts](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/nothing-to-draw.md) in Chart cards: Where the chart would be, the card says why there is none and what to do.
-- Alternative to [Blurred until loaded](https://mj1618.github.io/handfeel-ux-library/index/types/images/blurred-until-loaded.md) in Images and captions: A tiny blurred copy stands there at once and turns into the sharp photo.
+- [Spinner](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
+- [Stale content while refreshing](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
+- [Progressive loading](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/piece-by-piece.md): Each part of the page appears as soon as it is ready, without waiting for the rest.
+- [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
+- Alternative to [Empty, loading and failed charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/nothing-to-draw.md) in Chart cards: Where the chart would be, the card says why there is none and what to do.
+- Alternative to [Blurred until loaded](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/blurred-until-loaded.md) in Images and captions: A tiny blurred copy stands there at once and turns into the sharp photo.
 
 ## Tested by agents, not by people
 

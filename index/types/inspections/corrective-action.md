@@ -3,7 +3,7 @@
 
 Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/inspections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where one person finds the fault and another repairs it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Photo, note and place go along, nothing is typed twice; A job that is open already is found before a second one is made; Closing needs proof and a second look
 - Costs: Two roles, reminders and late jobs to look after; Slower than sending a message
 - Seen in: Mitti: action under the answer, link an open action, EROAD: reported, repaired, confirmed
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/corrective-action.html (add `?state=handed-over`, `?state=repaired`, `?state=closed`, `?state=already-reported`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/corrective-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/corrective-action-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/corrective-action.html (add `?state=handed-over`, `?state=repaired`, `?state=closed`, `?state=already-reported`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/corrective-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/corrective-action-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Finding first, the panel below it. In a checklist the panel is a sheet from the 
 
 ## Also consider
 
-- [Task detail page](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
-- [Maintenance request board](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/maintenance-request-board.md) in Property: homes, rents and repairs: Repair requests as cards in four columns, from new to done. Moving one asks who comes.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Task detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
+- [Maintenance request board](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/maintenance-request-board.md) in Property: homes, rents and repairs: Repair requests as cards in four columns, from new to done. Moving one asks who comes.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.

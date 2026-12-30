@@ -3,7 +3,7 @@
 
 Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: Grids of photos: products, listings, job photos, attachments that are pictures.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The picture gets the whole screen and nothing competes with it; Small print can be read: zoom goes in where you press; People come back to exactly the photo they stopped at
 - Costs: The page is gone while it is open, so facts beside the picture are lost; The other photos cannot be seen, only stepped through; Zoom, drag, swipe and pinch have to work together, which takes real testing
 - Seen in: PhotoSwipe
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/picture-in-full.html (add `?state=zoomed`, `?state=wide`, `?state=last`, `?state=failed`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/picture-in-full.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/picture-in-full-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/picture-in-full.html (add `?state=zoomed`, `?state=wide`, `?state=last`, `?state=failed`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/picture-in-full.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/picture-in-full-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ The photo fills the width. The count, download and close stay on top, the name a
 
 - phone: The same viewer with swipe, pinch and pull down; the arrows move to the foot.
 - tablet: Two fingers on a tile open it, pinching it small closes it.
-- tv: The picture under focus fills the screen while the row stays at the bottom. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- tv: The picture under focus fills the screen while the row stays at the bottom. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/immersive-focus-rail/)
 - watch: One photo per screen; the crown zooms, a swipe goes on.
 - kiosk: Opens on touch and closes by itself after 30 seconds without one.
 
 ## Also consider
 
-- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/image-gallery-with-thumbnails.md): One large picture in the page with small ones below it; press a small one to swap.
-- [File preview with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/file-preview-with-details.md): Opens any kind of file over the list, with the next file one arrow away and comments beside it.
-- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
-- Alternative to [Full-screen zoom](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/full-screen-zoom.md) in Product image zoom and size views: Press the picture and it fills the screen; pinch, scroll or press to go closer.
-- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
-- Alternative to [Whole image, never cropped](https://mj1618.github.io/handfeel-ux-library/index/types/images/whole-image.md) in Images and captions: The picture gets smaller until all of it fits in the box. Nothing is cut off.
+- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/image-gallery-with-thumbnails.md): One large picture in the page with small ones below it; press a small one to swap.
+- [File preview with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/file-preview-with-details.md): Opens any kind of file over the list, with the next file one arrow away and comments beside it.
+- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
+- Alternative to [Full-screen zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/full-screen-zoom.md) in Product image zoom and size views: Press the picture and it fills the screen; pinch, scroll or press to go closer.
+- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
+- Alternative to [Whole image, never cropped](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/whole-image.md) in Images and captions: The picture gets smaller until all of it fits in the box. Nothing is cut off.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 One box that groups the number as printed and says when a digit is wrong.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payroll, health, tax and travel forms that need one number of one person.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Pasting, spaces and dashes all work; The digit sum catches most slips before sending; The hint says which paper to look at; People without a number can go on
 - Costs: Rules differ per country and have to be kept up to date; The sum says that it is a real number, not that it is yours; The number stays readable on the screen
 - Seen in: GOV.UK (National Insurance number), NHS services (NHS number), U.S. Web Design System (Social Security number)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/national-id-field.html (add `?state=try-it`, `?state=no-number`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/previews/national-id-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/previews/national-id-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/id-number-fields/national-id-field.html (add `?state=try-it`, `?state=no-number`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/id-number-fields/previews/national-id-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/id-number-fields/previews/national-id-field-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ The same at full width. Number keyboard when the number has digits only, normal 
 ## The same job elsewhere
 
 - phone: The same field, with the number keyboard. A photo of the card saves typing: fill-from-photo.
-- kiosk: Large keys on the screen, and the number hidden after each step because others stand behind. See [Typing at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/text-fields-on-kiosk/component.json): Large keys that are always there for a name and a receipt address, and a way on without typing. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/text-fields-on-kiosk/)
+- kiosk: Large keys on the screen, and the number hidden after each step because others stand behind. See [Typing at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/text-fields-on-kiosk/component.json): Large keys that are always there for a name and a receipt address, and a way on without typing. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/text-fields-on-kiosk/)
 - voice: Read back in groups: “one two three, four five six”. Ask for a yes before going on.
-- tablet: The number pad stays under the thumb. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/)
+- tablet: The number pad stays under the thumb. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/)
 
 ## Also consider
 
-- [Hidden ID number field](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/hidden-id-number.md): You see the number while you type. Afterwards only the last four digits stay.
-- [Picture of where to find the number](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/number-shown-on-document.md): A drawing of the card marks the number that the field asks for.
-- [Fill from a photo](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/fill-from-photo.md): Take a photo of the paper, then check each number beside its cut-out.
-- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
-- [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md): Let someone prove who they are, know what happens to their data, and carry on.
-- Alternative to [Business and tax number field](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/tax-number-field.md): Type a company number and the register shows whose it is and fills the name.
+- [Hidden ID number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/hidden-id-number.md): You see the number while you type. Afterwards only the last four digits stay.
+- [Picture of where to find the number](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/number-shown-on-document.md): A drawing of the card marks the number that the field asks for.
+- [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md): Take a photo of the paper, then check each number beside its cut-out.
+- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
+- [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md): Let someone prove who they are, know what happens to their data, and carry on.
+- Alternative to [Business and tax number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/tax-number-field.md): Type a company number and the register shows whose it is and fills the name.

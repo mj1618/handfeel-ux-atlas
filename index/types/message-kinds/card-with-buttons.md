@@ -3,7 +3,7 @@
 
 A message with a question, the facts and buttons; the answer stays in the card.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Approvals, alerts and offers sent by an app into a team or customer chat.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Decided where the person already is; The facts stand beside the button; Everybody in the chat sees the outcome
 - Costs: Every card needs a live state; Long cards push the talk away
 - Seen in: Slack, Microsoft Teams
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/card-with-buttons.html (add `?state=approved`, `?state=declining`, `?state=answered-by-somebody-else`, `?state=ended`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/card-with-buttons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/card-with-buttons-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/card-with-buttons.html (add `?state=approved`, `?state=declining`, `?state=answered-by-somebody-else`, `?state=ended`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/card-with-buttons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-kinds/previews/card-with-buttons-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ The card takes the width of the message. The carousel is swiped and stops at eac
 
 ## Also consider
 
-- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- [Quick reply buttons](https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds/quick-replies.md): Ready answers as buttons under the last message; tap one instead of typing.
-- [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-library/index/types/carousels.md): Show several things in the space of one, and make clear that there are more.
-- [Approve or decline by email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
+- [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [Quick reply buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/quick-replies.md): Ready answers as buttons under the last message; tap one instead of typing.
+- [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md): Show several things in the space of one, and make clear that there are more.
+- [Approve or decline by email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.

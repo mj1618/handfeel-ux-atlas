@@ -3,7 +3,7 @@
 
 One bar split into done, in progress, blocked and to do; press a part to see its tasks.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Project cards, list rows, page heads and milestones where the work is a list of tasks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to keep it up to date; Shows started and blocked work, which one percentage hides; The same part works from 10 px high to a page head; Each part leads to its tasks
 - Costs: One large task counts as much as a tiny one; Says nothing about time; The percentage falls when tasks are added
 - Seen in: GitLab, Linear
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/progress-in-parts.html (add `?state=part-open`, `?state=not-started`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/progress-in-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/progress-in-parts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/progress-in-parts.html (add `?state=part-open`, `?state=not-started`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/progress-in-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/progress-in-parts-phone.jpg)
 
 ## Anatomy
 
@@ -69,12 +69,12 @@ The bar is 32 px high over the full width, and the legend becomes two by two wit
 
 ## The same job elsewhere
 
-- phone: The bar on top of the task list, filled as you tick. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
-- watch: A count: "26 of 48", with the next task below it. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
-- tablet: The bar above two panes: tasks and the open task. See [Week plan on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/task-lists-on-tablet/component.json): Drag tasks from a list onto the days of the week. Each block is as wide as the time it takes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/task-lists-on-tablet/)
+- phone: The bar on top of the task list, filled as you tick. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/task-lists-on-phone/)
+- watch: A count: "26 of 48", with the next task below it. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/task-lists-on-watch/)
+- tablet: The bar above two panes: tasks and the open task. See [Week plan on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/task-lists-on-tablet/component.json): Drag tasks from a list onto the days of the week. Each block is as wide as the time it takes. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/task-lists-on-tablet/)
 
 ## Also consider
 
-- [Progress against time](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/progress-against-time.md): A mark for today on every bar shows which projects have less work done than time gone.
-- [Progress set by hand with a reason](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/progress-set-by-hand.md): Drag a slider to say how far it is; when it falls or looks odd, it asks why.
-- [Project card](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/project-card.md) in Task cards, due dates and priority: Name, state, the latest update in one sentence, progress, end date and people of one project.
+- [Progress against time](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/progress-against-time.md): A mark for today on every bar shows which projects have less work done than time gone.
+- [Progress set by hand with a reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/progress-set-by-hand.md): Drag a slider to say how far it is; when it falls or looks odd, it asks why.
+- [Project card](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/project-card.md) in Task cards, due dates and priority: Name, state, the latest update in one sentence, progress, end date and people of one project.

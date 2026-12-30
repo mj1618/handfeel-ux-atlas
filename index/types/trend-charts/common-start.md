@@ -3,7 +3,7 @@
 
 Every line starts at 0% and shows how much it grew since the day you pick.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Comparing the growth of things of very different size: a small and a large shop, channels, plans, regions, funds.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Small and large are judged by the same measure; The fastest and the slowest are found at a glance; Any start can be tried by dragging, and the title says the result; With 12 months per point the season is gone
 - Costs: Hides size: the fastest one may have added the least money; The start decides the picture, so an odd day misleads; Whatever began after the start cannot be shown; No exact month: points hold 12 months or four weeks, and amounts are rounded
 - Seen in: Macrotrends, StockCharts, Highcharts Stock
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/common-start.html (add `?state=point-read`, `?state=start-moved`, `?state=four-weeks`, `?state=started-later`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/common-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/common-start-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/common-start.html (add `?state=point-read`, `?state=start-moved`, `?state=four-weeks`, `?state=started-later`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/common-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/common-start-phone.jpg)
 
 ## Anatomy
 
@@ -87,20 +87,20 @@ Quick buttons over the full width, then the start and the point length, each on 
 
 ## The same job elsewhere
 
-- phone: Two fingers mark the start and the end; the change between them is written above. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/)
+- phone: Two fingers mark the start and the end; the change between them is written above. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-finger-range-compare/)
 - watch: The names in order of growth with their percentages; no lines.
-- tv: Fixed start of the year, four lines with large names and percentages at the ends. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: Fixed start of the year, four lines with large names and percentages at the ends. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: Says it as a ranking: since a year ago marketplaces grew most, by about forty percent.
 - print: The start is written in the title, and the amounts stand in a small table below.
 
 ## Also consider
 
-- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
-- [Small multiples](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
-- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
-- [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/zoom-into-a-stretch.md): A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
-- Alternative to [Retention curve](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/retention-curve.md) in Funnels and retention: Lines fall from 100% as customers leave; the 50% line shows when half are gone.
-- Alternative to [Log scale switch](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/log-scale.md) in Chart axes, gaps, limits and marked periods: A switch makes each step ten times the last, so small and large lines can be compared.
+- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
+- [Small multiples](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
+- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
+- [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md): A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
+- Alternative to [Retention curve](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/retention-curve.md) in Funnels and retention: Lines fall from 100% as customers leave; the 50% line shows when half are gone.
+- Alternative to [Log scale switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/log-scale.md) in Chart axes, gaps, limits and marked periods: A switch makes each step ten times the last, so small and large lines can be compared.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 No Save button. A line beside the title says Saving, Saved or Not saved.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Writing and long editing: notes, documents, descriptions, lesson plans, long forms that nobody finishes in one go.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to remember and nothing to lose; Leaving never asks; Works through a lost connection; Earlier versions replace the fear of changing things
 - Costs: Mistakes are saved as well, so versions are a must; Needs a copy on the device, retries and a rule for clashes; People who are used to Save look for it at first; What you changed is two presses away, not marked while you write
 - Seen in: Google Docs: document status beside the title, WordPress editor: autosave, local copy, revisions
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/saves-itself.html (add `?state=versions`, `?state=saving`, `?state=offline`, `?state=failing`, `?state=signed-out`, `?state=recovered`, `?state=earlier-version`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/saves-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/saves-itself-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/saves-itself.html (add `?state=versions`, `?state=saving`, `?state=offline`, `?state=failing`, `?state=signed-out`, `?state=recovered`, `?state=earlier-version`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/saves-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/saves-itself-phone.jpg)
 
 ## Anatomy
 
@@ -92,13 +92,13 @@ The sheet fills the screen. The top bar has only the arrow and the status line. 
 
 ## Also consider
 
-- [Draft and publish](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/draft-and-publish.md): Edits go into a draft. The live page changes only when you press Publish.
-- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/bar-when-changed.md): A bar comes up with the first change: 3 unsaved changes, Discard, Save.
-- [Inline edit](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
-- Alternative to [Toggle switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
-- Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ux-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
-- Alternative to [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
+- [Draft and publish](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/draft-and-publish.md): Edits go into a draft. The live page changes only when you press Publish.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/bar-when-changed.md): A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- [Inline edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- Alternative to [Toggle switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
+- Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
+- Alternative to [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
 
 ## Tested by agents, not by people
 

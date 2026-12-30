@@ -3,7 +3,7 @@
 
 Months fold open to their orders; each shows a bar and what was spent, refunds off.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who watch a budget: small offices, schools, households buying food
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "how much?" without a spreadsheet; A year fits one screen, and odd months stand out; Search turns the totals into the cost of one product; Refunds are where the bank shows them
 - Costs: Older orders are one press deeper; Buying again and returns need the order opened; Spending on show can feel like a reproach in a shop for treats
 - Seen in: Apple Card (spending by month and year)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-history-pages/order-history-by-month-with-totals.html (add `?state=all-folded`, `?state=year-chosen`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-history-pages/previews/order-history-by-month-with-totals.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-history-pages/previews/order-history-by-month-with-totals-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-history-pages/order-history-by-month-with-totals.html (add `?state=all-folded`, `?state=year-chosen`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-history-pages/previews/order-history-by-month-with-totals.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-history-pages/previews/order-history-by-month-with-totals-phone.jpg)
 
 ## Anatomy
 
@@ -77,17 +77,17 @@ Years across the full width. Month, number and sum on one line, the bar under th
 
 ## The same job elsewhere
 
-- phone: The same folding months. A widget can show the sum of this month. See [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.
+- phone: The same folding months. A widget can show the sum of this month. See [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md): Let people skim what there is and open only what they need.
 - tablet: Months at the left, the orders of the chosen month at the right.
 - email: A mail on the first of the month: spent, number of orders, refunds, link to the month.
 - voice: "You spent $460.20 in November, on three orders." Then offer the month before.
 
 ## Also consider
 
-- [Orders table for business buyers](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/orders-table-for-business-buyers.md): A table with buyer, reference, status, total and invoice, to filter, tick and export.
-- [Transactions grouped by day](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
-- [Bank account overview pages](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages.md): See how much money there is, what came in or went out, and what is coming.
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- [Orders table for business buyers](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/orders-table-for-business-buyers.md): A table with buyer, reference, status, total and invoice, to filter, tick and export.
+- [Transactions grouped by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
+- [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md): See how much money there is, what came in or went out, and what is coming.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 
 ## Tested by agents, not by people
 

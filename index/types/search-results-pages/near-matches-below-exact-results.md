@@ -3,7 +3,7 @@
 
 After the exact results come those that miss by one thing, grouped by what you give up.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, rentals, jobs, venues and stock searches where people set several limits and often get only a few results
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two or three poor results are no dead end: the page says what a little more would bring; The price of giving in is stated before anything changes: $20 over, 1 day longer; Must have protects a limit that cannot move; One press loosens a limit by exactly what is needed, one press takes it back
 - Costs: Every record needs its price, size, colour and time filled in; One more query for each filter in use; Feels like selling when the price group always comes first; A longer page: three groups add about a screen; On a phone each limit takes three presses: open, choose, Done
 - Seen in: Airbnb (Flexible Matching, as described at its 2021 launch)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/near-matches-below-exact-results.html (add `?state=none-fit`, `?state=included`, `?state=many-fit`, `?state=orders`, `?state=no-match`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/near-matches-below-exact-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/near-matches-below-exact-results-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/near-matches-below-exact-results.html (add `?state=none-fit`, `?state=included`, `?state=many-fit`, `?state=orders`, `?state=no-match`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/near-matches-below-exact-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/near-matches-below-exact-results-phone.jpg)
 
 ## Anatomy
 
@@ -86,16 +86,16 @@ The bar becomes two columns, with the sort order as its last cell. A filter open
 
 ## The same job elsewhere
 
-- phone: The limits in a sheet; the groups follow the results in the same column. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- phone: The limits in a sheet; the groups follow the results in the same column. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
 - voice: "Three fit. Three more if you can wait up to three days longer. Shall I include them?".
 - tv: One row of pictures per give-up under the row of exact results.
 
 ## Also consider
 
-- [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-filter-sidebar.md): Filters with counts stay open beside the list; tick several to narrow it.
-- [Hidden by filters count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/hidden-by-filters.md) in Filters: The end of the list says how many rows each filter hides, and one press shows them.
-- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+- [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-with-filter-sidebar.md): Filters with counts stay open beside the list; tick several to narrow it.
+- [Hidden by filters count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/hidden-by-filters.md) in Filters: The end of the list says how many rows each filter hides, and one press shows them.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 
 ## Tested by agents, not by people
 

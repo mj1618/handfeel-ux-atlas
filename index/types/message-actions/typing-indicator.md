@@ -3,7 +3,7 @@
 
 Three dots in a bubble, or the name in words, show that somebody is writing.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Live support and direct messages, where people wait for the next line.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People wait instead of writing twice; Feels like the other side is there
 - Costs: Raises hope when somebody types and then stops; Moves at the edge of the eye
 - Seen in: Stream chat components
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/typing-indicator.html (add `?state=two`, `?state=several`, `?state=arrived`, `?state=nobody`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/previews/typing-indicator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/previews/typing-indicator-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-actions/typing-indicator.html (add `?state=two`, `?state=several`, `?state=arrived`, `?state=nobody`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-actions/previews/typing-indicator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-actions/previews/typing-indicator-phone.jpg)
 
 ## Anatomy
 
@@ -66,7 +66,7 @@ The same. The line stays above the keyboard with the field.
 ## The same job elsewhere
 
 - phone: The same bubble at the end of the chat.
-- tablet: In the chat and in the list beside it. See [Chat on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/)
+- tablet: In the chat and in the list beside it. See [Chat on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/message-threads-on-tablet/)
 - watch: Dots under the last message while it is open.
 - tv: The name in words, large.
 - terminal: One line above the prompt: "rosa is typing".
@@ -75,6 +75,6 @@ The same. The line stays above the keyboard with the field.
 
 ## Also consider
 
-- [Thinking indicator](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
-- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
-- [Read receipts](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/sent-and-read-marks.md): Ticks, words or small faces show whether your message was sent, delivered and read.
+- [Thinking indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
+- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
+- [Read receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions/sent-and-read-marks.md): Ticks, words or small faces show whether your message was sent, delivered and read.

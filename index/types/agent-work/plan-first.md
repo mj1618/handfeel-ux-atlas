@@ -3,7 +3,7 @@
 
 It shows its steps before it starts. You change, add or remove steps, then press Start.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/agent-work.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long or costly work, requests that can be understood in more than one way, and people who are new to the agent.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A misunderstanding costs one edit, not a finished job; People decide where it must ask them; The same list shows the progress afterwards
 - Costs: One more screen before anything happens; People skim long plans and press Start; The agent must really follow edited steps
 - Seen in: Gemini Deep Research (Edit plan, Start research), Google Antigravity (implementation plan with comments), ChatGPT for Excel (cleaning plan to approve first)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/plan-first.html (add `?state=changed`, `?state=running`, `?state=asks`, `?state=paused`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/plan-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/plan-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/plan-first.html (add `?state=changed`, `?state=running`, `?state=asks`, `?state=paused`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/plan-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/plan-first-phone.jpg)
 
 ## Anatomy
 
@@ -82,15 +82,15 @@ The menu stays at the right, the switch moves under the words of each step. The 
 
 ## The same job elsewhere
 
-- terminal: The plan as text, with a comment on a line and a choice of how freely it may work. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- terminal: The plan as text, with a comment on a line and a choice of how freely it may work. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 - phone: The same list. Long plans show 3 steps and the count.
 - voice: It says the plan in one sentence and asks "Shall I start?" Changes are spoken.
 
 ## Also consider
 
-- [Approve a whole plan](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
-- [Agent step log](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/steps-in-plain-words.md): A list of steps in plain words: done, running now and still to come. Open one to see the work.
-- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
-- [Autonomy level per task](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
-- Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/asks-before-it-starts.md) in Prompt boxes: After you send a job, it asks two or three short questions with answers to press.
-- Alternative to [Tool call card](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/tool-call-card.md): One line in the chat for each tool the AI used. Open it to see what it sent and what came back.
+- [Approve a whole plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
+- [Agent step log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/steps-in-plain-words.md): A list of steps in plain words: done, running now and still to come. Open one to see the work.
+- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
+- [Autonomy level per task](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
+- Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/asks-before-it-starts.md) in Prompt boxes: After you send a job, it asks two or three short questions with answers to press.
+- Alternative to [Tool call card](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/tool-call-card.md): One line in the chat for each tool the AI used. Open it to see what it sent and what came back.

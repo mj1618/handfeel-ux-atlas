@@ -3,7 +3,7 @@
 
 Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams growing out of manual work, in products that already have rules or automations
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Starts from a pain people feel: hours; The test on real work answers “can I trust it?”; Each exception found is one press to add
 - Costs: Can feel like being watched. Count the work, not the person; Needs a log of repeated steps; Of no use once the large piles are gone; Much to read before the button: on a phone it is below the first screen
 - Seen in: Zendesk, Visma Business NXT
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/work-still-by-hand.html (add `?state=remedy`, `?state=agreed`, `?state=nothing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/work-still-by-hand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/work-still-by-hand-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/attention-insights/work-still-by-hand.html (add `?state=remedy`, `?state=agreed`, `?state=nothing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/attention-insights/previews/work-still-by-hand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/attention-insights/previews/work-still-by-hand-phone.jpg)
 
 ## Anatomy
 
@@ -78,16 +78,16 @@ The bar stands under the name and the button takes the full width. Exceptions ha
 ## The same job elsewhere
 
 - phone: Only turning off, and saying yes to each step when it asks. Setting up waits for a large screen.
-- terminal: The plan as text, with the choice how much freedom it gets. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- terminal: The plan as text, with the choice how much freedom it gets. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/plan-approval-prompt/)
 
 ## Also consider
 
-- [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
-- [Create rule from example](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/from-example.md) in Rule and condition builders: Start from one record and tick which of its facts make the rule.
-- [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/ranked-by-what-it-brings.md): Ideas in order of the money they bring, each ready to accept, with its actual result later.
-- [Automation builders](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
-- [Autonomy level per task](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
-- Alternative to [Planned actions you can stop](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/runs-unless-stopped.md): Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
+- [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
+- [Create rule from example](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/from-example.md) in Rule and condition builders: Start from one record and tick which of its facts make the rule.
+- [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/ranked-by-what-it-brings.md): Ideas in order of the money they bring, each ready to accept, with its actual result later.
+- [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
+- [Autonomy level per task](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
+- Alternative to [Planned actions you can stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/runs-unless-stopped.md): Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
 
 ## Tested by agents, not by people
 

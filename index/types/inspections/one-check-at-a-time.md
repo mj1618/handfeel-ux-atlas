@@ -3,7 +3,7 @@
 
 One question fills the screen with three large buttons; Pass moves on by itself.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/inspections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work with gloves, one hand or bad light, and people who do it for the first time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to aim at, nothing to overlook; Room for how to do the check; The same few presses in the same place
 - Costs: No overview until the end; Fixed order: walking back is up to the person; A slip on Pass is gone in a moment, so Back must be close
 - Seen in: Michelin Connected Fleet: part by part, buttons at the bottom, Mitti: checks on the phone
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/one-check-at-a-time.html (add `?state=first-check`, `?state=failing`, `?state=review`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/one-check-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/one-check-at-a-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/one-check-at-a-time.html (add `?state=first-check`, `?state=failing`, `?state=review`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/one-check-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/one-check-at-a-time-phone.jpg)
 
 ## Anatomy
 
@@ -71,11 +71,11 @@ This is a phone screen first. The answers sit in the lower half, in reach of the
 ## The same job elsewhere
 
 - watch: The same with two buttons. Ideal for a round of ten checks.
-- voice: Hands stay free: it asks, you answer, it repeats a fail. See [Hands-free form, one question at a time](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/hands-free-form.md) in Speaking instead of typing: It reads each question aloud, hears your answer, says it back and moves on.
+- voice: Hands stay free: it asks, you answer, it repeats a fail. See [Hands-free form, one question at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/hands-free-form.md) in Speaking instead of typing: It reads each question aloud, hears your answer, says it back and moves on.
 - tablet: Mounted in a van or at a machine, buttons side by side.
 
 ## Also consider
 
-- [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/pass-fail-checklist.md): All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Problems only, confirmed by area](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/problems-only.md): Everything counts as fine until you report a problem; then confirm each area with one press.
+- [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pass-fail-checklist.md): All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Problems only, confirmed by area](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/problems-only.md): Everything counts as fine until you report a problem; then confirm each area with one press.

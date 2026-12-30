@@ -3,7 +3,7 @@
 
 Pick a ready-made text, then press Tab to jump from blank to blank.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: The same kind of message written many times a day: replies, reminders, visit reports, handovers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A full, polite note in a few key presses; Nobody forgets a part, and no "Dear [name]" goes out; The text stays free: every word can still be changed
 - Costs: The most presses for one message: 5 for a refund note, plus a few typed words; Somebody has to write and look after the templates; Notes start to sound alike; Tab does something else inside this box until the blanks are done
 - Seen in: TextExpander (single-line, multi-line, date and pop-up menu fill-ins in snippets; there every one is optional)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/filled-from-a-template.html (add `?state=empty`, `?state=blank-left`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/filled-from-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/filled-from-a-template-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/filled-from-a-template.html (add `?state=empty`, `?state=blank-left`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/filled-from-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/text-fields/previews/filled-from-a-template-phone.jpg)
 
 ## Anatomy
 
@@ -82,11 +82,11 @@ No Tab key there, so "Next blank" under the box does that job. Ready answers wra
 
 ## Also consider
 
-- [Textarea with counter](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/grows-and-counts.md): The box grows as you type and counts. Text over the limit is marked, not cut off.
-- [Message composers](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
-- Alternative to [Smart paste button](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/smart-paste-button.md) in Paste text and fill the form: Copy an email, press one button, and the empty fields fill in. Undo takes it back.
-- Alternative to [Prompt suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
-- Alternative to [Guided template editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/guided-template.md) in Text and block editors: The headings are there; each asks a question, and your answer becomes the text.
+- [Textarea with counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/grows-and-counts.md): The box grows as you type and counts. Text over the limit is marked, not cut off.
+- [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
+- Alternative to [Smart paste button](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/smart-paste-button.md) in Paste text and fill the form: Copy an email, press one button, and the empty fields fill in. Undo takes it back.
+- Alternative to [Prompt suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
+- Alternative to [Guided template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/guided-template.md) in Text and block editors: The headings are there; each asks a question, and your answer becomes the text.
 
 ## Tested by agents, not by people
 

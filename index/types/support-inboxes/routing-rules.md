@@ -3,7 +3,7 @@
 
 A list of rules decides who gets each new ticket: the first one that fits wins.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of about four to forty people with different skills, where tickets, leads or orders arrive all day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to share out the work every morning; One list from top to bottom: anybody can see why a ticket went to Elena; A real ticket can be tried before a rule is trusted; Limits and days off are respected without extra rules
 - Costs: Rules get old: somebody leaves, and tickets wait for them; More than about 15 rules are hard to follow; The topic of a ticket must be known when it arrives
 - Seen in: Zendesk (omnichannel routing), Intercom (balanced assignment), Odoo CRM (lead assignment)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/routing-rules.html (add `?state=try-a-ticket`, `?state=edit`, `?state=hand-out`, `?state=nobody-free`, `?state=no-rules`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/routing-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/routing-rules-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/support-inboxes/routing-rules.html (add `?state=try-a-ticket`, `?state=edit`, `?state=hand-out`, `?state=nobody-free`, `?state=no-rules`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/support-inboxes/previews/routing-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/support-inboxes/previews/routing-rules-phone.jpg)
 
 ## Anatomy
 
@@ -84,9 +84,9 @@ Rules become blocks: number and condition, then the people, then the count. The 
 
 ## Also consider
 
-- [Ticket table for managers](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
-- [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/auto-assigned-next-ticket.md): No list to choose from: the most urgent ticket opens by itself, then the next one.
-- [Decision table](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/decision-table.md) in Rule and condition builders: Every rule is a table row; the first row that fits decides what happens.
-- [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
-- [Suggested staff and times](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
-- Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.
+- [Ticket table for managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
+- [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/auto-assigned-next-ticket.md): No list to choose from: the most urgent ticket opens by itself, then the next one.
+- [Decision table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/decision-table.md) in Rule and condition builders: Every rule is a table row; the first row that fits decides what happens.
+- [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
+- [Suggested staff and times](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
+- Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.

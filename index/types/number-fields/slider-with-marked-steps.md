@@ -3,7 +3,7 @@
 
 Drag along a line with marked values; the handle settles on a mark.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A few steps in a clear order, with a result to compare: plan sizes, storage, priority, zoom, text size.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every possible answer is in view with its place in the order; Uneven steps such as 5, 10, 25, 100 get equal room; No odd values such as 26 by accident
 - Costs: Values between the stops are lost, or need the keyboard; Labels run into each other above about seven stops; Slower than one press on a button when nothing is compared
 - Seen in: Material UI, Ant Design, Apple macOS sliders
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/slider-with-marked-steps.html (add `?state=between-marks`, `?state=first-step`, `?state=last-step`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/slider-with-marked-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/slider-with-marked-steps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/slider-with-marked-steps.html (add `?state=between-marks`, `?state=first-step`, `?state=last-step`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/slider-with-marked-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/slider-with-marked-steps-phone.jpg)
 
 ## Anatomy
 
@@ -69,14 +69,14 @@ The same, with a handle of 24 px in a row of 44 px, and labels in a 44 px row th
 
 ## The same job elsewhere
 
-- phone: The same slider with a small tap of the motor at every stop. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/)
-- tablet: The same slider with wider room between the stops. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/)
-- car: A rotary knob with a click for each step. See [Temperature in a car](https://mj1618.github.io/handfeel-ux-library/components/car/number-fields-on-car/component.json): Two big numbers with a minus and a plus under each. Press, turn the knob, or just say 22 degrees. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/number-fields-on-car/)
-- terminal: Left and right go from stop to stop on one line. See [Numbers with units in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/number-fields-on-terminal/component.json): Type 1.5gb, 1536mb or just 1.5; the line below says how it was read and what it costs, before Enter. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/number-fields-on-terminal/)
+- phone: The same slider with a small tap of the motor at every stop. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/number-fields-on-phone/)
+- tablet: The same slider with wider room between the stops. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/)
+- car: A rotary knob with a click for each step. See [Temperature in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/number-fields-on-car/component.json): Two big numbers with a minus and a plus under each. Press, turn the knob, or just say 22 degrees. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/number-fields-on-car/)
+- terminal: Left and right go from stop to stop on one line. See [Numbers with units in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/number-fields-on-terminal/component.json): Type 1.5gb, 1536mb or just 1.5; the line below says how it was read and what it costs, before Enter. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/number-fields-on-terminal/)
 
 ## Also consider
 
-- [Slider with number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
-- [Preset amounts](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
-- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
-- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
+- [Preset amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
+- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.

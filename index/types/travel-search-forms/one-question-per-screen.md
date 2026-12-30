@@ -3,7 +3,7 @@
 
 Where, then dates, then people. Each question fills the phone screen, with your answers on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone sites and apps where most people search for a stay, a table or a tour.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Large targets, and a list and keyboard that never cover the form; Nobody has to look at more than one decision; Months scroll, so longer trips are easy
 - Costs: No view of the whole form before the search; Changing an early answer means going back; On a wide screen it wastes room
 - Seen in: DUMBO, a published concept
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/one-question-per-screen.html (add `?state=start`, `?state=not-found`, `?state=when`, `?state=who`, `?state=no-dates`, `?state=results`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/previews/one-question-per-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/previews/one-question-per-screen-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/one-question-per-screen.html (add `?state=start`, `?state=not-found`, `?state=when`, `?state=who`, `?state=no-dates`, `?state=results`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/one-question-per-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/one-question-per-screen-phone.jpg)
 
 ## Anatomy
 
@@ -76,12 +76,12 @@ This is the phone form. On a wide screen it stays a column of 420 px; use the ba
 
 ## The same job elsewhere
 
-- phone: This is it; in an app the steps are one sheet that grows. See [Search on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/)
-- watch: Say the place, then turn through tonight, tomorrow and this weekend. See [Search on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/search-boxes-on-watch/component.json): Say a name, or turn the crown through the few letters that still lead somewhere, and get the nearest five. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/search-boxes-on-watch/)
-- kiosk: The same steps with larger keys, and it starts over when nobody is there. See [Find a product at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/search-boxes-on-kiosk/component.json): Type a word or pick a shelf, touch the product, and see the aisle, the shelf and the way there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/search-boxes-on-kiosk/)
+- phone: This is it; in an app the steps are one sheet that grows. See [Search on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/)
+- watch: Say the place, then turn through tonight, tomorrow and this weekend. See [Search on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/search-boxes-on-watch/component.json): Say a name, or turn the crown through the few letters that still lead somewhere, and get the nearest five. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/search-boxes-on-watch/)
+- kiosk: The same steps with larger keys, and it starts over when nobody is there. See [Find a product at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/search-boxes-on-kiosk/component.json): Type a word or pick a shelf, touch the product, and see the aisle, the shelf and the way there. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/search-boxes-on-kiosk/)
 
 ## Also consider
 
-- [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/where-when-who-bar.md): Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
-- [Service, staff, then time](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/where-when-who-bar.md): Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
+- [Service, staff, then time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.

@@ -3,7 +3,7 @@
 
 A short film and a turning view stand among the pictures, each clearly marked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things that move, fold, light up or are seen from all sides.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows use, movement and the back; Film and turning view are found at once; One place for everything to look at
 - Costs: A film costs time and money to make; More controls to build and to learn; Heavier page
 - Seen in: Shops on Shopify with product media, Electronics and sports shops
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/pictures-and-video.html (add `?state=film`, `?state=film-playing`, `?state=film-not-loaded`, `?state=turning`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/pictures-and-video.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/pictures-and-video-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-galleries/pictures-and-video.html (add `?state=film`, `?state=film-playing`, `?state=film-not-loaded`, `?state=turning`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-galleries/previews/pictures-and-video.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-galleries/previews/pictures-and-video-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ Same order, edge to edge. The two buttons stay on the first picture. Turning tak
 
 ## Also consider
 
-- [360-degree spin](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/spin-360.md) in Product image zoom and size views: Drag sideways to turn the product and see it from every side.
-- [Main picture with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/main-picture-with-thumbnails.md): One large picture with small ones beside or below it; press a small one to change it.
-- Alternative to [Shoppable product video](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/product-video.md): Short upright films of the product in use; choose a size and add it while you watch.
-- Alternative to [App store listing](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/app-store-listing.md) in Download pages: The page in the store: icon, name, rating, and a row of pictures or a film that sells the app.
+- [360-degree spin](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/spin-360.md) in Product image zoom and size views: Drag sideways to turn the product and see it from every side.
+- [Main picture with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries/main-picture-with-thumbnails.md): One large picture with small ones beside or below it; press a small one to change it.
+- Alternative to [Shoppable product video](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries/product-video.md): Short upright films of the product in use; choose a size and add it while you watch.
+- Alternative to [App store listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/app-store-listing.md) in Download pages: The page in the store: icon, name, rating, and a row of pictures or a film that sells the app.

@@ -3,7 +3,7 @@
 
 One dot for each screen, the current one filled. Swipe, or press a dot.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First-run tours, picture galleries and carousels with two to seven equal screens.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Tiny, needs no words or translation; Says "there is more, swipe" at once; People know them from phones
 - Costs: No names, no status; Small to press, even with a larger target; Beyond seven nobody counts them
 - Seen in: MUI, mobile stepper with dots, for a few steps, Page dots on phone home screens
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/dots.html (add `?state=two-screens`, `?state=last-step`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/previews/dots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/previews/dots-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/step-indicators/dots.html (add `?state=two-screens`, `?state=last-step`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/step-indicators/previews/dots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/step-indicators/previews/dots-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The same, made for it. The picture gets 200 px, Next is at least 88 px wide near
 
 ## Also consider
 
-- [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
-- [Step 2 of 4 text](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/step-x-of-y.md): One line of text above the heading: "Step 2 of 4". Nothing else.
-- [First-run questions and templates](https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.
-- Alternative to [Intro carousel](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/swipe-through-intro.md) in First-run questions and templates: Swipe through three pages that show what the app does, or skip them at any time.
+- [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
+- [Step 2 of 4 text](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators/step-x-of-y.md): One line of text above the heading: "Step 2 of 4". Nothing else.
+- [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.
+- Alternative to [Intro carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/swipe-through-intro.md) in First-run questions and templates: Swipe through three pages that show what the app does, or skip them at any time.

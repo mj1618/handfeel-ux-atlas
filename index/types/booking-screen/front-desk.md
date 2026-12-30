@@ -3,7 +3,7 @@
 
 A large list of who comes next, with Here, Form and Paid as buttons in each row.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Reception at a clinic, salon, studio, gym or office, with somebody standing in front of you
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Check-in is three letters and Enter, or one press; Form and payment are in the same row, so nothing is forgotten at the counter; Learned in a minute by somebody who helps out
 - Costs: Cannot move a booking, and a time that comes free is not offered to anybody here; Says little about the rooms behind; About seven people on the screen, because rows are large
 - Seen in: Jane (Arrived and No show, paid and unpaid), SKED front desk (pending arrivals, lobby), Digitail (check-in as the first button)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/front-desk.html (add `?state=found`, `?state=here`, `?state=rush`, `?state=quiet`, `?state=no-show`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/previews/front-desk.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/previews/front-desk-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/booking-screen/front-desk.html (add `?state=found`, `?state=here`, `?state=rush`, `?state=quiet`, `?state=no-show`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/booking-screen/previews/front-desk.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/booking-screen/previews/front-desk-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ Each row is a card: time, name, then the open buttons side by side. Search and t
 
 - phone: The same list as cards, for a studio where the teacher stands at the door.
 - tablet: The best device for it: on a stand, turned round for form and signature.
-- kiosk: People check themselves in with name and birthday. It fills the same Here column. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
-- watch: A tap on the wrist of the person who treats: “Callum is here”. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- kiosk: People check themselves in with name and birthday. It fills the same Here column. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/)
+- watch: A tap on the wrist of the person who treats: “Callum is here”. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 
 ## Also consider
 
-- [Visit status board](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/visit-status-board.md): Four columns from Expected to To pay show where everybody is and how long they wait.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Resource day schedule](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
-- [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
-- Alternative to [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
-- Alternative to [Phone support call screen](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/phone-support-call-screen.md) in Help desk pages: Who is calling, why they probably call, what to say, and notes to type while you talk.
-- Alternative to [Pre-visit check-in form](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/pre-visit-check-in.md) in Health app screens: Before the visit, patients confirm or correct what the clinic knows, one part at a time.
+- [Visit status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/visit-status-board.md): Four columns from Expected to To pay show where everybody is and how long they wait.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Resource day schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
+- [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
+- Alternative to [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- Alternative to [Phone support call screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/phone-support-call-screen.md) in Help desk pages: Who is calling, why they probably call, what to say, and notes to type while you talk.
+- Alternative to [Pre-visit check-in form](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/pre-visit-check-in.md) in Health app screens: Before the visit, patients confirm or correct what the clinic knows, one part at a time.
 
 ## Tested by agents, not by people
 

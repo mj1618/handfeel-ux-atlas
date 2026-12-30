@@ -3,7 +3,7 @@
 
 The friend’s name and words first, her gift beside them, and it stays in sight until you are in.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Personal links from one customer to one friend
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Trust comes from somebody you know; One field to start; The gift is never lost on the way
 - Costs: Needs the friend’s consent to show name and words; Says little about the product; Links can run out
 - Seen in: Dropbox (accepting a referral)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/invited-by-a-friend-page.html (add `?state=sign-up`, `?state=joined`, `?state=expired`, `?state=already-customer`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/invited-by-a-friend-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/invited-by-a-friend-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/invited-by-a-friend-page.html (add `?state=sign-up`, `?state=joined`, `?state=expired`, `?state=already-customer`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/invited-by-a-friend-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/invited-by-a-friend-page-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ Friend, heading and note, then the ticket, then product and conditions. The emai
 
 ## Also consider
 
-- [Referral offer page](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/referral-offer-page.md): The offer in large letters, what you pay and when, and the friend’s code already in the price.
-- [Refer a friend with a status list](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/refer-a-friend.md) in Loyalty points and referrals: Your link to copy, a field to invite by email, and one row per friend with where it stands.
-- [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup.md): Set up a shared space for a team or company and get the first people in.
+- [Referral offer page](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/referral-offer-page.md): The offer in large letters, what you pay and when, and the friend’s code already in the price.
+- [Refer a friend with a status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/refer-a-friend.md) in Loyalty points and referrals: Your link to copy, a field to invite by email, and one row per friend with where it stands.
+- [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md): Set up a shared space for a team or company and get the first people in.

@@ -3,7 +3,7 @@
 
 Name on top, then what is open now, then the history with details beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: The page behind every customer name in a shop admin, CRM, booking or support product
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: What needs doing is read before anything else; History, details and consent are on one page; Works for a new customer and for one of ten years
 - Costs: Somebody must decide what counts as open; One more page away from the message or call; Less room for the details some teams want first
 - Seen in: HubSpot, Shopify, Zendesk
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/customer-profile-with-highlights.html (add `?state=new`, `?state=on-hold`, `?state=left-company`, `?state=history-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/customer-profile-with-highlights.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/customer-profile-with-highlights-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/customer-profile-with-highlights.html (add `?state=new`, `?state=on-hold`, `?state=left-company`, `?state=history-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/customer-profile-with-highlights.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/customer-profile-with-highlights-phone.jpg)
 
 ## Anatomy
 
@@ -76,20 +76,20 @@ One column in this order: name, actions in one row, facts, open matters stacked,
 
 ## The same job elsewhere
 
-- phone: The same page in one column, with Call and Email fixed near the thumb. See [Phone navigation](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
-- watch: While it rings: name, company and the one open matter, then answer. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/)
+- phone: The same page in one column, with Call and Email fixed near the thumb. See [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
+- watch: While it rings: name, company and the one open matter, then answer. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/)
 - car: Only the name and the open matter, read aloud before the call connects.
 - voice: “Who is Marta Achterberg?” is answered with company, last contact and what is open.
 
 ## Also consider
 
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- [Record page with highlights strip](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
-- [Company page with contacts by role](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/company-page-with-contacts.md): One page per company: who to contact for what, filtered by location.
-- [Customer context panel](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-context-panel.md): A narrow panel beside the message shows who is writing and what is open.
-- Alternative to [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/log-a-call.md): After a call, press how it went, write a line, and set the next step in one form.
-- Alternative to [Account record page](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
-- Alternative to [Employee profile](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/everything-about-one.md) in Staff directories and org charts: One page per person; every group of facts says who can see it.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- [Record page with highlights strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
+- [Company page with contacts by role](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/company-page-with-contacts.md): One page per company: who to contact for what, filtered by location.
+- [Customer context panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-context-panel.md): A narrow panel beside the message shows who is writing and what is open.
+- Alternative to [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/log-a-call.md): After a call, press how it went, write a line, and set the next step in one form.
+- Alternative to [Account record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
+- Alternative to [Employee profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/everything-about-one.md) in Staff directories and org charts: One page per person; every group of facts says who can see it.
 
 ## Tested by agents, not by people
 

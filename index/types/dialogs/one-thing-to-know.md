@@ -3,7 +3,7 @@
 
 One important message in the middle, with a button to answer it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: News that changes what someone does now: a new deadline, a moved meeting, a session about to end.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Cannot be missed; You know who has read it, or what they answered; Shows old and new side by side
 - Costs: Interrupts whatever people came for; Wears out quickly if used often; People may click the main button without reading
 - Seen in: IBM Carbon (passive and acknowledgement modals), WAI-ARIA alert dialog pattern
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/one-thing-to-know.html (add `?state=with-choice`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/previews/one-thing-to-know.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/previews/one-thing-to-know-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/one-thing-to-know.html (add `?state=with-choice`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/one-thing-to-know.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/one-thing-to-know-phone.jpg)
 
 ## Anatomy
 
@@ -79,10 +79,10 @@ Stays a small window in the middle with 16 px on each side. Two buttons share th
 
 ## Also consider
 
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- [Alert box](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
-- Alternative to [Help popover](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
-- Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- [Alert box](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
+- Alternative to [Help popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+- Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
 
 ## Tested by agents, not by people
 

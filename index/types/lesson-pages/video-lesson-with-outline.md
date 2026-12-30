@@ -3,7 +3,7 @@
 
 The video on top, its transcript, practice and notes in tabs, all lessons beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Courses of many short lessons where people have to see how it is done: software, tools, hand skills, sales talks
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known from every course site, so nobody has to learn it; Shows movement and order, which text cannot; The whole course and the next lesson stay in view; Transcript, notes and questions all lead to a moment in the video
 - Costs: Watching feels like learning. Without the practice little stays; A small correction means recording again; Everybody goes at the speed of the video; Practice and notes are a tab away, below the video
 - Seen in: LinkedIn Learning, Coursera, Real Python
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/video-lesson-with-outline.html (add `?state=playing`, `?state=done`, `?state=no-video`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/previews/video-lesson-with-outline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/previews/video-lesson-with-outline-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/video-lesson-with-outline.html (add `?state=playing`, `?state=done`, `?state=no-video`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/video-lesson-with-outline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/video-lesson-with-outline-phone.jpg)
 
 ## Anatomy
 
@@ -92,21 +92,21 @@ One column. The video runs edge to edge under the bar and stays there while you 
 
 ## The same job elsewhere
 
-- phone: Video on top, transcript under it, contents in a drawer. Sound goes on when the screen is locked. See [Player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- phone: Video on top, transcript under it, contents in a drawer. Sound goes on when the screen is locked. See [Player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
 - tablet: Landscape keeps the contents if they can be folded. In portrait they go below the tabs.
-- tv: Video fills the screen, the next lesson is a row below it, and practice is sent to the phone with a code. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
+- tv: Video fills the screen, the next lesson is a row below it, and practice is sent to the phone with a code. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trick-play-filmstrip/)
 - car: Sound only, back 15 seconds and pause. Practice waits until you are parked.
 - watch: Play, pause and back 10 seconds for what runs on the phone, and a pressed mark for "come back to this".
 
 ## Also consider
 
-- [Reading lesson page](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/reading-lesson-page.md): One text from top to bottom, with a short check between the parts and practice at the end.
-- [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/split-screen-lesson-with-exercise.md): Explanation and task on the left, the place to do it on the right, answers at once.
-- [Watch page with up next list](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
-- [Player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
-- Alternative to [Course player with outline](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/course-player-with-outline.md) in Education screens: The course at the left, one step in the middle, and one button that finishes it and opens the next.
-- Alternative to [Outline beside the lesson editor](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/outline-with-lesson-editor.md) in Course builders: The outline stays at the left. The lesson you pick is edited at the right.
-- Alternative to [Recording with chapters](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
+- [Reading lesson page](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/reading-lesson-page.md): One text from top to bottom, with a short check between the parts and practice at the end.
+- [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/split-screen-lesson-with-exercise.md): Explanation and task on the left, the place to do it on the right, answers at once.
+- [Watch page with up next list](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
+- [Player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- Alternative to [Course player with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/course-player-with-outline.md) in Education screens: The course at the left, one step in the middle, and one button that finishes it and opens the next.
+- Alternative to [Outline beside the lesson editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/outline-with-lesson-editor.md) in Course builders: The outline stays at the left. The lesson you pick is edited at the right.
+- Alternative to [Recording with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
 
 ## Tested by agents, not by people
 

@@ -5,7 +5,7 @@ Set the defaults that show up everywhere, and see what they do first.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: document numbering, invoice numbering, number prefixes, number series, number range, numbering settings, currency settings, exchange rates, multi-currency, units of measurement, metric or imperial, kilometres or miles, reset to default, restore defaults, revert setting, factory settings, managed by your organisation, locked setting, policy enforced, managed device.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Document numbering table (`numbering-table`)
 
 One row per kind of document: prefix, next number, yearly restart, and the result. Best for: Invoicing, orders, quotes and tickets in small and medium companies. Avoid when: Each branch needs its own count, or the pattern has more than three parts.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/numbering-table.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/numbering-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/numbering-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/numbering-table.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/numbering-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/numbering-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/numbering-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/numbering-table.html)
 
 ### 2. Changed setting with reset (`changed-setting-reset`)
 
 A dot marks what was changed. Under it stands the default, with Reset beside it. Best for: Settings pages with good defaults, and branches that take over company settings. Avoid when: There is no meaningful default, such as a name or an address.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/changed-setting-reset.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/changed-setting-reset.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/changed-setting-reset-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/changed-setting-reset.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/changed-setting-reset.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/changed-setting-reset.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/changed-setting-reset-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/changed-setting-reset.html)
 
 ### 3. Managed by your organisation notice (`managed-setting-notice`)
 
 A bar says who manages the settings. Each fixed one has a lock, a reason and Ask. Best for: Groups with several companies, schools, and products with rules set by an IT team. Avoid when: The person simply has no rights at all. Then hide the page or show it as view only.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/managed-setting-notice.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/managed-setting-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/managed-setting-notice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/managed-setting-notice.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/managed-setting-notice.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/managed-setting-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/managed-setting-notice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/managed-setting-notice.html)
 
 ### 4. Currency list with rates (`currency-list`)
 
 Each currency with its rate, a daily or fixed one, and what a $100.00 item costs in it. Best for: Invoicing, shops and quotes for customers abroad. Avoid when: The rate has to be right to the second, as in trading.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/currency-list.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/currency-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/currency-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/currency-list.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/currency-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/currency-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/currency-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/currency-list.html)
 
 ### 5. Units preference (`units-preference`)
 
 Same as my region, metric or imperial, and each measure can still differ. Best for: Delivery, stock, building, health and travel products used in more than one country. Avoid when: The unit is part of the product, such as a 6 ft ladder. Show both units there.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/units-preference.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/units-preference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/units-preference-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/units-preference.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/units-preference.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/units-preference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/units-preference-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/units-preference.html)
 
 ### 6. Number pattern builder (`number-pattern-builder`)
 
 Put text, year, branch and number together as parts, and see the next real numbers. Best for: Several branches, yearly counts, countries with rules for invoice numbers. Avoid when: A prefix and a number are enough. Most small companies never need more.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/number-pattern-builder.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/number-pattern-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/number-pattern-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/number-pattern-builder.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/number-pattern-builder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/number-pattern-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/number-pattern-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/number-pattern-builder.html)
 
 ### 7. Reset all with a list of changes (`reset-all-review`)
 
 Lists every setting that will change, now and after, and lets you keep some. Best for: A page or a whole product back to the start, after trying a lot or taking over from somebody. Avoid when: One or two settings were changed. Resetting those by themselves is quicker.
-[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/reset-all-review.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/reset-all-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/reset-all-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/reset-all-review.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/reset-all-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/reset-all-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/previews/reset-all-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/company-defaults/reset-all-review.html)
 
 ## Pitfalls
 
@@ -84,6 +84,6 @@ Lists every setting that will change, now and after, and lets you keep some. Bes
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security.md), [Message and email templates](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Message and email templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=company-defaults. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=company-defaults. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.json

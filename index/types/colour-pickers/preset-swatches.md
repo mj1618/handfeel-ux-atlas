@@ -3,7 +3,7 @@
 
 A small grid of ready colours. Press one and it is chosen.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Labels, tags, calendars, folders, table rows: anything where the colour only tells things apart
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press, no knowledge needed; Every colour is tested once, for light and dark, and then always works; Things made by different people look as if they belong together
 - Costs: Somebody will ask for a colour that is not there; After about ten things the colours repeat; Beyond 12 colours neighbours look alike
 - Seen in: Trello (30 named label colours), GitLab (available colours for labels, or a code), Atlassian Design System
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/preset-swatches.html (add `?state=new-label`, `?state=all-used`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/previews/preset-swatches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/previews/preset-swatches-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/preset-swatches.html (add `?state=new-label`, `?state=all-used`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/preset-swatches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/preset-swatches-phone.jpg)
 
 ## Anatomy
 
@@ -81,10 +81,10 @@ Swatches 36 px in targets of at least 44 by 52, still five in a row. A palette o
 
 ## Also consider
 
-- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
-- [Text colour menu](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/text-colour-menu.md): A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
-- [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
-- Alternative to [Icon picker with colour](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/icon-and-colour-picker.md) in Emoji and icon pickers: A small set of matching icons with a colour, shown at once in the real list.
+- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+- [Text colour menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/text-colour-menu.md): A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
+- [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
+- Alternative to [Icon picker with colour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/icon-and-colour-picker.md) in Emoji and icon pickers: A small set of matching icons with a colour, shown at once in the real list.
 
 ## Tested by agents, not by people
 

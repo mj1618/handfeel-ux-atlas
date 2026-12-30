@@ -3,7 +3,7 @@
 
 Choose how long data is kept, and see at once how much of today’s data goes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Data that piles up: activity, messages, recordings, logs. Also for administrators who set how long a whole team’s data is kept.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Decide once, and it stays tidy; The number stands on the button, so nobody is surprised; One night to change your mind
 - Costs: Needs exact counts by age for each kind of data; What went is gone, and people notice months later; Fixed periods never suit everybody
 - Seen in: Google Account (auto-delete), Slack (message and file retention), Zendesk (deletion schedules)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/auto-delete.html (add `?state=one-different`, `?state=scheduled`, `?state=nothing-old`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/auto-delete.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/auto-delete-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/auto-delete.html (add `?state=one-different`, `?state=scheduled`, `?state=nothing-old`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/auto-delete.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/auto-delete-phone.jpg)
 
 ## Anatomy
 
@@ -75,16 +75,16 @@ Cards below each other. A row becomes: name, number, bars over the full width, s
 
 ## The same job elsewhere
 
-- phone: One row, “Delete after: 18 months”. It opens the choices, each with the number that goes today. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- phone: One row, “Delete after: 18 months”. It opens the choices, each with the number that goes today. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/settings-pages-on-phone/)
 - voice: “Keep my recordings for three months” is repeated with the number that goes, and needs a yes.
 
 ## Also consider
 
-- [Activity history with delete](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/activity-history.md): What was recorded, day by day. Delete one entry, a day or a period, or pause it.
-- [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
-- Alternative to [Suggested clean-up](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/suggested-clean-up.md) in Storage, backups and deletion: Groups that are safe to remove, already ticked. One button frees the space.
+- [Activity history with delete](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/activity-history.md): What was recorded, day by day. Delete one entry, a day or a period, or pause it.
+- [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+- Alternative to [Suggested clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/suggested-clean-up.md) in Storage, backups and deletion: Groups that are safe to remove, already ticked. One button frees the space.
 
 ## Tested by agents, not by people
 

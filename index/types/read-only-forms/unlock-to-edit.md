@@ -3,7 +3,7 @@
 
 The form is locked until you press "Unlock to edit". Saving locks it again.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Live or finished records that are read often and changed rarely: customers, price lists, published pages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No accidental changes; The bar says what a change will affect before it starts; Fields open in place, nothing moves
 - Costs: One more press for every edit; Can be mistaken for missing permission
 - Seen in: Notion
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/unlock-to-edit.html (add `?state=unlocked`, `?state=changed`, `?state=locks-soon`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/unlock-to-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/unlock-to-edit-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/unlock-to-edit.html (add `?state=unlocked`, `?state=changed`, `?state=locks-soon`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/previews/unlock-to-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/previews/unlock-to-edit-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The bar breaks in two lines and its buttons share the full width.
 
 ## Also consider
 
-- [Edit one section at a time](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
-- [Section edit mode](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
-- [Read-only and disabled fields](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/read-only-fields.md): The same form with quiet boxes: you can select and copy, but not type.
-- Alternative to [Edit and Done button](https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons/edit-and-done-button.md) in Archive, print, swap, play and other single-job buttons: Edit shows rename, move and remove tools on every row; Done puts them away.
+- [Edit one section at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
+- [Section edit mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
+- [Read-only and disabled fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/read-only-fields.md): The same form with quiet boxes: you can select and copy, but not type.
+- Alternative to [Edit and Done button](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/edit-and-done-button.md) in Archive, print, swap, play and other single-job buttons: Edit shows rename, move and remove tools on every row; Done puts them away.

@@ -3,7 +3,7 @@
 
 The caller fills the screen; slide the green knob to the right to answer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-screens.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, tablets and wall panels that ring while locked or out of the hand.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Cannot be answered in a pocket; Name readable from two metres; Later, reply and decline are one press
 - Costs: Stops everything else; A slide is hard for some hands: Enter and plain buttons must work too
 - Seen in: Android
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/full-screen-incoming-call.html (add `?state=unlocked-buttons`, `?state=reply-with-text`, `?state=answered`, `?state=missed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/full-screen-incoming-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/full-screen-incoming-call-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/full-screen-incoming-call.html (add `?state=unlocked-buttons`, `?state=reply-with-text`, `?state=answered`, `?state=missed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/full-screen-incoming-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/full-screen-incoming-call-phone.jpg)
 
 ## Anatomy
 
@@ -72,11 +72,11 @@ Made for the phone: everything to press is in the lower half. On a wide screen t
 
 ## The same job elsewhere
 
-- watch: Turning the edge is the slide: hard to do by accident. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/)
-- kiosk: A wall panel or door station with one large Answer. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/message-threads-on-kiosk/)
+- watch: Turning the edge is the slide: hard to do by accident. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/)
+- kiosk: A wall panel or door station with one large Answer. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/message-threads-on-kiosk/)
 - car: Never full screen: a card with the name, answer on the wheel.
 
 ## Also consider
 
-- [Incoming call card](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/incoming-call-card.md): A card in the corner says who calls and why: answer, decline or reply.
-- Alternative to [Caller ID, spam warning and call screening](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/caller-id-and-call-screening.md): Shows what is known about a number, and can ask the caller first.
+- [Incoming call card](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/incoming-call-card.md): A card in the corner says who calls and why: answer, decline or reply.
+- Alternative to [Caller ID, spam warning and call screening](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/caller-id-and-call-screening.md): Shows what is known about a number, and can ask the caller first.

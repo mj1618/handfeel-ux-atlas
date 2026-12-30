@@ -3,7 +3,7 @@
 
 Texts scroll past while one picture stays in place and changes with them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: One thing that goes through three to five stages, such as an invoice, an order or a report, told once on the page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People see exactly what changes from stage to stage; No press needed: scrolling is enough; Text and picture are always side by side
 - Costs: Takes two or more screens of height; Slow for people who only want the last part; On a phone the effect is gone; One object only: anything outside it, such as what the customer sees, is never shown
 - Seen in: Aceternity UI (as a ready part), The Pudding (visual articles)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/sticky-scroll-features.html (add `?state=third`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/sticky-scroll-features.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/sticky-scroll-features-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/feature-sections/sticky-scroll-features.html (add `?state=third`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/feature-sections/previews/sticky-scroll-features.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/feature-sections/previews/sticky-scroll-features-phone.jpg)
 
 ## Anatomy
 
@@ -77,11 +77,11 @@ Under 860 px nothing sticks. Each text is followed by its own picture; from the 
 
 ## Also consider
 
-- [How it works steps](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/how-it-works-steps.md): Three or four numbered steps from start to result, each with its time.
-- [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/feature-tabs-with-screenshot.md): Press a feature on the left and the large picture on the right changes.
-- [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
-- Alternative to [Alternating feature rows](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/alternating-feature-rows.md): Text and picture side by side, one feature per row, changing sides.
-- Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/sticky-picture-beside-text.md) in Text and content sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.
+- [How it works steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/how-it-works-steps.md): Three or four numbered steps from start to result, each with its time.
+- [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/feature-tabs-with-screenshot.md): Press a feature on the left and the large picture on the right changes.
+- [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
+- Alternative to [Alternating feature rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/alternating-feature-rows.md): Text and picture side by side, one feature per row, changing sides.
+- Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/sticky-picture-beside-text.md) in Text and content sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Drag over the hours you worked. Your meetings are there already, one press logs them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Consultants, designers and managers whose day is full of meetings and who fill gaps afterwards.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Gaps and double time can be seen; Meetings from the calendar need one press; Start and end times come for free
 - Costs: Slower than typing a number; Asks for exact times that nobody may need; Dragging needs a mouse, so touch and keyboard need their own way
 - Seen in: Toggl Track, Clockify, Harvest
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/calendar-time-entry.html (add `?state=new-entry`, `?state=empty`, `?state=overlap`, `?state=sent`, `?state=locked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/calendar-time-entry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/calendar-time-entry-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/calendar-time-entry.html (add `?state=new-entry`, `?state=empty`, `?state=overlap`, `?state=sent`, `?state=locked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/calendar-time-entry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/calendar-time-entry-phone.jpg)
 
 ## Anatomy
 
@@ -87,15 +87,15 @@ One day at a time, with a strip of the five days and their totals. One hour is 6
 - tablet: Press and hold, then draw with a finger or pen.
 - desktop: A menu bar list of today with one press per meeting.
 - voice: "Log all my meetings today", read back one by one.
-- Equivalent to [Timeline with gaps and overlaps marked](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/timeline-with-gaps.md) in Hours reports and unbilled work: Each day is a strip of time; missing and double hours are marked and fixed with one press.
+- Equivalent to [Timeline with gaps and overlaps marked](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/timeline-with-gaps.md) in Hours reports and unbilled work: Each day is a strip of time; missing and double hours are marked and fixed with one press.
 
 ## Also consider
 
-- [Weekly timesheet](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.
-- [Timer with idle correction](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
-- [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
-- [Calendar of missing entries](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.
-- Alternative to [Time log by day](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/time-log-by-day.md) in Hours reports and unbilled work: All entries under their day with a total; change text, project or time right in the row.
+- [Weekly timesheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.
+- [Timer with idle correction](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
+- [Week time grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
+- [Calendar of missing entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.
+- Alternative to [Time log by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/time-log-by-day.md) in Hours reports and unbilled work: All entries under their day with a total; change text, project or time right in the row.
 
 ## Tested by agents, not by people
 

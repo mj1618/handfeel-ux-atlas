@@ -3,7 +3,7 @@
 
 One row per person and one column per question, to sort, filter and export.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-responses.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding particular people, checking odd answers and taking the data to a spreadsheet
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds people by several answers at once; Shows what is missing or odd; Needs no explaining, and matches the export
 - Costs: Wide: long forms scroll sideways; Patterns are hard to see in rows
 - Seen in: SurveyMonkey, individual responses in table view, Google Forms, through its linked spreadsheet
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/response-table.html (add `?state=filtered`, `?state=row-open`, `?state=none-found`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/response-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/response-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/response-table.html (add `?state=filtered`, `?state=row-open`, `?state=none-found`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/response-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/response-table-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ Each row is a card: name, company, score, date and two lines of the comment. Sor
 
 ## Also consider
 
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- [Single response with next and previous](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/single-response.md): One person’s whole form, as they filled it in, with arrows to the next person.
-- [Summary by question](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/question-summary.md): One block per question, in the order of the form, each with a chart and who skipped it.
-- Alternative to [Two groups compared](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/compare-groups.md): Choose two groups; every answer shows both shares and whether the difference is clear.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- [Single response with next and previous](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/single-response.md): One person’s whole form, as they filled it in, with arrows to the next person.
+- [Summary by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/question-summary.md): One block per question, in the order of the form, each with a chart and who skipped it.
+- Alternative to [Two groups compared](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/compare-groups.md): Choose two groups; every answer shows both shares and whether the difference is clear.

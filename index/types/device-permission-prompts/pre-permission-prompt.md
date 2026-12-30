@@ -3,7 +3,7 @@
 
 Your own panel says what for, with Not now. Only a yes brings the browser’s question.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md
 Rebuild it with the product's own components. 
 
 - Best for: Notifications, and camera or microphone before a call: things people refuse when they do not see the point.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A no costs nothing: you can ask again another day; Room for a reason, a sample and a promise; People know the browser question is coming
 - Costs: Two yeses for one thing; It interrupts people who did not ask for it; Used too early or too often, it is just another pop-up
 - Seen in: Google Meet, before a first call, The airline example on web.dev, after a booking
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/pre-permission-prompt.html (add `?state=browser-asks`, `?state=on`, `?state=not-now`, `?state=blocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/previews/pre-permission-prompt.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/previews/pre-permission-prompt-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/device-permission-prompts/pre-permission-prompt.html (add `?state=browser-asks`, `?state=on`, `?state=not-now`, `?state=blocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/device-permission-prompts/previews/pre-permission-prompt.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/device-permission-prompts/previews/pre-permission-prompt-phone.jpg)
 
 ## Anatomy
 
@@ -81,12 +81,12 @@ The panel fills the width with both buttons under each other, 48 px high. The br
 
 ## Also consider
 
-- [Permission on click](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/permission-on-click.md): Nothing is asked until you press the button that needs it, such as Use my location.
-- [Switch in settings](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/settings-switch.md): The site never asks. A switch on the settings page brings the browser’s question.
-- [Dismissible announcement bar](https://mj1618.github.io/handfeel-ux-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
-- Alternative to [Just-in-time consent](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/just-in-time-consent.md) in Terms and consent checkboxes: Nothing is asked at sign-up. The question comes when you first use the feature it is for.
-- Alternative to [ID photo capture](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
-- Alternative to [Pre-call device check](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-call-device-check.md): A page before the call shows your picture and sound level, and names what does not work.
+- [Permission on click](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/permission-on-click.md): Nothing is asked until you press the button that needs it, such as Use my location.
+- [Switch in settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/settings-switch.md): The site never asks. A switch on the settings page brings the browser’s question.
+- [Dismissible announcement bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
+- Alternative to [Just-in-time consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/just-in-time-consent.md) in Terms and consent checkboxes: Nothing is asked at sign-up. The question comes when you first use the feature it is for.
+- Alternative to [ID photo capture](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
+- Alternative to [Pre-call device check](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/pre-call-device-check.md): A page before the call shows your picture and sound level, and names what does not work.
 
 ## Tested by agents, not by people
 

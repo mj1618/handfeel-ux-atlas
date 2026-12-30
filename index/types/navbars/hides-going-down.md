@@ -3,7 +3,7 @@
 
 The bar slides away as you scroll down and is back as soon as you scroll up.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists, feeds, product pages and articles, above all on phones, where 60 px of bar is a tenth of the screen.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole screen for the page while people go down; The menu is one small move up from anywhere, not a long way back to the top; Works the same on a phone and a computer
 - Costs: Nothing on the screen says that the menu will come back; It covers the line above when somebody scrolls up to read again; What sticks below the bar has to move with it
 - Seen in: Headroom.js (its own site), Phone sites with a partially sticky header (Nielsen Norman Group)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/hides-going-down.html (add `?state=top`, `?state=going-down`, `?state=going-up`, `?state=menu-open`, `?state=phone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/hides-going-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/hides-going-down-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/hides-going-down.html (add `?state=top`, `?state=going-down`, `?state=going-up`, `?state=menu-open`, `?state=phone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/hides-going-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/hides-going-down-phone.jpg)
 
 ## Anatomy
 
@@ -70,13 +70,13 @@ The same, and worth the most here: 60 px with the logo and a Menu button. The me
 
 ## The same job elsewhere
 
-- phone: In apps the bar shrinks to a title or slides away with the list, and the tab bar may go with it. See [Sticky header that shrinks](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
+- phone: In apps the bar shrinks to a title or slides away with the list, and the tab bar may go with it. See [Sticky header that shrinks](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
 - tablet: The same as on a computer.
 - tv: The menu goes when focus moves down into the content and is back when focus reaches the top row.
 - eink: No sliding: a tap at the top edge shows the bar, because each change redraws the screen.
 
 ## Also consider
 
-- [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/slims-down.md): Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
-- [Simple navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
-- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/slims-down.md): Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
+- [Simple navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
+- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.

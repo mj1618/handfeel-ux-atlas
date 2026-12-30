@@ -3,7 +3,7 @@
 
 All pages on the left, the text in the middle, this page's contents on the right.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Product and developer docs of ten to several hundred pages, with guides and reference together
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Place and neighbours are visible, also for somebody who lands deep in it; Takes any kind of page without a new layout; Known from most docs sites, so nobody has to learn it; The page list doubles as a summary of the page
 - Costs: The text gets about half the width, and code lines run out of room; Two lists to tell apart. The right one is easily overlooked; Two menus on a phone; Somebody has to keep the tree in order as it grows
 - Seen in: Playwright, Vite, Kubernetes
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/docs-pages/three-column-docs.html (add `?state=old-version`, `?state=tree-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/docs-pages/previews/three-column-docs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/docs-pages/previews/three-column-docs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/three-column-docs.html (add `?state=old-version`, `?state=tree-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/three-column-docs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/three-column-docs-phone.jpg)
 
 ## Anatomy
 
@@ -87,20 +87,20 @@ One column. The tree goes behind the menu button at the top left and opens as a 
 
 ## The same job elsewhere
 
-- phone: The tree as a list that goes one level in at a time, when a drawer with hundreds of pages is too long. See [Drill-down sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
+- phone: The tree as a list that goes one level in at a time, when a drawer with hundreds of pages is too long. See [Drill-down sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
 - tablet: Tree and text in landscape, page list in a bar on top. In portrait the tree goes into a drawer.
-- terminal: Type a few letters of a page name with a preview beside the list, then open it. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
-- eink: Page through by part, with the place you came from pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
+- terminal: Type a few letters of a page name with a preview beside the list, then open it. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
+- eink: Page through by part, with the place you came from pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/eink-page-flip-pin/)
 
 ## Also consider
 
-- [Single-page manual](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/single-page-manual.md): The whole manual on one page, with a contents list and a search inside it.
-- [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
-- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
-- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
-- Alternative to [Related links beside the text](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/related-links.md) in Article cards, lists and related articles: A short list of titles in the side column, and one link between two paragraphs.
-- Alternative to [Rich text styles for editor content](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/styled-editor-content.md) in Text styles and lists: One container that makes plain HTML from an editor look right, without classes.
-- Alternative to [Help article with side navigation](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-article-with-side-navigation.md) in Help centres, articles and portals: The article stands between a list of all articles and the headings of this page.
+- [Single-page manual](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/single-page-manual.md): The whole manual on one page, with a contents list and a search inside it.
+- [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [Related links beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/related-links.md) in Article cards, lists and related articles: A short list of titles in the side column, and one link between two paragraphs.
+- Alternative to [Rich text styles for editor content](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/styled-editor-content.md) in Text styles and lists: One container that makes plain HTML from an editor look right, without classes.
+- Alternative to [Help article with side navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/help-article-with-side-navigation.md) in Help centres, articles and portals: The article stands between a list of all articles and the headings of this page.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 All buttons fade away while you type, and only the current paragraph stays dark.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Long texts written in long sittings: articles, reports, chapters, course material.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to look at but the words; The line you write stays at one height; A goal and a note make it easy to stop and go on
 - Costs: Formatting needs shortcuts or typed symbols: twice the presses until they are known; Dimmed text is harder to check while editing; New people wonder where everything went
 - Seen in: iA Writer
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/distraction-free-editor.html (add `?state=writing`, `?state=outline`, `?state=done-for-today`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/distraction-free-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/distraction-free-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/distraction-free-editor.html (add `?state=writing`, `?state=outline`, `?state=done-for-today`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/distraction-free-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/distraction-free-editor-phone.jpg)
 
 ## Anatomy
 
@@ -75,13 +75,13 @@ The line stays at 36% of the height, above the keyboard. The bottom strip shows 
 
 - tablet: Full screen with a keyboard attached; a tap on the edge brings the strips back.
 - eink: A typing device with nothing else on it: whole lines appear at once, without a blinking cursor.
-- phone: Dictate a passage hands-free and clean it up later. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/)
+- phone: Dictate a passage hands-free and clean it up later. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-atlas/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/hold-slide-lock-voice-note/)
 
 ## Also consider
 
-- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
-- [Focus mode layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/one-task-no-distraction.md) in App shells: The menu disappears until one task is finished or left.
-- [Markdown editor with preview](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/markdown-with-preview.md): Type plain text with symbols such as ## on the left, and see the page on the right.
+- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
+- [Focus mode layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/one-task-no-distraction.md) in App shells: The menu disappears until one task is finished or left.
+- [Markdown editor with preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/markdown-with-preview.md): Type plain text with symbols such as ## on the left, and see the page on the right.
 
 ## Tested by agents, not by people
 

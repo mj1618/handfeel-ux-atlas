@@ -3,7 +3,7 @@
 
 A row above the product list. Type a name and a price, press Enter, type the next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Starting a shop, a delivery with new goods, or a till: many simple products now, details later.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A product in a few seconds, without leaving the list; You see at once what is there already; Lines from a spreadsheet can be pasted in
 - Costs: Leaves many half-finished drafts; No room for options, text or delivery facts; Easy to put something on sale without a picture
 - Seen in: Square, BigCommerce
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/quick-add-row.html (add `?state=several-added`, `?state=same-name`, `?state=pasted`, `?state=first-product`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/quick-add-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/quick-add-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/quick-add-row.html (add `?state=several-added`, `?state=same-name`, `?state=pasted`, `?state=first-product`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/quick-add-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/quick-add-row-phone.jpg)
 
 ## Anatomy
 
@@ -74,17 +74,17 @@ The row becomes a small form of three lines over the list. After Add the cursor 
 ## The same job elsewhere
 
 - phone: The same form over the list, with the camera in the picture tile.
-- desktop: The row at the end of a list of lines. See [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
+- desktop: The row at the end of a list of lines. See [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
 - kiosk: At a till: an unknown barcode opens name and price, and the sale goes on.
 - voice: "Add enamel mug, 18 dollars, 40 pieces".
 
 ## Also consider
 
-- [Product from photo](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/photo-first.md): Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
-- [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
-- [Imports and exports](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
-- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- Alternative to [Two-column product editor](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
+- [Product from photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/photo-first.md): Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
+- [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
+- [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Two-column product editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
 
 ## Tested by agents, not by people
 

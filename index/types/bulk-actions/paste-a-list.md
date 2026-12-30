@@ -3,7 +3,7 @@
 
 Paste order numbers from an email: matching rows are ticked, missing ones are named.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists that arrive from outside: a courier, a warehouse, finance or a customer sends 10 to 500 numbers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Forty rows are selected without looking for one of them; Every number that was not found is named, so nobody has to count again; Rows stand in the order of the pasted list, so the two can be compared line by line; The normal bulk actions follow, nothing new to learn
 - Costs: Works only with unique numbers, codes or emails; No use when the list is in somebody's head; Reading messy text needs rules and tests: separators, table columns, repeats, phone numbers in an email; Easy to overlook: people must know that the button is there
 - Seen in: OneCart (filter orders by a pasted list, in the pasted order), Off2Class (select students by pasted emails), Greenhouse (Quick Select for users), MobLab (bulk process by ID), Apptegy (bulk select IDs), Dynamics 365 Finance and Operations (paste a list into a filter)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/paste-a-list.html (add `?state=empty-box`, `?state=table-pasted`, `?state=selected`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/previews/paste-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/previews/paste-a-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/paste-a-list.html (add `?state=empty-box`, `?state=table-pasted`, `?state=selected`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/paste-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/paste-a-list-phone.jpg)
 
 ## Anatomy
 
@@ -97,18 +97,18 @@ Rebuild it with the product's own components.
 
 ## The same job elsewhere
 
-- phone: Copy the whole message, then paste it. Words are skipped, because marking only the numbers with a finger is hard. See [Paste a list of emails](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
-- tablet: In the warehouse the list is on paper or on parcels: scan each code and its row is ticked. See [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- phone: Copy the whole message, then paste it. Words are skipped, because marking only the numbers with a finger is hard. See [Paste a list of emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
+- tablet: In the warehouse the list is on paper or on parcels: scan each code and its row is ticked. See [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - email: Forward the message to the product. The answer has a link that opens the same list, ticked, with the missing numbers named.
 - voice: Only for a handful: "Select 4413, 4409 and 4402." It repeats the customers and says which number it does not know.
 
 ## Also consider
 
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md): Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
-- [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
-- [Paste a list of emails](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
-- Alternative to [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/paste-and-match.md) in Editable tables: Paste codes and new values in any order, and each value finds its own row.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md): Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
+- [Paste a list of emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
+- Alternative to [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/paste-and-match.md) in Editable tables: Paste codes and new values in any order, and each value finds its own row.
 
 ## Tested by agents, not by people
 

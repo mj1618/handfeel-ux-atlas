@@ -3,7 +3,7 @@
 
 “Priya is writing a reply” stands above your own reply, before you answer twice.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shared inboxes, tickets, orders and cases that several people pick from.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The customer gets one answer; No one is blocked: you can always write; Shows in the list, before you open the message
 - Costs: Needs a live connection, and presence that ends by itself; People see when others read: say so to the team; A warning can be ignored, so sending needs its own check
 - Seen in: Help Scout: marks for viewing and replying, and a stopped reply, Front: a teammate’s draft, shared live, Teamwork Desk: profile picture with a pencil in the ticket list
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/colleague-is-on-it.html (add `?state=viewing`, `?state=draft-open`, `?state=left-to-you`, `?state=sent-meanwhile`, `?state=old-draft`, `?state=nobody-else`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/colleague-is-on-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/colleague-is-on-it-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/colleague-is-on-it.html (add `?state=viewing`, `?state=draft-open`, `?state=left-to-you`, `?state=sent-meanwhile`, `?state=old-draft`, `?state=nobody-else`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/colleague-is-on-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/colleague-is-on-it-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ List and message are two screens. The notice stays above the reply with its butt
 
 ## The same job elsewhere
 
-- phone: The same notice above the reply box, and faces in the list. See [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
-- watch: Before a quick reply goes out: “Priya already answered”. Open or cancel. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- phone: The same notice above the reply box, and faces in the list. See [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- watch: Before a quick reply goes out: “Priya already answered”. Open or cancel. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/)
 - email: The second reply is held back and returned to the writer with the first one above it.
-- desktop: Faces at the top of a document that several people change together. See [Live presence avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.
+- desktop: Faces at the top of a document that several people change together. See [Live presence avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.
 
 ## Also consider
 
-- [Edit lock with take over](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/edit-lock.md): One person edits; the others see the form as read-only and can ask or take over.
-- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
-- [Live presence avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
-- Alternative to [Read-only and disabled fields](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/read-only-fields.md) in Read-only and disabled forms: The same form with quiet boxes: you can select and copy, but not type.
-- Alternative to [Live cursors](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/pointers-and-people.md): Everybody’s pointer moves over the page with a name; press a face to follow it.
+- [Edit lock with take over](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/edit-lock.md): One person edits; the others see the form as read-only and can ask or take over.
+- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- [Live presence avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- Alternative to [Read-only and disabled fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/read-only-fields.md) in Read-only and disabled forms: The same form with quiet boxes: you can select and copy, but not type.
+- Alternative to [Live cursors](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/pointers-and-people.md): Everybody’s pointer moves over the page with a name; press a face to follow it.

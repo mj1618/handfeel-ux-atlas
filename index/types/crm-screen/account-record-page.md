@@ -3,7 +3,7 @@
 
 One company on one page: what is open, everyone involved and what each of them said.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers of many years, several contacts, and colleagues who stand in for each other
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Somebody new understands the customer in a minute; Contradictions between contacts are visible and can be settled; What one person said is one press away
 - Costs: A long page: history is below the fold; Does not say which account needs you today; Roles and wishes must be kept up to date
 - Seen in: HubSpot, Attio
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/crm-screen/account-record-page.html (add `?state=date-settled`, `?state=quiet-account`, `?state=new-account`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/crm-screen/previews/account-record-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/crm-screen/previews/account-record-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crm-screen/account-record-page.html (add `?state=date-settled`, `?state=quiet-account`, `?state=new-account`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crm-screen/previews/account-record-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crm-screen/previews/account-record-page-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ One column: name, the four facts two by two, open matters, people, what was said
 
 ## The same job elsewhere
 
-- phone: The same page in one column, Call and Email near the thumb. See [Phone navigation](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
+- phone: The same page in one column, Call and Email near the thumb. See [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
 - tablet: Main column, with the side column as a drawer in portrait. Useful during a visit.
 - car: Before a visit, reads out what is open and what each contact wants.
 - voice: “What is open with Lindgren Dental?” is answered with the disagreement and the quote.
 
 ## Also consider
 
-- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
-- [Company page with contacts by role](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/company-page-with-contacts.md) in Customer profiles and duplicates: One page per company: who to contact for what, filtered by location.
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- [Deal page with closing plan](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/deal-page-with-closing-plan.md): Dated steps to the start, in two columns: what we do and what the customer does.
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
-- Alternative to [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
+- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
+- [Company page with contacts by role](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/company-page-with-contacts.md) in Customer profiles and duplicates: One page per company: who to contact for what, filtered by location.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- [Deal page with closing plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/deal-page-with-closing-plan.md): Dated steps to the start, in two columns: what we do and what the customer does.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+- Alternative to [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
 
 ## Tested by agents, not by people
 

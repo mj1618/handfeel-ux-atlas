@@ -3,7 +3,7 @@
 
 One field for the name; people, dates and tasks are added inside the new, empty project.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small teams and products where projects are light: anyone may start one at any time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: In the project after one field; Nothing to decide too early; Works the same on a phone
 - Costs: Many projects stay half empty; No end date unless somebody remembers; The empty project must lead on by itself
 - Seen in: Linear
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/create-project-name-first.html (add `?state=same-name`, `?state=created`, `?state=filled-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/previews/create-project-name-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/previews/create-project-name-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/create-project-name-first.html (add `?state=same-name`, `?state=created`, `?state=filled-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/previews/create-project-name-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/previews/create-project-name-first-phone.jpg)
 
 ## Anatomy
 
@@ -75,8 +75,8 @@ The same two screens. The button is full width under the field. The add line sta
 
 ## Also consider
 
-- [Blank draft that saves itself](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/blank-draft.md) in New button and create menu: No form at all: an empty page opens and saves itself as you write.
-- [Empty states](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
-- [Project home pages](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages.md): Open a project and see what it is for, how it is going and where everything is.
-- [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup.md): Set up a shared space for a team or company and get the first people in.
-- Alternative to [Create project in steps](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation/create-project-in-steps.md): Four short steps: name, people, dates, first tasks. The finished project builds up beside them.
+- [Blank draft that saves itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/blank-draft.md) in New button and create menu: No form at all: an empty page opens and saves itself as you write.
+- [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
+- [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md): Open a project and see what it is for, how it is going and where everything is.
+- [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md): Set up a shared space for a team or company and get the first people in.
+- Alternative to [Create project in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/create-project-in-steps.md): Four short steps: name, people, dates, first tasks. The finished project builds up beside them.

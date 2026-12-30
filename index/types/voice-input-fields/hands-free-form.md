@@ -3,7 +3,7 @@
 
 It reads each question aloud, hears your answer, says it back and moves on.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stock counts, vehicle and safety checks, kitchens and workshops; people who cannot use their hands.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No press and no look after the start; Each answer is confirmed before the next; Few expected words, so hearing is reliable
 - Costs: Slower than typing at a desk; Fixed order; Others hear every answer
 - Seen in: Picovoice: voice vehicle inspection
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/hands-free-form.html (add `?state=start`, `?state=which-number`, `?state=outside-the-limit`, `?state=read-back`, `?state=paused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/hands-free-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/hands-free-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/hands-free-form.html (add `?state=start`, `?state=which-number`, `?state=outside-the-limit`, `?state=read-back`, `?state=paused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/hands-free-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/voice-input-fields/previews/hands-free-form-phone.jpg)
 
 ## Anatomy
 
@@ -81,13 +81,13 @@ The main form: phone in a pocket or on a stand, headset on. Large type can be re
 
 - phone: The same, with a headset and the screen off.
 - watch: Question on the wrist, answer by voice, a tap on the wrist for each kept answer.
-- home: A speaker asks the questions in a kitchen or stock room. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/)
+- home: A speaker asks the questions in a kitchen or stock room. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/voice-attention-ring/)
 - car: Vehicle check before driving, answered from the seat.
-- Equivalent to [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/pass-fail-checklist.md) in Inspections and safety checklists: All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
-- Equivalent to [One check at a time](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/one-check-at-a-time.md) in Inspections and safety checklists: One question fills the screen with three large buttons; Pass moves on by itself.
+- Equivalent to [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pass-fail-checklist.md) in Inspections and safety checklists: All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
+- Equivalent to [One check at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/one-check-at-a-time.md) in Inspections and safety checklists: One question fills the screen with three large buttons; Pass moves on by itself.
 
 ## Also consider
 
-- [Voice to form](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/speak-then-check.md): Tell it once in your own words. The fields fill in, and you check them before saving.
-- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Text field with microphone button](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/microphone-in-field.md): A normal field with a microphone in it. Press, say it, and the words are filled in.
+- [Voice to form](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/speak-then-check.md): Tell it once in your own words. The fields fill in, and you check them before saving.
+- [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Text field with microphone button](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/microphone-in-field.md): A normal field with a microphone in it. Press, say it, and the words are filled in.

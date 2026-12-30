@@ -3,7 +3,7 @@
 
 Press Cmd+K, type a few letters, and open a page or start an action.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Products people use all day, with more pages, records and actions than a sidebar can show.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One thing to learn for everything; An action and a person fit in one line: "book ondine"; Same few keys from every page; Teaches the direct shortcuts as people use it
 - Costs: Nobody finds it without a visible button; Only a few actions can be paired with a record, and details such as the day still go in a form; Ranking very different kinds of things in one list is hard to get right
 - Seen in: GitHub, Intercom, Netlify
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/command-palette.html (add `?state=typing`, `?state=none`, `?state=slow`, `?state=not-allowed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/previews/command-palette.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/previews/command-palette-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/command-palette.html (add `?state=typing`, `?state=none`, `?state=slow`, `?state=not-allowed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/command-palette.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/command-palette-phone.jpg)
 
 ## Anatomy
 
@@ -78,21 +78,21 @@ Fills the screen with the field at the top and a close button. Rows are at least
 
 ## The same job elsewhere
 
-- phone: A sheet from a button under the thumb, with likely actions first and search second. See [Quick actions sheet](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/phone-quick-actions.md): On a phone, one button opens a sheet with the most likely actions.
-- desktop: The same key and list outside the browser, for the whole computer. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
-- terminal: A few scattered letters shrink a long list, with a preview of the marked line. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
-- console: Eight fixed slots around a stick replace a typed list. See [Slow-Time Radial Wheel](https://mj1618.github.io/handfeel-ux-library/components/console/slow-time-radial-wheel/component.json): Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/slow-time-radial-wheel/)
-- voice: Say the name of the thing or the action, and cut in when it goes the wrong way. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
+- phone: A sheet from a button under the thumb, with likely actions first and search second. See [Quick actions sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/phone-quick-actions.md): On a phone, one button opens a sheet with the most likely actions.
+- desktop: The same key and list outside the browser, for the whole computer. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/)
+- terminal: A few scattered letters shrink a long list, with a preview of the marked line. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
+- console: Eight fixed slots around a stick replace a typed list. See [Slow-Time Radial Wheel](https://mj1618.github.io/handfeel-ux-atlas/components/console/slow-time-radial-wheel/component.json): Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/console/slow-time-radial-wheel/)
+- voice: Say the name of the thing or the action, and cut in when it goes the wrong way. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/)
 
 ## Also consider
 
-- [Command palette with action panel](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/action-panel.md): Find a record, then press Cmd+K again to see everything you can do to it.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md): A search field that is always visible and finds every kind of record.
-- [Multi-step command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/step-by-step-command.md): Pick a command, and the same box asks for each detail in turn.
-- [Grouped global search](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
-- Alternative to [Search field](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/search-field.md) in Search and results: A box with a magnifier: type, press Enter, get results.
-- Alternative to [New button with a menu](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/new-menu.md) in New button and create menu: One New button on every page opens a list of everything you can create.
-- Alternative to [Grouped results by type](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/grouped-results-by-type.md) in Search results pages: The best three or four of every kind on one page, each group with See all.
+- [Command palette with action panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/action-panel.md): Find a record, then press Cmd+K again to see everything you can do to it.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md): A search field that is always visible and finds every kind of record.
+- [Multi-step command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/step-by-step-command.md): Pick a command, and the same box asks for each detail in turn.
+- [Grouped global search](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
+- Alternative to [Search field](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/search-field.md) in Search and results: A box with a magnifier: type, press Enter, get results.
+- Alternative to [New button with a menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/new-menu.md) in New button and create menu: One New button on every page opens a list of everything you can create.
+- Alternative to [Grouped results by type](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/grouped-results-by-type.md) in Search results pages: The best three or four of every kind on one page, each group with See all.
 
 ## Tested by agents, not by people
 

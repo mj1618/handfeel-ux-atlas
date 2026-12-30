@@ -3,7 +3,7 @@
 
 One list of every way into the account, and the last one cannot be removed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/profile-security.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md
 Rebuild it with the product's own components. 
 
 - Best for: Accounts that can be opened with a password, passkeys or another account, with or without a second step.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People see every door to their account, also forgotten ones; Nobody locks themselves out; Password, passkeys and second step are managed in one place
 - Costs: Words like passkey need explaining every time; Many small flows behind one page; Needs a fresh proof of identity, which slows honest people a little
 - Seen in: GitHub (password, passkeys and two-factor), Clerk (account component)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/sign-in-methods.html (add `?state=change-password`, `?state=removing`, `?state=only-one-way`, `?state=two-step-off`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/previews/sign-in-methods.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/previews/sign-in-methods-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/sign-in-methods.html (add `?state=change-password`, `?state=removing`, `?state=only-one-way`, `?state=two-step-off`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/previews/sign-in-methods.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/previews/sign-in-methods-phone.jpg)
 
 ## Anatomy
 
@@ -84,16 +84,16 @@ The same rows with names over two lines and buttons with a 44 px target. The Add
 ## The same job elsewhere
 
 - phone: The same list; the phone itself is the passkey, so adding one is a single press.
-- watch: Not managed here. The watch approves a sign-in on another device. See [Push approval with number matching](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.
-- tv: Shows which account is signed in and a code to manage it on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
-- Equivalent to [Create a passkey after sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/create-a-passkey.md) in Sign-in: Right after signing in, one offer: replace password and code with one touch next time.
+- watch: Not managed here. The watch approves a sign-in on another device. See [Push approval with number matching](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.
+- tv: Shows which account is signed in and a code to manage it on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
+- Equivalent to [Create a passkey after sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/create-a-passkey.md) in Sign-in: Right after signing in, one offer: replace password and code with one touch next time.
 
 ## Also consider
 
-- [Active sessions list](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/where-you-are-signed-in.md): See every device you are signed in on, and sign out any of them with one press.
-- [Two-factor setup](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/set-it-up.md) in Second factor and extra checks: Scan a QR code with your app, type one code to test it, save ten recovery codes.
-- [Step-up authentication](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
-- [Password reset by email link](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
+- [Active sessions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/where-you-are-signed-in.md): See every device you are signed in on, and sign out any of them with one press.
+- [Two-factor setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/set-it-up.md) in Second factor and extra checks: Scan a QR code with your app, type one code to test it, save ten recovery codes.
+- [Step-up authentication](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
+- [Password reset by email link](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
 
 ## Tested by agents, not by people
 

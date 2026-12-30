@@ -3,7 +3,7 @@
 
 A switch above the times: any way, in person, phone or video. Times come and go with it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with little time, and services where any way will do: follow-ups, advice, tutoring, interviews.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what a way costs in choice: 12 times or 6; Choose by time first, or by way first, on one page; Keeps the chosen time when it is still possible
 - Costs: Marks in each time have to be learned; Length and price are only seen after a press
 - Seen in: Healthie
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/visit-type-filters-times.html (add `?state=video`, `?state=time-kept`, `?state=time-lost`, `?state=no-video`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/visit-type-filters-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/visit-type-filters-times-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/visit-type-filters-times.html (add `?state=video`, `?state=time-kept`, `?state=time-lost`, `?state=no-video`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/previews/visit-type-filters-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/previews/visit-type-filters-times-phone.jpg)
 
 ## Anatomy
 
@@ -72,11 +72,11 @@ The switch fills the width without icons. Days stand under each other with two t
 ## The same job elsewhere
 
 - phone: The same list by day.
-- tablet: Reception filters by way while the client is on the phone. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
+- tablet: Reception filters by way while the client is on the phone. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/calendars-on-tablet/)
 - voice: "By video I have Tuesday 10:30 or 1 o’clock".
 
 ## Also consider
 
-- [In person, phone or video](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/visit-type-cards.md): Three cards with length, price and first free time. What you need for the chosen one is below.
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
-- [Preferred days and times first](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/your-times-first.md) in Booking pages and time slots: Tick the days and hours that suit you; only free times that fit are listed, soonest first.
+- [In person, phone or video](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/visit-type-cards.md): Three cards with length, price and first free time. What you need for the chosen one is below.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- [Preferred days and times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/your-times-first.md) in Booking pages and time slots: Tick the days and hours that suit you; only free times that fit are listed, soonest first.

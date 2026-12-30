@@ -3,7 +3,7 @@
 
 Events run down a line, each with what happened and when.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Order history, delivery history, account history: anything that is only read.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn; The same on a page, in a side panel and on a phone; Plain list markup, little to build
 - Costs: A day and a year take the same space; Long histories mean a lot of scrolling; Planned events are not on it: what comes next has to stand elsewhere
 - Seen in: GitHub Primer, MUI, SAP UI5 Web Components
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/vertical-timeline.html (add `?state=in-a-page`, `?state=one`, `?state=loading`, `?state=empty`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/vertical-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/vertical-timeline-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/vertical-timeline.html (add `?state=in-a-page`, `?state=one`, `?state=loading`, `?state=empty`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/previews/vertical-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/timelines/previews/vertical-timeline-phone.jpg)
 
 ## Anatomy
 
@@ -75,20 +75,20 @@ The same, from edge to edge with 16 px padding. A left time column of 64 px stil
 ## The same job elsewhere
 
 - phone: The same list in one column.
-- watch: One event per screen, with buttons or the crown to go back and forward in time. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
+- watch: One event per screen, with buttons or the crown to go back and forward in time. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/past-future-button-timeline/)
 - tv: The last five events in large type, one focused at a time with its details beside it.
 - voice: "It was delivered today at 9:50." Then "what happened before that?" goes back one event.
 
 ## Also consider
 
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md): A box on top adds your note or call to the same line as the system events.
-- [Horizontal timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/horizontal-timeline.md): Events sit left to right on a date scale, so gaps between them are visible.
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- [Timeline with waiting times](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/waiting-times.md): Between events it says how long nothing happened, and who it was waiting for.
-- Alternative to [Record history panel](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
-- Alternative to [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/repeats-folded.md): The same event many times in a row becomes one line with a count.
-- Alternative to [Run detail by step](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/run-detail.md) in Automation overviews and runs: One run from top to bottom, opened at the step that failed, with the field to repair it.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/newest-first-with-notes.md): A box on top adds your note or call to the same line as the system events.
+- [Horizontal timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/horizontal-timeline.md): Events sit left to right on a date scale, so gaps between them are visible.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Timeline with waiting times](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/waiting-times.md): Between events it says how long nothing happened, and who it was waiting for.
+- Alternative to [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
+- Alternative to [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/repeats-folded.md): The same event many times in a row becomes one line with a count.
+- Alternative to [Run detail by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-detail.md) in Automation overviews and runs: One run from top to bottom, opened at the step that failed, with the field to repair it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A few overlapping faces and one number: others already use this. Press to see who they are.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Directly under a sign-up or buy button, when many people have joined and some let you show their face
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One line: fits under any button without a section of its own; Faces are noticed before text; Says "many" at the moment of deciding; Cheap to keep: one number and five photos
 - Costs: Says how many, not whether they are happy; Invented faces are recognised and cost trust; A small number works against you; A live number needs real traffic, or it stands still
 - Seen in: ui-patterns.com (social proof: faces raise trust, people like us count most), Untitled UI (rating badge and stars beside avatars)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/faces-and-a-number.html (add `?state=who-open`, `?state=live`, `?state=new-company`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/faces-and-a-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/faces-and-a-number-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/marketing/proof-sections/faces-and-a-number.html (add `?state=who-open`, `?state=live`, `?state=new-company`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/proof-sections/previews/faces-and-a-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/proof-sections/previews/faces-and-a-number-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ Button as wide as the screen, faces above the text, both centred. The list comes
 
 ## Also consider
 
-- [Avatar stack with list](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/stack-that-opens.md) in People and avatars: Overlapping avatars and “+9”; press them to see, add or remove everybody.
-- [Customer logo strip](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
-- [Outside review score and awards](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/review-score-from-outside.md): Your stars on other review sites, side by side; press one to read reviews. Awards below.
-- [Stats strip with sources](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/figures-that-hold.md): Four large figures in a row; press "How we count" to see what each one is based on.
+- [Avatar stack with list](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/stack-that-opens.md) in People and avatars: Overlapping avatars and “+9”; press them to see, add or remove everybody.
+- [Customer logo strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
+- [Outside review score and awards](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/review-score-from-outside.md): Your stars on other review sites, side by side; press one to read reviews. Awards below.
+- [Stats strip with sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/figures-that-hold.md): Four large figures in a row; press "How we count" to see what each one is based on.

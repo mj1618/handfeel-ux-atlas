@@ -3,7 +3,7 @@
 
 The same form with quiet boxes: you can select and copy, but not type.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms that the same person can edit at other times, or that a colleague is editing right now.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The layout never moves between viewing and editing; Values can be selected and copied; Cheap: one attribute per field
 - Costs: Boxes invite people to click them; Menus, tick boxes and switches need a stand-in; Long text is cut off in one-line boxes
 - Seen in: IBM Carbon
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/read-only-fields.html (add `?state=whole-form`, `?state=being-edited`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/read-only-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/read-only-fields-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/read-only-fields.html (add `?state=whole-form`, `?state=being-edited`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/previews/read-only-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/previews/read-only-fields-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ One column. The three groups follow each other. Boxes keep their 44 px height so
 
 ## Also consider
 
-- [Values as plain text](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/values-as-text.md): No boxes at all: each label with its value as text, and a copy button.
-- [Unlock to edit](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/unlock-to-edit.md): The form is locked until you press "Unlock to edit". Saving locks it again.
-- [Collision warning](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/colleague-is-on-it.md) in Offline, sync and live presence: “Priya is writing a reply” stands above your own reply, before you answer twice.
-- Alternative to [Some fields locked, with the reason](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/some-fields-locked.md): Most fields are open. Each locked one has a lock and says who or what sets it.
+- [Values as plain text](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/values-as-text.md): No boxes at all: each label with its value as text, and a copy button.
+- [Unlock to edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/unlock-to-edit.md): The form is locked until you press "Unlock to edit". Saving locks it again.
+- [Collision warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/colleague-is-on-it.md) in Offline, sync and live presence: “Priya is writing a reply” stands above your own reply, before you answer twice.
+- Alternative to [Some fields locked, with the reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/some-fields-locked.md): Most fields are open. Each locked one has a lock and says who or what sets it.

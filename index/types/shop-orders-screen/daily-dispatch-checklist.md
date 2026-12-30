@@ -3,17 +3,17 @@
 
 The day in five steps, from stuck orders to counting parcels with the courier.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md
 Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. Order pages say “sent” when a label is printed, so a box left on the table is noticed when the customer complains. Checklists exist as text beside the shop system, and depots have forms to reconcile parcels. Here the steps are the page, fed by the real orders: solving a problem adds items to fetch, a missing item goes back to step 1, and the count decides who is told. It fails if people type the label number without counting.
+A new idea of this atlas, not seen in a product yet. Order pages say “sent” when a label is printed, so a box left on the table is noticed when the customer complains. Checklists exist as text beside the shop system, and depots have forms to reconcile parcels. Here the steps are the page, fed by the real orders: solving a problem adds items to fetch, a missing item goes back to step 1, and the count decides who is told. It fails if people type the label number without counting.
 
 - Best for: Shops with one pick-up a day, 10 to 60 parcels, and helpers who change
 - Avoid when: Couriers come all day, or packing and problems are done by different people at the same time
 - Gains: Shows what comes next to somebody on their first day; The count at the door finds the box that was left behind; Customers hear “sent” when it is true
 - Costs: Made for one pick-up a day; You can find a box for today, but not an older order or tomorrow’s; The tracking email goes out later than people know from other shops; The count is only as good as the person who counts
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/daily-dispatch-checklist.html (add `?state=more-to-fetch`, `?state=packing`, `?state=count-is-off`, `?state=day-closed`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/previews/daily-dispatch-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/previews/daily-dispatch-checklist-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shop-orders-screen/daily-dispatch-checklist.html (add `?state=more-to-fetch`, `?state=packing`, `?state=count-is-off`, `?state=day-closed`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shop-orders-screen/previews/daily-dispatch-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/shop-orders-screen/previews/daily-dispatch-checklist-phone.jpg)
 
 ## Anatomy
 
@@ -90,16 +90,16 @@ The state stands under the name of the step. Buttons go under their text. Shelf 
 
 - phone: The same steps. For the count: point the camera at the labels as the boxes leave.
 - tablet: On a stand beside the door, the open step in full height.
-- watch: 14 of 38 ready, and the time to the courier. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
-- tv: The five steps with their counts on the wall. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
-- eink: The five steps on a sign at the door. The count is typed there. See [List on e-paper](https://mj1618.github.io/handfeel-ux-library/components/eink/stacked-lists-on-eink/component.json): A list in whole pages that never scrolls, with days as tabs on the edge and boxes you tick with a pen. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/stacked-lists-on-eink/)
+- watch: 14 of 38 ready, and the time to the courier. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
+- tv: The five steps with their counts on the wall. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
+- eink: The five steps on a sign at the door. The count is typed there. See [List on e-paper](https://mj1618.github.io/handfeel-ux-atlas/components/eink/stacked-lists-on-eink/component.json): A list in whole pages that never scrolls, with days as tabs on the edge and boxes you tick with a pen. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/stacked-lists-on-eink/)
 
 ## Also consider
 
-- [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/courier-cut-off-line.md) in Orders and dispatch: A line in the packing queue shows which orders will still make today's van.
-- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- [Full-screen packing mode](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/full-screen-packing-mode.md): One box fills the screen; press each item as it goes in, print, next box.
-- [Batch picking list](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
+- [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/courier-cut-off-line.md) in Orders and dispatch: A line in the packing queue shows which orders will still make today's van.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Full-screen packing mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/full-screen-packing-mode.md): One box fills the screen; press each item as it goes in, print, next box.
+- [Batch picking list](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
 
 ## Tested by agents, not by people
 

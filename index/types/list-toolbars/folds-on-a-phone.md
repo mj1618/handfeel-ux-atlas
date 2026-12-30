@@ -3,7 +3,7 @@
 
 Wide: all in one row. Narrow: search stays, the rest is behind one button with a number.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every list that is also used on a phone, or in a narrow side panel.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One row over the list on a phone; Any number of filters fits in the sheet; Shows how many results there are before the sheet closes
 - Costs: A filter takes three presses instead of two; People may not think of sorting under a filter icon
 - Seen in: PatternFly folds its filters behind one icon on small screens
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/folds-on-a-phone.html (add `?state=sheet-open`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/previews/folds-on-a-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/previews/folds-on-a-phone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/tables/list-toolbars/folds-on-a-phone.html (add `?state=sheet-open`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/list-toolbars/previews/folds-on-a-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/list-toolbars/previews/folds-on-a-phone-phone.jpg)
 
 ## Anatomy
 
@@ -68,12 +68,12 @@ This is the phone form: one row of 44 px and one line. In a wide window the demo
 
 - phone: This option itself: the narrow form is the phone form.
 - foldable: Closed: the one button. Open: the filters stand in a column at the side.
-- watch: No filters; two or three ready lists instead. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
-- Equivalent to [Search, filters and main button in one row](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/search-filters-and-action.md): Search at the left, filters beside it, view settings and New invoice at the right.
-- Equivalent to [Result count line with filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/result-count-line.md): "37 of 310 invoices" above the list, with a chip for each filter and Clear filters.
+- watch: No filters; two or three ready lists instead. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
+- Equivalent to [Search, filters and main button in one row](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/search-filters-and-action.md): Search at the left, filters beside it, view settings and New invoice at the right.
+- Equivalent to [Result count line with filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/result-count-line.md): "37 of 310 invoices" above the list, with a chip for each filter and Clear filters.
 
 ## Also consider
 
-- [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
-- [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
+- [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md): View or edit one record without leaving the page.

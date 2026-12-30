@@ -3,7 +3,7 @@
 
 Drag for a rough number or type the exact one; the result updates as you go.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Price calculators and estimates, where people try values to see the result.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Trying ten values takes seconds; Shows the usual range at a glance; The box takes numbers past the end of the slider
 - Costs: Needs about 100 px of height; Dragging is hard for some hands, so the box is a must; Only worth it when the result updates at once
 - Seen in: Blue Nile (typed boxes beside its sliders)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/slider-with-number.html (add `?state=past-the-end`, `?state=lowest`, `?state=blank`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/slider-with-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/slider-with-number-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/slider-with-number.html (add `?state=past-the-end`, `?state=lowest`, `?state=blank`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/slider-with-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/slider-with-number-phone.jpg)
 
 ## Anatomy
 
@@ -74,19 +74,19 @@ The thumb grows to 24 px in a strip 44 px high. The box is above the track, so a
 
 ## The same job elsewhere
 
-- phone: The same slider, or for a short range a ring with the result in the middle. See [Month Duration Dial](https://mj1618.github.io/handfeel-ux-library/components/phone/month-duration-dial/component.json): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/month-duration-dial/)
-- watch: The crown does both: slow for exact, fast for rough. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
-- tablet: A tall slider at the edge that changes the page while it moves. See [Reading Level Slider](https://mj1618.github.io/handfeel-ux-library/components/desktop/reading-level-slider/component.json): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/reading-level-slider/)
+- phone: The same slider, or for a short range a ring with the result in the middle. See [Month Duration Dial](https://mj1618.github.io/handfeel-ux-atlas/components/phone/month-duration-dial/component.json): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/month-duration-dial/)
+- watch: The crown does both: slow for exact, fast for rough. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/)
+- tablet: A tall slider at the edge that changes the page while it moves. See [Reading Level Slider](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/reading-level-slider/component.json): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/reading-level-slider/)
 
 ## Also consider
 
-- [Number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
-- [Number stepper](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
-- [Preset amounts](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
-- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
-- Alternative to [Calculated field](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/calculated-field.md) in Fields that depend on other fields: The answer stands as text, not in a box, and changes as you type in the fields above.
-- Alternative to [Pricing calculator](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
-- Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
+- [Number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
+- [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
+- [Preset amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
+- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- Alternative to [Calculated field](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/calculated-field.md) in Fields that depend on other fields: The answer stands as text, not in a box, and changes as you type in the fields above.
+- Alternative to [Pricing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
+- Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
 
 ## Tested by agents, not by people
 

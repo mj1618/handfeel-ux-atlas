@@ -3,7 +3,7 @@
 
 One heading, one line of help and a button back to the dashboard.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product as the first version, and as the fallback for all errors
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One template covers 404, 500, no access and maintenance; Understood at a glance: nothing to read twice; Works as a static page, even when the app is down
 - Costs: Does not know what you wanted: 3 presses back to it from the main button, 4 on a phone; After a failed save the form comes back empty; No access says "ask the owner" but not who that is
 - Seen in: GOV.UK (plain page patterns), Carbon for IBM Products (one full-page error in three kinds)
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/simple-error-page.html (add `?state=server-error`, `?state=no-access`, `?state=maintenance`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/simple-error-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/simple-error-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/simple-error-page.html (add `?state=server-error`, `?state=no-access`, `?state=maintenance`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/simple-error-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/simple-error-page-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ The same page. Both buttons take the full width, one under the other. Contact su
 
 ## Also consider
 
-- [404 page with suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-found-with-ways-on.md): Offers the page closest to the address you typed, then a search box.
-- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/broken-try-again.md): Shows your unsaved work, keeps it, and tries again by itself.
-- [First-use empty state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
-- Alternative to [No-access page with request](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
-- Alternative to [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/down-for-work.md): Says until when, what still works, and opens by itself when it is over.
-- Alternative to [Unsupported browser notice](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/unsupported-browser.md): Says what this browser or screen lacks, how to update, and how to go on elsewhere.
+- [404 page with suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-found-with-ways-on.md): Offers the page closest to the address you typed, then a search box.
+- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/broken-try-again.md): Shows your unsaved work, keeps it, and tries again by itself.
+- [First-use empty state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+- Alternative to [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
+- Alternative to [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/down-for-work.md): Says until when, what still works, and opens by itself when it is over.
+- Alternative to [Unsupported browser notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/unsupported-browser.md): Says what this browser or screen lacks, how to update, and how to go on elsewhere.
 
 ## Tested by agents, not by people
 

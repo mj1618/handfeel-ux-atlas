@@ -3,7 +3,7 @@
 
 Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: An owner and a visiting bookkeeper who close each month together
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing has to be looked for in five sections; Always clear whose turn it is; Questions and answers stay with the payment, not in email
 - Costs: No overview of the money; Slow for many things of the same kind; Only shows what the software knows how to notice; A decision that is with the other person takes five presses to do yourself
 - Seen in: Digits, QuickBooks Online Accountant, Xero
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/bookkeeping-to-do-list.html (add `?state=owner`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/previews/bookkeeping-to-do-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/previews/bookkeeping-to-do-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/bookkeeping-to-do-list.html (add `?state=owner`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/previews/bookkeeping-to-do-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/previews/bookkeeping-to-do-list-phone.jpg)
 
 ## Anatomy
 
@@ -88,11 +88,11 @@ The same column. The button goes under the text of its row, 44 px high, and the 
 
 ## Also consider
 
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- [Period close checklist](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
-- [One transaction at a time](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/one-transaction-at-a-time.md) in Bank reconciliation: One payment fills the screen: what was this? Tap an answer and the next one comes.
-- [Business owner dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/business-owner-dashboard.md): Three money figures, what is left after this week’s bills, and who to chase.
-- Alternative to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/bank-reconciliation-workspace.md): Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
+- [One transaction at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/one-transaction-at-a-time.md) in Bank reconciliation: One payment fills the screen: what was this? Tap an answer and the next one comes.
+- [Business owner dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/business-owner-dashboard.md): Three money figures, what is left after this week’s bills, and who to chase.
+- Alternative to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/bank-reconciliation-workspace.md): Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
 
 ## Tested by agents, not by people
 

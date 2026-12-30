@@ -3,7 +3,7 @@
 
 Find the exact product by name or barcode, then add only its condition and your price.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Books, phones, cameras, tools, games and parts: things with a number.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Details are right, and the same for every seller; The price of each condition is known before you choose; The fastest for somebody with twenty things
 - Costs: Useless when the product is not in it; A wrong match means a return
 - Seen in: eBay: match by number or name and fill in the details, eBay: scan a barcode
-- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/match-the-catalogue.html (add `?state=start`, `?state=matched`, `?state=nothing-found`, `?state=listed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/match-the-catalogue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/match-the-catalogue-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-atlas/web/storefront/selling-forms/match-the-catalogue.html (add `?state=start`, `?state=matched`, `?state=nothing-found`, `?state=listed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/selling-forms/previews/match-the-catalogue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/selling-forms/previews/match-the-catalogue-phone.jpg)
 
 ## Anatomy
 
@@ -72,11 +72,11 @@ Matches in one column. The scan button opens the camera. Conditions two by two.
 
 ## The same job elsewhere
 
-- phone: Starts with the camera on the barcode. See [Search on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/)
-- kiosk: At a buy-back desk: scan, condition, offer. See [Find a product at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/search-boxes-on-kiosk/component.json): Type a word or pick a shelf, touch the product, and see the aisle, the shelf and the way there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/search-boxes-on-kiosk/)
+- phone: Starts with the camera on the barcode. See [Search on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/)
+- kiosk: At a buy-back desk: scan, condition, offer. See [Find a product at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/search-boxes-on-kiosk/component.json): Type a word or pick a shelf, touch the product, and see the aisle, the shelf and the way there. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/search-boxes-on-kiosk/)
 
 ## Also consider
 
-- [Photo first, filled in for you](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/photo-first-listing.md): Take a photo. Title, category, text and price are written for you to check.
-- [Sell an item form](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/sell-an-item-form.md): One page with photos, title, condition, price and delivery, and the buyer's view beside it.
-- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
+- [Photo first, filled in for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/photo-first-listing.md): Take a photo. Title, category, text and price are written for you to check.
+- [Sell an item form](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/sell-an-item-form.md): One page with photos, title, condition, price and delivery, and the buyer's view beside it.
+- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.

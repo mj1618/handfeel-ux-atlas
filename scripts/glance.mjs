@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The first look of a review: what a person sees before reading. See skills/handfeel-ux-library/references/people.md
+// The first look of a review: what a person sees before reading. See skills/handfeel-ux-atlas/references/people.md
 // For each demo and width: <name>-blur.png (squint: where does the eye go?), <name>.png (the first screen, sharp), and a count.
 // Usage: node scripts/glance.mjs <address...> --out <dir> [--state key]
 import { mkdirSync } from 'node:fs';
